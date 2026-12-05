@@ -1,0 +1,30 @@
+# Assumptions for the layout reproduction. No logic here.
+# The source micrograph has no scale bar, so the length scale is an assumption.
+image:
+  path: references/target_micrograph.png
+  width_px: 1678
+  height_px: 948
+  chip_bbox_px: [10, 8, 1669, 932]   # x0, y0, x1, y1 of the chip area (white border outside)
+
+scale:
+  um_per_px: 1.0   # assumed; change to rescale the whole layout
+
+layers:          # name: [layer, datatype]
+  WG: [1, 0]       # waveguide core (dark lines, spiral turns)
+  METAL: [2, 0]    # electrodes and routing (light grey)
+  PAD: [3, 0]      # dark brown squares at the end of the right-side tapers
+
+render:          # RGB used to draw each layer in the comparison render (sampled from the micrograph)
+  background: [126, 133, 141]
+  METAL: [195, 197, 198]
+  WG: [60, 66, 92]
+  PAD: [67, 53, 58]
+  draw_order: [WG, METAL, PAD]   # waveguides under metal, as in the micrograph
+  alpha:                          # opacity per layer; metal partly see-through so buried waveguides show faintly
+    WG: 1.0
+    METAL: 0.8
+    PAD: 1.0
+
+compare:
+  white_overlay_min_gray: 235   # dashed boxes / labels / border: ignored in metrics
+  metal_gray_range: [172, 235]  # target pixels counted as metal

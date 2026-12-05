@@ -1,0 +1,161 @@
+# Component-based rebuild: assumptions only, no logic.
+# Layers follow the gdsfactory generic PDK (gdsfactory.generic_tech.LAYER).
+image:
+  path: references/target_micrograph.png
+  width_px: 1678
+  height_px: 948
+  chip_bbox_px: [10, 8, 1669, 932]
+
+scale:
+  # Estimate: the six right-edge grating couplers sit at a mean pitch of 152.4 px
+  # (y = 72, 224.5, 377, 528, 680, 834 px). Assuming the standard 127 um fiber-array
+  # pitch gives 127 / 152.4 = 0.833 um/px. No scale bar in the image.
+  um_per_px: 0.8333
+
+# Which GDS layers render as which micrograph feature (used by render_compare.py).
+# Fix-up agents may add layers here when a component emits a new one.
+render_classes:
+  WG: [[1, 0]]
+  SLAB: [[2, 0]]             # grating-coupler slab: drawn under the WG-layer teeth
+  GRATING: [[2, 6], [3, 6]]
+  HEATER: [[47, 0]]
+  METAL: [[41, 0], [45, 0], [49, 0]]
+
+render:
+  background: [126, 133, 141]
+  WG: [60, 66, 92]
+  SLAB: [112, 84, 90]
+  GRATING: [67, 53, 58]
+  HEATER: [100, 104, 118]
+  METAL: [195, 197, 198]
+  draw_order: [SLAB, WG, GRATING, HEATER, METAL]
+  alpha: {SLAB: 1.0, WG: 1.0, GRATING: 1.0, HEATER: 0.9, METAL: 0.8}
+  # Optical blur makes sub-um waveguides look ~5 px wide; dilate in the render only.
+  dilate_px: {WG: 2}
+
+compare:
+  white_overlay_min_gray: 235
+  metal_gray_range: [172, 235]
+
+# ---------------------------------------------------------------------------------------
+# Component-based rebuild (scripts/pic). Lengths in px are converted with um_per_px.
+# Tags: [measured: ...] read off references/target_micrograph.png; [assumed] chosen, not seen.
+components:
+  waveguide:
+    cross_section: strip     # [assumed] gdsfactory default (width 0.5 um, radius 10 um), used as-is for every waveguide and route
+  y_branch:                  # 1x2 Y-branch: stem taper + two bend_s arms (the (iv) splitter is visibly Y-shaped)
+    length_taper_um: 2.0     # [assumed] under metal / below resolution
+    width_junction_um: 1.2   # [assumed]
+    arm_dx_um: 8.0           # [assumed] total Y ~10 um = 12 px; image junction region ~10-15 px
+    arm_dy_um: 1.0           # [assumed]
+  spiral:                    # double Archimedean spiral, S-bend centre of two r_in/2 semicircles
+    ring_spacing_px: 6.7     # [measured] 6.6-6.8 px between neighbouring rings
+    r_in_px: {s1: 66.8, s2: 55.6, s3: 55.6}   # [measured] 66.77 / 55.86 / 55.33 px
+    loops_a: {s1: 5.040, s2: 5.045, s3: 5.055}   # [measured] arm A ends at the ring top just west of its merge port (x 270 / 675 / 1070), where the C lead leaves
+    loops_b: {s1: 4.570, s2: 4.578, s3: 4.589}   # [measured] arm B ends ~12 deg further CCW (top-left) where the diagonal joins
+    start_angle_deg: 74      # [measured] arm A inner end at screen -72..-76 deg -> GDS +74
+    c_lead_radius_px: 22     # [measured] C-shaped lead from arm A to the merge: bulge y 431-475, leftmost x ~245 (spiral 1)
+    ccw_outward: true        # [measured] arms wind outward counter-clockwise as seen in the image
+  mzi:
+    arm_separation_px: 37    # [measured] upper arm y 411-413, lower (heated) arm y 448.5-450.5
+    sbend_dx_um: 16.0        # [assumed] shortest bend_s for the 14 um arm offset that meets the strip radius_min (5 um)
+    heater_width_px: 8       # [measured] faint band 441-451 px on the lower arm, mostly above its line
+    via_um: [11, 11]         # [assumed] generic via_stack_heater_mtop size; contacts measured 25-30 px wide at arm ends
+  ps:                        # top-bus phase shifters: straight_heater_metal, heater centred on waveguide
+    length_px: 207           # [measured] band spans 205-209 px
+    heater_width_px: 22      # [measured] dark edge to dark edge ~22-23 px (S2 126-149, S3 142-165)
+    via_um: [15, 20]         # [measured] S1 right contact ~18 x 34 px; height limited by the 16.5 px track pitch
+  vheater:                   # heaters on the four vertical drops (metal contacts at both ends of each drop)
+    heater_width_px: 6       # [measured] drops x 246/651 are 7-8 px FWHM vs 5 px for the bare loop waveguide
+    via_um: [15, 15]         # [assumed] contact traces are 25-27 px wide
+  combiner:                  # 4->1 free-propagation region (wedge) + bar
+    width_in_px: 35          # [measured] wedge left edge y 131-166
+    width_out_px: 14         # [measured] wedge right edge y 141-155
+    length_px: 16            # [measured] wedge x 1331-1347
+    bar_length_px: 5         # [measured] bar x 1348.5-1353.5
+    bar_height_px: 28.5      # [measured] bar y 134-162.5
+    input_sbend_dx_px: 24    # [measured] tracks converge over ~12-20 px; 24 px keeps bend_s above the strip radius_min
+  grating_coupler:           # grating_coupler_elliptical (focusing TE); other parameters gdsfactory defaults
+    length_taper_px: 20      # [measured] taper x 1456-1476 (= 16.7 um, the gdsfactory default 16.6 um)
+    taper_angle_deg: 31      # [measured] fan (taper + grating, 40 px) ends 22 px tall: 2*atan(11/40)
+    n_periods: 24            # [measured] grating x 1476-1496 = 16.7 um / 0.686 um default period (1.554 um, 15 deg fiber)
+
+placement:                   # anchors in image px (x right, y down)
+  spirals:                   # [measured] ring centres
+    s1: [263.8, 621.4]
+    s2: [669.0, 607.3]
+    s3: [1067.6, 606.0]
+  mzis:                      # [measured] splitter input (x, y) and combiner output x
+    mzi1: {in: [300, 432], out_x: 552}
+    mzi2: {in: [705, 430], out_x: 940}
+    mzi3: {in: [1100, 429], out_x: 1352}
+  merge_gap_px: 18           # [measured] Y merge stem end -> MZI input (merge point x 266-270 / 668 / 1064)
+  ps:                        # [measured] band centre x, waveguide y (= feed / track level)
+    ps1: [288.5, 119.5]
+    ps2: [537.5, 137.5]
+    ps3: [795.5, 153.5]
+    ps4: [1192.5, 170.0]
+  vheaters:                  # [measured] drop x, top contact centre y, bottom contact centre y
+    vh1: [144.0, 183, 427]
+    vh2: [246.5, 183, 415]
+    vh3: [651.5, 197, 411]
+    vh4: [1049.0, 182, 421]
+  combiner_in: [1331, 148.5] # [measured] wedge wide end centre
+  y_branch_stem: [1384, 148.5] # [measured] stub runs 1366-1396 at y 148, junction ~1396; y snapped to the combiner axis
+  y_arm_x: 1410              # [measured] Y arms run near-vertical at x 1400-1417
+  gc_tip_x: 1456             # [measured] taper tip x
+  gc_y: [72, 224.5, 377, 528, 680, 834]   # [measured] GC centres, top to bottom
+  u_loop:                    # [measured] gc4 -> x 1399.5 -> y 577 -> x 1529.5 -> chip top edge y 8
+    x_left: 1399.5
+    y_bottom: 577
+    x_right: 1529.5
+    y_edge: 8
+  c_loop: {x: 1398.5}        # [measured] gc5 <-> gc6 run down x 1398.5
+
+# ---------------------------------------------------------------------------------------
+# Metal routing (scripts/pic/metal.py). Off-image bond pads are not visible: every net starts
+# at a chip-edge port. Positions/widths are length-weighted means of the bar edges traced in
+# scripts/layout/metal.py (sub-pixel gray-172 crossings on references/target_micrograph.png).
+electrical:
+  cross_section: metal_routing   # [assumed] generic PDK M3 (49/0); width overridden per net / bundle
+  edge_left_x_px: 10             # [measured: 10 px] chip bbox left edge, traces run off-chip
+  edge_bottom_y_px: 932          # [measured: 932 px] chip bbox bottom edge, traces run off-chip
+  left:                          # entry: [y_px of the band centre at the edge run, band width_px], top to bottom
+    L01: [106.75, 27.5]          # [measured: y 93-120.5 px]
+    L02: [145.5, 25.0]           # [measured: y 130-158 px at x < 248; top edge set to 133 px to clear the ps1_l via stack (bottom 131.5 px)]
+    L03: [220.6, 27.75]          # [measured: y 207-234.5 px]
+    L04: [426.6, 27.75]          # [measured: y 413-441 px]
+    L05: [506.6, 27.25]          # [measured: y 493-521 px]
+    L06: [550.4, 27.25]          # [measured: y 537-564.5 px]
+    L07: [596.4, 27.6]           # [measured: y 583-611 px]
+    L08: [641.0, 27.5]           # [measured: y 627.5-655 px]
+    L09: [681.35, 27.4]          # [measured: y 671.5-697.5 px at the edge, 666-693 px at x 546; mean]
+    L10: [724.35, 27.0]          # [measured: y 713-740.5 px at the edge, 708.5-735.5 px at x 582; mean]
+    L11: [770.6, 27.0]           # [measured: y 761-788.5 px at the edge, 753.5-780 px at x 624; mean]
+    L12: [816.6, 26.95]          # [measured: y 807-834.5 px at the edge, 799-826 px at x 663; mean]
+    L13: [861.0, 27.4]           # [measured: y 851-878.5 px at the edge, 845-872 px at x 703; mean]
+    L14: [903.0, 27.1]           # [measured: y 893.5-921 px at the edge, 884.5-911.5 px at x 736; mean]
+  bottom:                        # entry: [x_px of the trace centre, trace width_px], left to right
+    B01: [922.25, 24.3]          # [measured: x 910-934.5 px]
+    B02: [958.9, 24.75]          # [measured: x 946.5-971.5 px]
+    B03: [993.8, 24.35]          # [measured: x 981.5-1006 px]
+    B04: [1034.1, 24.25]         # [measured: x 1022-1046.25 px]
+    B05: [1078.0, 25.0]          # [measured: x 1065.5-1090.5 px]
+    B06: [1112.3, 21.65]         # [measured: x 1101.5-1123.5 px]
+    B07: [1341.6, 24.75]         # [measured: x 1329.25-1354 px]
+    B08: [1385.5, 25.0]          # [measured: x 1373-1398 px]
+  bundle_width_px:               # one route width per route_bundle call
+    left_l: 26.25                # [measured: L05-L14 horizontal runs 26.9-27.6 px, vertical runs 24.0-26.0 px; mean]
+    bottom: 24.0                 # [measured: B01-B06 22-25 px; mean]
+    bottom_right: 24.9           # [measured: B07 24.75 px, B08 25.0 px]
+  tail_width_px:                 # width of the leg after a bundle leg (jog / turn into the contact)
+    L05: 27.5                    # [measured: y 169-196.5 px]
+    L07: 27.0                    # [measured: H y 176.5-204 px, V x 413-440 px]
+    L10: 15.0                    # [measured: y 164-179 px]
+    L11: 24.0                    # [measured: y 189-217 px at x < 640, 189-205 px at x 640-648]
+    B02: 18.0                    # [measured: y 160.5-178.5 px]
+    B03: 25.0                    # [measured: jog y 277-303 px, upper V x 1007.5-1033 px, H y 170-194 px]
+    B08: 26.0                    # [measured: jog y 286-312.5 px, upper V x 1287.5-1312.5 px]
+  branch_width_px:               # contact blocks wider than the via stack, routed from the via port
+    L02: 17.0                    # [measured: ps1_r contact block x 389-406 px, reaches band L02 at y ~135 px]
+    B07: 24.5                    # [measured: mzi3_bot_r contact block x 1317.5-1342 px, y 395-440 px]
