@@ -1,0 +1,131 @@
+# W2-B modulator + thermal unit cells: measured parameters (assumptions only, no logic).
+# Owner: W2-B. Read by scripts/pic/cells/modulator.py.
+# Units: image px (full-res display orientation) unless the key ends in _um. Code converts px -> um with
+# harness geom.len_px_to_um (um_per_px from config/scale.yaml).
+# Tags: [measured: where] / [assumed] (not resolvable at 10x, gdsfactory default or chosen) / [estimate: range].
+# Local cell frames are given per cell. Placements give the screen anchor (image px), rotation and mirror as used
+# by harness render.place (rotation 90 = local +x points north on screen, local +y points west).
+# Measurement crops and scripts: .scratch/W2-B/ (gitignored).
+date: 2026-12-05
+
+# --- tw_mzm_4lane ------------------------------------------------------------------------------------------
+# Fast traveling-wave section on the top straight of the U bundle. Local frame: lanes along +x; lane 1 (top on
+# screen, I1 in TE blocks) at local y = 0, lane n at y = -(n-1) * lane_pitch. Origin x = west end of lane 3.
+tw_mzm_4lane:
+  lane_pitch_px: 60.0          # [measured: tx2_te_tw cross profile x 6700-7000, orange line centres y 2307/2367/2427/2487; tx1_te_tw 2306/2368/2425/2485] (catalog/registry said ~55)
+  lane_x_px:                   # [measured: tx1_te_tw orange-line runs at the lane rows, relative to x 2007; ends confirmed on tx2_te_tw and mirrored tx1_tm_tw]
+    - [51, 927]                # lane 1 (I1)
+    - [54, 948]                # lane 2 (I2)
+    - [0, 878]                 # lane 3 (Q2)
+    - [4, 825]                 # lane 4 (Q1)
+  doped_width_px: 10           # [measured: orange line FWHM, tx2_te_tw y 2303-2312] -> N (north half) + P (south half); polarity not resolvable [assumed]
+  core_offset_px: 0            # [assumed] WG core on the orange-line centre (the core itself is not resolvable inside the lane)
+  slab_outer_px: [11, 9]       # [measured: dark field edge 11 px north of lane 1 (y 2296) and 9 px south of lane 4 (y 2496), tx2_te_tw]; interior lanes: half the pitch each side -> SLAB90 [estimate: identity of the dark maroon field = doped rib slab]
+  segment_pitch_px: 42.1       # [measured: bright dots along all 4 lanes, autocorrelation lag 42 and line fits 42.09 (lane 1, 11 periods) / 42.23 (lane 4, 13 periods), tx2_te_tw x 6630-7230]
+  segment_phase_px: [9.6, 13.6, 2.6, 30.6]   # [measured: per-lane dot x (6653/6657/6646/6634 on tx2_te_tw) minus origin 6475, modulo the pitch]; segments at phase + k * pitch inside each lane
+  contact_um: 1.0              # [assumed] segment contact size (dots ~4 px, below resolution) -> VIAC
+  stub_length_px: 18           # [measured: period-folded profile above lane 2, tick contrast from the lane up to dy = -18 px; faint line at the same height above lanes 2-4]
+  stub_width_um: 1.0           # [assumed] T-stub width (tick narrower than 6 px)
+  rail_width_um: 1.5           # [assumed] T-rail width (rail line faint, not resolvable) -> M1
+  feed:                        # thin bright RF feed lines from the round S pads down to the driven lane end -> M2
+    width_px: 8                # [measured: FWHM of the vertical lines, ~8 px, blur-biased +-3]
+    top_y_px: -109.5           # [measured 2026-12-05 C-TX: the bright feed line keeps its x up to y 2196-2204 and turns diagonal above (8 feeds, tx1/tx2_te; column-max trace, +-4 px): kink y ~2198 = 109.5 px north of lane 1 (2307.5); above it a short diagonal enters the pad (pad cells)]
+    lanes:                     # x of the vertical feed (relative to origin) and the lane end it drives [measured: tx1_te_tw 1960/2013/2932/2982 and tx2_te_tw 6431/6484/7404/7455, mean of the two]
+      - {lane: 1, x_px: 927, end: east}
+      - {lane: 2, x_px: 977.5, end: east}
+      - {lane: 3, x_px: 7.5, end: west}
+      - {lane: 4, x_px: -45.5, end: west}
+  via_um: 2.0                  # [assumed] VIA1 square where a feed crosses its rail
+  placements:
+    reference: {id: tx2_te_tw, anchor_px: [6475, 2307.5], rotation: 0, mirror: false}   # [measured: lane 1 y; x 6475 = the origin the tx2 segment phases and feed offsets above are measured against (lane 3 west end shadowed by wires on tx2); with TX2 = TX1 + (4472, 0) the tx1 copy lands at 2003 vs the measured 2007, inside the feed-line blur]
+    check:     {id: tx1_te_tw, anchor_px: [2007, 2306.5], rotation: 0, mirror: false}   # [measured: lane 3 west end x, lane 1 y]
+    check2:    {id: tx1_tm_tw, anchor_px: [4881, 2306.5], rotation: 180, mirror: true}  # [estimate: mirror of tx1_te_tw about x 3444 (catalog); lane ends at 3954/4830 measured]
+
+# --- amp_tuner ---------------------------------------------------------------------------------------------
+# Short doped section per arm with a tab to the adjacent framed pad. Local frame: along +x (o1 west = south on
+# screen at rotation 90). Origin = south end on the waveguide core. Local +y = screen west at rotation 90.
+# 2026-12-05 C-TX: origin moved onto the waveguide axis, which runs straight through the tuner at the bright rail
+# line [measured: band centre above (y 3700-3860) and below (y 4420-4640) every tuner = rail x +-2 px on all 16 arms
+# (TX1/TX2 TE, TM mirrored); heater square columns centred on the same x (+-2.5 px)]; the old frame put the core 21 px
+# screen east of the rail (21 px jog into the phase tuner). All lateral offsets below are now relative to the rail
+# line (old values - 21).
+amp_tuner:
+  length_px: 490               # [measured: dark field y 3885-4375, tx2_te_amp_i1 column profile at x 6182; tx1_te_amp_I1 3892-4360 similar]
+  slab_y_px: [-60, -6]         # [measured: dark field x 6167-6221 east of the rail / core 6161 (screen east = local -y); tx1_te_amp_I1 1696-1750 vs 1690] -> SLAB90 [estimate: identity]
+  doped_offset_px: -43         # [measured: orange line x 6204 = core 6161 + 43 (screen east), tx1_te 1734 = 1690 + 44] -> N strip [assumed polarity]
+  doped_width_px: 9            # [measured: orange FWHM 6200-6209]
+  core_note: "[measured 2026-12-05 C-TX] core on the rail line (6161): symmetric-profile centre of the arm band above and below every tuner = rail x +-2 px; supersedes the dark-field-centre estimate (6182)"
+  rail_offset_px: 0            # [measured: bright line x 6161 = core (see core_note), tx1_te 1690] -> M2 contact rail, P strip under it [assumed]
+  rail_width_px: 6             # [measured: bright line FWHM ~6 px, blur-biased]
+  rail_x_px: [228, 487]        # [measured: bright from y 3888 (north end) down to the tab at y 4147-4150; dark below]
+  tab_x_px: 228                # [measured: tab centre y 4147 (tx2_te), 4375 - 4147]
+  tab_width_px: 12             # [measured: tab 4141-4154]
+  tab_east_px: [-31, -76]      # [measured: bright tab x 6192-6237 (core 6161 + 31..76), ends in the pad frame at 6237] -> M2, port e1 (screen east)
+  tab_west_px: [0, 54]         # [measured: narrow bar from the rail (6161) west to x 6107, where a 32 px wide lead from the west field starts (routing)] -> M2, port e2 (screen west)
+  tab_west: true               # default = reference tx2_te_amp_i1 [measured 2026-12-05 C-TX: the west bar exists on
+                               # I1 only (TX1/TX2 TE, TM mirrored, 0.9-1.2x crops); on I2 / Q2 / Q1 the rail runs south
+                               # to its bus instead (W4-C / W4-D)]; per arm: config/tx_iq_modulator.yaml
+                               # devices.amp_tab_west. Without the bar, e2 = rail south end
+  placements:
+    reference: {id: tx2_te_amp_i1, anchor_px: [6161, 4375], rotation: 90, mirror: false}   # [measured: rail / core x 6161 (2026-12-05 C-TX)]
+    check:     {id: tx1_te_amp_I1, anchor_px: [1690, 4376], rotation: 90, mirror: false}
+    check2:    {id: tx2_te_amp_q2, anchor_px: [6838, 4375], rotation: 90, mirror: false}   # [measured: rail x 6837-6839 = core]
+
+# --- heater_contact_array ----------------------------------------------------------------------------------
+# Thermal tuner (straight_heater_metal_undercut style): heater strip on the waveguide axis, connected to M2 via stacks
+# at both ends where the leads land, flanked by two columns of square thermal-isolation openings and, on the IQ and
+# DBR variants, a tall end opening at each end of each column.
+# Identity [estimate] (orchestrator decision 2026-12-05): the leads land on the waveguide axis at both ends, not on
+# the columns, and no metal strap joins the squares of a column, so the squares are openings, not contacts. The end
+# windows have the same construction (dark sloped ring around a bright floor) and no lead lands on them -> openings.
+# Local frame: along +x (o1 west = south on screen at rotation 90); origin = centre of the opening pattern on the
+# core. Local +y = screen west at rotation 90.
+heater_contact_array:
+  column_offset_px: 49         # [measured: column centres 1641/1739 around core 1690-1691 (tx1_te_ph_I1); 7866/7964 around 7915.5 (tx2_dbr_top); 13106/13204 around 13155 (rxlo_l1_phase)]
+  opening_px: 48               # [measured: outer edge of the dark ring 7840-7890 at y 7000 (tx2_dbr_top); 4723-4772 (tx2_tm_ph_q2); bright floor 16-20 px] -> DEEP_ETCH
+  heater_width_px: 26          # [measured: dark band on the core 1678-1704 between the columns (tx1_te_ph_I1)] -> HEATER strip [estimate: identity]
+  via_px: 14                   # [measured: lead bars at the heater ends ~14 px wide (tx1_te_ph_I1 y 4600-4614)] -> via_stack HEATER/VIA1/M2
+  end_window_width_px: 30      # [measured: bright floor of the tall end openings ~30 px wide, tx1_tm_ph_I2 4128-4158]
+  end_window_ring_px: 10       # [measured: end-opening ring ends ~10 px beyond the floor (floor 4660-4712, next square ring from ~4723), tx2_tm_ph_q2] -> end opening = floor + 2 x ring
+  grating: "[assumed] DBR grating teeth are below the 10x resolution and are not drawn (plain core)"
+  variants:
+    iq_phase:
+      n_rows: 19               # [measured: tx2_te_ph_i1 rows 4810..5954 (18) + 4749 hidden by a wire shadow, confirmed unshadowed on tx2_tm_ph_q2 (first square 4747)]
+      pitch_px: 67.2           # [measured: Fourier fit over y 4850-5800: 67.05-67.20 (tx1_te_ph_I1, tx2_te_ph_i1); line fit 67.28]
+      end_window_height_px: 62  # [measured: floor 4651-4712 (tx1_tm_ph_I2), 4660-4712 (tx2_tm_ph_q2), 5995-6060 (tx1_te_ph_I1)]
+      end_window_offset_px: 69  # [measured: end-window centre to adjacent square centre 66 (top) / 72 (bottom)]
+      via_offset_px: 137       # [measured: lead centre to outermost square centre 142 (top, y 4607) / 132 (bottom, y 6090), tx1_te_ph_I1]
+      e1_side: "+y"            # [measured: bottom lead arrives from screen west on TE blocks (y ~6090)]
+      e2_side: "-y"            # [measured: top lead arrives from screen east on TE blocks (y ~4607)]
+    dbr:
+      n_rows: 43               # [measured: tx2_dbr_top squares 6043..8883]
+      pitch_px: 67.6           # [measured: Fourier fit 67.60-67.65 (tx2_dbr_top), 67.45 (tx1_dbr_n)]
+      end_window_height_px: 155  # [measured: floor 5843-5998 (top) and 8930-9088 (bottom), tx2_dbr_top]
+      end_window_offset_px: 125  # [measured: 123 (top) / 126 (bottom)]
+      via_offset_px: 240       # [measured: leads at y ~5808 and ~9128 -> 235 / 245]
+      e1_side: "+y"            # [measured: bottom lead from the west (gold field), tx2_dbr_top]
+      e2_side: "+y"            # [measured: top lead from the west, diagonal bar, tx2_dbr_top]
+    laser_phase:
+      n_rows: 11               # [measured: rxlo_l1_phase squares 10581..11240, both columns]
+      pitch_px: 66.3           # [measured: line fit 66.3 (rxlo_l1_phase); Fourier 67.0 on the left column]
+      end_window_height_px: null  # [measured: no tall end windows on the laser phase sections]
+      end_window_offset_px: null
+      via_offset_px: 50        # [measured: lead contacts on the core at y ~10525 and ~11283 -> 56 / 43]
+      e1_side: "+y"            # [measured: south lead runs screen west to PHG on tx2 and lo2, east on the mirrored lo1 (W3-B, config/dbr_laser.yaml)]
+      e2_side: "-y"            # [measured: north lead runs screen east to PHA / PHASE on tx2 (y 12083) and lo2 (y 10520), west on the mirrored lo1 (W3-B, config/dbr_laser.yaml); was "+y" from a misread of lo1 (corrected 2026-12-05 C-TX)]
+  instances:                   # per-instance n_rows where it differs from the variant default
+    tx2_dbr_top: {n_rows: 43}  # [measured: squares 6043..8883]
+    tx1_dbr_n:   {n_rows: 43}  # [measured: squares 6041..~8885]
+    tx2_dbr_bot: {n_rows: 40}  # [measured: end-opening floors ~13005-13155 and ~15905-16055 (lower part shadowed), first square 13213, squares at 67.7 px to 15787, +1 under a shadow -> 15855; (15855-13213)/39 = 67.7]
+    tx1_dbr_s:   {n_rows: 40}  # [measured: end-opening floors 13005-13070 (rest shadowed) and 15908-16048, first square ~13206, last ~15849; (15849-13206)/39 = 67.8]
+  placements:
+    iq_phase:
+      reference: {id: tx2_te_ph_i1, anchor_px: [6162, 5353.5], rotation: 90, mirror: false}   # [measured: core x 6162, pattern centre]
+      check:     {id: tx1_te_ph_I1, anchor_px: [1690.5, 5352], rotation: 90, mirror: false}
+    dbr:
+      reference: {id: tx2_dbr_top, anchor_px: [7915.5, 7463], rotation: 90, mirror: false}
+      check:     {id: tx1_dbr_n, anchor_px: [3443.5, 7461], rotation: 90, mirror: false}
+      check2:    {id: tx2_dbr_bot, anchor_px: [7915.5, 14534], rotation: 90, mirror: false, n_rows: 40}   # [measured: first square 13213, last 15855 (hidden by a wire shadow, from the end-opening centre 15980 - 125)]
+    laser_phase:
+      reference: {id: rxlo_l1_phase, anchor_px: [13155, 10910.5], rotation: 90, mirror: true}
+      check:     {id: tx1_phase, anchor_px: [3443.5, 12482.5], rotation: 90, mirror: false}   # [measured: last square 12814, 11 rows at 66.3 assumed from the reference]

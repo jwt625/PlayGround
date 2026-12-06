@@ -1,0 +1,166 @@
+# W3-D rx_lo_block subsystem: measured parameters (assumptions only, no logic). Owner: W3-D.
+# Code: scripts/pic/subsystems/rx_lo_block.py. Measured 2026-12-05 from tile crops and intensity profiles
+# (dark trench-band centres along rows / columns; scripts in .scratch/W3-D/, gitignored).
+# Units: full-res display-orientation image px (x right, y down) unless the key ends in _deg.
+# Tags: [measured: where/how] / [estimate: range or basis] / [assumed] (not resolvable, chosen).
+#
+# Cell frame = W3-B's LO laser frame: drawn as seen on screen for the unmirrored copy (rx_lo2), origin = laser anchor
+# (laser axis at the gain coupon north end). Every point in `shared` is given in rx_lo2 absolute px ("ref px").
+# rx_lo1 is the same cell mirrored about the laser axis (x_ref = 29314 - x_lo1, W3-B anchors 13154 / 16160); points
+# measured on lo1 are converted with that map and the lo1 value is quoted in the comment.
+# Per-instance values (`instances`) are given in that instance's own absolute px and mapped the same way in code.
+date: 2026-12-05
+
+# --- receiver route after the top end (shared by both copies) ----------------------------------------------------
+# TE1 route (lo1) / TM2 route (lo2): over the pad row at y_top, down the outer RX edge (leg), U-turn below the hybrid,
+# into the receiver's o_lo (W3-C port at y 6800). Polyline corners with circular arcs (trench_wg).
+rx_top:
+  top_y_px: 2258              # [measured: lo1 arch band centre y 2256.5 / 2260 / 2258 at x 12300 / 12400 / 12500 (column profiles); registry 2212-2225 is ~40 px high]
+  leg_x_px: 17676.5           # [measured: lo1 leg x 11637.5 (row profiles y 3500-6700, +-0.5) mirrored; lo2 inner edge guide 17673.5 (rows 3000-6600)]
+  far_corner_r_px: 520        # [estimate: 470-560; arc through the registry trace points (11700, 2550) / (11825, 2375) and the lo1 leg start (row 2700: 11642)]
+  u_bottom_y_px: 7183.5       # [measured: lo1 U bottom band centre 7183 / 7183.5 (columns 12100 / 12200); lo2 7186 / 7188 (columns 17100 / 17200)]
+  u_r1_px: 470                # [measured: circle fit of the lo1 outer U arc (6 row points y 6850-7100, residual < 2 px); lo2 points 17300 / 17400 on the mirrored circle within 5 px]
+  u_corner2_x_px: 16779.5     # [measured: least-squares polyline fit of the lo1 U (18 points, rms 2.1 px, max 8.5 px): corner (12534.5, 7183.5)]
+  u_r2_px: 470                # [measured: same fit, 471.8]
+  approach_y_px: 6840         # [measured: same fit 6835.7; +4 px so the 200 px arc ends below the W3-C boundary y 6800]
+  approach_r_px: 200          # [measured: same fit 199.5; the LO and signal guides both shift ~6-30 px west between y 6800 and 6920]
+
+# --- top-end splitters --------------------------------------------------------------------------------------------
+# lo1: Y right above the laser (rxlo_l1_top_split); lo2: no split near the laser, the Y sits on the edge leg where the
+# TM2 U-turn starts (rxlo_l2_top_split). Both: W2-A y_junction('merge') (two arcs from one point; 50/50 [assumed]).
+top_split_at_laser:           # used by instances with top_split: laser
+  junction_y_px: 2725         # [estimate: trench V notch at (13150, 2555) (1:1 crop) is where the 50 px bands separate: core separation 50 px at 170 px from the junction for R 595 arms -> 2725 +-30]
+  arm_radius_px: 595          # [assumed: W2-A merge preset (IQ combiner fit); config note: same Y for the LO1 top split]
+  arm_angle_deg: 24           # [estimate: 20-30; lo1 west arm band at x ~13060 at y 2400 (rows) and the arch top y 2258 must be reached with a >= 375 px bend]
+  arch_corner_r_px: 375       # [estimate: largest radius that turns the 24 deg arm to the horizontal top y 2258 without a straight; registry (12875, 2290) within ~20 px]
+  wll_arm: west               # [measured: in the ref frame the receiver arm turns east (on lo1's screen west, to TE1); the other arm (on screen east) is the WLL branch]
+top_split_at_edge:            # used by instances with top_split: edge
+  arch_corner_r_px: 430       # [estimate: 330-515; circle tangent to x 16160 and y 2258 through the registry points of rxlo_l2_top_out; the lo2 arch is wire-shadowed]
+  junction_y_px: 6713.5       # [measured: = start of the U corner arc (u_bottom_y - u_r1); the lo2 west arm at y 6900 lies at x 17636 (row profile), on that arc]
+  arm_radius_px: 470          # [measured: = u_r1: the west arm continues into the U corner on the same circle]
+  arm_angle_deg: 8            # [estimate: 5-12; the east (WLL) arm reaches x ~17740 at y ~7225 (rows 7200 / 7250, defocused); its ray at 8 deg passes (17744, 7230)]
+  wll_arm: east
+
+# --- top output channel (wide trench around the laser output guide) ----------------------------------------------
+channel:
+  half_width_px: 50           # [measured: lo2 dark channel x 16120-16220 at y 3600-3800 (2x crop); lo1 13100-13205 at y 3300 (profiles)]
+  # top channel walls, cell frame px from the laser axis (screen east on lo2, mirrored on lo1); the bottom channel
+  # keeps half_width_px. [measured: G-RX 2026-12-05 (audit 2A H1): outer wall lines (field-colour distance, rows
+  #  3700 / 3850 avg +-3): lo2 16101 / 16228, lo1 13081 / 13209 (= 16233 / 16105 mirrored about the lo1 axis 13154);
+  #  above the jog lo2 west wall 16068-16071 (rows 2660-3275), lo1 east wall 13240 (= 16074 mirrored); east wall
+  #  unchanged through the jog (16222-16228); jog rows 3300 +3, 3350 +6, 3400 +14, 3450 +24, 3500 +29, 3550 +32 px
+  #  (1.5x crop x 16020-16260, y 3080-3640). Was a 100 px rectangle (axis -+50) from both instances' top y]
+  top_walls_px:
+    east_px: 70               # [measured: lo2 +68, lo1 +73, mean]
+    west_bot_px: -57          # [measured: lo2 -59, lo1 -55, mean]
+    west_top_px: -88          # [measured: lo2 -90.5, lo1 -86, mean]
+    jog_y_px: [3280, 3550]    # [measured: jog start / end rows, both copies]
+  # y extents per instance (top: from the split / arch start to the DBR end window; bottom: DBR end to the split)
+  # the thin strip inside the channel is drawn since F-RX 2026-12-05 (top_devices)
+
+# --- devices in the top output channel (F-RX 2026-12-05, audit 1A H1) --------------------------------------------
+# Between the laser north end (o_n, y 4230) and the top split / arch the micrograph shows, in line on the guide:
+# a thin outlined strip (y 3575-3900), an S-bend jog, and a contacted section with three bright stripes and gold end
+# contacts (y 2828-3121). Both copies measured; y values are shared, the section axis x is per instance
+# (instances.top_device_x_px). The strip is drawn on the laser axis. A light wedge (taper-like) between the section
+# south end and y ~3395 and a short sliver at y ~3400-3470 are not drawn (identity N/A).
+top_devices:
+  strip:
+    y_px: [3900, 3575]        # [measured: column profiles through the strip, both copies: bright 3575-3900 (lo1 x 13146, lo2 x 16164)]
+    w_px: 16                  # [measured: outlined strip lo1 x 13137-13153, lo2 16155-16172 (31-row means, rows 3650 / 3800); centre lo1 13145.5 (ref 16168.5), lo2 16163.5: drawn on the laser axis 16160 (3.5 / 8.5 px)]
+  contact_section:
+    y_px: [3121, 2828]        # [measured: column profiles of the three stripes, lo1 x 13114 / 13162 / 13210, lo2 16100 / 16148 / 16196: bright 2828-3121 (lo1 centre stripe from 2792, inside the split region)]
+    stripe_pitch_px: 48       # [measured: stripe centres lo1 13114 / 13162 / 13210, lo2 16100 / 16148 / 16196 (row 2950, 21-row mean)]
+    stripe_w_px: 7            # [measured: stripe FWHM 6-8 px (row 2950)]
+    t_y_px: [3055, 3100]      # [measured: gold on the outer stripes (column dip 3055-3100, minimum 3075-3080), 3x crop of lo2]
+    t_arm_y_px: [3067, 3087]  # [measured: gold T arm, 3x crop of lo2 (16073-16104 / 16192-16223)]
+    t_w_px: 14                # [estimate: 12-18; gold flare around the stripe, 3x crop]
+    arm_reach_px: 75          # [measured: arm ends at the channel walls with a small dot, lo2 x 16073 / 16223 = axis -+75]
+    lead_offset_px: 65        # [measured: gold lead x 16083 (lo2 row 2650 / 2780: orange peak 16081-16084) = axis - 65 (screen west on lo2, east on lo1: line at 13228)]
+    lead_w_px: 10             # [measured: lead FWHM ~10 px, row 2780]
+    lead_y_px: [2615, 2845]   # [measured: lo2 column x 16086: lead from y ~2615 (below the pad-row band, dark gap 2600-2610) to 2838; joint to the stripe 2830-2845]
+    lead_joint_y_px: [2830, 2845]   # [measured: 3x crop of lo2 top: lead bends into the stripe north end]
+
+# --- bottom end (shared): Y split -> U-turn to the other receiver | S-bend to the monitor PD ------------------------
+bottom:
+  junction_y_px: 15300        # [estimate: +-20; the MPD branch S (2 x R 595 x 15.9 deg) must end at the MPD o1 y 15640 -> 15314; the U bottom (lo2 15833-15840, columns 15500-15700) -> 15300]
+  arm_radius_px: 595          # [assumed: W2-A merge preset]
+  arm_angle_deg: 15.9         # [measured: MPD axis 46 px east of the laser axis (W2-C rxlo_l2_mpd x 16206 vs 16160; lo1 ~13108 vs 13154) = 2 x R (1 - cos a) for the S-bend]
+  mpd_corner_r_px: 595        # [assumed: S-bend made of the Y arm and one equal arc back to vertical]
+  approach_upper_y_px: 6950   # [measured: TE2 LO guide x 15137 at y 7000, 15139 at 6900, 15148.5 at 6820 (rows); TM1 14178 / 14174 / 14165.5]
+  approach_lower_y_px: 6830   # [measured: same rows: the jog to the o_lo x happens between y ~6820 and 6950]
+  approach_r_px: 381          # [estimate: 250-400 (7-15 px jog over ~120 px); 381 = minimum, within 1.6 px of R 300]
+bottom_channel_y_px: [14730, 15300]   # [measured: lo2 channel walls y ~14730 (below the DBR end window) to ~15300 at the split (1:1 detail overlay); same on lo1 (0.38x crop)]
+
+# --- channel frame line below the DBR end (C-RX, 2026-12-05): ISO_TRENCH strip across the LO region ---------
+# Runs from the LO channel band east of the laser axis to the outer edge of the receiver route trench band
+# (TM2 on lo2, TE1 on lo1). The vertical "frame lines" at lo1 x 12050-12125 / lo2 x ~17185 are the outer edge
+# lines of the rx_te1 / rx_tm2 route bands (core +-51 px), already drawn by the route FILL_EXCL: not repeated.
+frame_line:
+  # [measured: lo2 edge dips y 15116 / 15156, light centre 15136 (column profiles x 16354 / 16654 / 16954);
+  #  lo1 shows one dip at 15130 (x 12300 / 12600 / 12900) inside the same span]
+  y_px: [15116, 15156]
+  # [measured: lo2 ends x ~16272 (LO channel band) / ~17182 (TM2 band edge); lo1 13040 / 12135 -> 16274 / 17179]
+  x_px: [16272, 17182]
+
+# --- monitor PD + curl (W2-C mpd_waveguide, W2-A curl_terminator) -----------------------------------------------
+mpd:
+  # [cell: cells_active mpd_waveguide instances.rxlo_l2_mpd] o1 (16206, 15640), box_in 50, body 750, box_out 150,
+  #  out 20, tab along 586 / w 85 / len 130 (+y, east). The tab (measured by W3-D: gold x 16265-16400,
+  #  y 16235-16318, reaching the right MPD pad frame) moved into the W2-C instance by C-RX 2026-12-05; the
+  #  rx_lo_block override is gone. lo1 mirror 13108 matches its electrode.
+  w2c_instance: rxlo_l2_mpd
+  curl: {straight_length_px: 35, radii_px: [27, 13, 7], angles_deg: [140, 160, 120], turn: 1, trench_width_px: 18}
+  # [measured: core vertical from the box end (y ~16615) to ~16650, hook bottom y ~16710, curls east to x ~16265 (lo2) /
+  #  west (lo1) (1:1 detail overlay); inner radii estimate. trench_width_px: F-RX 2026-12-05, dark band FWHM
+  #  x 16201-16219 across the lo2 hook straight (row 16635, 7-row mean)]
+
+# --- lower box frame around the MPD pad pair (moved from config/fill.yaml by F-RX 2026-12-05; W4-E measurements) -----
+# Thin line around the LO MPD pad pair with a notch under the pad gap; its top and the side along the LO feed / U-turn
+# coincide with the frame line and the waveguide band edges (removed by the clip). Fill continues inside.
+# Per instance (instances.<name>.lower_frame): the two copies differ from a mirror by up to 21 px (lo1 15136 / 15790 /
+# 16471 vs lo2 15115 / 15798 / 16492; x 13 / 12 px), so the points are given in each copy's own px.
+# fill_clear_px: fill clearance from the ring, ring edge to dot edge (W4-E: smallest gap of good micrograph dots,
+# rounded down by 2-8 px: measured lower bounds lo1 37 inside / 103 outside, lo2 62 inside / 83 outside).
+# The FILL_EXCL ring is the ring grown by fill_clear_px - lower_frame_fill_excl_clearance_px.
+lower_frame_fill_excl_clearance_px: 32   # [measured: = config/fill.yaml fill.clearance_px.FILL_EXCL (W4-E); keep equal]
+
+# --- instances -----------------------------------------------------------------------------------------------------
+# laser: W3-B dbr_laser instance id (anchor and mirror are taken from config/dbr_laser.yaml so the laser is placed
+# exactly as W3-B placed it). rx_top / rx_bot: W3-C rx_receiver instance whose o_lo each route ends on.
+# bottom_leg_x_px: the LO guide x on the vertical run up to the receiver (own px). jump_pads: W2-D jump array id
+# (misc_pad_rx_jumper_1/2 = registry rxlo_l1/l2_mpd_pad_l + _r), placed at the W2-D measured anchor.
+instances:
+  lo1:
+    laser: rx_lo1
+    top_split: laser
+    rx_top: rxsig_te1
+    rx_bot: rxsig_tm1
+    bottom_leg_x_px: 14181    # [measured: rows 7100-15000: 14178 .. 14184 (image rotation ~0.05 deg), mean]
+    top_device_x_px: 13162    # [measured: centre stripe lo1 13162 (row 2950) = ref 16152, 4 px from the lo2 value mirrored]
+    top_channel_y_px: [2650, 4050]   # [measured: 0.5x crop of the lo1 top channel: channel edges from the split region y ~2650 to the DBR end window y ~4050]
+    jump_pads: misc_pad_rx_jumper_1
+    lower_frame:
+      ring_px: 12             # [estimate: 10-16, thin single line (W4-E)]
+      fill_clear_px: 35       # [measured: W4-E lower bound 37 (inside), rounded down]
+      # [measured: W4-E profiles over 12000-14200 x 15000-16900: left x 12327, right 13896 / 13943 (centre 13920), bottom
+      #  16461 / 16481, notch sides 12967 / 13291 (y 16550-16700), notch bottom 16706 / 16728]
+      points_px: [[12327, 15136], [13125, 15136], [13125, 15790], [13920, 15790], [13920, 16471], [13291, 16471],
+                  [13291, 16717], [12967, 16717], [12967, 16471], [12327, 16471]]
+  lo2:
+    laser: rx_lo2
+    top_split: edge
+    rx_top: rxsig_tm2
+    rx_bot: rxsig_te2
+    bottom_leg_x_px: 15138.5  # [measured: rows 7100-15000: 15135 .. 15141.5, mean]
+    top_device_x_px: 16148    # [measured: centre stripe lo2 16148 (row 2950)]
+    top_channel_y_px: [2650, 4050]   # [measured: G-RX 2026-12-05 (audit 2A H1): 1.5x crop x 15980-16320, y 2450-2900:
+    #  west wall line x ~16073 runs up to y ~2640 where it meets the arch trench, as on lo1; was 2800 (0.45x crop)]
+    jump_pads: misc_pad_rx_jumper_2
+    lower_frame:
+      ring_px: 12             # [estimate: 10-16, thin single line (W4-E)]
+      fill_clear_px: 55       # [measured: W4-E lower bound 62 (inside), rounded down]
+      # [measured: W4-E: left 15383 / 15429, right 17000, bottom 16482 / 16502, notch bottom 16707 / 16728; notch sides
+      #  = lo1 mirrored about x 14656 [estimate]]
+      points_px: [[17000, 15115], [16187, 15115], [16187, 15798], [15406, 15798], [15406, 16492], [16021, 16492],
+                  [16021, 16717], [16345, 16717], [16345, 16492], [17000, 16492]]

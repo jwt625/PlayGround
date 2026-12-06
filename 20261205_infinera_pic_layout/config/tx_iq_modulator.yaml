@@ -1,0 +1,430 @@
+# W3-A tx_iq_modulator: nested IQ modulator subsystem (one TE block; TM blocks are mirrored instances).
+# Owner: W3-A. Read by scripts/pic/subsystems/tx_iq_modulator.py. Assumptions and measurements only, no logic.
+# Units: image px (full-res display orientation, x right, y down) unless the key ends in _um / _deg.
+# Tags: [measured: where] / [estimate: range or basis] / [assumed] (not resolvable, chosen) / [cell: <config>] (anchor
+# measured by the unit-cell agent and reused here).
+#
+# Coordinate frame: every position below is an image px position ON THE REFERENCE INSTANCE tx2_te (TX2 TE block,
+# fewest wire shadows). The cell origin is ref_origin_px (laser axis x of the TE block, RF pad-row y); the code
+# subtracts it, so the cell is placed per instance with origin_px (+ mirror about the vertical line x = origin x).
+# Rotation (deg CCW on screen) as harness render.place: 90 = cell +x points north (cell +y west), 270 / -90 = cell +x
+# points south (cell +y east). Measurement crops and helper scripts: .scratch/W3-A/ (gitignored).
+date: 2026-12-05
+
+frame:
+  ref_instance: tx2_te
+  ref_origin_px: [7916, 2144]   # [measured: TX1 laser axis 3444 + 4472 (W3-B: TX2 = TX1 + (4472, 0) from heater columns, TM loop circle and TM up-run, +-1 px; supersedes catalog (4468, -2)); y = TX1 RF pad-row anchor (G2 opening centre)]
+
+instances:   # origin_px = where the cell origin lands; mirror = flip about the vertical line through origin_px
+  tx1_te: {origin_px: [3444, 2144], mirror: false, variant: te}   # [measured: TX1 laser axis (heater columns 3443-3447, dbr_laser tx1_laser 3445); = tx2_te - (4472, 0)]
+  tx1_tm: {origin_px: [3444, 2144], mirror: true, variant: tm}    # [measured: catalog mirror axis x 3444 (+-3); pads tx1_tm_pad_rf 4417.5 = 2 * 3444 - 2470.5]
+  tx2_te: {origin_px: [7916, 2144], mirror: false, variant: te}   # reference; = tx1_te + (4472, 0) (W3-B, matches ss_tx_unit)
+  tx2_tm: {origin_px: [7916, 2144], mirror: true, variant: tm}    # = tx1_tm + (4472, 0) (W3-B); catalog mirror axis 7915-7918 [measured], tx2_tm_soa axis 9239 (cells_active) = mirror of 6593
+
+# --- devices (unit cells), anchor = cell origin -----------------------------------------------------------------
+devices:
+  pad_rf: {anchor_px: [6938.5, 2142]}                # [cell: cells_pads tx2_te_pad_rf]
+  tw: {anchor_px: [6475, 2307.5], rotation: 0}       # [cell: cells_modulator tw_mzm_4lane reference tx2_te_tw]
+  mmi: {anchor_px: [7752, 4135], rotation: 90}       # [cell: cells_passives mmi2x2_tapered_split reference tx2_te_split1]
+  # 2nd-level splitters: registry/cell 7697 / 7802 at y 3320; x set to the MMI output centres 7699 / 7805 (2-3 px) so
+  # the MMI -> splitter links stay straight [estimate: within the +-5 px blur]
+  spl_q: {anchor_px: [7699, 3320], rotation: 90}     # [cell: cells_passives y_junction adiabatic_split tx2_te_split2_q]
+  spl_i: {anchor_px: [7805, 3320], rotation: 90}     # [cell: tx2_te_split2_i]
+  arms: [I1, I2, Q2, Q1]                             # west -> east on TE blocks (TM: mirror, names I2 I1 Q1 Q2)
+  # amp-tuner core = rail line = phase-tuner core: the arm runs straight through both tuners [measured 2026-12-05 C-TX:
+  # symmetric-profile centre of the arm band above (y 3700-3860) and below (y 4420-4640) each tuner = rail x +-2 px on
+  # all 16 arms incl. TM mirrored; rails 6162/6500/6839/7177; heater square columns +-2.5 px]; was rail + 21 (21 px jog)
+  amp_x_px: [6161.5, 6499.5, 6838, 7175.5]           # [measured: = heater_x_px (square columns), rails within 1.5 px]
+  amp_tab_west: {I1: true, I2: false, Q2: false, Q1: false}   # [measured 2026-12-05 C-TX: west bar on I1 only (TX1/TX2 TE, TM mirrored 0.9x crops); I2/Q2/Q1 rails run south to their buses]
+  amp_y_px: 4375                                     # [cell: amp_tuner tx2_te_amp_i1 south end]
+  amp_pad_x_px: [6331, 6669.5, 7009, 7348]           # [measured: pale openings 6248-6414 / 6587-6752 / 6927-7091 / 7266-7430 at y 4137]
+  amp_pad_y_px: 4136                                 # [measured: openings y 3940-4332]
+  heater_x_px: [6161.5, 6499.5, 6838, 7175.5]        # [measured: square-column pairs 6113/6210, 6450/6549, 6789/6887, 7126/7225 at y 5354 and 5421]
+  heater_y_px: 5353.5                                # [cell: heater_contact_array iq_phase reference tx2_te_ph_i1]
+  heater_e1_side: {I1: +y, I2: -y, Q2: +y, Q1: -y}  # bottom-lead side (+y = screen west on TE) [measured: g_heatbot pale verticals x 6027-6073 (west of I1), 6600-6627 (east of I2), 6718-6745 (west of Q2), lead from the east into Q1 at y ~6085]
+  # I and Q combiners: same merge Y as the IQ combiner with a shorter arm angle; core merge ~170 px below the
+  # visible V notch, as on the IQ combiner (notch 8478 / merge 8640) [estimate]
+  comb_arm_angle_deg: 15                              # [estimate: 10-20; I1 / Q1 arrive almost straight, I2 / Q2 at ~35 deg; the symmetric cell is a compromise]
+  # I / Q combiner anchors: least-squares fit of the hc_* fillet routes + this merge cell (15 deg arms, R 595) to the
+  # dark-band centre lines of the arms [measured 2026-12-05 F-TX: rows y 6175-6750 every 25 px on tx2_te and tx2_tm
+  # (mirrored); fit rms 4.7 px (I2) / 2.8 px (Q2)]. The arms stay >= 60 px apart down to y ~6750 on the image, so the
+  # cores merge ~150-200 px lower than the earlier anchors (6745 / 6750) put them [estimate: anchor y +-30 px].
+  # comb_i x 6205: visible V notch x 6210-6233; tap_i stays at 6193 (12 px jog in ct_i)
+  comb_i: {anchor_px: [6205, 6960], rotation: 90}    # [measured: fit, see above]
+  comb_q: {anchor_px: [7068, 6950], rotation: 90}    # [measured: fit, see above; merged band ~7070 below the V]
+  tap_i: {anchor_px: [6193, 7680], rotation: 270, mirror: true}    # [cell: cells_passives y_junction tap reference tx2_te_tap_i]
+  # Q tap: the Q arm curves south-west from y ~7750 (g_tapq); the split sits on that curve, the through arm continues
+  # straight into the IQ-combiner east arm (40 deg) and the monitor branch bends back to south (PD at x ~6955).
+  # Tap placed so the through end lies on the combiner-arm axis 250 px upstream and the branch exits vertical at the
+  # PD x [estimate: split (7005, 7893) vs g_tapq ~(7010, 7980) +-60 px]
+  tap_q: {anchor_px: [7005.2, 7893], rotation: 245, mirror: false, through_angle_deg: 15, branch_angle_deg: 25}
+  comb_iq: {anchor_px: [6595, 8640], rotation: 90}   # [cell: y_junction merge reference tx2_te_comb_iq]
+  # CPD tap: branch core leaves the main core at y ~9300-9350 and bends gently (arc R ~640 px fitted to the branch
+  # centre offsets 48 px at y 9567 / 107 px at 9700) [measured 2026-12-05 C-TX: tx2_tm 1x crop, mirrored into this
+  # frame; same on tx1_te]; was anchored at y 9600 with a 30 deg / R 537 branch (branch 150-250 px too low)
+  tap_c: {anchor_px: [6595, 9310], rotation: 270, mirror: true, through_len_px: 60, branch_radius_px: 640, branch_angle_deg: 20}
+  mpd_im: {o1_px: [6019, 8255], tabs: [{along_px: 527, w_px: 85, len_px: 56, side: +y}], gnd_sides: [-y], hook_turn: 1}   # [cell: cells_active mpd_waveguide tx2_te_pd_im]
+  # QM tab at the PD's south-east corner, where the lead leaves diagonally [measured 2026-12-05 C-TX: tx2_te pale run
+  # of the lead x 6968-7026 at y 9540, opening ends y ~9530; tab end e1 = o1 + 135 + along]
+  mpd_qm: {o1_px: [6955, 8655], tabs: [{along_px: 735, w_px: 40, len_px: 20, side: +y}], gnd_sides: [], hook_turn: 1}     # [measured: hook start y 9697 (cells_passives curl_terminator hook ref) - PD length 1042]
+  # CPD tab: the lead leaves the electrode's south-east corner directly (no stub tab): tab = lead width, 2 px beyond the
+  # electrode, centre y 11570 on the body end [measured 2026-12-05 G-TX: TX2 TM pale lead rows 11580 / 11600 run out of
+  # the electrode to TE x 6112, lead width 33 px (vertical 9601-9634); was w 60 / len 40]
+  mpd_cpd: {o1_px: [6054, 10690], tabs: [{along_px: 745, w_px: 34, len_px: 2, side: +y}], gnd_sides: [], hook_turn: -1}  # [measured: PD 10690-11700; x 6054 = opening 6000-6108 centre on tx1_tm / tx2_tm (mirrored) and tx2_te (2026-12-05 C-TX; was 6046)]
+  soa: {o1_px: [6595, 10125], tab: {along_px: 2510, w_px: 150, len_px: 240, side: +y}}   # [cell: cells_active tx2_te_soa (x 6600 estimate) -> x 6595 = IQ-combiner axis; tab = TE values]
+
+# --- pads (pad_rect), opening centre and size; frame inset = pad_rect default ------------------------------------
+pads:   # [measured: grid crops gC/gD/gE/gF (0.36-0.45x, +-10 px) and padm.py bright-run profiles where unshadowed]
+  i1p:  {centre_px: [6249, 8535], size_px: [215, 425]}
+  im:   {centre_px: [6255, 9058], size_px: [210, 385]}
+  i2p:  {centre_px: [6594, 6975], size_px: [320, 535]}
+  q2p:  {centre_px: [6675, 7717], size_px: [310, 535]}
+  q1p:  {centre_px: [7488, 5548], size_px: [200, 600]}
+  x1:   {centre_px: [7488, 4835], size_px: [200, 590]}    # unlabeled pad above Q1P: heater common (top leads join it) [estimate: role]
+  qm:   {centre_px: [7097, 10185], size_px: [195, 380]}
+  # CPD opening [measured 2026-12-05 G-TX, TX2 TM (unshadowed) in this frame: x 6021-6242 (row 12200 half-max 9590 /
+  # 9811), y 12013-12407 (cols 9695 / 9650); TX2 TE sides 6028-6244, bottom 12406]; was 6137, 12180, 205 x 470
+  # (top 68 px high, audit 2A N9)
+  cpd:  {centre_px: [6132, 12210], size_px: [221, 394]}
+  picg: {centre_px: [6955, 11510], size_px: [330, 1150]}
+  soa:  {centre_px: [7017, 13043], size_px: [215, 700]}
+
+# --- TM variant (applied in the TE frame before the instance mirror) ---------------------------------------------
+# The upper half mirrors cleanly; the monitor / SOA pad stack does not (catalog). TM values measured on tx2_tm and
+# mapped into the TE frame with x' = 2 * 7915 - x.
+tm_overrides:
+  # RF pad row frame (P 2026-12-05): the TE and TM rows of one TX unit meet at the unit centre (mirror axis x 3444 /
+  # 7916), where each drew its own inner frame wall: TE east wall x 7906-7928, TM west wall 7904-7926, y 1991-2280,
+  # top bars to 7928 / from 7904 at y 1969-1991 (ISO_TRENCH AND 530.5 um2 per unit, read off the built GDS; TX1 the
+  # same at -4472). The die shows one wall there, the stem of the T that continues down as the channel-centre line
+  # (1.5x crop x 7820-8010, y 1900-2340, symmetric about the axis). Drawn once, by the TE row: the TM row has no
+  # centre wall and its top bar stops 2 px short of its field edge (TM field edge 7926, TE top bar end 7928), so the
+  # two frames abut. The 2 px strip x 7904-7906 that only the TM wall covered (over the TE field edge) is dropped.
+  pad_rf: {ring_east_open_px: 2}   # [cell: geometry of the two drawn frames, see above]
+  pads:
+    qm:   {centre_px: [6977, 10663], size_px: [230, 500]}   # TMIM pad [measured: gFtm opening x 8733-8974, y 10404-10922; +478 px in y vs TE QM pad]
+    picg: {centre_px: [6921, 12052], size_px: [340, 1140]}  # [measured: gFtm x 8733-9085, y 11478-12626; +542 px in y]
+    # TMSOA [measured 2026-12-05 G-TX: TX2 TM pale opening x 8743-8950 (rows 13300-13750, half-max), y 13099-13793
+    # (col 8900); was (6967, 13422) 230 x 700 from gFtm x 8715-9011 (frame incl.), whose east edge sat 30 px past the
+    # opening; the field gold resumes at 9026 = opening + 76 as at the other pads]
+    soa:  {centre_px: [6985.5, 13446], size_px: [207, 694]}
+  soa_tab: {along_px: 2510, w_px: 150, len_px: 440, side: +y}   # [cell: cells_active tx2_tm_soa tab len 440 (side -y there = screen west, the cell's +y after the mirror)]
+  fields:   # replaces the listed keys of the TE field (2026-12-05 TX cleanup); TE frame = mirror of screen about the origin x
+    picg:
+      # TM field edge facing the laser (screen west) does not mirror the TE edge: on TM the laser-to-field gap carries
+      # the TM up-run waveguide (x 4196 / 8668). [measured: column profiles 2026-12-05, gold half-max at screen x 8733
+      # (tx2) / 4260 (tx1) for y 9300-13350 (+-5 px) -> TE frame 7100 (origin 7916 / 3444); laser gain / east fields end
+      # at screen 8602 / 4130, up-run dark core 8650-8688, so the real gap laser field -> picg is ~131 px (38 um)].
+      # The west strip between the up-run and the QM monitor PD starts at y 9222 (+-5, vertical profile x 8745-8775,
+      # 4273-4303; rounded corner not drawn); north of it the field starts at y 8560 east of the monitor PD as on TE
+      # (step placed on the monitor-PD axis 6955, inside its keep-out cut).
+      # West part (x 5850-5918, from y 8107): see the TE picg note (2026-12-05 C-TX).
+      # I1P-side step removed as on TE (see fields.picg).
+      # Top edge 8533 [measured 2026-12-05 G-TX: TX2 TM cols screen 9042 / 9352 (this frame 6790 / 6480)]; was 8560.
+      outline_px: [[5850, 8107], [5918, 8107], [5918, 8533], [6955, 8533], [6955, 9222], [7100, 9222], [7100, 13450], [5850, 13450]]
+    u_bundle:
+      # TM: the island and the strip below it keep the 5948 edge over the full height (no left-edge pads next to it)
+      # [measured 2026-12-05 C-TX: tx1_tm / tx2_tm gold from 5946-5950 (TE frame) at y 3200-4380]
+      outline_px: [[5948, 2515], [7850, 2515], [7850, 4400], [7501, 4400], [7501, 3900], [6125, 3900], [6125, 4372], [5948, 4372]]
+
+# --- optical routes: trench_wg fillet paths (straights + circular arcs) between device ports ---------------------
+# corners_px: intermediate corner points (ref px); the first / last corner is projected onto the start / end port
+# axis; 'auto' = intersection of the two port axes. radius_px: arc radius at each corner (one value or a list).
+routes:
+  mmi_q: {from: mmi.o3, to: spl_q.o1, corners_px: []}
+  mmi_i: {from: mmi.o4, to: spl_i.o1, corners_px: []}
+  # east side of the U (up arms): splitter arms -> TW lane east ends, one 90 deg bend each
+  # All four arcs have the same radius (parallel-shifted, not concentric) [measured 2026-12-05 F-TX: fillet fit
+  # (vertical x free, horizontal = lane y) to 4-6 purple centre-line points per arc from rows y 2400-2650 / columns
+  # x 7550-7650: tx2_te I1 299 / I2 309 / Q2 302 / Q1 299 px, tx1_te 292 / 303 / 312 / 312 px, rms 0.9-3.8 px;
+  # verticals 7665-7670 / 7721-7725 / 7775-7778 / 7823-7826]. 300 px = 87 um is below the 381 px project minimum:
+  # exception requested from the harness owner (the image shows it). Lane-end limits I1 430 / I2 354 / Q2 373 / Q1 371.
+  up_I1: {from: spl_i.o2, to: tw.o5, corners_px: [auto], radius_px: 300}
+  up_I2: {from: spl_i.o3, to: tw.o6, corners_px: [auto], radius_px: 300}
+  up_Q2: {from: spl_q.o2, to: tw.o7, corners_px: [auto], radius_px: 300}
+  up_Q1: {from: spl_q.o3, to: tw.o8, corners_px: [auto], radius_px: 300}
+  # west side of the U (return arms): TW lane west end -> west turn (concentric) -> down -> fan-out diagonal ->
+  # down into the amplitude tuner. [estimate: west verticals 5960/6020/6080/6140 from the bundle edges 5935-6165
+  # at y 2800 (g_westU); diagonal corners from gB / gB2 crops, tuned on the overlay]
+  ret_I1: {from: tw.o4, to: amp_I1.o2, corners_px: [[5960, 2307.5], [5960, 3080], [6161.5, 3560]], radius_px: [520, 400, 400]}
+  ret_I2: {from: tw.o3, to: amp_I2.o2, corners_px: [[6020, 2367.5], [6020, 3060], [6499.5, 3580]], radius_px: [460, 400, 400]}
+  ret_Q2: {from: tw.o2, to: amp_Q2.o2, corners_px: [[6080, 2427.5], [6080, 3040], [6838, 3600]], radius_px: [395, 400, 400]}
+  # ret_Q1 west turn: circle fit R 311 (lane y fixed) / 323 (free), centre (6428, 2807) [measured 2026-12-05 F-TX:
+  # 9 centre-line points rows y 2500-2700 / columns x 6150-6300, tx1_te, rms 0.8-1.0 px]; below the 381 px minimum,
+  # exception requested. The image bundle is concentric about (~6435, 2808) with verticals 25-35 px west of the
+  # drawn 5960-6140 (I2 6008-6020, Q2 6057-6064, Q1 6105-6112 at y 2800) [open: not re-fitted here]
+  ret_Q1: {from: tw.o1, to: amp_Q1.o2, corners_px: [[6140, 2487.5], [6140, 3070], [7175.5, 3640]], radius_px: [320, 400, 400]}
+  # amplitude tuner -> phase tuner: straight (same axis) [measured 2026-12-05 C-TX, see amp_x_px; was a 21 px jog]
+  ah_I1: {from: amp_I1.o1, to: ph_I1.o2, corners_px: []}
+  ah_I2: {from: amp_I2.o1, to: ph_I2.o2, corners_px: []}
+  ah_Q2: {from: amp_Q2.o1, to: ph_Q2.o2, corners_px: []}
+  ah_Q1: {from: amp_Q1.o1, to: ph_Q1.o2, corners_px: []}
+  # phase tuner -> I / Q combiner arms: I2 / Q2 leave the vertical at y ~6200-6300 in one long arc (~1000 px) to a
+  # ~30-35 deg diagonal and turn back into the 15 deg combiner arm; I1 / Q1 drift in by 20 / 75 px [measured
+  # 2026-12-05 F-TX: corners and radii = least-squares fillet fit with R >= 381 px to the dark-band centre lines (see
+  # comb_i): I2 rms 4.7 px (free fit R 893 / 492), Q2 rms 2.8 px (free fit 959 / 324); I1 / Q1 single corner,
+  # radius limited by the 20 px lateral offset (I1 <= 690 px) / best fit at large radius (Q1 rms 9 px at 1500)];
+  # hc_I2 R1 820: limited by the phase-tuner port at y ~6095 (fit 862); hc_Q2 R2 800: limited by the arm port (fit 839)
+  hc_I1: {from: ph_I1.o1, to: comb_i.o3, corners_px: [auto], radius_px: 600}
+  hc_I2: {from: ph_I2.o1, to: comb_i.o2, corners_px: [[6499.5, 6339], [6242, 6743]], radius_px: [820, 390]}
+  hc_Q2: {from: ph_Q2.o1, to: comb_q.o3, corners_px: [[6838, 6354], [7023, 6705]], radius_px: [975, 800]}
+  hc_Q1: {from: ph_Q1.o1, to: comb_q.o2, corners_px: [auto], radius_px: 1500}
+  # ct_i: 12 px jog from the combiner (x 6205) to the I tap (x 6193) [estimate: jog position, hidden in the blur]
+  ct_i: {from: comb_i.o1, to: tap_i.o1, corners_px: [[6205, 7150], [6193, 7350]], radius_px: [800, 800]}
+  # ct_q: [estimate: radius set on the overlay (W3-A), not fitted; >= 381 px route minimum]
+  ct_q: {from: comb_q.o1, to: tap_q.o1, corners_px: [auto], radius_px: 500}
+  # taps -> IQ combiner (through arms) and -> monitor PDs (branches)
+  # ti_iq: [estimate: radius set on the overlay (W3-A), not fitted; ~ route minimum 381 px]
+  ti_iq: {from: tap_i.o2, to: comb_iq.o3, corners_px: [auto], radius_px: 380}
+  tq_iq: {from: tap_q.o2, to: comb_iq.o2, corners_px: []}
+  # ti_pd: [estimate: radius set on the overlay (W3-A), not fitted]
+  ti_pd: {from: tap_i.o3, to: mpd_im.o1, corners_px: [auto], radius_px: 400}
+  tq_pd: {from: tap_q.o3, to: mpd_qm.o1, corners_px: []}
+  iq_c: {from: comb_iq.o1, to: tap_c.o1, corners_px: []}
+  c_soa: {from: tap_c.o2, to: soa.o1, corners_px: []}
+  # CPD branch: arc out of the tap, straight diagonal at ~52 deg from vertical through (6305, 9875), arc into the
+  # vertical run to the PD [measured 2026-12-05 C-TX: band centres (6483, 9700) (6397, 9800) (6273, 9900) (6179, 10000),
+  # vertical x ~6060 from y ~10150 (tx2_tm, mirrored; tx1_te agrees under shadows); fillet radii fitted, +-20 px]
+  c_pd: {from: tap_c.o3, to: mpd_cpd.o1, corners_px: [[6480, 9738], [6054, 10071]], radius_px: [640, 400]}
+
+# --- metal ---------------------------------------------------------------------------------------------------------
+# Amplitude-tuner N-contact tab (W2-B amp_tuner e1, M2) -> its pad (pad_rect amp_tuner preset, M3 frame inset 27 px):
+# the tab ends under the pad frame [measured F-TX 2026-12-05: tx2_te I1 3x crop, bright tab x 6193-6237, y 4138-4153,
+# ends at the pad's dark rim 6237-6247; layout frame from 6219, so the tab overlaps the frame M3 by 18 px]. One VIA2
+# joint (via_joint, M2 + VIA2 + M3) on the overlap centre; the via cut is below resolution [assumed].
+amp_tab_via:
+  size_px: 12          # [measured: = tab width, tab 4141-4154 (config/cells_modulator.yaml tab_width_px)]
+  label_inset_px: 35   # [assumed] NET_LABEL on the tab, 35 px inside its end (M2 only there, outside the pad frame)
+# via_joint (M2 + VIA2 + M3 block): via cut array inside the joint square. The cuts are below the 10x resolution
+# (config/scale.yaml: unresolvable below 6 px = 1.7 um), so size and pitch are not measurable.
+via_joint:
+  via_um: 2.0          # [assumed: VIA2 cut 2 um square, below resolution]
+  pitch_um: 4.0        # [assumed: 2 um cut + 2 um space]
+rf:
+  # TW feeds (W2-B, M2) end at the measured kink y ~2198 (2026-12-05 C-TX: bright feed line keeps its x up to
+  # y 2196-2204, 8 feeds on tx1/tx2_te) at x 6429.5 / 6482.5 / 7402 / 7452.5; the pad-row S tails (W2-D, M3) reach
+  # (pair centre -+ 26, y 2206) and stub down to 2216, 3-5 px west/east of the feeds. One VIA2 square per feed top joins
+  # them (overlap with the tail ~4 px in y). The tail stub below the kink (y 2206-2216) is W2-D's (request to C-RX:
+  # tail end at the feed top, feed_dy_px 78, x = feed x, no stub).
+  pairs: [[s1, e_s4], [s2, e_s3], [s3, e_s1], [s4, e_s2]]   # pad-row port -> TW feed port [measured: x order]
+  via_px: 16                                              # [assumed] joint size: covers the 8 px feed and the 10 px tail
+# Gold fields (M3): measured outline minus the WG keep-out (FILL_EXCL of every route / device, grown by
+# clearance_px) minus every pad / electrode opening (PADOPEN) grown by frame_cut_px (pad frame 17 + gap) and the
+# leads grown by clearance_px. `keep` pads are not cut (the field is their metal). window_px: pale opening (PADOPEN).
+fields:
+  u_bundle:   # ground field inside and around the U bundle, joining the RF G pads [measured: c1_top overlay, gB, g_eastbend +-15 px]
+    # 2026-12-05 C-TX [measured: gold runs (yellowness > 70, gray > 110) on all four instances, mirrored into this frame]:
+    #   west edge 5948 (tx2_te 5947-5951, tx1_tm 5950, tx2_tm 5946-5950, tx1_te 5949 above y 3580); was 5926, which
+    #   covered the output-WG trench and touched die_frame left_upper_1 on TX1;
+    #   tx1_te only: edge 5987 for y >= 3580 (dark gap 1445-1515 next to the left_upper pads; rows 3550 / 3600). The TE
+    #   variant uses this edge (one cell for both TE copies); metal_tx2 adds the 5948-5987 strip on TX2 TE;
+    #   below the RF window the gold continues: west strip 5948-6125 to y 4372 (tx2_te 5941-6122, tx2_tm 5946-6126,
+    #   tx1_tm 5950-6127) and east lobe 7501-7850 to y 4400 (7501-7710 on all four, cut by the WG keep-out); the
+    #   middle stops at the amp-pad frames (y 3900).
+    outline_px: [[5948, 2515], [7850, 2515], [7850, 4400], [7501, 4400], [7501, 3900], [6125, 3900], [6125, 4372], [5987, 4372], [5987, 3580], [5948, 3580]]
+    # pale opening (PADOPEN): measured corner outline [measured: c1_top overlay, gB, g_eastbend +-15 px] with a circular
+    # fillet on the top-left corner (R ~120 px [estimate: 80-200]); was 11 listed points incl. 4 sampled arc points
+    # (F-TX 2026-12-05: the arc is now a fillet primitive, same corners)
+    window:
+      outline_px: [[6230, 2575], [7560, 2575], [7600, 2640], [7600, 3330], [6850, 3330], [6280, 3085], [6230, 2960]]
+      corner_radius_px: [120, 0, 0, 0, 0, 0, 0]   # [estimate: 80-200] top-left corner only
+    keep: []
+    # [assumed] M3 strip joining the pad-row field to this field east of the TW lane ends (wire-shadowed on all four);
+    # bottom 2650 (was 2530, which stopped above the WG-cut field edge, so the field floated) [F-TX 2026-12-05]
+    bridge_px: [[7500, 2270], [7540, 2650]]
+    # NET_LABEL name: in the layout this field is one island with the east G pad (e_g3) only; the west (e_g1) and middle
+    # (e_g2, labelled rf_gnd) G pads are separate islands and their join to this field is not visible in the image
+    # (bond-wire shadows) [open]. Own name so that a short or a later join shows in the metal check.
+    net: rf_gnd_field
+    label_px: [6900, 2900]   # NET_LABEL point inside the pale window (field M3 under it)
+  picg:       # PIC ground field of the monitor / SOA region, bonded at PICG [measured: c1_bot overlay]
+    # East edge (TE, facing the laser pad column) is stepped and keeps a ~60-70 px (17-20 um) dark gap to the laser
+    # metal [measured 2026-12-05: column profiles on tx2_te and tx1_te (+4472), gold half-max +-5 px]:
+    #   y 8560-9185   x 7240 (laser MIRAG pad frame from 7301)
+    #   y 9185-12120  x 7208 (laser gain return field from 7278)
+    #   y 12120-13450 x 7318 (laser PHG / MIRB pad frames from 7381; the PHG label sits on this strip)
+    # TM uses its own outline (tm_overrides.fields.picg).
+    # West part (2026-12-05 C-TX): the gold west of the monitor-PD column (x < 5918, from y 8107) is separated from this
+    # field by the IM / CPD monitor-PD frames and the bands in field_keepouts_px from y ~8107 down to the CPD pad
+    # bottom (y ~12460) and joins it below [measured: no dark run >= 3 px between x 4870 and 6245 at y 12600-12800
+    # on tx1_tm / tx2_te; band list on all four instances]. The outline therefore reaches x 5850 (under the metal_tx1 /
+    # metal_tx2 / metal_mid_rx strips, which overlap it by >= 20 px); top of the west part 8107 [measured: W4-B / W4-C
+    # top edge 8105-8107].
+    # No field west of / above the I1P pad (x 5918-6420, y 8300-8560): grey between the IM monitor PD and the I1P pad
+    # and above the pad on all four [measured 2026-12-05 G-TX: TX2 TE 0.45x / 0.75x crops, col x 6450 dark to y 8340];
+    # the former step left an 864 um2 field fragment there (audit 2B).
+    # Top edge [measured 2026-12-05 G-TX, gold half-max]: y 8470 west of the QM PD input waveguide (TX2 TE cols 6480 /
+    # 6790), 8543 east of it (cols 7100 / 7200, under a dark line at y ~8500); was 8560.
+    outline_px: [[5850, 8107], [5918, 8107], [5918, 8470], [6930, 8470], [6930, 8543], [7240, 8543], [7240, 9185], [7208, 9185], [7208, 12120], [7318, 12120], [7318, 13450], [5850, 13450]]
+    keep: [picg]
+    net: picg
+# Enclosed field pieces: gold areas that the micrograph shows closed on every side by waveguide trenches, pad rings or
+# lead gaps, with no metal path to a pad or a ground field (measured 2026-12-05 G-TX on TX2 TE / TX2 TM at 0.6-1x, TX1
+# copies agree under the wire shadows). Each gets its own NET_LABEL (M3) at label_px (this frame) so the piece has an
+# identity in the metal check; no join is declared (none is visible). variants: limit to te / tm.
+field_islands:
+  amp_I1_wedge:   # gold wedge between the I1 / I2 return arms above the I1A pad (I1A text on it); arms' trenches meet
+    label_px: [6331, 3760]   # above, pad ring below (field bottom 3862, ring to the frame 3910, TX2 TE col x 6670)
+  amp_I2_wedge:   # same between I2 / Q2 above the I2A pad
+    label_px: [6670, 3760]
+  amp_Q2_wedge:   # same between Q2 / Q1 above the Q2A pad
+    label_px: [7009, 3760]
+  west_strip:     # gold strip west of the I1 return arm (x 5948-6125, y ~3080-4372): bundle trench above, I1 arm trench
+    label_px: [6050, 4000]   # east, grey west of x ~5945 and below 4372 (TX2 TE 0.38x crop); no gold corridor to the
+                             # field south of the I1 tuner (former 32 px pad cut left one, not in the micrograph)
+  i_strip:        # gold strip east of the I1P / IM pads (I1P text on it, x 6437-6540 at y 8700) down to the IQ-
+    label_px: [6480, 8700]   # combiner trench and the region under the IM pad down to the CPD branch: pad rings west,
+                             # combiner / CPD-branch trenches east and south, IM hook band (x 9775-9825 on TX2 TM) east
+  cpd_triangle:   # triangle between the CPD branch trench, the output-waveguide trench and the CPD channel
+    label_px: [6325, 10028]
+  qm_input_piece:  # gold between the IQ-combiner band, the QM PD input waveguide and qm_channel (x ~6690-6884,
+    label_px: [6780, 8540]   # y 8470-8630 on TX2 TE; TX2 TM mirrored from 8533)
+  cpd_lead_strip:  # gold strip between the CPD lead and the CPD PD / hook frame [measured 2026-12-05 G-TX: TX2 TM
+    label_px: [6165, 11820]  # rows 11730-11910 gold screen 9639-9699 (this frame 6133-6193) next to the lead
+                             # 9601-9634, grey to 9838; TX1 TM 5166-5229 the same]
+  qm_lead_strip:  # gold east of the QM PD and its lead (this frame), down to the QM pad ring; closed by the PD input
+    label_px: [7085, 9350]   # waveguide trench and qm_pd_in (west), the field edge (east, 7208-7240 TE / 7100 TM) and the
+    # top edge (8543 TE, dark line at y ~8500 above; 9222 TM). TM [measured G-TX: TX2 TM rows y 9300 / 9450 gold
+    # 8729-8786 (this frame 7046-7103) from y 9222 (col 8772 dark above 9219); rows 9800 / 10200 gold 8729-8745 then the
+    # 5-6 px lead gap; ends at the TMIM pad ring y ~10380; TX1 TM rows 9300 / 9800 the same at -4472]; TE [measured: TX2 TE
+    # QM rows 8600-8800 the input waveguide band 6886-7008 separates it from the west part down to the PD; lead gaps as
+    # on TM]. Formerly joined to the picg (TE) across the input taper, or cut off unlabelled (TM sliver, audit 2B B8).
+# Field openings without a device or wider than the device keep-out (both variants; this frame; measured dark extent,
+# the code draws them on FILL_EXCL shrunk by field_clearance_px) [measured 2026-12-05 C-TX: dark runs >= 15 px in row
+# profiles every 100 px on tx2_te, tx1_te, and tx1_tm / tx2_tm mirrored into this frame; the four agree within ~5 px]
+field_keepouts_px:
+  im_pd_west:  {rect: [5918, 8250, 5962, 9200]}     # IM PD frame, west side: dark 5916-5968 at y 8400-9100
+  im_pd_east:  {rect: [6070, 8400, 6146, 9200]}     # IM PD frame, east side: dark 6068-6147
+  im_band:     {rect: [5997, 9300, 6064, 10350]}    # band from the IM hook down to the CPD branch: dark 5994-6069, y 9450-10500
+  cpd_pd_west: {rect: [5952, 10800, 5996, 11700]}   # CPD PD frame, west side: dark 5952-6005, y 10900-11600
+  cpd_pd_east: {rect: [6108, 10850, 6155, 11650]}   # CPD PD frame, east side: dark 6107-6158
+  cpd_pad_west: {rect: [5950, 11900, 6024, 12460]}  # CPD pad frame, west side: dark 5949-6028, y 12000-12400 (none at 12500)
+  # channel from the output WG to the CPD branch (no core visible): horizontal y ~10090, diagonal 45 deg (centres
+  # 6442 / 6392 / 6343 / 6291 at y 10150-10300), horizontal y ~10335 into the CPD branch; dark run 63 px wide
+  cpd_channel: {points_px: [[6560, 10090], [6480, 10090], [6235, 10335], [6080, 10335]], width_px: 46}
+  # SOA end and output waveguide below it: the field is open around the SOA taper and around the output band down to
+  # the field bottom (the output route is drawn at chip level, outside this cell, so it does not cut the field)
+  # [measured F-TX 2026-12-05 on tx2_tm (unshadowed), mapped with x' = 15832 - x: dark box x 9166-9342 at y 13150
+  #  (half-max), its bottom at y 13178 (x 9320) / 13225 (x 9290, start of the band rims), top = SOA pale end 13065;
+  #  band slot x 9178-9300 at y 13380 (rims 9188-9203 / 9254-9293, core 9230-9251), field bottom 13430-13450;
+  #  tx2_te (wire-shadowed) slot east edge 6657 at y 13380 agrees]
+  soa_end: {rect: [6490, 13065, 6666, 13200]}      # [measured: see above]
+  soa_out: {rect: [6532, 13200, 6654, 13470]}      # [measured: see above]
+  # SOA input end: grey coupon taper between the WG trench end and the SOA electrode frame, no gold across it
+  # [measured 2026-12-05 F-TX: 1x crops of all four, yellowness rows y 10120-10230: non-gold x 6516-6702 (tx2_te),
+  # 6521-6688 (tx1_tm), 6531-6663 (tx2_tm); visible grey trapezoid 6535-6665 from y ~10100]; the field ran across it
+  soa_start: {rect: [6520, 10095, 6690, 10265]}
+  # Monitor-PD input tapers (grey IIIV boxes): the field stops at the box frame [measured 2026-12-05 G-TX, gold runs
+  # (yellowness > 90) every 25-30 px: QM TX2 TE x 6874-7049 for y 8690-8775 (row 8675 still the WG band), TX2 TM
+  # mirrored 6872; CPD TX2 TE 5980-6160 (rows 10720-10870, between the branch band and the PD frame keep-outs),
+  # TX2 TM mirrored 5979-6153; IM input already open (field edge 5918 = im_pd_west)] (audit 2A N9)
+  qm_pd_in:  {rect: [6874, 8660, 7050, 8790]}
+  cpd_pd_in: {rect: [5980, 10690, 6160, 10860]}
+  # Channel from the QM PD input taper west, 45 deg down, then along the east side of the output waveguide (no core
+  # visible, like cpd_channel) [measured 2026-12-05 G-TX: TX2 TE col 6790 grey 8630-8730 between gold to 8625 and
+  # gold from 8733; row 8800 gold from 6722; TX2 TM field edge screen 9116 (this frame 6716) at rows 9100-9900,
+  # gold resumes at 6655 at y 10100 (cpd_channel); diagonal read on 0.6x crops of both, +-10 px]
+  # Grey around the CPD PD output box and hook, west of the CPD lead: the field west of the lead is only the strip
+  # cpd_lead_strip [measured 2026-12-05 G-TX, TX2 TM rows 11640-11700: no gold from the lead to screen 9879 (this frame
+  # 5953); rows 11730-11910: strip 6133-6193, grey 5994-6133; strip top ~11690 under the diagonal; TX1 TM the same]
+  cpd_pocket_w: {rect: [5994, 11600, 6133, 11960]}
+  cpd_pocket_n: {rect: [6133, 11600, 6175, 11690]}
+  qm_channel: {points_px: [[6905, 8645], [6830, 8645], [6680, 8795], [6680, 10050]], width_px: 75}
+field_clearance_px: 12        # [estimate: 8-20] gold edge beyond the WG keep-out / leads (thin light rim along every band)
+field_min_width_px: 24        # [assumed] field islands narrower than this (bbox) are dropped: slivers left between
+                              # the field edge and a lead / keep-out (none seen in the micrograph); 2 x clearance
+field_frame_cut_px: 32        # [estimate] electrode / RF-row opening -> field edge (openings that are not framed pads)
+# Framed pads (pad_rect) in a gold field: the field is cut by the pad's M3 frame grown by this gap (square, like the
+# frame; the former rounded opening + 32 px cut came within 0.15 um of the frame corners). [measured 2026-12-05 G-TX:
+# opening edge -> field gold edge (yellowness half-max, 3 px row / column profiles at 1x) on 11 pad sides: TX2 TE QM
+# west 73 / north 77, IM east 76, I1P east 76 (y 8500), CPD east 77 / south 77; TX2 TM TMIM north 75, IM west 76,
+# CPD south 82, TMSOA east 73; TX2 TE I2A top 77 (y 3939 -> 3862). Opening -> field 73-82 px, median 76-77. The
+# ~15 px band just inside the field edge is grey-gold (gray 110-145, low yellowness) and counted outside the field.]
+field_pad_gap_px:
+  default: 60      # [measured: 77 - frame inset 17 (config/cells_pads.yaml common.frame_inset_px)]
+  amp_tuner: 50    # [measured: 77 - amp-tuner frame inset 27 (cells_pads pad_rect.presets.amp_tuner)]
+# Lead -> field gap: leads run inside the gold field with a thin dark line on each side [measured 2026-12-05 G-TX:
+# TX2 TE QM lead rows y 9750 / 9850: gold to 7070, dip 7074, lead 7077-7116, dip 7119, gold from 7125 (5-6 px);
+# TX2 TM QM lead rows y 9800 / 10200: gold to 8745, dip 8748, lead 8751-8790, dip 8793, gold from 8799 (5-6 px)]
+lead_clearance_px: 6
+
+# DC leads between own devices and own pads: from a device port through corners_px to a pad edge (N/S/E/W) at
+# coordinate at_px. M2 leads get a VIA2 joint at the pad. [measured: g_heattop / g_heatbot / gD / gE crops, c2_taps
+# overlay, +-15 px]; variants: limit to te / tm; stub: half-width stub along the device port before a diagonal
+# first segment (port bookkeeping).
+leads:
+  lead_ph_I1: {from: ph_I1.e1, corners_px: [[6050, 6095.3], [6050, 8100], [6160, 8210]], to_pad: i1p, side: N, at_px: 6160, width_px: 14, layer: M2}
+  lead_ph_I2: {from: ph_I2.e1, corners_px: [[6600, 6095.3]], to_pad: i2p, side: N, at_px: 6600, width_px: 14, layer: M2}
+  lead_ph_Q2: {from: ph_Q2.e1, corners_px: [[6731, 6095.3], [6731, 6540], [6840, 6650]], to_pad: q2p, side: N, at_px: 6840, width_px: 14, layer: M2}
+  # Q1 lead: thin along the via line, then a wide L (right-angle corner, no diagonal) up into the Q1P pad [measured
+  # 2026-12-05 C-TX, half-max on tx2_tm / tx1_tm (mirrored): vertical x 8406-8447 (TE frame 7385-7426, centre 7405.5;
+  # TE2 7385-7430 under a wire shadow), horizontal y 6073-6114 (centre 6093.5 = via line 6095.3), wide part ends at
+  # TM x 8550 (TE 7282), thin part y 6089-6099 (10 px, blur-limited) to the heater via]
+  lead_ph_Q1: {from: ph_Q1.e1, corners_px: [[7405.5, 6095.3]], to_pad: q1p, side: S, at_px: 7405.5, width_px: 14, layer: M2,
+               wide: {from_px: [7282, 6095.3], width_px: 40}}
+  lead_ph_common: {from: ph_I1.e2, corners_px: [], to_pad: x1, side: W, at_px: 4611.7, width_px: 14, layer: M2}   # bus over all four top via stacks
+  # QM leads leave the PD's south-east corner diagonally, then run straight down [measured 2026-12-05 C-TX, pale-run
+  # centres: TE (7033, 9560) (7062, 9600) (7097, 9640), vertical 7100; TM (mirrored) (7024, 9560) (7051, 9600),
+  # vertical 7056 (tx2_tm 8756-8797)]
+  lead_mpd_qm: {from: mpd_qm.e1, corners_px: [[7100, 9650]], to_pad: qm, side: N, at_px: 7100, width_px: 40, layer: M3, stub: true, variants: [te]}
+  lead_mpd_qm_tm: {from: mpd_qm.e1, corners_px: [[7056, 9605]], to_pad: qm, side: N, at_px: 7056, width_px: 40, layer: M3, stub: true, variants: [tm]}
+  # CPD lead: down the electrode end, then a 45 deg diagonal, then vertical into the CPD pad [measured 2026-12-05 G-TX:
+  # TX2 TM pale-run centres (TE frame) (6140, 11640) (6157, 11660) (6177.5, 11680) (6197.5, 11700), vertical
+  # 6198-6231 (screen 9601-9634) from y 11720; TX1 TM vertical 5128-5161 (= TX2 - 4472); TX2 TE diagonal (6140-6184,
+  # 11640-11660) under the shadow]; was straight down at x 6152 (audit 2A N9)
+  lead_mpd_cpd: {from: mpd_cpd.e1, corners_px: [[6125, 11622], [6214.5, 11717]], to_pad: cpd, side: N, at_px: 6214.5, width_px: 34, layer: M3}
+  # TM SOA lead: the pale L continues from the tab straight down into the TMSOA pad at the tab's width [measured
+  # 2026-12-05 G-TX, pale runs every 30 px: TX2 TM vertical x 8750-8896 (this frame 6936-7082) for y 12860-13070,
+  # tab rows y 12710-12800 from 8750 (TX1 TM 4278-4693 / 4278-4423, = TX2 - 4472)]; was 60 px wide at 7040
+  lead_soa_tm: {from: soa.e1, corners_px: [[7009, 12770]], to_pad: soa, side: N, at_px: 7009, width_px: 146, layer: M3, variants: [tm]}
+labels:   # die text drawn by ss_tx_iq_modulator (die_features.add_label, TEXT layer; C-TX 2026-12-05); centre px,
+          # cap height px, rotation deg (90 = reads bottom-to-top); tm_text replaces text on the TM variant. The block
+          # name (entry with tx1_text) is per TX instance and not drawn in this shared cell (request to the chip level).
+          # height 67 (was 55) [measured C-TX 2026-12-05: TE2 TECPD outer glyph extent y 12477-12545 (2x crop); TM1 TMCPD
+          #  width 5098-5350 = 252 px = 4 pitch + 1 glyph = 3.73 H with the die-font ratios (die_features text.default);
+          #  TE2 I1A ~144 px wide / ~75 px tall incl. blur on a 0.8x crop]
+          # TM text of the amp / phase labels [measured C-TX 2026-12-05, tx2_tm 0.8x / 2x crops]: the mirrored block reads
+          #  I2A I1A Q1A Q2A west to east (TE-frame I1 position -> Q2A etc.) and Q2P at the I1P position. I1P centre x
+          #  6470 (was 6330, inside the pad): glyphs x 6437-6502 / y 8582-8717 on tx2_te, 9327-9395 on tx2_tm (TE frame
+          #  6437-6505), in the gold strip beside the pad.
+  - {text: I1A, centre_px: [6331, 3842], height_px: 67, rotation: 0, tm_text: Q2A}
+  - {text: I2A, centre_px: [6670, 3842], height_px: 67, rotation: 0, tm_text: Q1A}
+  - {text: Q2A, centre_px: [7009, 3842], height_px: 67, rotation: 0, tm_text: I1A}
+  - {text: Q1A, centre_px: [7348, 3842], height_px: 67, rotation: 0, tm_text: I2A}
+  - {text: TE2, centre_px: [7440, 3545], height_px: 120, rotation: 0, tm_text: TM2, tx1_text: [TE1, TM1]}
+  - {text: I1P, centre_px: [6470, 8650], height_px: 67, rotation: 90, tm_text: Q2P}
+  - {text: TEIM, centre_px: [6255, 9430], height_px: 67, rotation: 90, tm_text: TMQM}
+  # TMIM / PICG on TM do not mirror the TE positions [measured 2026-12-05 audit 2A N2 + G-TX 1x check: TX2 TM TMIM
+  #  glyphs x 8815-8876, y 10976-11188 (below-left of the TMIM pad), PICG x 8800-9003, y 11394-11476 (above the picg
+  #  pad); this frame x' = 15832 - x; TX1 TM the same at -4472]
+  - {text: TEQM, centre_px: [6862, 10290], height_px: 67, rotation: 90, tm_text: TMIM, tm_centre_px: [6986.5, 11082]}
+  - {text: TECPD, centre_px: [6135, 12520], height_px: 67, rotation: 0, tm_text: TMCPD}
+  - {text: PICG, centre_px: [6955, 12140], height_px: 67, rotation: 0, tm_centre_px: [6930.5, 11435]}
+  # Phase-pad labels beside the upper phase pads (read bottom-to-top) and below the Q1P pad [measured 2026-12-05 audit
+  #  2A N1, glyph extents on all four copies, this frame (TX1 + 4472; TM x' = 15832 - x, TX1 TM x' = 11360 - x):
+  #  I2P TX2 TE 6288-6350 x 6937-7087, TX1 TE 6289-6358 x 6925-7081; TM reads Q1P there: TX2 TM 6282-6357 x 6925-7087,
+  #  TX1 TM 6286-6361 x 6931-7075 -> centre (6321, 7006). Q2P TX2 TE 6372-6440 x 7603-7748 (G-TX 1x overlay of b6),
+  #  TX1 TE 6371-6446 x 7606-7756 -> TE centre (6408, 7678); TM reads I1P ~40 px lower: TX2 TM 6372-6442 x 7643-7783,
+  #  TX1 TM 6367-6442 x 7650-7794 -> TM centre (6408, 7717).
+  #  Q1P horizontal below the Q1P pad: TX2 TE 7406-7556 x 5931-6006, TX1 TE 7408-7558; TM reads I2P: TX2 TM 7432-7576,
+  #  TX1 TM 7430-7574, y 5925-6006. Cap height as the other modulator labels]
+  - {text: I2P, centre_px: [6321, 7006], height_px: 67, rotation: 90, tm_text: Q1P}
+  - {text: Q2P, centre_px: [6408, 7678], height_px: 67, rotation: 90, tm_text: I1P, tm_centre_px: [6408, 7717]}
+  - {text: Q1P, centre_px: [7481, 5968], height_px: 67, rotation: 0, tm_text: I2P, tm_centre_px: [7503, 5966]}
+  # TMSOA does not mirror TESOA: it sits below the gold field, right of the TMSOA pad, and reads bottom-to-top
+  # [measured F-TX 2026-12-05: tx2_tm 1.5x crop, glyphs x 9027-9103, y 13453-13753 -> centre (9065, 13603), TE frame
+  #  x 15832 - 9065 = 6767; tx1_tm agrees under a wire shadow (x ~4553-4603, y 13450-13760)]
+  - {text: TESOA, centre_px: [6800, 13090], height_px: 67, rotation: 90, tm_text: TMSOA, tm_centre_px: [6767, 13603]}
+  # RF pad-row labels (small die font) [measured F-TX 2026-12-05, 3x / 6x crops of all four rows, stroke colour mask]:
+  #   TE rows: "Q1" glyphs x 1712-1761 (tx1_te) / 6183-6235 (tx2_te), "I2" x 3166-3214 / 7637-7685 (the I is under a
+  #   wire shadow on both rows: only its bottom serif shows [estimate: I by the TM rows]); TM rows (read on the image, they
+  #   do not mirror the TE text): "Q1" x 3672-3715 (tx1_tm) / 8143-8187 (tx2_tm) (right half shadowed, the Q's inner
+  #   tail visible as on the TE Q1), "I2" x 5124-5175 / 9596-9647. Cap height 42 (Q1 y 2233-2275), glyph width 25
+  #   (Q x 1712-1737), pitch 30 (text extent 53-55 px = pitch + width: Q1 1712-1765 on the 3x crop, I2 5124-5175),
+  #   stroke 6 [estimate: 5-8, blur]. Positions are in the
+  #   TX2 TE frame; TM centres mapped with x' = 15832 - x. The labels next to the two middle S pads are hidden by wire
+  #   shadows on all four rows: not drawn.
+  - {text: Q1, centre_px: [6209, 2254], height_px: 42, width_px: 25, pitch_px: 30, stroke_px: 6, rotation: 0,
+     tm_text: I2, tm_centre_px: [6210.5, 2254]}
+  - {text: I2, centre_px: [7661, 2254], height_px: 42, width_px: 25, pitch_px: 30, stroke_px: 6, rotation: 0,
+     tm_text: Q1, tm_centre_px: [7667, 2254]}

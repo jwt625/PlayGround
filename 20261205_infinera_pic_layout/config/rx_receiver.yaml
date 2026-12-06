@@ -1,0 +1,205 @@
+# W3-C rx_receiver subsystem: measured parameters (assumptions only, no logic).
+# Owner: W3-C. Read by scripts/pic/subsystems/rx_receiver.py.
+# Units: full-res display-orientation image px (x right, y down) unless the key ends in _um / _deg.
+# Tags: [measured: where/how] (crops and intensity profiles of the micrograph, 2026-12-05) / [assumed] / [estimate: range].
+#
+# Geometry frame: every point below is given in the TE1 copy's image px ("TE1 px"). The subsystem origin is the TE1
+# hybrid anchor `ref_anchor_px` (main-body centre x, south face y, same as W2-A's hybrid anchor). Code converts a TE1 px
+# point to the cell's local um as ((x - ax) * s, -(y - ay) * s). Instances are placed with their own anchor and an
+# optional horizontal flip (DCplxTrans(1, 180, True, ...)), so mirrored copies reuse the same geometry.
+# Per-instance absolute positions (labels, pad rows) are converted with the inverse instance transform.
+date: 2026-12-05
+ref_anchor_px: [12694, 6585]   # [measured: hybrid main body bright x 12656-12733 at y 5600 / 6300 -> centre 12694.3; south face y 6585 (W2-A)]
+
+# --- hybrid (W2-A hybrid_90_two_section, rotation 90, anchor = ref_anchor) ------------------------------------------
+hybrid:
+  in_used: [1, 5]   # [measured: confirms W2-A's reading. Input guides at y 6800 sit at x 12660 / 12725.5 (pitch ~65) and at
+                    #  y 6840 at 12653.5 / 12714 (pitch 60), still vertical: matches fingers 1 / 5 (x 12725 / 12663, pitch 61.6);
+                    #  fingers 0 / 6 would give 92 px, 2 / 4 31 px. Finger 1 (east for TE1) = signal, finger 5 (west) = LO,
+                    #  as the registry connections say (signal = right input, LO = left input on TE1 / TM1).]
+  # port roles (W2-A port map, confirmed from the routes): o3 step dummy (outermost west finger, runs to the curl at
+  # (12175, 4527)); o4 / o5 step outputs -> outer PD pair (o4 -> PD o1 west, o5 -> PD o2); o6 / o9 north dummies (outer
+  # fingers, curl at y ~3460); o7 / o8 north outputs -> V PD pair. Measured: two dummy lines run outside the V arms and
+  # end in curls at x ~12541 / ~12854, the V arms land on PDs at 12627.5 / 12777.5.
+
+# --- input stubs and boundary ports o_sig / o_lo -----------------------------------------------------------------------
+inputs:
+  boundary_y_px: 6800      # [measured: both input guides are still straight (vertical) down to y ~6800 (x 12660 / 12725.5);
+                           #  below they curve west (y 6920: 12630 / 12697.5) and split into the LO U-turn and the facet route.
+                           #  The channel frame crosses them at y ~6865.] Stubs: trench_wg straights finger -> boundary.
+
+# --- PD pairs (W2-C rx_pd_balanced_pair, rotation 90, o1 = west PD input at the trench-band end) ---------------------
+pd_pairs:
+  # pd_sep 150, strap_top 417, hbar_half_len 150 are now the W2-C cell defaults (config/cells_active.yaml, moved there by
+  # C-RX 2026-12-05; measurements: PD rows y 2700 bright centres 12025.5 / 12175.5, 12628.5 / 12777; strap end y 2598 =
+  # pad-row stub end; bias bar into the G pad frames x 11952 / 12237). No per-use override.
+  o:
+    o1_px: [12025, 3015]    # [measured: central bar x 12100 (y 2700) - 75; trench-band end y 3013 (0.9x crop, box tops)]
+  v:
+    o1_px: [12627.5, 3015]  # [measured: central bar x 12702.5 - 75]
+
+# --- pad row (W2-D pad_row_rx_rf); per-instance anchor from config/cells_pads.yaml instances ------------------------
+
+# --- trench-band end cap at each PD input ------------------------------------------------------------------------------
+pd_cap:
+  length_px: 40             # [assumed] cap = the last 40 px of the arriving route (core only + rounded band)
+  corner_radius_px: 15      # [estimate: 10-20; rounded box tops at y 3013, outer width 111 px = route keep-out width]
+
+# --- contacted PD feed stretch (F-RX 2026-12-05, audit 1A M6) -----------------------------------------------------
+# Every PD feed (4 per receiver) between the PD input and y ~3778 carries two bright contact stripes on the trench-band
+# edges (the 'metal rims'), gold T contacts near the PD (the 'bow-tie', y ~3060-3095) and an outward gold foot at the
+# south end; the ~115 px window around each feed is a wide trench band (trench_w_px, G-RX 2026-12-05; was read as the
+# FILL_EXCL envelope only). Identity [assumed]: contacted waveguide section (same construction as the LO top-channel
+# section, rx_lo_block top_devices). Stripes on VIAC, contacts on M3 (no electrical connection resolvable: floating).
+pd_feed:
+  y_px: [3036, 3778]        # [measured: column profiles along the stripes (x 12000 / 12049 / 12151 / 12199 / 12603 / 12652 / 12753 /
+                            #  12802): bright from y ~3036, sharp end at 3778-3780 on every feed]
+  stripe_offset_px: 24.5    # [measured: stripes at 11999.5 / 12049 around the PD 1 axis 12024.5 (rows 3200 / 3500, 21-row means)]
+  stripe_w_px: 7            # [measured: FWHM 6-8 px, rows 3500 (101-row mean)]
+  trench_w_px: 112          # [measured: G-RX 2026-12-05 (audit 2A M6): outer dark walls at axis -+56 (PD 1 axis
+                            #  12024.5: dips 11968 / 12080, rows 3300 / 3500 / 3700); drawn as DEEP_ETCH over the feed
+                            #  (cap start to y_px[1]) and in the cap (feedtrench_*, cap_*); inner dips at -+34 are the
+                            #  stripe edges. Was the 50 px route band; the cap's outer width 111 px (pd_cap) agrees]
+  top_contact:
+    y_px: [3060, 3095]      # [measured: gold (orange-brown) on the stripe, column 12000: 3063-3090, minimum 3075-3081]
+    arm_y_px: [3067, 3087]  # [estimate: 3x crop of the PD 1 feed head]
+    w_px: 14                # [estimate: 12-18, gold flare width]
+    reach_px: 55            # [measured: arm ends with a dot at x 11970 / 12075 (3x crop) = axis -55 / +50]
+  bottom_contact:
+    y_px: [3755, 3778]      # [measured: gold feet at (11970-11990, 3760-3780) and (12105-12130, 3760-3780) (2x crop)]
+    reach_px: 50            # [measured: same crop: feet end 50-55 px from the feed axis]
+
+# --- output routes (trench_wg, polyline corners + per-corner circular arcs; start = hybrid finger port) ---------------
+# 2026-12-05 (C-RX): the first two points of every route / dummy follow the hybrid finger ports after the W2-A secondary
+# correction (sec_width 38 -> 41, inset 8 -> 9): step-side fingers o3-o5 moved 4 px west, north-face o6-o9 2.25-2.75 px.
+# points_px: TE1 px; the first point must be the hybrid port, the last x the PD input x; the route ends at the cap start
+# (PD y + cap length). radii_px: one per inner corner.
+routes:
+  out_o1:                   # hybrid o4 -> outer pair PD 1 (west)
+    port: o4
+    points_px: [[12663, 5050], [12663, 5030], [12620, 4955], [12620, 4793], [12025, 4106]]
+    radii_px: [60, 60, 300, 434]
+    # [measured: diagonal centre line x = 12236 + 0.866 (y - 4350): band's upper edge 40.9 deg from vertical (diag crop),
+    #  position from the overlay (profiles at y 4250 / 4350 gave 12172 / 12261, ~20 px east of the band seen on the
+    #  overlay); vertical at 12024-12025 from y 3950 to the PD (profiles 3100-3950); the pair is vertical at x ~12600-12660
+    #  just above the wire shadow (y 4850). Start: W2-A step finger (hidden by the wire shadow at y 4880-5050); the
+    #  60 px fan-out S-bend from the finger is an estimate inside the shadow.]
+    # [estimate: radii; 434 = 381 + 53 (concentric with out_o2 at the top bend), 300 / 353 concentric at the lower bend]
+  out_o2:                   # hybrid o5 -> outer pair PD 2, with the ~95 px jog at y 3430-3770
+    port: o5
+    points_px: [[12678, 5050], [12678, 5030], [12655, 4975], [12655, 4753], [12080, 4089], [12080, 3706], [12175, 3434]]
+    radii_px: [60, 60, 353, 381, 381, 381]
+    # [measured: parallel to out_o1, 70 px further east on the diagonal (52.9 px pitch); vertical at 12080.5 (y 3750),
+    #  jog through 12099.5 (3650), 12134 (3550), 12162 (3450) to 12174 (3300); jog slope 19 deg]
+  out_v1:                   # hybrid o7 -> V pair PD 1 (west)
+    port: o7
+    points_px: [[12703.75, 4270], [12703.75, 4110], [12627.5, 3810]]
+    radii_px: [381, 381]
+    # [measured: V notch tip at y ~4022, arms vertical at the PD x from y ~3810 (overlay 0.8x; profiles 3100-3750:
+    #  12626.5); estimate +-15 px in the fan (bands merge with the dummy lines)]
+  out_v2:                   # hybrid o8 -> V pair PD 2 [measured: mirror of out_v1 about the V notch, same profiles]
+    port: o8
+    points_px: [[12713.25, 4270], [12713.25, 4110], [12777.5, 3810]]
+    radii_px: [381, 381]
+
+# --- dummy ports: thin cores (narrow trench band + FILL_EXCL keep-out) ending in curl_terminator (W2-A) -------------
+dummy_trench_width_px: 14   # [measured: F-RX 2026-12-05: dark band FWHM x 12556-12570 across dummy1 (x 12562) at rows 3530 /
+                            #  3800 (9-row means); the curls show the same rim (3x crop). W3-C drew the core only]
+# The curl starts at the last point, heading along the last segment. curl: radii / angles of the inward spiral, turn
+# +1 = toward the left of travel (CCW on screen), -1 = right.
+dummies:                    # [measured: per-entry notes below]
+  dummy1:                   # north dummy west (o6) -> curl west
+    port: o6
+    points_px: [[12694.25, 4270], [12694.25, 4200], [12562, 4020], [12562, 3481]]
+    radii_px: [150, 150]
+    curl: {radii_px: [21, 9], angles_deg: [180, 200], turn: 1}
+    # [measured: thin line at x 12561-12564 from y 4050 to 3550 (profiles); curl top y 3460, curl outer extent x ~12508
+    #  (3x crop); spiral turns left (west, then south, then east). Radii estimate 18-24 / 6-12 px]
+  dummy2:                   # north dummy east (o9) -> curl east
+    port: o9
+    points_px: [[12722.75, 4270], [12722.75, 4200], [12833, 4040], [12833, 3481]]   # [measured: see note below]
+    radii_px: [150, 150]
+    curl: {radii_px: [21, 9], angles_deg: [180, 200], turn: -1}
+    # [measured: line x ~12827-12833 (y 3950-4050 profiles, 3x crop); curl top y 3460, mirror image of dummy1 about x 12697.5]
+  dummy3:                   # step dummy (o3) -> diagonal up-left -> curl
+    port: o3
+    points_px: [[12648, 5050], [12648, 5030], [12593, 4955], [12593, 4880], [12200, 4515]]
+    radii_px: [55, 55, 120]
+    curl: {radii_px: [24, 10], angles_deg: [200, 200], turn: 1}
+    # [measured: thin line vertical at x ~12593 just above the wire shadow, then (12594, 4869) -> (12212, 4519), 47.5 deg
+    #  from vertical (diag crop 0.8x); curl centre ~(12175, 4527), top y 4502 (3x crop); fan-out from the finger hidden by
+    #  the wire shadow (estimate)]
+
+# --- RX channel frame (W2-E iso_trench_outline on ISO_TRENCH) ----------------------------------------------------------
+frame:
+  ring_px: 32               # [measured: double dark line 3394-3424 (x 12880 / 12520 columns, 30 px); single runs 34-38 px elsewhere]
+  min_remnant_px: 5         # [assumed] ring slivers narrower than this left beside a laser frame wall are dropped
+                            #  (edges 1-3 px wide where the two drawn walls differ: below the 1.0 um spacing scale)
+  # centre line of the ring (closed polygon, TE1 px), clockwise from the top-left of the V notch:
+  centerline_px:            # [measured: profiles (all ten vertices): top y 3409 (x 12520 / 12880); V-notch left x 12467 (y 3600); step y 3770
+                            #  (x 12300); left x 11933.5 (y 4100); diagonal (11962, 4320) .. (12236, 4700), slope 0.72, to the
+                            #  hybrid-side vertical x 12584.5 (y 5300-6800); bottom y 6865.5 (x 12820); right x 12886 (y 4500-6700)
+                            #  stepping to 12932 above y 4398 (x 12910 column)]
+    - [12467, 3409]         # [measured: frame profiles above]
+    - [12932, 3409]         # [measured: frame profiles above]
+    - [12932, 4398]         # [measured: frame profiles above]
+    - [12886, 4398]         # [measured: frame profiles above]
+    - [12886, 6865.5]       # [measured: frame profiles above]
+    - [12584.5, 6865.5]     # [measured: frame profiles above]
+    - [12584.5, 5184]       # [measured: frame profiles above]
+    - [11933.5, 4280]       # [measured: frame profiles above]
+    - [11933.5, 3770]       # [measured: frame profiles above]
+    - [12467, 3770]         # [measured: frame profiles above]
+
+# --- text -------------------------------------------------------------------------------------------------------------
+# Block label (TE1 / TM1 / TE2 / TM2) per instance; pad labels only where readable (most are under bond wires).
+block_label:
+  height_px: 119            # [measured: TE1 dark-pixel bbox y 3871-3990]
+  width_px: 60              # [measured: TE1 bbox x 12229-12469 = 240 px for 3 glyphs at pitch 90 -> glyph width 60]
+  pitch_px: 90
+  stroke_px: 12             # [measured: W2-E sample TE1_rx]
+pad_label:
+  height_px: 36             # [measured: I1R serif rows y 2322-2358]
+  width_px: 24              # [estimate: 20-28]
+  pitch_px: 33              # [measured: I1R x ~12440-12530 (3 glyphs)]
+  stroke_px: 6              # [estimate: 5-8]
+
+# --- instances --------------------------------------------------------------------------------------------------------
+# anchor_px: hybrid anchor of the copy; mirror: horizontal flip on screen (about the copy's own anchor).
+# label_px: centre of the block label (absolute px, measured per copy; reads normally on every copy).
+# pad_labels: [text, centre x px, centre y px] for readable labels only. Unreadable ones are listed in comments.
+# frame_yield_to: dbr_laser instance whose ISO_TRENCH frame shares a wall with this copy's channel frame; the RX ring
+# is drawn without the part under that frame (audit 2B B9: rxsig_te1 x lo1 5595 um2, tm2 x lo2 5392, tm1 x lo1 352,
+# te2 x lo2 308 drawn twice). G-RX 2026-12-05: the remaining RX slivers beside the laser wall (6-16 px) keep the drawn
+# union unchanged, which fits the dark wall bands better than the 23 px laser walls alone [measured: half-depth band,
+# 21-row means: x 12871-12901 (rows 6600 / 6780), 13407-13451 (4150 / 4250), 16414-16445 (6600), 15862-15907 (4150);
+# union 12870-12902, 13414-13452.5, 16410-16443, 15859.5-15900].
+instances:
+  rxsig_te1:
+    anchor_px: [12694, 6585]          # reference [measured: = ref_anchor_px]
+    mirror: false
+    frame_yield_to: rx_lo1
+    label: TE1
+    label_px: [12349, 3930.5]         # [measured: dark-pixel bbox 12229-12469 x 3871-3990]
+    pad_labels: [[I1R, 12485, 2340]]  # [measured: x ~12440-12530, y 2322-2358]; a 'Q..' label at x ~12283-12313 is cut by a wire (N/A, not drawn)
+  rxsig_tm1:
+    anchor_px: [14197, 6585]          # [measured: TE1 + 1503: PD central bars 13603 / 14205 (TE1 12100 / 12702.5), hybrid main 14197, secondary 14209.5 (TE1 12707.5)]
+    mirror: false
+    frame_yield_to: rx_lo1
+    label: TM1
+    label_px: [13856, 3930.5]         # [measured: bbox y 3871-3990, left edge 13745 (right edge clipped by a route); centre = TE1 + 1507]
+    pad_labels: []                    # only a trailing 'R' visible at x ~13754-13777 (N/A, not drawn)
+  rxsig_te2:
+    anchor_px: [15115, 6585]          # [measured: mirror of TM1 about x 14656 (PD bars 15708 / 15107.5 -> axis 14655.5 / 14656.3; secondary 15103.5 -> 14656.5)]
+    mirror: true
+    frame_yield_to: rx_lo2
+    label: TE2
+    label_px: [15472, 3932]           # [measured: bbox 15349-15595 x 3872-3992]
+    pad_labels: []                    # all hidden by bond wires (N/A)
+  rxsig_tm2:
+    anchor_px: [16618, 6585]          # [measured: mirror of TE1 about x 14656 (PD bars 17210.5 / 16609.5 -> axis 14655.3 / 14656.0)]
+    mirror: true
+    frame_yield_to: rx_lo2
+    label: TM2
+    label_px: [16970.5, 3932.5]       # [measured: bbox 16847-17094 x 3873-3992]
+    pad_labels: [[Q2R, 16838, 2340]]  # [measured: x ~16790-16890, y 2322-2358]; '..R' at x ~16997-17030 cut by a wire (N/A)

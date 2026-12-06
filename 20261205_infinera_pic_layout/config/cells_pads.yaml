@@ -1,0 +1,236 @@
+# W2-D pad cells (scripts/pic/cells/pads.py). Assumptions and measurements only, no logic.
+# Units: full-res display-orientation image px (x right, y down); code converts with um_per_px (config/scale.yaml).
+# Offsets (dx, dy) are image px relative to the cell origin, y down as on screen.
+# Tags: [measured: how/where], [estimate: range], [assumed]. Measured 2026-12-05 from tile crops (.scratch/W2-D/):
+#   intensity-profile half-depth crossings of the pale pad openings (threshold ~175 grey) where wires do not
+#   shadow, and gridded crops read by eye (+-10 px) where they do. Edge blur 10-90 % ~5 px; widths below ~15 px
+#   carry +-3 px blur bias (config/scale.yaml resolution).
+#
+# Layer reading of a framed pad (identical on all pad families):
+#   pale opening (PADOPEN, rounded corners) -> thin dark outline 6-9 px outside it (step edge of the opening, not a
+#   separate shape) -> dark line 15-28 px outside (taken as the M3 pad edge) -> on some pads two more lines further
+#   out (double outline frame), drawn as an ISO_TRENCH ring [assumed layer; trench vs passivation step is not
+#   distinguishable at 10x, same call as catalog non_registry.trenches.framed_pad_outlines].
+
+common:
+  open_corner_radius_px: 18     # [estimate: 12..25] rounded corners of every rect opening (amp pad i1a, relay pads, G pads at 1x)
+  frame_inset_px: 17            # [measured: relay pad 1 left/top line at -19/-17, ground pad -15/-18, TX G pad -15] M3 margin around the opening
+  round_segments: 128           # [assumed] polygon points per full circle
+
+# --- single rectangular pad (pad_rect) -------------------------------------------------------------------------
+# size_px = PADOPEN opening (w, h). Origin = opening centre. Ports e1 W, e2 N, e3 E, e4 S on the M3 edge.
+pad_rect:
+  presets:
+    amp_tuner:      # TX amplitude tuner pads (xxA), unshadowed reference
+      size_px: [170, 400]        # [measured: tx2_te_pad_i1a opening x 6246-6416, y 3937-4337]
+      frame_inset_px: 27         # [measured: tx2_te_pad_i1a dark line at x 6218 / 6443, y 3910 / 4363]
+      ref: tx2_te_pad_i1a
+      anchor_px: [6331, 4137]    # [measured] opening centre
+    side_dc:        # left-edge and mid-die DC pad stacks (pads 2..4 of misc_pad_left_upper)
+      size_px: [206, 255]        # [measured: x 1238-1444 at y 3990; heights from bottoms 4352/4676/5000 and crop 0.5x, +-10]
+    side_dc_tall:   # pad 1 of misc_pad_left_upper
+      size_px: [206, 405]        # [measured: bottom 4035 at x 1300/1435, top ~3630 from crop 0.5x +-10]
+    probe:          # probe ladder pads (geometry only; the ladder itself is W2-E test_tlm_ladder)
+      size_px: [498, 163]        # [measured: config/scale.yaml probe_pad_opening, misc_test_n_ladder]
+    rx_rail:        # small square pads on the RX PD bias rail
+      size_px: [98, 99]          # [measured: rxsig_te1 rail pads x 11808-11906 / 12334-12432, y 3141-3240]
+      frame_inset_px: 18         # [measured: gridded crop, outer square ~18 px outside the opening, +-5]
+    relay:          # one pad of the 12-pad relay array
+      size_px: [576, 206]        # [measured: misc_pad_jump_array x 10042-10618 (y 13780/14070), heights 204-210]
+      frame_inset_px: 19         # [measured: line at x 10021 vs opening 10040; y 13461 vs 13478]
+    lo_mpd:         # large LO monitor-PD side pads
+      size_px: [591, 440]        # [measured: rxlo_l2_mpd_pad_l x 15437-16028, rxlo_l2_mpd_pad_r x 16403-16991; y 16025-16466 +-10]
+
+# --- round RF signal pad (shared by both RF rows) -----------------------------------------------------------------
+round_pad:
+  open_diam_px: 195          # [measured: config/scale.yaml rf_round_pad_opening; gridded crops 180-200 (ball fills it)]
+  metal_diam_px: 215         # [estimate: 205..225] thin gold rim outside the opening seen on RX pads (~10 px)
+  clear_diam_px: 280         # [measured: grey ring outer edge, TX1 TM S2 (3954-4154 opening, ring to ~4200) and TX2 TE pair 1, 270..292]
+
+# --- TX RF pad row G S S G S S G (pad_row_gssgssg) ----------------------------------------------------------------
+# Origin = centre of the middle G opening. Reference tx2_te_pad_rf (TE orientation; TM rows = horizontal mirror).
+pad_row_gssgssg:
+  ref: tx2_te_pad_rf
+  anchor_px: [6938.5, 2142]  # [measured: G2 opening x 6749-7128 (y 2240), y 2029-2255 (x 7090/7100)]
+  g_pads:                    # opening size and centre offset
+    - {name: g1, size_px: [199, 329], offset_px: [-884, 42.5]}   # [measured: x 5955-6154 (y 2300/2330), y 2020-2349 (x 5964)]
+    - {name: g2, size_px: [379, 226], offset_px: [0, 0]}          # [measured: see anchor]
+    - {name: g3, size_px: [173, 390], offset_px: [852, 73]}       # [measured: x 7704-7877, y 2020-2410 (x 7860); lower-left corner hidden under the WG arc halo]
+  g_frame_inset_px: 15       # [measured: G1 pad frame line at x ~5938 / y ~2005, 15 px outside the opening]
+  s_pads:                    # round pad centres; pair centre = mean of the G-gap midpoint (6451.5 / 7416) and the trace midpoint (6457.5 / 7429.5)
+    # feed_x_px: tail end x (cell frame) = the TW feed it lands on. [measured 2026-12-05 C-RX/C-TX: TX2 TE feed lines
+    #  x 6431 / 6483 / 7404.5 / 7454 (column traces); set to the drawn feeds 6429.5 / 6482.5 / 7402 / 7452.5
+    #  (cells_modulator feed lanes + tx2_te_tw origin 6475) minus the anchor 6938.5, so tail end = feed top]
+    - {name: s1, offset_px: [-615, -22], feed_x_px: -509}     # [measured: x 6323.5 = pair centre 6451 - pitch/2; y 2120 from grid crop +-10]
+    - {name: s2, offset_px: [-360, -22], feed_x_px: -456}
+    - {name: s3, offset_px: [357, -22], feed_x_px: 463.5}     # [measured: pair centre 7423 +- pitch/2]
+    - {name: s4, offset_px: [612, -22], feed_x_px: 514}
+  s_pitch_px: 255            # [measured: config/scale.yaml rf_round_pad_pitch 250..258; grid read 258]
+  tail:                      # signal lead from the round pad to the vertical feed (feed itself = rf_tx routing, W4 / W2-B)
+    feed_dx_px: 26           # [measured: feeds at x 6431/6484 and 7404.5/7454.5 (y 2235), i.e. pair centre -+ 25..26.5] default when an S pad has no feed_x_px
+    # [measured 2026-12-05 C-TX: feed kink (vertical feed top) y ~2198 +-4 = 78 px below the S pad centre 2120 (was 86
+    #  from a grid crop +-10)]. The tail is one diagonal ending on the feed top (no vertical stub; C-RX 2026-12-05).
+    feed_dy_px: 78
+    start_r_frac: 0.8        # [assumed] tail starts inside the pad metal at 0.8 x metal radius, 45 deg towards the pair centre
+    width_px: 10             # [estimate: 8..12] FWHM ~8-9 px, below the blur-bias limit
+  field:                     # gold ground field around the row
+    left_px: 5926            # [measured: inner frame line, horizontal profile y 2300]
+    top_px: 1991             # [measured: inner frame line, vertical profile x 5964]
+    bottom_px: 2280          # [estimate: 2260..2300] field continues into the U-bundle field (W2-B); cut just above the TW lanes
+    symmetric: true          # [assumed] right edge mirrors the left margin about the G1..G3 span (right side is wire-shadowed)
+    slot_half_width_px: 49   # [estimate: 40..55] clearance slot under each S pair: feed offset 26 + half width 5 + gap ~18
+  frame_ring:                # outer line of the double outline frame
+    out_px: 22               # [measured: outer line x 5904 vs inner 5926; y 1972 vs 1991] ring width outside the field
+    # the east wall can be left to a neighbour (pad_row_gssgssg ring_east_open_px; used by the TM rows, whose centre
+    # wall the TE row draws: config tx_iq_modulator.yaml tm_overrides.pad_rf, P 2026-12-05)
+  # anchors (G2 opening centre), pads.placements() / gallery only: the chip places the TX rows inside tx_iq_modulator
+  # with its own anchors (TX2 = TX1 + (4472, 0) [measured], DevLog-001)
+  instances:
+    tx2_te_pad_rf: {anchor_px: [6938.5, 2142], mirror: false}   # [measured: = anchor_px above, G2 opening centre]
+    tx1_te_pad_rf: {anchor_px: [2470.5, 2144], mirror: false}   # [estimate: TX2 TE - (4468, -2) catalog translation,
+                                                                #  not re-measured; gallery only]
+    tx1_tm_pad_rf: {anchor_px: [4417.5, 2144], mirror: true}     # [estimate: mirror of TX1 TE about x 3444 (catalog)]
+    tx2_tm_pad_rf: {anchor_px: [8891.5, 2142], mirror: true}     # [estimate: mirror of TX2 TE about x 7915 (catalog)]
+
+# --- RX RF pad row (pad_row_rx_rf) ---------------------------------------------------------------------------------
+# Per RX unit: S S | S S on top, G G G lower (staggered), DC bias rail with 3 square pads under the G pads.
+# Origin = centre of the middle G opening. Reference rxsig_te1 (pads_o + pads_v). TM1 = TE1 + (1507, 0); TE2/TM2 mirrored.
+pad_row_rx_rf:
+  ref: rxsig_te1_pads_o
+  anchor_px: [12396.5, 2846.5]   # [measured: G2 opening x 12257-12536 (y 3000/3030 + crop), y 2661-3032 (x 12500)]
+  g_pads:
+    - {name: g1, size_px: [160, 371], offset_px: [-544.5, 0]}    # [measured: x 11772-11932 (y 2900-3000), y 2661-3032 (x 11910)]
+    - {name: g2, size_px: [279, 371], offset_px: [0, 0]}
+    - {name: g3, size_px: [164, 371], offset_px: [550, 0]}       # [measured: on TM1, x 14371.5-14535.4 minus 1507]
+  g_frame_inset_px: 20       # [measured: grid crop, outer line ~11750 vs opening 11772, +-5]
+  s_pads:
+    - {name: s1, offset_px: [-424.5, -363.5], strap_dx_px: 53}      # [measured: grid crop 0.9x, centre (11972, 2483) +-10]
+    - {name: s2, offset_px: [-174.5, -363.5], strap_dx_px: -47.5}   # (12222, 2483)
+    - {name: s3, offset_px: [175.5, -363.5], strap_dx_px: 55.5}     # (12572, 2483)
+    - {name: s4, offset_px: [425.5, -363.5], strap_dx_px: -44.5}    # (12822, 2483)
+    # strap_dx_px: stub centre x from the pad centre [measured: W3-C PD strap centres 12025 / 12174.5 / 12627.5 / 12777.5
+    #  (y 2575 / 2700); C-RX 2026-12-05 strap half-max runs at y 2590: 12004-12045, 12155-12196, 12607-12650 (centres
+    #  12024.5 / 12175.5 / 12628.5), S4 12757-12787 (right edge in a wire shadow; 42 px strap -> centre ~12778)]
+  strap:                     # stub towards the PD strap (strap itself belongs to the PD / rf_rx routing)
+    dx_px: 52                # [measured: straps x 12005-12050 and 12150-12195 vs pad centres 11972 / 12222: +55.5 / -49.5]
+                             #  default only; per-pad strap_dx_px (s_pads) overrides it (asymmetric, C-RX 2026-12-05)
+    width_px: 45             # [measured: grid crop]
+    top_dy_px: 60            # [assumed] stub starts inside the pad metal
+    bottom_dy_px: 115        # [assumed] stub ends just outside the pad metal (r 107.5) so the strap butts onto it
+  rail:
+    pad_offsets_px: [[-539.5, 344], [-13.5, 344], [550, 344]]   # [measured: rail pad centres x 11857 / 12383 / 12946.5, y 3190.5]
+    pad_preset: rx_rail
+    y_dy_px: 324.5           # [measured: rail bar y 3155-3187 (x 12300 / 12500), centre 3171]
+    width_px: 32             # [measured: same]
+    layer: M2                # [measured: bright trace colour = M2 class in config/render.yaml, sampled on this rail at (12186, 3177)]
+    via_inset_px: 10         # [assumed] VIA2 under each rail pad, inset from the rail/pad overlap
+  instances:
+    rxsig_te1: {anchor_px: [12396.5, 2846.5], mirror: false}
+    rxsig_tm1: {anchor_px: [13903.5, 2846.5], mirror: false}    # [measured: TE1 + (1507, 0), G3 edges confirm]
+    rxsig_te2: {anchor_px: [15408.5, 2846.5], mirror: true}     # [estimate: mirror of TM1 about x 14656 +-3 (catalog); not re-measured]
+    rxsig_tm2: {anchor_px: [16915.5, 2846.5], mirror: true}     # [estimate: mirror of TE1 about x 14656 (catalog); not re-measured]
+
+# --- jump / relay pad arrays (jump_pad) ----------------------------------------------------------------------------
+# One column (or row) of identical framed pads. Origin = centre of the first pad (top-most / left-most).
+# pitch_px along `axis` (y = down the screen, x = right). port_side: side of each pad that gets the e<i> port.
+jump_pad:
+  arrays:
+    misc_pad_jump_array:     # 12-pad central relay array
+      preset: relay
+      n: 12
+      axis: y
+      pitch_px: 285.6        # [measured: tops 13480.4 .. 16622.5 over 11 gaps (x 10310 vertical profile)]
+      anchor_px: [10330, 13582.5]   # [measured: x 10042-10618, first opening y 13480-13685]
+      port_side: W
+    misc_pad_tx_relay_src_top:   # 6-pad TX relay source = two staggered columns of 3
+      size_px: [213, 197]    # [measured: pad 5 y 15515-15708, pad 2 y 14658-14855, pad 3 x 6061-6277, pad 4 x 5902-6112; +-10]
+      n: 3
+      axis: y
+      pitch_px: 286          # [measured: bottom column tops 15229 / 15515 / 15804]
+      anchor_px: [6169, 14470]      # [measured: top column centre x 6169, pad 2 centre y 14756.5 - pitch]
+      port_side: W
+    misc_pad_tx_relay_src_bot:
+      size_px: [213, 197]    # [measured: as the top column (pad 4 x 5902-6112, y 15229-15425)]
+      n: 3
+      axis: y
+      pitch_px: 286          # [measured: bottom column tops 15229 / 15515 / 15804]
+      anchor_px: [6007, 15327]      # [measured: pad 4 x 5902-6112, y 15229-15425]
+      port_side: W
+    misc_pad_mid_stack4:     # 4-pad mid stack (side_dc-like)
+      size_px: [208, 235]    # [measured: x 10066-10274 (4 rows), heights 216..239 under wire shadow, +-15]
+      n: 4
+      axis: y
+      pitch_px: 320          # [measured: pad 3 centre 5514, pad 4 centre 5839.5, gridded crop 0.5x]
+      anchor_px: [10170, 4877]     # x [measured: column centre (x 10066-10274)]; y [estimate: pad 3 centre 5514 - 2 x 320
+                                   #  = 4874, +-5 under wire shadows]
+      port_side: W
+    misc_pad_mid_relay:      # single tall 2-bond relay pad
+      size_px: [212, 770]    # [measured: x 10454-10669 (wire-free rows), y 4480-5250 from gridded crop 0.5x +-10]
+      n: 1
+      axis: y
+      pitch_px: 0
+      anchor_px: [10561, 4865]       # [measured: centre of the opening x 10454-10669, y 4480-5250 (size above)]
+      port_side: W
+    misc_pad_left_upper:     # left-edge DC group: 1 tall + 3 standard pads
+      preset: side_dc
+      n: 3
+      axis: y
+      pitch_px: 323          # [measured: pad bottoms 4352 / 4676 / 5000]
+      anchor_px: [1341, 4225]       # [measured: pad 2 x 1238-1444, bottom 4352 - 255/2]
+      port_side: E
+      extra_first:           # pad 1 above the regular column
+        preset: side_dc_tall
+        offset_px: [0, -392.5]     # [measured: pad 1 centre y ~3832.5 (3630-4035)]
+    misc_pad_left_lower:     # left-edge pair, lower die
+      size_px: [250, 192]    # [measured: gridded crop 0.6x, x 1325-1575, y 16115-16307 / 16398-16590, +-10]
+      n: 2
+      axis: y
+      pitch_px: 283          # [measured: same]
+      anchor_px: [1450, 16211]     # [measured: centre of pad 1, x 1325-1575, y 16115-16307 (size above)]
+      port_side: E
+    misc_pad_coupon_top:     # test-coupon pads
+      size_px: [210, 451]    # [measured: x 11693-11903, y 11979-12430 (edge scans at 4 lines)]
+      n: 1
+      axis: y
+      pitch_px: 0
+      anchor_px: [11798, 12204.5]   # [measured: centre of the opening x 11693-11903, y 11979-12430 (size above)]
+      port_side: S
+    misc_pad_coupon_bot:
+      size_px: [210, 455]    # [measured: C-RX 2026-12-05 half-steps: top 13795 (x 11720 / 11800 / 11880 profiles, dark
+                             #  62 at 13790 -> pale 167 at 13800), bottom 14250 (x 11800), x 11693-11906 (y 14150); the
+                             #  pale opening continues under the two wire shadows y 13830-14080. Was 164 tall
+                             #  (14084-14248, the unshadowed lower part only)]
+      n: 1
+      axis: y
+      pitch_px: 0
+      anchor_px: [11800, 14022.5]   # [measured: opening centre, see size]
+      port_side: N
+    misc_pad_rx_jumper_1:    # LO1 MPD side pads (= rxlo_l1_mpd_pad_l + _r; registry lists the pair twice)
+      preset: lo_mpd
+      n: 2
+      axis: x
+      pitch_px: 963          # [measured: left pad x ~12337-12926 (registry + right edge 12925), right pad x 13299-13892]
+      anchor_px: [12632, 16245]    # [measured: left pad centre x (12337 + 12926) / 2; y [estimate: registry]]
+      port_side: S
+    misc_pad_rx_jumper_2:    # LO2 MPD side pads (= rxlo_l2_mpd_pad_l + _r)
+      preset: lo_mpd
+      n: 2
+      axis: x
+      pitch_px: 964.5        # [measured: x 15437-16028 and 16403-16991]
+      anchor_px: [15732.5, 16245.5] # [measured: y 16025-16466]
+      port_side: S
+
+# --- large ground plane pad with notch (ground_plane_pad) ----------------------------------------------------------
+ground_plane_pad:
+  ref: misc_pad_top_center
+  open_px: [9958, 1966, 11515, 4058]      # [measured: opening x 9958-11515 (y 2300/3000/3900), y 1966-4058 (x 10100/11400)]
+  notch_px: [10283, 1966, 11097, 2541]    # [measured: notch x 10283-11097 (y 2300), bottom 2541 (x 10500)]; open to the top edge
+  frame_inset_px: 17                      # [measured: dark line 15 px outside at x 9940, 17 px inside the notch at x 10300, 18 px at y 2523]
+  ring_in_px: 34                          # [measured: outer double line at x 9921 and 9902 (34 / 53 px outside the opening)]
+  ring_out_px: 53                         # ring not drawn across the notch (notch side shows the fiducial frame instead, W2-E)
+  ring_bottom_px: [17, 22]                # [measured: F-DIE 2026-12-05 column profiles x 10300 / 10700 / 11100: opening
+                                          #  half-step 4061-4062, one dark band 4064-4082 (minimum 4071-4072, lower
+                                          #  half-step 4081-4082, ~2 px edge spread -> 4080); no separate double line
+                                          #  below the pad as on the sides (row y 3000: lines 9921 / 9906). Ring =
+                                          #  4075-4080 below the opening edge 4058]
+  anchor_px: [10736.5, 3012]              # [measured: centre of open_px]

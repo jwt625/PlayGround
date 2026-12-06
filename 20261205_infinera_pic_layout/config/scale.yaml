@@ -1,0 +1,140 @@
+# Image scale for the Infinera 1.6 Tb/s PIC micrograph (display orientation, full-res px).
+# No scale bar on the image. Derived 2026-12-05 from wirebond / pad / probe geometry plus typical
+# photonic dimensions. Report: DevLog/DevLog-000-01-scale-estimate.md. Crops: .scratch/scale/.
+# Tags: [measured] = px measured on the micrograph; [assumed] = typical physical value with stated basis;
+#       [estimate] = derived from measured + assumed.
+# Reader: scripts/harness/geom.py takes the top-level `um_per_px`, `image_px` and `die_px` (no fallback).
+
+um_per_px: 0.29            # [estimate] central value
+um_per_px_range: [0.26, 0.32]        # [estimate] likely range (25.4 um wire, measurement spread, pad-rule bounds)
+um_per_px_wide_range: [0.22, 0.38]   # [estimate] if the bond wire is 20.3 um (0.8 mil) or 33 um (1.3 mil) instead of 25.4 um
+method: >
+  Intersect implied-scale intervals of independent evidence lines. Strongest: Au bond-wire diameter
+  (in-focus wires lying near the die surface), ball-bond diameter, RF round-pad opening and pitch,
+  12-pad relay array pad size and pitch, and an optical-resolution lower bound from the measured edge
+  spread. Weak lines (DC pads, probe pads, die size, MMI width, waveguide band, bend radius, fill pitch)
+  are consistency checks only. Central value rounded to 2 significant figures.
+date: 2026-12-05
+
+image_px:                    # single source for scripts/harness/geom.py (IMG_W, IMG_H); the build does not need the tiles
+  width: 19091               # [measured] full-resolution display-orientation micrograph width (same as references/tiles/manifest.json)
+  height: 20000              # [measured] height
+die_px:                      # geom.DIE_BBOX_PX = (x[0], y[0], x[1], y[1]); single source of the die box
+  x: [938, 18223]            # [measured] left/right edges (half-step crossings at y 3000/12000/18800 and 3000..18800)
+  y: [1772, 19051]           # [measured] top/bottom edge means (top 1766..1779, bottom 19043..19059 across x 1300..17900)
+  size_px: [17285, 17279]    # [measured]
+  size_mm: [5.01, 5.01]      # [estimate] at 0.29 um/px; 4.49..5.53 mm over the likely range
+  rotation_deg: 0.05         # [measured] residual image rotation (top/bottom edges drift 13..16 px over 16600 px)
+
+evidence:
+  - id: wire_diameter
+    strength: strong
+    px: "83..93 (RF bond at Q1 end pad descending: 82..84; 18 jump-array wire crossings: 87..97, median 93)"  # [measured]
+    physical_um: 25.4        # [assumed] 1 mil Au ball-bond wire, the most common wire for RF/optoelectronic chip-on-board; 0.8..1.3 mil also exist
+    implied_um_per_px: [0.273, 0.289, 0.306]   # [estimate] lo, central, hi
+    note: half-depth width of a dark cylinder; symmetric blur preserves it for an object 10x wider than the 5 px edge spread
+  - id: ball_bond_diameter
+    strength: strong
+    px: "170..200 (RF Q1 pad 168..173; relay-array balls 190..195; side DC pad ~200)"   # [measured]
+    physical_um: [50, 64]    # [assumed] squashed ball 2..2.5x wire diameter for 25 um wire (general wirebond rule)
+    implied_um_per_px: [0.25, 0.308, 0.376]
+    scale_free_check: ball/wire = 1.9..2.3  # [measured] consistent with standard ball bonding (1.6..3x)
+  - id: rf_round_pad_opening
+    strength: strong
+    px: 195                  # [measured] TX RF rows (TE1 pads 1,2,5,6); ball nearly fills the opening
+    physical_um: [50, 80]    # [assumed] fine-pitch RF ball-bond pad opening (general design-rule range)
+    implied_um_per_px: [0.256, 0.31, 0.41]
+  - id: rf_round_pad_pitch
+    strength: strong
+    px: "255 (250 TE1, ~258 TE2, ~260 RX PD pads)"   # [measured] +-6 px
+    physical_um: [70, 100]   # [assumed] fine-pitch RF wirebond pad pitch
+    implied_um_per_px: [0.275, 0.30, 0.39]
+  - id: relay_array_pad
+    strength: strong
+    px: "opening 572 x 207, pitch 285.5 (3 pads, +-0.3 px)"   # [measured] misc_pad_jump_array
+    physical_um: "short side 50..80, pitch 75..100"          # [assumed] two-bond rectangular wirebond pads
+    implied_um_per_px: [0.24, 0.29, 0.39]
+    implied_um_per_px_from_pitch: [0.263, 0.298, 0.35]
+  - id: edge_spread_resolution
+    strength: bound
+    px: "10-90% edge rise 5 px (4.5..5.5) on in-focus pad edges"   # [measured]
+    physical_um: [1.16, 1.37]  # [assumed] diffraction-limited incoherent ESF 10-90% for a 10x objective NA 0.30..0.25 at 0.55 um (computed from the circular-pupil MTF)
+    implied_um_per_px_min: 0.23  # [estimate] lower bound; extra blur (defocus, demosaic, JPEG) only raises it. NA 0.45 objective would lower it to ~0.15
+  - id: side_dc_pads
+    strength: weak
+    px: "212 wide; pad1 400 tall, pads 2..4 ~255 tall; pitch 322"   # [measured] left-edge 4-pad group
+    physical_um: "60..100 short side, 90..150 pitch"   # [assumed]
+    implied_um_per_px: [0.283, null, 0.47]
+  - id: probe_ladder
+    strength: weak
+    px: "pad opening 498 x 163, pitch 338 (5 gaps, 337..339); two scrub marks per pad ~340 apart"   # [measured] misc_test_n_ladder
+    physical_um: "needle/probe pitch 100..150"   # [assumed] common DC probe-card pitches
+    implied_um_per_px: [0.294, null, 0.44]
+  - id: die_size
+    strength: weak
+    px: 17282
+    physical_um: [4000, 8000]  # [assumed] typical coherent PIC die edge
+    implied_um_per_px: [0.231, null, 0.463]
+  - id: rx_hybrid_mmi_width
+    strength: weak
+    px: "main 87 wide (plateau), sec 40 wide"   # [measured] rxsig_te1/tm1 hybrids
+    physical_um: [15, 30]    # [assumed] 4x4 / 2x4 90-degree hybrid MMI width across InP, SiN, Si-rib platforms
+    implied_um_per_px: [0.172, null, 0.345]
+  - id: waveguide_band
+    strength: weak
+    px: "dark envelope 75, outer fringe envelope 116, central core line ~6 (unresolved)"   # [measured] straight RX WG at x 12081
+    physical_um: [10, 30]    # [assumed] core + two isolation trenches, or deep-ridge + planarisation opening
+    implied_um_per_px: [0.133, null, 0.40]
+  - id: min_bend_radius
+    strength: weak
+    px: "381 (TE1 RF U-bundle innermost, fit residual 0.5 px); RX U-turn 487"   # [measured]
+    physical_um: [50, 200]   # [assumed] InP deep-ridge / SiN / Si-rib working radii
+    implied_um_per_px: [0.131, null, 0.525]
+  - id: fill_pitch
+    strength: weak
+    px: 45.1                 # [measured] 2D autocorrelation, x and y
+    physical_um: [5, 20]     # [assumed] dummy-fill pitch
+    implied_um_per_px: [0.111, null, 0.443]
+  - id: round_number_grid
+    strength: speculative
+    px: "facet port pitch 1503.3 (+-1.4, 7 gaps, TX-RX gap exactly 2 pitches); relay pitch 285.5"   # [measured]
+    physical_um: "port 420, relay 80 (ratio 5.25 vs measured 5.266)"   # [assumed] designers use 10 um multiples
+    implied_um_per_px: [0.2794, 0.2798, 0.2802]
+    note: other 10/5-um-multiple solutions 0.21, 0.35, 0.42 are excluded by the wire line; not used in the combination
+
+resolution:
+  edge_spread_10_90_px: 5        # [measured]
+  rayleigh_px: [3.9, 4.7]         # [estimate] 1.12..1.34 um (NA 0.30..0.25, 0.55 um) at 0.29 um/px
+  unresolvable_below_px: 6        # [estimate] ~1.7 um: features narrower than this cannot be measured
+  blur_biased_below_px: 15        # [estimate] ~4 um: widths below this carry +-3 px (~1 um) blur bias
+  default_to_gdsfactory: [single-mode waveguide width, rib slab width, MMI access-taper tip widths, gaps below 2 um, via and contact sizes below 2 um, heater line widths below 4 um, curled-terminator radius]
+
+global_dimensions:   # px [measured]; um [estimate] at 0.29 um/px
+  wirebond_wire:        {px: "83..93", um: "24..27"}
+  ball_bond:            {px: "170..200", um: "49..58"}
+  rf_round_pad_opening: {px: 195, um: 56.5}
+  rf_round_pad_pitch:   {px: 255, um: 74}
+  rf_end_pad_opening:   {px: "200 x 335", um: "58 x 97"}
+  relay_pad_opening:    {px: "572 x 207", um: "166 x 60"}
+  relay_pad_pitch:      {px: 285.5, um: 82.8}
+  side_dc_pad_opening:  {px: "212 x 255 (pad1 212 x 400)", um: "61 x 74 (61 x 116)"}
+  side_dc_pad_pitch:    {px: 322, um: 93}
+  probe_pad_opening:    {px: "498 x 163", um: "144 x 47"}
+  probe_pad_pitch:      {px: 338, um: 98}
+  facet_port_pitch:     {px: 1503.3, um: 436}
+  wg_dark_band:         {px: 75, um: 21.8}
+  wg_outer_envelope:    {px: 116, um: 33.6}
+  wg_bundle_pitch:      {px: 54, um: 15.7}
+  hybrid_main:          {px: "87 x 1485", um: "25 x 431"}
+  hybrid_second:        {px: "40 x 695", um: "11.6 x 202"}
+  hybrid_port_finger_pitch: {px: 15.8, um: 4.6}
+  tx_1x2_envelope:      {px: "120 max, 60 at input taper", um: "35, 17.4"}
+  bend_radius_min:      {px: 381, um: 110}
+  bend_radius_uturn:    {px: 487, um: 141}
+  contact_array_pitch:  {px: 67, um: 19.4}
+  contact_window:       {px: "40 outer, 20 inner", um: "11.6, 5.8"}
+  fill_square:          {px: 20, um: 5.8}
+  fill_pitch:           {px: 45.1, um: 13.1}
+  fiducial_disk_dia:    {px: 380, um: 110}
+  corner_disk_dia:      {px: 156, um: 45}
+  die:                  {px: "17285 x 17279", um: "5013 x 5011"}

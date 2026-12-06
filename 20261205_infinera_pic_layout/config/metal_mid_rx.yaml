@@ -1,0 +1,138 @@
+# W4-D metal routing, middle column + RX region (image x > 9900 px). Assumptions and measurements only, no logic.
+# Owner: W4-D. Code: scripts/pic/routing/metal_mid_rx.py (build_metal_mid_rx -> ss_metal_mid_rx, chip frame, identity).
+# Units: full-res display-orientation image px (x right, y down), converted with um_per_px (config/scale.yaml).
+# Tags: [measured: how/where] / [estimate: range or basis] / [assumed] / [cfg: value read from another config/port].
+# Measurements 2026-12-05 from tile crops (.scratch/W4-D/): half-max runs of mean brightness profiles across each trace
+# (prof.py), corner and end positions read on 0.3-1.4x crops. Trace widths are blur-biased +-3 px (scale.yaml).
+# Wirebond-only pads get no trace (user decision). Only metal visible on the micrograph is drawn.
+date: 2026-12-05
+
+common:
+  trace_width_px: 25        # [measured: half-max width 23-27 px on the 4 bus verticals at y 4600-4700 and the bus
+                            #  horizontals at x 9500; 24-30 px bright run between the dark edge lines on T1/T2/T3]
+  trace_layer: M2           # [estimate: thin bright traces = M2 per render.yaml sample; also the layer of the amp-tuner
+                            #  rails/stubs they continue (tx2 e_tm_amp_*_w are M2), and they cross the M3 gold fields
+                            #  without shorting them]
+  via_pad_px: 25            # [assumed] M2/VIA2/M3 joint square at every trace end on an M3 pad (via cut too small to
+                            #  resolve)
+  rail_ext_width_px: 12     # [measured: 12-13 px half-max of the tuner rail extensions at y 4230-4280 (x 8649-8660,
+                            #  8987-8999, 9325-9337); subsystem rail is 6 px, below the 15 px blur bias limit]
+
+# --- nets ------------------------------------------------------------------------------------------------------------
+# points_px: trace centre line (first point overlaps the source metal, last point the destination metal).
+# rail_ext: continuation of a subsystem M2 tuner rail below its stub (x centre, y from, y to), rail_ext_width wide.
+# vias_px: M2 / VIA2 / M3 joint centres (metal_common.via; trace end on an M3 pad or M3 lead).
+# label_px: NET_LABEL position on this trace (name = key; checker name metal_mid_rx/<key>).
+nets:
+  # TX2 TM amplitude-tuner DC bus (4 parallel M2 traces) to the mid_stack4 pads. Seam approved by the orchestrator
+  # (2026-12-05): W4-D draws all four although Q2/Q1 start ~1000 px west of x 9900.
+  amp_bus_tm_I1:
+    from: "tx2 e_tm_amp_I1_w (9725, 4147), east stub end of the I1 tuner rail (unlabelled rail net) [file: outputs/chip_ports.yaml]"
+    to: "die_frame e_mid_stack4_1, pad top edge (M3 y 4742.5)"
+    points_px: [[9715, 4148], [10078, 4148], [10078, 4772]]  # [measured: horizontal y 4135-4161; vertical 10065-10091]
+    vias_px: [[10078, 4760]]
+    label_px: [10078, 4400]
+  amp_bus_tm_I2:
+    from: "I2 tuner rail (M2 x 9329-9335 [cfg]) continued down to the bus"
+    to: "die_frame e_mid_stack4_2, west edge (M3 x 10049)"
+    rail_ext: [9332, 4140, 4404]                               # [measured: rail extension x 9325-9337 down to the bus]
+    points_px: [[9326, 4392], [10009.5, 4392], [10009.5, 5099], [10075, 5099]]
+    # [measured: horizontal y 4379-4405; vertical x 9997-10022; corner/stub y ~5085-5112 read on 0.55x crop +-8]
+    vias_px: [[10063, 5099]]
+    label_px: [10009.5, 4800]
+  amp_bus_tm_Q2:
+    from: "Q2 tuner rail (M2 x 8990-8996 [cfg]) continued down to the bus"
+    to: "die_frame e_mid_stack4_3, west edge"
+    rail_ext: [8993, 4140, 4473]                               # [measured: rail extension x 8987-8999]
+    points_px: [[8987, 4461], [9939.5, 4461], [9939.5, 5438], [10075, 5438]]
+    # [measured: horizontal y 4448-4474; vertical x 9928-9951; stub y 5423-5454]
+    vias_px: [[10063, 5438]]
+    label_px: [9939.5, 5000]
+  amp_bus_tm_Q1:
+    from: "Q1 tuner rail (M2 x 8652-8658 [cfg]) continued down to the bus"
+    to: "die_frame e_mid_stack4_4, west edge"
+    rail_ext: [8655, 4140, 4542]                               # [measured: rail extension x 8649-8660]
+    points_px: [[8649, 4529.5], [9871, 4529.5], [9871, 5763], [10075, 5763]]
+    # [measured: horizontal y 4517-4542; vertical x 9860-9882; stub y 5747-5779]
+    vias_px: [[10063, 5763]]
+    label_px: [9871, 5200]
+  # TX2 TM monitor relays to jump-array pads 1-3: thin M2 traces under the TM gold field (no slots). Seam approved by
+  # the orchestrator (2026-12-05): W4-D draws all three (T3 runs at x 9797, inside W4-C's x range).
+  relay_tm_im:
+    from: "TM IM monitor-PD electrode (M2 x 9755-9871, y 8390-9134 [cfg: tx2 layout]), lower right corner"
+    to: "die_frame e_jump_array_1, pad top edge (M3 y ~13461)"
+    points_px: [[9860, 9115.5], [10050, 9115.5], [10050, 13500]]
+    # [measured: horizontal y 9104-9127 at x 9950-9990; vertical x 10036-10064 (bright run 10040-10061 between edge
+    #  dips at 10031-10034 / 10064-10067) from y 9115 into pad 1 top]
+    vias_px: [[10050, 13485]]
+    label_px: [10050, 13430]   # [assumed: on the M2-only stretch between the field strip bottom (13405) and pad 1;
+    #  the checker probes M3 first, so a label under the unslotted M3 field would name the field net]
+  relay_tm_qm:
+    from: "TMQM lead (W3-A M3, x 8756-8796 [cfg: tx2 layout]) at y 10047.5, via inside the lead"
+    to: "die_frame e_jump_array_2, west edge (M3 x 10023)"
+    points_px: [[8776, 10047.5], [9961, 10047.5], [9961, 12933.5], [9886, 12933.5], [9886, 13821.5], [10060, 13821.5]]
+    # [measured: horizontal y 10033-10062 starting at the lead's east edge; east vertical x 9950-9971 (y 10500); jog y
+    #  12922-12945; lower vertical x 9875-9896 (y 13000); stub y 13808-13835]. 2026-12-05 G-TX: the former diagonal +
+    #  west vertical (8845, 9500) -> (8771, 9610) -> (8771, 10047.5) traced the W3-A QM lead itself (pale lead 8750-8792
+    #  at y 9800 / 10200), drawn here a second time as M2 under it; dropped, and the relay now starts on the lead with a
+    #  via as on TX1 (metal_tx1 tx1_tm_mon_qm), so TX1 and TX2 have one topology.
+    vias_px: [[8776, 10047.5], [10045, 13821.5]]
+    label_px: [9960, 13821.5]   # [assumed: on the M2-only stub west of pad 2 (outside every M3 field), see relay_tm_im]
+  relay_tm_cpd:
+    from: "TMCPD pad (M3 x 9576-9844, bottom y 12432 [cfg: tx2 layout]), bottom edge"
+    to: "die_frame e_jump_array_3, west edge"
+    points_px: [[9797, 12395], [9797, 14111.5], [10060, 14111.5]]
+    # [measured: vertical x 9784-9810 (y 13600), leaves the pad bottom at x ~9800 (0.6x crop); stub y 14098-14125]
+    vias_px: [[9797, 12410], [10045, 14111.5]]
+    label_px: [9797, 13600]
+
+# --- gold field extension east of the W3-A TX2 TM field ---------------------------------------------------------------
+# The micrograph field continues east of the W3-A outline (M3 east edge x 9906) to x ~10133; it encloses T1 and T2 in
+# M3 field over the M2 relays (edge lines ~6 px each side). Touches the W3-A field (net tm_picg), no own label.
+field_strip:
+  layer: M3
+  x_px: [9900, 10133]       # [measured: west end overlaps the W3-A field edge 9906 by 6 px; east edge 10133-10136 at
+                            #  y 10500 / 11300 / 12600 / 13000 profiles and 0.55x crop]
+  y_px: [8097, 13405]       # [measured: top ~8097 (0.6x crop, rounded corner not drawn); bottom 13405 (0.55x crop)]
+  # Slots removed (C-RX 2026-12-05, orchestrator Decision "M2 under M3, no slots unless a real ~100-count dip is
+  # measured"): [measured: 40-px-averaged x profiles at y 10500 / 12000 / 13000: field 197-201, trace 216-229, edge
+  # dips min 163 / 148 (T2 x 9947) and 140 / 132 / 140 (T1 x 10034) = 34-68 counts below the field, 3-6 px FWHM]
+  # -> no ~100-count dip: relays T1 / T2 run on M2 under the unslotted M3 field. The unused slot_gap_px / slot_nets
+  # keys and the slot code were removed (F-TX 2026-12-05).
+
+# --- stand-alone relay pad between TM1 and TE2: moved to config/die_frame.yaml extra_pads.relay_center (port
+# e_relay_center_1, label die_frame/relay_center_1), cleanup pass C-RX 2026-12-05 (orchestrator Decision).
+
+# --- declared joins for the metal check (orchestrator convention 2026-12-05) ------------------------------------------
+# Each entry [qualified_name_a, qualified_name_b, reason]; the checker unions every pair before evaluating shorts.
+net_joins:
+  # The amp-tuner rails/stubs the bus continues carry no label in tx2 and are NOT connected to the tuner pad nets
+  # tx2/mod_tm/tm_amp_* (rail = the tuner's second terminal; netprobe 2026-12-05), so the bus label names the rail
+  # net and only the pad end is joined.
+  - [metal_mid_rx/amp_bus_tm_I1, die_frame/mid_stack4_1, "M2 bus trace lands on mid-stack pad 1 (via2)"]
+  - [metal_mid_rx/amp_bus_tm_I2, die_frame/mid_stack4_2, "M2 bus trace lands on mid-stack pad 2 (via2)"]
+  - [metal_mid_rx/amp_bus_tm_Q2, die_frame/mid_stack4_3, "M2 bus trace lands on mid-stack pad 3 (via2)"]
+  - [metal_mid_rx/amp_bus_tm_Q1, die_frame/mid_stack4_4, "M2 bus trace lands on mid-stack pad 4 (via2)"]
+  - [metal_mid_rx/relay_tm_im, tx2/mod_tm/tm_mpd_im, "M2 relay trace from the IM monitor-PD electrode"]
+  - [metal_mid_rx/relay_tm_im, die_frame/jump_array_1, "M2 relay trace lands on jump pad 1 (via2)"]
+  - [metal_mid_rx/relay_tm_qm, tx2/mod_tm/tm_mpd_qm, "M2 relay trace from the TMQM lead (via2)"]
+  - [metal_mid_rx/relay_tm_qm, die_frame/jump_array_2, "M2 relay trace lands on jump pad 2 (via2)"]
+  - [metal_mid_rx/relay_tm_cpd, tx2/mod_tm/tm_mpd_cpd, "M2 relay trace from the TMCPD pad (via2)"]
+  - [metal_mid_rx/relay_tm_cpd, die_frame/jump_array_3, "M2 relay trace lands on jump pad 3 (via2)"]
+
+# --- seams ------------------------------------------------------------------------------------------------------------
+boundary_crossings_x9900:   # where W4-D metal crosses x 9900 (image px); W4-C draws nothing on these nets
+  - {net: amp_bus_tm_I1, y_px: 4148, note: "horizontal from x 9715"}
+  - {net: amp_bus_tm_I2, y_px: 4392, note: "horizontal from x 9326"}
+  - {net: amp_bus_tm_Q2, y_px: 4461, note: "horizontal from x 8987"}
+  - {net: amp_bus_tm_Q1, y_px: [4529.5, 5763], note: "horizontal from x 8649; vertical x 9871 lies west of 9900"}
+  - {net: relay_tm_im, y_px: 9115.5, note: "horizontal from x 9860"}
+  - {net: relay_tm_qm, y_px: [10047.5, 12933.5, 13821.5], note: "starts at x 8776 (TMQM lead); lower vertical x 9886 is west"}
+  - {net: relay_tm_cpd, y_px: 14111.5, note: "vertical at x 9797 lies west of 9900"}
+  - {net: field_strip, x_px: 9900, note: "M3 strip x 9900-10133 overlaps the W3-A TM field edge 9906"}
+
+not_drawn:   # seen on the micrograph in this region, not drawn by W4-D (reason)
+  - "Thin channel-frame lines around the LO blocks: the line across (y 15116-15156) is drawn by rx_lo_block
+    frame_line (C-RX 2026-12-05); the verticals are the rx_te1 / rx_tm2 route band edges"
+  - "Jump-array pads 4-12, mid relay pad, mid_stack pads, LO MPD pads, top-centre pad: wirebond-only, no on-chip trace"
+  - "RX rails: no metal between neighbouring receivers or to the top-centre pad (rails end at the receiver pads)"

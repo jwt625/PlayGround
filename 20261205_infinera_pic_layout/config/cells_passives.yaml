@@ -1,0 +1,154 @@
+# W2-A passive unit cells: measured parameters (assumptions only, no logic).
+# Owner: W2-A (passives). Read by scripts/pic/cells/xsections.py and scripts/pic/cells/passives.py.
+# Units: image px (full-res display orientation) unless the key ends in _um or _deg. Code converts px -> um
+# with harness geom.len_px_to_um (um_per_px from config/scale.yaml).
+# Tags: [measured: where] / [assumed] (not resolvable, gdsfactory default or chosen) / [estimate: range].
+# Local cell frame: light propagates +x (gdsfactory convention); placements below give screen rotation/mirror
+# as used by harness render.place (rotation 90 = local +x points north on screen, local +y points west).
+date: 2026-12-05
+
+# --- shared waveguide cross-section ----------------------------------------------------------------
+xsection:
+  core_width_um: 0.5          # [assumed] gdsfactory strip default; the ridge core shows as a thin unresolved centre line (<6 px)
+  radius_px: 381              # [measured: scale agent, TE1 RF U-bundle innermost bend, fit residual 0.5 px]
+  # The trench band is drawn geometry, not appearance: it has sharp outer edges (5 px rise, same as mask
+  # edges), dummy fill stops at it, gold pads are notched around it (y-junction tx2_te_comb_iq), adjacent bands
+  # merge with a sharp V like an offset-union, and at the SSC sections the two trench walls become separately
+  # visible. Drawn as two sections of every routed waveguide:
+  trench_width_px: 50         # [measured: dark band FWHM 48-52 on TE1 output WG x 2552-2600 at y 17400-17700; RX WG 43 at x 12058-12101, y 8400-8500] -> layer DEEP_ETCH
+  keepout_width_px: 112       # [measured: outer sharp edges 107 px (x 2517-2624, TE1 y 17700) and ~116 px (RX x 12022-12138, y 8420)] -> layer FILL_EXCL (fill keep-out, not rendered)
+  route_radii_px:
+    min: 381                  # [measured: scale agent, RF U-bundle]
+    rx_uturn: 487             # [measured: scale agent]
+    iq_combiner_arm: 595      # [measured: circle fit to the west arm of tx2_te_comb_iq, two windows: 571 and 621 px, rms 2.6-3.1 px]
+
+# --- mmi2x2_tapered_split (TX first splitter; identity [assumed] tapered 2x2 MMI, orchestrator decision) ----
+mmi2x2_tapered_split:
+  input_sep_px: 14            # [measured: tx2_te_split1 parallel feed + dummy lines x 7745 / 7759 at y 4250; 15 px at y 4300-4800 in crop]
+  input_sep_body_px: 18       # [measured: 7744 / 7761 at y 4200, lines merge into the V tip at y ~4140]
+  input_fan_length_px: 150    # [measured: y 4290 (end of the parallel run) -> 4140 (V tip)]
+  input_width_px: null        # null = core width [assumed]; inputs are thin single lines
+  body_length_px: 195         # [measured: V tip y ~4135 -> wide end y ~3940; V edge width 35 px at y 4050, 58 at 4000, 66 at 3975, 78 at 3950]
+  body_width_in_px: 22        # [measured: linear fit of the V edges extrapolated to y 4135]
+  body_width_out_px: 92       # [measured: V edges + output taper outer edges at y 3940]
+  output_sep_body_px: 76      # [measured: arm centres 7714 / 7790 at y 3925, 7715 / 7792 at y 3900]
+  output_taper_width_px: 16   # [measured: arm double-line edges 7694/7708 and 7792/7811 at y 3900, blur-biased +-3 px]
+  output_taper_length_px: 60  # [estimate: 40-80; U bottom at y ~3940, arms resolved as lines from y ~3880]
+  output_sep_px: 106          # [measured: output centre lines 7700 / 7806 at y 3800]
+  output_sbend_length_px: 80  # [measured: arms reach full separation at y ~3800]
+  teardrop: omitted           # [open] light-rimmed loop at (7752, 3880) inside the U notch; not resolvable as a device feature
+  dummy_run_px: 590           # [measured: dummy runs parallel to the feed from y 4290 (light tick at y ~4805 marks a transition) and starts to bend west at y ~4880, tx2_te_split1]
+  reference:
+    id: tx2_te_split1
+    anchor_px: [7752, 4135]   # [measured] local origin = centre of the body's narrow end (V tip)
+    rotation: 90
+    mirror: false
+  check:                      # second instance, TX1 TM (mirrored copy)
+    id: tx1_tm_mmi1
+    anchor_px: [3592, 4135]   # [estimate: TM1 = mirror(TE1) about x 3444, TE1 = 7752 - 4472 = 3280 (TX2 - TX1 =
+                              #  (4472, 0) measured, dbr_laser.yaml) -> 3608; set to 3592 on the W2-A overlay; check
+                              #  placement only]
+    rotation: 90
+    mirror: true
+
+# --- y_junction (one function, three presets) -----------------------------------------------------
+y_junction:
+  stem_length_px: 0           # [assumed] the stem is the incoming route
+  adiabatic_split:            # tx2_te_split2_q
+    arm_sep_px: 55            # [measured: TW lane pitch 55 px, catalog; arms of the two 2nd-level splitters land on 4 lanes]
+    length_px: 290            # [measured: tip y ~3290 -> full separation y ~3000, catalog 290-350]
+    reference: {id: tx2_te_split2_q, anchor_px: [7697, 3320], rotation: 90, mirror: false}   # [measured: arms separate from y ~3320 on the overlay]
+    check: {id: tx2_te_split2_i, anchor_px: [7802, 3320], rotation: 90, mirror: false}
+  merge:                      # tx2_te_comb_iq (IQ combiner), also I/Q combiners, LO1 top split, WLL combiner
+    arm_radius_px: 595        # [measured: circle fit of the west arm, see xsection.route_radii_px.iq_combiner_arm]
+    arm_angle_deg: 40         # [measured: arm leaves the bbox top (y 8200) at ~35-45 deg from vertical; the route continues with the same radius]
+    reference: {id: tx2_te_comb_iq, anchor_px: [6595, 8640], rotation: 90, mirror: false}   # [measured: overlay, trench V notch at (6605, 8478), cores merge at y ~8640]
+    check: {id: tx2_tm_comb_iq, anchor_px: [9228, 8640], rotation: 90, mirror: false}
+  tap:                        # tx2_te_tap_i: the arm bends one way, a thin branch peels off the other way; split ratio N/A (not resolvable)
+    through_radius_px: 790    # [measured: 2-point arc fit of the I arm from the split (6193, 7665) to (6421, 8221)]
+    through_angle_deg: 20     # [assumed: cell extent; the route continues on the same radius]
+    branch_radius_px: 535     # [measured: 2-point arc fit of the branch from the split to (6007, 8093)]
+    branch_angle_deg: 30      # [assumed: cell extent; the branch continues to ~45 deg, then reverses to the PD]
+    branch_trench: false      # [measured: the branch shows a grey keep-out envelope without the dark trench band]
+    reference: {id: tx2_te_tap_i, anchor_px: [6193, 7680], rotation: 270, mirror: true}
+    check: {id: tx1_te_tap_i, anchor_px: [1721, 7680], rotation: 270, mirror: true}   # [estimate: tx2 - (4472, 0)]
+
+# --- curl_terminator ------------------------------------------------------------------------------
+curl_terminator:
+  width_tip_um: 0.1           # [assumed] gdsfactory terminator-like tip
+  hook:                       # tx2_te_term_qm: J hook below an MPD, spirals inward toward the east
+    straight_length_px: 55    # [measured: core vertical from the PD exit y ~9697 to ~9750 (4x crop, overlay)]
+    radii_px: [38, 16, 9]     # [measured: core lowest point y ~9786, spiral centre (6992, 9772); inner radii estimate 6-18 px]
+    angles_deg: [110, 150, 120]  # [estimate] successive arc angles of the inward spiral (same turning sense)
+    trench: true              # [measured: F-RX 2026-12-05 (audit 1A L1): the hook core sits in a dark band inside the grey
+                              #  keep-out envelope (W2-A read the envelope only)]
+    trench_width_px: 36       # [measured: dark band FWHM across the hook straight, row 9728/9740: TX2 TE QM x 6936-6972,
+                              #  TX1 TE QM x 2462-2500; other users pass their own: LO MPD hooks 18, test coupon 28]
+    reference: {id: tx2_te_term_qm, anchor_px: [6951, 9697], rotation: 270, mirror: false}
+    check: {id: tx1_te_term_qm, anchor_px: [2479, 9697], rotation: 270, mirror: false}   # [estimate: tx2 - (4472, 0)]
+  long_curl:                  # TX first-splitter dummy (runs parallel to the feed, then curls west); RX hybrid dummies (curl at the far end)
+    straight_length_px: 590   # [measured: = mmi2x2_tapered_split.dummy_run_px]
+    radii_px: [40, 12]        # [measured: J bends west with ~40 px radius between y 4880 and 4940, ends in a ~12 px bulb at (7705, 4940); RX dummies curl ~270 deg at R ~20 px: per-instance]
+    angles_deg: [90, 120]     # [measured: J ~90 deg; bulb estimate]
+    trench: false             # [measured: inside the feed's band for TX (TX splitter dummy)]
+    trench_width_px: 14       # [measured: F-RX 2026-12-05: RX hybrid dummy lines and curls carry a narrow dark band, FWHM
+                              #  12556-12570 at rows 3530 / 3800 (dummy1 x 12562); rx_receiver passes trench=True]
+    reference: {id: tx2_te_term_mmi1, note: verified as part of mmi2x2_tapered_split (dummy attached to o2)}
+
+# --- ssc_facet_port -------------------------------------------------------------------------------
+ssc_facet_port:
+  tilt_deg: -6.9              # [measured, sign: CCW + in the local frame; rotation 270 -> west going south: trench-pair centre 2547.5 at y 18300 -> 2487 at y 18800 (6.9 deg); 2535 at 18400 -> 2487 at 18800 (6.85 deg)]
+  section_start_y_px: 18270   # [measured: horizontal step where the two trench walls start, tx1_te_port; = top edge of the teal band]
+  length_px: 785              # [measured: section start 18270 -> die bottom edge 19051 along y, / cos(tilt)]
+  trench_offset_px: 22        # [measured: wall centres -21 / +23 px from the core at y 18300; -22 / +24 at y 19000]
+  trench_line_width_px: 25    # [measured: each wall ~25 px (x 2530-2555 and 2572-2600 at y 18300-18500)]
+  tip_width_um: 0.2           # [assumed] gf edge_coupler_silicon default; core taper not resolvable
+  input_bend: circular        # [assumed] vertical route -> tilted section through one circular bend of xsection radius
+  wedges:                     # F-RX 2026-12-05 (audit 1A L5): bright wedge strips flanking the walls, visible in the pale die margin
+    length_px: 170            # [measured: start y ~18880-18884 (column through the TM1 west wedge, x 3942: rises 18880-18888),
+                              #  facet y 19051: (19051 - 18882) / cos 6.98 deg]
+    # G-RX 2026-12-05 (audit 2A L5, pair ~131 vs ~150 px): the wedge is the full dark-outlined strip, not only its
+    # bright floor. [measured: outer-edge half-depth crossings, rows 19000 / 18920: TE1 2401-2546, TM1 3905-4048, TE3
+    #  9918-10062 (extent 143-146 px, outer edges at core -+72.2 mean); the inner edge meets the wall outer edge
+    #  (trench_offset + line width / 2 = 34.5)]. Was offset 49, widths 15 / 20 from the bright floor (TE3 -49 / +48 at
+    #  row 19030, widths 15-20 px), which lies inside the new strip.
+    offset_px: 53.5           # [measured: (34.5 + 72.2) / 2]
+    tip_len_px: 20            # [estimate: 15-25; pointed top ~20 px long (2x crop of TE3)]
+    tip_w_px: 2               # [assumed] tip width
+    mid_w_px: 38              # [measured: 72.2 - 34.5, row 18920]
+    end_w_px: 38              # [measured: 72.2 - 34.5, row 19000]
+  teal_band: >-
+    Drawn region, chip-wide (not per port): sharp top edge y 18235 (x 3250) / 18285 (x 10750), 15-20 px rise;
+    bottom edge y 18790-18820; absent at x 17000. Belongs to the die frame on layer SSC, not to this cell.
+  reference: {id: tx1_te_port, anchor_px: [2566, 18224], rotation: 270, mirror: false}   # [measured] o1 = start of the bend: core 2563 at 18270 + bend extent (2.8, 45.8) px
+  check: {id: tx1_tm_port, anchor_px: [4065, 18224], rotation: 270, mirror: false}    # [measured: TM1 walls centre 4062 at y 18290, 3996 at 18863: same tilt as TE1 (translation, not mirrored)]
+
+# --- hybrid_90_two_section ------------------------------------------------------------------------
+hybrid_90_two_section:
+  main_length_px: 1475        # [measured: rxsig_te1 body light region y 5110 (step, TE2 copy) -> 6585 (south face)]
+  main_width_px: 88           # [measured: x 12650-12738 at y 5200-6560]
+  sec_length_px: 720          # [measured: y 4390 (north face) -> 5110 (step)]
+  sec_width_px: 41            # [measured: C-RX 2026-12-05 half-max edges (x profiles, 80-row means) at y 4500 / 4650 / 4800:
+                              #  12685.2-12726.6, 12687.5-12728.8, 12689.3-12730.7 -> 41.4 (main by the same method at y 5600 /
+                              #  6300: 12649.5-12736.7, 87.2 = config 88); W2-A 38 (x 12692-12730)]
+  sec_inset_px: 9             # [measured: secondary east edge 8.0 px inside the measured main edge (W2-A: 8); drawn 9 so that
+                              #  with the drawn main edge (anchor + 44 = 12738, measured 12736.7) the secondary lands at
+                              #  12688-12729 (measured 12687.3-12728.7). Secondary centre offset from the main centre: drawn
+                              #  +14.5 (was +17), measured +14.9 (C-RX), +13.25 (W3-C)]
+  in_fingers: 7               # [measured: 7 light fingers at y 6595-6610: x 12647 12662 12677 12693 12709 12724 12739]
+  in_finger_pitch_px: 15.4    # [measured: same rows]
+  in_finger_width_px: 11      # [estimate: 9-13; pitch minus ~4-5 px dark notch]
+  in_finger_length_px: 80     # [measured: fingers y 6585-6670 on the overlay]
+  in_used: [1, 5]             # [assumed] finger indices (0 = local -y = screen east for TE1) carrying signal and LO; the image does not show which
+  step_fingers: 3             # [measured: TE2 copy rows y 5040-5100, fingers ~10, 25, 40 px outside the secondary edge]
+  step_finger_pitch_px: 15
+  step_finger_offset_px: 10   # [measured: first step finger centre from the secondary edge]
+  step_finger_width_px: 11    # [estimate: 9-13]
+  step_finger_length_px: 60   # [estimate: 40-80; hidden by the wire shadow on all four copies]
+  out_fingers: 4              # [measured: 4 fingers above the north face at y 4350: x 12679 12693 12709 12724]
+  out_finger_pitch_px: 9.5    # [measured: sec width / 4 at the face; the fingers fan to ~15 px pitch by y 4350]
+  out_finger_width_px: 8      # [estimate: 6-10]
+  out_finger_length_px: 120   # [measured: fingers y 4390 -> ~4260 on the overlay, then the fan-out routes]
+  finger_tip_width_um: 0.2    # [assumed] tip width of unused input fingers
+  reference: {id: rxsig_te1_hyb, anchor_px: [12694, 6585], rotation: 90, mirror: false}
+  check: {id: rxsig_te2_hyb, anchor_px: [15117, 6585], rotation: 90, mirror: true}

@@ -1,0 +1,140 @@
+# W2-C active unit cells (III-V coupons and photodetectors): measured parameters only, no logic.
+# Owner: W2-C. Code: scripts/pic/cells/active.py. Measured 2026-12-05 from crops/profiles of references/tiles.
+# Units: image px (full-res display orientation, x right, y down); code converts with um_per_px (config/scale.yaml).
+# Tags: [measured: where] / [estimate: range or basis] / [assumed] (not resolvable at 10x, gdsfactory default or chosen).
+#
+# Cell frame (all cells): gdsfactory convention, light along +x from o1 at x = 0, "across" = cell y.
+#   Placement on the chip: rotation -90 for devices with o1 at the north end (gain, SOA, SH, test, MPD; light runs
+#   south on screen, cell +y = screen east); rotation +90 for the RX PD pair (inputs at the south, light runs north,
+#   cell +y = screen west). Instances below give the o1 anchor in image px for verification placements.
+
+common:
+  padopen_inset_px: 8        # [estimate: 6-10] pale pad-opening interior vs gold metal rim on all electrodes (SOA, stadium, node)
+
+# --------------------------------------------------------------------------------------------------------------
+gain_section_comb:
+  # DBR-laser gain section: InP coupon on the Si laser waveguide; narrow p-strip on the axis, 25 comb fingers that
+  # bridge over the coupon cells to a stadium-shaped top-metal bus; return contact strip along the far coupon edge.
+  # Reference: tx2_gain. Axis x 7918 [measured: bright axis strip 7913-7923 at y 9600-9900].
+  coupon_len_px: 2897        # [measured: tx2 coupon outline y 9163-12060 (3x crops of both ends)]
+  coupon_half_w_px: 124      # [measured: tx2 outline axis-117 / axis+130, lo1 axis-115 / axis+135; mean, drawn symmetric]
+  # Si-InP mode-transfer tapers: converging lines ~75 px inside both outline ends [measured: tx2 bottom y 11977-12053];
+  # inside the coupon outline on the same layer, so not drawn separately [assumed].
+  mesa_w_px: 10              # [measured: axis strip FWHM 10-12 px, tx2 and lo1; blur-biased]
+  n_fingers: 25              # [measured: finger peaks tx2 9263..11969, lo1 7690..10394, lo2 7690..10395; 2 hidden by wire shadows]
+  first_finger_px: 100       # [measured: tx2 first finger 9263 - outline top 9163; lo1 7690 - 7590]
+  finger_pitch_px: 112.7     # [measured: (11969-9263)/24 = 112.75 tx2; (10394-7690)/24 = 112.67 lo1]
+  finger_w_px: 10            # [measured: FWHM 12 px at lo1 x 13087; blur-biased, drawn 10]
+  finger_thin_len_px: 65     # [measured: thin finger from the axis to the flare start, lo1 2x crop axis-65..-70; small dot at ~axis+60]
+  finger_flare_end_px: 130   # [measured: flare reaches full bar width at axis+130 (tx2 x 8017-8047, lo1 13023-13025)]
+  bar_w_px: 48               # [measured: bar FWHM y 9686-9734 at tx2 x 8085]
+  p_strip_start_px: 37       # [measured: tx2 axis strip from y 9200 (3x top crop) = outline top + 37]
+  p_strip_end_px: 33         # [measured: tx2 axis strip ends y 12027 = outline bottom - 33]
+  bus_inner_px: 197          # [measured: stadium dark edge tx2 x 8113-8119 (axis+197); lo1 12955 (axis-200)]
+  bus_outer_px: 295          # [measured: stadium outer edge tx2 x 8207-8213 (axis+292); lo1 12862 (axis-293)]
+  bus_start_px: 73           # [measured: stadium top y 9236 at tx2 x 8165 = outline top + 73]
+  bus_end_px: 69             # [measured: stadium bottom y 11991 = outline bottom - 69]
+  return_inner_px: 117       # [measured: tx2 yellow strip x 7783-7800 (axis-135..-117) along the far coupon edge]
+  return_outer_px: 135       # [measured: same strip; lo1 dim-gold band 13252-13290 is wider (axis+97..+135)]
+  instances:                 # o1 anchor = axis at the coupon outline north end; rotation -90 for all
+    tx2_gain:     {o1_px: [7918, 9163], comb_side: east}   # [measured] reference
+    tx1_gain:     {o1_px: [3446, 9163], comb_side: east}   # [estimate: tx2 - (4472, 0), gallery placement only]
+    rxlo_l1_gain: {o1_px: [13155, 7590], comb_side: west}  # [measured: axis strip 13150-13160, first finger 7690]
+    rxlo_l2_gain: {o1_px: [16157, 7590], comb_side: east}  # [estimate: mirror of lo1 axis 13155 about x 14656 (catalog); fingers 7690..10395]
+
+# --------------------------------------------------------------------------------------------------------------
+inp_coupon_section:
+  # Straight electroded InP coupon: taper box (trapezoid) | electroded body | taper box. Body = coupon with a
+  # top-metal electrode whose interior is a pad opening (pale), mesa edges visible as two lines on the axis.
+  # Reference: tx2_tm_soa (cleanest, axis x 9239). Common cross-section (all variants):
+  coupon_w_px: 145           # [measured: test coupon dark rim outer edges x 11717-11861; soa tx2_tm rim 9160-9320 incl. clearance]
+  elec_w_px: 120             # [estimate: pale 104 + gold rim ~8 each side, soa tx2_tm x-profile y 10500]
+  open_w_px: 104             # [measured: pale FWHM soa tx2_tm 9188-9292, test 11738-11843, sh2 17440-17545]
+  box_w_outer_px: 112        # [measured: taper box narrow (outer) end, soa tx2_tm top 2x crop and test top box]
+  box_w_inner_px: 130        # [measured: taper box wide (body side) end, same crops]
+  gnd_gap_px: 27             # [measured: soa tx2_tm field-metal edge at axis-103 / axis+99 vs coupon edge axis+-72]
+  gnd_w_px: 40               # [assumed] width drawn for the surrounding ground-field edge (field itself belongs to the subsystem)
+  variants:
+    soa:  {box_in_px: 135, body_len_px: 2805, box_out_px: 140, gnd_sides: [+y, -y]}  # [measured: tx2_tm x 9210: box edge 10128, pale 10262-13068, box to 13204]
+    sh:   {box_in_px: 124, body_len_px: 1886, box_out_px: 135, gnd_sides: [+y, -y]}  # [measured: sh2 box 8706-8830, pale to 10716, box 10720-10855]
+    test: {box_in_px: 141, body_len_px: 760,  box_out_px: 151, gnd_sides: []}        # [measured: test box 12604-12745, pale 12745-13505, box to 13656; oxide field around]
+  # tabs: electrode tab to a pad. along_px = tab centre from the body start, side = cell +y / -y, len from the electrode edge.
+  instances:                 # o1 anchor = axis at the outer end of the input taper box; rotation -90
+    # SOA tabs [measured: 0.4x crops y 12400-13000]: pale strap y 12695-12850 (centre 12772, along 2510 from the body
+    # start) from the electrode edge to the SOA pad; east for TE (to x 2437 / 6900), west for TM (to x 4275 / 8737).
+    tx2_tm_soa: {variant: soa, o1_px: [9239, 10125], tabs: [{along_px: 2510, w_px: 150, len_px: 440, side: -y}]}  # [measured] reference
+    tx2_te_soa: {variant: soa, o1_px: [6600, 10125], tabs: [{along_px: 2510, w_px: 150, len_px: 240, side: +y}]}  # [estimate: registry axis x~6600]
+    # tx1_*_soa: gallery placements only [estimate: tx2_* - (4472, 0); TX2 - TX1 = (4472, 0) measured, dbr_laser.yaml
+    #  tx2_laser]. G-RX 2026-12-05: were tx2 - (4468, -2) (stale catalog offset) and a mirror of that about x 3444
+    tx1_te_soa: {variant: soa, o1_px: [2128, 10125], tabs: [{along_px: 2510, w_px: 150, len_px: 245, side: +y}]}
+    tx1_tm_soa: {variant: soa, o1_px: [4767, 10125], tabs: [{along_px: 2510, w_px: 150, len_px: 420, side: -y}]}
+    rxlo_sh_left:  {variant: sh, o1_px: [17496, 8706], tabs: []}                        # [measured: sh2 axis 17496-17499]
+    rxlo_sh_right: {variant: sh, o1_px: [17866, 8690], tabs: [{along_px: 100, w_px: 45, len_px: 100, side: -y}]}  # [measured: axis 17865, box top ~8680-8690, tab y 8910-8955 west to x 17705, then a trace north]
+    misc_test_coupon_wg_device:
+      variant: test
+      o1_px: [11790, 12604]  # [measured: axis 11783-11795, box top 12604]
+      tabs: [{along_px: 25, w_px: 45, len_px: 25, side: +y}]  # [measured: test overview, pale tab at the north-east body corner; the diagonal trace beyond is routing]
+
+# --------------------------------------------------------------------------------------------------------------
+mpd_waveguide:
+  # Monitor PD: same InP-coupon construction as inp_coupon_section (taper box | electroded absorber | taper box),
+  # shorter, on a tap branch; o2 continues into the curled terminator (W2-A). Reference: tx2_te_pd_im (axis 6019).
+  coupon_w_px: 145           # [assumed] same as inp_coupon_section (dark rim not resolvable under the wire shadow)
+  elec_w_px: 116             # [measured: pale 5975-6070 + rim; lo2 mpd pale 16150-16266]
+  open_w_px: 100             # [measured: pale FWHM tx2_te_pd_im x-profile y 8500 (shadowed): 5975-6070 = 95..110]
+  box_w_outer_px: 112        # [assumed] as inp_coupon_section
+  box_w_inner_px: 130        # [assumed] as inp_coupon_section
+  box_in_px: 135             # [measured: tx2_te_pd_im dark box y 8255-8385]
+  body_len_px: 744           # [measured: pale y 8390-9134]
+  box_out_px: 148            # [measured: dark box y 9137-9285]
+  out_len_px: 15             # [measured: box end 9285 to the curl start ~9300 (registry tx2_te_term_im y 9300)]
+  gnd_gap_px: 27             # [assumed] as inp_coupon_section
+  gnd_w_px: 40               # [assumed]
+  # absorber (PD_ABS): narrow mesa strip on the axis, outlined by two dark edge lines inside the pale opening
+  # (F-RX 2026-12-05, audit 1A H2; identity: PD absorber mesa [assumed from its position on the waveguide])
+  abs_w_px: 14               # [measured: edge-line centres 16201.5 / 16215.5 (lo2 MPD rows 15760 / 16100), 6012.5 / 6026
+                             #  (tx2_te_pd_im rows 8450 / 9050); centred on the axis within 2 px]
+  abs_inset_px: 9            # [measured: strip end lines vs body ends: tx2_te_pd_im 8397 / 9126 (body 8390-9134) = 7 / 8;
+                             #  lo2 15701 / 16431 (body 15690-16440) = 11 / 9]
+  instances:                 # rotation -90
+    tx2_te_pd_im: {o1_px: [6019, 8255], gnd_sides: [-y], tabs: [{along_px: 527, w_px: 85, len_px: 56, side: +y}]}  # [measured: tab y 8875-8960 to x 6135; field gold west only]
+    rxlo_l2_mpd:  {o1_px: [16206, 15640], box_in_px: 50, body_len_px: 750, box_out_px: 150, out_len_px: 20, gnd_sides: [], tabs: [{along_px: 586, w_px: 85, len_px: 130, side: +y}]}  # [measured: 0.5x crop, short top box 15640-15690, pale 15690-16440, box to 16590]
+    # rxlo_l2_mpd tab [measured: W3-D gold tab x 16265-16400, y 16235-16318 (2x crop), reaching the right MPD pad frame;
+    #  C-RX 2026-12-05 moved it here from the rx_lo_block override (was along 585, w 90, len 60: stopped 62 px short)]
+
+# --------------------------------------------------------------------------------------------------------------
+rx_pd_balanced_pair:
+  # Two waveguide PDs ~150 px apart, straps (top metal) north to the round RF pads, a central bar between them down
+  # to a circular node on a horizontal bias bar (pad-opened top metal). Reference: rxsig_te1_bpd_o.
+  # Along = north distance from the input port line (trench-band end cap at y 3015); across from the pair centre.
+  pd_sep_px: 150             # [measured: PD metal centres x 12024 / 12174 (x-profile y 2700)]
+  lead_len_px: 265           # [measured: port line y 3015 to PD box bottom y 2750]
+  pd_len_px: 118             # [measured: PD rounded box y 2634-2752 (2.5x crop)]
+  pd_w_px: 84                # [measured: PD box x 11982-12066]
+  abs_inset_px: 6            # [estimate] absorber (PD_ABS) inside the box outline
+  wg_taper_len_px: 100       # [measured: converging V lines y 2650-2750 inside the PD]
+  wg_taper_w_px: 32          # [measured: V top width ~32 px at y 2650]
+  rail_w_px: 6               # [measured: bright contact rails x 12004-12010 / 12040-12046, blur-biased]
+  rail_offset_px: 20         # [measured: rails at PD axis -20 / +20]
+  strap_w_px: 42             # [measured: strap x 12004-12046]
+  strap_top_px: 417          # [measured: W3-C: 3015 - 2598, the strap ends where the W2-D pad-row strap stub ends (y 2598) and
+                             #  continues in it to the round RF pad; was 425 (cell bbox top y 2590, W2-C), changed 2026-12-05
+                             #  (C-RX) to remove the per-use override in rx_receiver]
+  cbar_w_px: 34              # [measured: central bar x 12082-12116]
+  cbar_from_px: 223          # [measured: central bar y 2792..2646 -> along 223..369]
+  cbar_to_px: 369
+  lower_from_px: 211         # [measured: lower contact boxes y 2804..2756 -> along 211..259]
+  lower_to_px: 259
+  lower_inner_px: 10         # [estimate] lower boxes run under the central bar edge (visible inner edge at 18-22)
+  lower_outer_px: 132        # [measured: box outer edges x 11968 / 12230]
+  node_along_px: 179         # [measured: node ring centre y 2836]
+  node_r_px: 34              # [measured: ring outer dia 68]
+  node_open_r_px: 26         # [measured: pale disk dia 52]
+  hbar_from_px: 147          # [measured: bias bar y 2868..2806 -> along 147..209]
+  hbar_to_px: 209
+  hbar_half_len_px: 150      # [measured: W3-C: the bias bar runs into the G pad frames on both sides (x 11952 / 12237 for the
+                             #  outer pair); 144 (W2-C, x 11956-12244 within the pair) left a 3 px gap to G1; changed
+                             #  2026-12-05 (C-RX) to remove the per-use override in rx_receiver]
+  instances:                 # rotation +90; o1 anchor = PD 1 input (west PD on screen for unmirrored pairs)
+    rxsig_te1_bpd_o: {o1_px: [12024, 3015]}   # [measured] reference
+    rxsig_te1_bpd_v: {o1_px: [12624, 3015]}   # [estimate: registry bbox + 600 px, same construction]

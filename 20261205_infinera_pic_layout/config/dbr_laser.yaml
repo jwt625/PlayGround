@@ -1,0 +1,235 @@
+# W3-B ss_dbr_laser: measured parameters (assumptions only, no logic). Owner: W3-B. Code: scripts/pic/subsystems/dbr_laser.py
+# Units: full-res display-orientation image px (x right, y down); converted with um_per_px (config/scale.yaml).
+# Tags: [measured: where/how] / [estimate: range or basis] / [assumed] (not resolvable at 10x, chosen).
+# Measurement scripts (profiles, traces, circle fits): .scratch/W3-B/ (gitignored). Date 2026-12-05.
+#
+# Cell frame: drawn as seen on screen for an unmirrored copy (x east, y north in um). Origin = laser axis at the gain
+# coupon north end (gain_section_comb o1). Optical core runs north-south. Offsets below: dy_px positive = south
+# (screen down), dx_px positive = east. Pad-frame geometry is given in absolute image px of the variant's reference
+# instance (tx: tx2, lo: rx_lo2) together with that instance's origin, so every number stays traceable to the image;
+# the code subtracts the reference origin.
+date: 2026-12-05
+
+core:
+  # One optical core for TX and LO lasers (catalog: TX1 DBR N / phase / DBR S line up with LO2 at a pure offset).
+  # Section centres relative to the gain o1 (window-pattern centre of each heater_contact_array).
+  dbr_n:
+    center_dy_px: -1700      # [measured: tx2_dbr_top squares 6043..8883 (W2-B), centre 7463 - gain o1 9163]
+    n_rows: 43               # [measured: W2-B, tx2_dbr_top]
+  gain:
+    comb_side: east          # [measured: TX1, TX2, LO2 comb on screen east; LO1 west = mirrored instance]
+  phase:
+    center_dy_px: 3316       # [measured: tx2 squares 12150..12808 (1.67x crop), centre 12479 - 9163; tx1 12482.5 (W2-B); lo1 10910.5 - 7590 = 3320.5]
+    n_rows: 11               # [measured: W2-B rxlo_l1_phase; tx2 11 rows in the 0.6x crop]
+    # e1_side / e2_side: no override; the cell defaults (config/cells_modulator.yaml laser_phase, e1 "+y", e2 "-y")
+    #   are the values measured here (south lead screen west to PHG, north lead screen east to PHA / PHASE on tx2 and
+    #   lo2, mirrored on lo1). W2-B default e2_side "+y" corrected in the cell config (C-TX 2026-12-05).
+  dbr_s:
+    center_dy_px: 5370       # [measured: tx2_dbr_bot first square 13207-13213, last 15850-15855 (1.5x crops), centre ~14531 - 9163]
+    n_rows: 40               # [measured: W2-B config/cells_modulator.yaml dbr check2 tx2_dbr_bot n_rows 40; first square 13207 in the 1.5x crop]
+  link_trench: false         # [assumed] short core pieces between sections drawn as bare core (heater cells carry their own narrow trench)
+
+variants:
+  # net: NET_LABEL name per pad (metal check). HEATER is a resistor, so each heater end is its own net, named after its
+  # pad (2026-12-05); the PHG lead joins the phase south end and the DBR S north end, so PHG is one net for both.
+  # comb_side may be overridden per instance; LO1 uses the LO2 cell mirrored (comb then lands on screen west).
+  tx:
+    ref_instance: tx2_laser
+    ref_origin_px: [7917, 9163]   # [measured: axis = mean of heater column centres 7915 (DBR N) / 7918 (phase) / 7919 (DBR S); gain o1 = W2-C coupon top 9163]
+    pads:                         # opening bbox (PADOPEN) in px on the reference instance; M3 frame from pads.pad_rect (frame inset 17 px)
+      # mira top 6775 [measured F-TX 2026-12-05: opening edge (half-max) at y 6775-6776 in column profiles x 7360 (tx2)
+      #   and 2890 (tx1); frame line at 6756-6768; was 6572, which put the pad over the gold feed above it]
+      # Ring pads re-measured P 2026-12-05 (round 2): half-max of the pale opening edge, 31 column / row profiles per
+      #  side at 1x (profiles under wire shadows or bond balls rejected: plateau < 130 or step < 45 grey), median per
+      #  side on tx2 and on tx1 (+4472); tx1 = tx2 within 3 px on every side, so shared values. Was / tx2 / tx1 noted.
+      # mira: W 7318 -> 7315 (7315 / 7314), S 7544 -> 7548 (7549 / 7546), E 7610 -> 7611 (7612 / 7610); N 6775 kept
+      #  (tx2 6774; F-TX 6775-6776; tx1 under the feed strip and a wire shadow)
+      mira:      {open_px: [7315, 6775, 7611, 7548], port: W, net: mira}       # [measured: see above]
+      # mirag: N 8548 -> 8547 (8546 / 8548), S 9152 -> 9167 (9167 / 9166), W 7318 -> 7316 (7316 / 7315), E 7610 kept
+      mirag:     {open_px: [7316, 8547, 7610, 9167], port: W, net: mirag}      # [measured: see above]
+      gain_ret:  {open_px: [7412, 9410, 7765, 11862], port: W, net: gain_ret}  # [measured: pale segmentation 7410-7762 x 9416-11860; 0.5x crop left edge 7400]
+      gain_comb: {open_px: [8298, 9222, 8524, 12642], port: E, net: gain_comb} # [measured: 0.5x crop 8290-8530 from 9220; segmentation 8310-8522 to 12644]
+      # ph (label PHA): W 8296 -> 8313 (8313 / 8312), N 12735 -> 12737 (12738 / 12736), E 8526 -> 8534 (8534 / 8534),
+      #  S 13190 -> 13198 (13200 / 13196)
+      ph:        {open_px: [8313, 12737, 8534, 13198], port: E, net: pha}      # [measured: see above]
+      # phg: W 7398 -> 7391 (7392 / 7390), N 12118 -> 12119 (12119 / tx1 shadowed), S 12942 -> 12954 (12955 / 12953),
+      #  E 7612 kept (7612 / 7612)
+      phg:       {open_px: [7391, 12119, 7612, 12954], port: W, net: phg}      # [measured: see above]
+      # mirb: W 7402 -> 7394 (7394 / 7394), N 13030 kept (13031 / 13030), E 7614 -> 7616 (7616 / 7615), S 16850 ->
+      #  16804 (tx1 column profiles x 2980 / 3036 / 3100: pale to 16803-16804, step line 16812, ring lines 16836 /
+      #  16855; tx2 blurred under a wire shadow, step line 16805)
+      mirb:      {open_px: [7394, 13030, 7616, 16804], port: W, net: mirb}     # [measured: see above]
+    # net: NET_LABEL name (M3, field centre or label_px) for fields that touch no pad in the layout: each is its own
+    # net so a short or a missing join shows in the metal check (F-TX 2026-12-05, harness request). Whether a field
+    # joins a pad in the image is unresolved where a frame hairline separates them (east_s under PHA) [open]
+    fields:                       # mate: device port the field overlaps (port-check bookkeeping). M3 areas without pad opening [measured bbox px]; slant: right edge runs from (x_top, y0) to (x1, y_knee)
+      # MIRA feed (F-TX 2026-12-05): the DBR N lead lands on a gold column x 7444-7562 (y ~5930-6712) and a pale strip
+      #   x 7566-7610 beside it; the strip runs on into the pad's top-right corner [measured: row profile y 6300 on
+      #   tx2 gold half-max 7446 / 7562, dark hairline 7564, strip 7568-7608; tx1 2972-3092 / 3096-3138 (+4472);
+      #   column x 7505: gold bottom half-max 6712 (tx2 and tx1), top rises at 5930-5940 under a wire shadow (+-15)]
+      mira_strip:  {box_px: [7566, 5960, 7610, 6775]}                          # [measured: see above; ends at the pad opening top]
+      mira_feed:   {box_px: [7444, 5930, 7610, 6712]}                          # [measured: see above]
+      # label_field bottom 8488 [measured P 2026-12-05: 1x column profiles x 7550 (tx2) / 2878 (tx1): gold
+      #  plateau 145 / 132 drops to the dark line 69-70 at 8496, half-drop 8488.5 / 8487; was 8512 (segmentation),
+      #  which covered the MIRAG outer pad ring 8497-8517 (pad_ring below)]
+      # [measured: segmentation metal x 7278-7622 from y 7612; carries the MIRA / MIRAG labels]
+      label_field: {box_px: [7280, 7612, 7620, 8488], net: field_label}
+      # east_n right edge 8604 [measured 2026-12-05 C-TX: half-max of the gold-to-trench step 8603-8606 on tx1 and
+      #   tx2, y 8200-15500; was 8612 / 8630, past the edge into the TM up-run keep-out]. No gold east of the diagonal
+      #   (y 5900-8000): RGB ~(79, 67, 64) with a via-dot array on tx1 and tx2; the gold seen there is the W3-A Q1P lead
+      #   (config/tx_iq_modulator.yaml lead_ph_Q1)
+      east_n:      {box_px: [8205, 6432, 8604, 9156], slant: [8240, 7900], net: field_east_n}   # [measured: segmentation metal 8202-8650 x 6432-9164; right edge follows the TM feed diagonal]
+      # gain_w bottom 12044 [measured 2026-12-05 C-TX: half-max at x 7300 / 7350, tx2 1x crop; was 11990 estimate];
+      # east part steps down to 12073 from x 7686 (half-max at x 7700 / 7790, row y 12060) -> gain_w_step
+      gain_w:      {box_px: [7272, 9210, 7810, 12044], mate: gain.e_return}  # [measured: 0.5x crop x 7270-7810 from y 9210]
+      gain_w_step: {box_px: [7686, 12030, 7810, 12073]}  # [measured: see above]
+      # gain_e: [measured: 0.5x crop field from y 9185; right edge 8604 as east_n (was 8630); overlaps the comb bus
+      #   outer edge (axis+295 = 8212): the gain bus-to-pad link]
+      gain_e:      {box_px: [8200, 9185, 8604, 12655], mate: gain.e_comb}
+      # east_s: [measured: 0.25x crop gold field 8210-8610 x 13140-16340, segmentation 8186-8698 x 13328-16180 between
+      #   shadows; right edge 8604 as east_n]
+      east_s:      {box_px: [8210, 13240, 8604, 16340], net: field_east_s}
+    leads:                        # M3 leads [measured px on the reference]; start = heater via centre on the axis, first segment snapped axis-parallel
+      - {from: dbr_n.e2, width_px: 30, points_px: [[7812, 5806], [7600, 5975], [7581, 5975]]}   # [measured: 0.8x crop: horizontal west to 7812, diagonal down-left to the MIRA strip]
+      - {from: dbr_n.e1, width_px: 34, points_px: [[7612, 9128]]}                              # [measured: 0.8x crop bar y 9112-9144 to the MIRAG pad edge]
+      # [measured: 0.6x crop: east, diagonal, down x 8183 to PHA]; end x 8300 -> 8313 = the re-measured PHA opening
+      #  edge (P 2026-12-05): the lead runs into the pad frame (frame from x 8296)
+      - {from: phase.e2, width_px: 16, points_px: [[8133, 12090], [8183, 12160], [8183, 12760], [8313, 12760]]}
+      - {from: phase.e1, width_px: 40, points_px: [[7917, 12921], [7612, 12921]]}               # [measured: 0.6x crop gap bar y 12900-12943 to PHG]
+      - {from: dbr_s.e2, width_px: 16, points_px: [[7917, 12921]]}                              # [measured: 1.5x crop: DBR S top via joins the gap bar on the axis]
+      - {from: dbr_s.e1, width_px: 34, points_px: [[7618, 16100]]}                              # [measured: 0.8x crop bar y 16083-16117 to the MIRB strip]
+    labels:                       # (text, centre px on the reference, cap height px, rotation: 90 = reads bottom-to-top)
+      # Glyph size [measured 2026-12-05 G-TX, TX2 2x / 1.5x crops: MIRA glyph cells A 7620-7665, R 7672-7715,
+      #  I 7725-7768, M 7777-7820 -> width 44, pitch 52; MIRAG 8220-8473 (5 glyphs, pitch 52.25); outer stroke extent
+      #  across the text x 7428-7498 / 7430-7501 -> height 70]; was 72 / 50 / 60 (text 30 px longer).
+      # MIRA / MIRAG centres [measured 2026-12-05 G-TX: TX2 MIRA x 7428-7498, y 7620-7820; MIRAG x 7430-7501, y
+      #  8220-8473; TX1 identical at -4472 (0.7x overlay)]; were (7464, 7772) / (7464, 8397), ~50 px low (audit 2A N12)
+      - {text: MIRA,  center_px: [7463, 7720], height_px: 70, width_px: 44, pitch_px: 52, rotation: 90}
+      - {text: MIRAG, center_px: [7465.5, 8346.5], height_px: 70, width_px: 44, pitch_px: 52, rotation: 90}
+      # [measured: 0.25x overlay, left of the PHG pad, partly under a wire shadow]
+      - {text: PHG,   center_px: [7290, 12430], height_px: 70, width_px: 44, pitch_px: 52, rotation: 90}
+      # [measured: 0.25x overlay, below the PHA pad; text partly hidden by a wire shadow]
+      - {text: PHA,   center_px: [8380, 13280], height_px: 70, width_px: 44, pitch_px: 52, rotation: 0}
+
+  lo:
+    ref_instance: rx_lo2
+    ref_origin_px: [16160, 7590]  # [measured: axis 16157.5 / 16161 / 16162 (DBR N / phase / DBR S columns); gain o1 = LO1 coupon top 7590 (W2-C) mirrored]
+    pads:
+      # Ring pads re-measured P 2026-12-05 (round 2), lo2 values (method as tx). lo1 = mirror(lo2) within 3 px for
+      #  the x edges of MIRA / MIRAG only; PHASE, PHG, MIRB differ by 6-11 px in x (and PHASE bottom by 7 px), so lo1
+      #  carries its own values for all five ring pads (overrides.lo1_north below).
+      # mira: N 4975 -> 4945 (column profiles x 15680 / 15720: step line 4938, half-max 4945; the 31-profile run is
+      #  shadowed), S 5765 -> 5773, W 15630 -> 15631, E 15860 -> 15854 (15853; mirag 15855; lo1 15854)
+      mira:      {open_px: [15631, 4945, 15854, 5773], port: W, net: mira}     # [measured: see above]
+      # mirag: N 5830 -> 5850, S 6850 -> 6849, W 15630 -> 15631, E 15860 -> 15854
+      mirag:     {open_px: [15631, 5850, 15854, 6849], port: W, net: mirag}    # [measured: see above]
+      gain_ret:  {open_px: [15525, 7628, 16020, 10428], port: W, net: gain_ret}  # [estimate: registry pad bbox 15508-16036 x 7611-10444 minus the 17 px frame]
+      gain_comb: {open_px: [16553, 7617, 16770, 10428], port: E, net: gain_comb} # [estimate: registry 16536-16786 x 7600-10444 minus the frame]
+      # ph (label PHASE): W 16474 -> 16467, N 11156 -> 11171, E 16712 -> 16692, S 11634 -> 11635
+      ph:        {open_px: [16467, 11171, 16692, 11635], port: E, net: phase}  # [measured: see above]
+      # phg: W 15610 -> 15636, N 10605 -> 10625, E 15855 -> 15857, S 11075 -> 11082 (column x 15660: half-max 11082)
+      phg:       {open_px: [15636, 10625, 15857, 11082], port: W, net: phg}    # [measured: see above]
+      # mirb: W 15610 -> 15638, N 13365 -> 13384, E 15855 -> 15863, S 13840 -> 13850 (columns x 15690 / 15790)
+      mirb:      {open_px: [15638, 13384, 15863, 13850], port: W, net: mirb}   # [measured: see above]
+    fields:
+      gain_e_link: {box_px: [16440, 7640, 16545, 10400], mate: gain.e_comb}                       # [estimate: 0.25x crop gold between the comb bus (outer edge axis+295 = 16455) and the pad frame]
+      # gain_w_link [measured 2026-12-05 C-TX: lo2 1x crop, the GAIN return pad opening edge (16026 at y 10200) abuts the
+      #   return strip (yellow 16041-16050); the layout pad frame (to 16042) already overlaps the return strip 16025-16042,
+      #   this field only pins the port link]
+      gain_w_link: {box_px: [16020, 7640, 16042, 10400], mate: gain.e_return}
+      east_top:    {box_px: [16490, 10520, 16770, 11100], net: field_east_top}  # [measured: 0.25x crop]
+      west_mid:    {box_px: [15550, 11160, 15870, 13320]}                      # [measured: 0.25x crop]
+      east_mid:    {box_px: [16470, 11680, 16770, 14660], net: field_east_mid}  # [measured: 0.25x crop]
+      west_low:    {box_px: [15550, 13900, 15870, 14660]}                      # [measured: 0.25x crop]
+    leads:
+      - {from: dbr_n.e2, width_px: 16, points_px: [[15990, 4230], [15842, 4400], [15842, 4990]]}   # [measured: 0.25x crop: west, diagonal, down x ~15840 into MIRA]
+      - {from: dbr_n.e1, width_px: 16, points_px: [[15920, 7550], [15842, 7470], [15842, 6840]]}   # [measured: 0.25x crop: west, diagonal up, x ~15840 into MIRAG]
+      - {from: phase.e2, width_px: 16, points_px: [[16475, 10524], [16475, 11170]]}                # [measured: 0.25x crop: east, down x ~16470 into PHASE]
+      - {from: phase.e1, width_px: 16, points_px: [[16160, 11344], [15842, 11344], [15842, 11070]]}  # [measured: 0.25x crop gap lead y ~11360 west, up into PHG]
+      - {from: dbr_s.e2, width_px: 16, points_px: [[16160, 11344]]}
+      - {from: dbr_s.e1, width_px: 16, points_px: [[15842, 14516], [15842, 13830]]}                # [measured: 0.25x crop: west, up into MIRB]
+    # Glyph size [measured 2026-12-05 G-TX, LO2 1.5x crops: PHG glyph cells pitch 53, width 43, outer extent across the
+    #  text x 15490-15560 (70); MIRB y 13640-13847 (4 glyphs)]; was 72 / 50 / 60.
+    # PHG / MIRB centres [measured 2026-12-05 G-TX: LO2 PHG x 15490-15560, y 10913-11060; MIRB x 15493-15563, y
+    #  13640-13847; LO1 P of PHG and M of MIRB end at the same y (11060 / 13847) at x 13757-13830 = the mirror, so no
+    #  LO1 override]; were (15525, 10850) / (15525, 13815): 137 px high / 71 px low (audit 2A N5)
+    labels:
+      # [measured: 0.2x overlay, west of the pad]
+      - {text: MIRA,  center_px: [15525, 5250], height_px: 70, width_px: 44, pitch_px: 53, rotation: 90}
+      # [measured: 0.2x overlay]
+      - {text: MIRAG, center_px: [15525, 6290], height_px: 70, width_px: 44, pitch_px: 53, rotation: 90}
+      - {text: PHG,   center_px: [15525, 10987], height_px: 70, width_px: 44, pitch_px: 53, rotation: 90}
+      # [measured: 0.2x overlay]
+      - {text: PHASE, center_px: [16790, 11550], height_px: 70, width_px: 44, pitch_px: 53, rotation: 90}
+      - {text: MIRB,  center_px: [15528, 13743.5], height_px: 70, width_px: 44, pitch_px: 53, rotation: 90}
+    overrides:                    # per-instance pad-frame differences, in that instance's own absolute image px
+      # lo1_north: rx_lo1 pads that differ from the mirrored lo2 frame (name kept from when it held the north pads
+      #  only; the north pads are longer than lo2's). Ring pads re-measured P 2026-12-05 (round 2), lo1 absolute px.
+      lo1_north:
+        instance: rx_lo1
+        pads:
+          # mira: N 4975 -> 4972 (columns x 13540-13620: step line 4968, half-max 4972-4973), S 6302 -> 6310,
+          #  W 13462 -> 13460, E 13680 -> 13683
+          mira:  {open_px: [13460, 4972, 13683, 6310]}   # [measured: see above; was 13462-13680 x 4975-6302]
+          # mirag: N 6378 -> 6386, S 7344 -> 7345 (1x crop, unshadowed left part), W 13460, E 13683
+          mirag: {open_px: [13460, 6386, 13683, 7345]}   # [measured: see above]
+          # ph (PHASE): x 12631-12853 (= lo2 frame 16461-16683, 6 / 9 px west of lo2), N 11170, S 11628 (columns
+          #  x 12650 / 12830: half-max 11628-11629; lo2 11635)
+          ph:    {open_px: [12631, 11170, 12853, 11628]}  # [measured: see above]
+          # phg: x 13463-13684 (= lo2 frame 15630-15851, 6 px west of lo2), N 10622, S 11082 (column x 13650)
+          phg:   {open_px: [13463, 10622, 13684, 11082]}  # [measured: see above]
+          # mirb: x 13462-13687 (= lo2 frame 15627-15852, 11 px west of lo2), N 13385, S 13849 (columns x 13520 / 13640)
+          mirb:  {open_px: [13462, 13385, 13687, 13849]}  # [measured: see above]
+        leads:                    # index into the variant's leads list
+          0: {points_px: [[13300, 4230], [13470, 4390], [13470, 4985]]}   # [measured: 0.2x overlay: east to 13300, diagonal, down x ~13465 into MIRA]
+          1: {points_px: [[13390, 7550], [13470, 7480], [13470, 7335]]}   # [measured: 0.2x overlay: MIRAG bottom 7350 down to ~7480, diagonal to the DBR N bottom via]
+        labels:
+          0: {center_px: [13790, 5640]}   # [measured: 0.2x overlay MIRA label y 5540-5740, x ~13790]
+          1: {center_px: [13790, 6940]}   # [measured: 0.2x overlay MIRAG label y 6790-7090]
+
+# Outer double-outline ring of the laser pads (P 2026-12-05): the ring the other pad families draw as an ISO_TRENCH
+# ring (config/cells_pads.yaml layer reading; pads.pad_rect ring_px = (inner, outer) offsets from the opening edge,
+# ground pad 34 / 53, relay pad 34 / 53). Same four-line edge pattern on the laser pads: dark lines at ~8 (opening
+# step), ~18 (M3 edge), ~31 and ~51 px outside the opening, the last two = the ring edges [measured P 2026-12-05: 1x
+# row / column profiles, 3 per side, TX1 / TX2 / LO1 / LO2 MIRA, MIRAG, PHG, MIRB, PHA / PHASE; referred to the
+# opening by the step line (8 px): TX2 MIRA N 30 / 50, W 32 / 52, E 31 / 51; LO1 MIRA N 31 / 53, W 32 / 51, E 29 / 50,
+# S 31 / 51; TX2 PHA W 30 / 52 (half-max opening 8313); ground pad 36 / 52, relay pad 31 / 51 by the same profiles].
+# Drawn relative to the drawn opening, merged with the laser trench frame into one ISO_TRENCH shape:
+#   - the side facing the laser is the frame wall itself (TX2 MIRA E lines 7638 / 7658 = frame 7634-7657; LO1 MIRA W
+#     the same): ring parts inside the frame outline are dropped (each wall drawn once, by the frame);
+#   - clipped like the frame by the laser's own clip layers (leads and fields cross it, e.g. the MIRA feed strip);
+#     pieces thinner than min_remnant_px after the clip are dropped;
+#   - the gain pads (gain_ret, gain_comb) are not ringed: they sit inside gold fields (gain_w / gain_e on TX,
+#     gain_w_link / gain_e_link on LO); the lines outside them are field edges with no consistent ring pattern.
+pad_ring:
+  ring_px: [31, 51]          # [measured: see above; ground-pad family 34 / 53 is within 3 px]
+  pads: [mira, mirag, ph, phg, mirb]
+  min_remnant_px: 10         # [assumed] half the ring width: thinner pieces are clip artefacts
+
+# Leads are drawn in M3 (gold, like the pads) with a VIA2 + M3 patch on each heater M2 via stack (code: lead()).
+via_patch_px: 14             # [assumed] = heater via size (config/cells_modulator.yaml via_px)
+
+# Isolation-trench frame around each laser (ISO_TRENCH ring, no dummy fill inside): a ~23 px band seen as two dark
+# lines either side of the DBR sections, closing above the north DBR and below the south DBR. Drawn here (was
+# config/fill.yaml trench_dbr_frame_*), relative to the laser origin (axis, gain o1); clipped by the laser's own
+# metal / openings / text and by the feed waveguide keep-out on the axis (top and bottom crossings), as the fill pass
+# clipped it; the interior is drawn on FILL_EXCL (no fill inside).
+trench_frame:
+  half_width_px: 283          # [measured F-TX 2026-12-05: outer-edge half-drop on row profiles: tx2 -283 / +283 (y 7000),
+                              #  +288 (y 14000), tx1 +285; lo1 -285 / +283, lo2 -284 / +283 (y 4600); fill-pass medians
+                              #  -279 / +282 (config/fill.yaml); symmetric so the mirrored LO1 needs no override]
+  ring_px: 23                 # [measured: W4-E, config/fill.yaml: lines at -280..-278 / -258..-254 and +256..+260 / +277..+285]
+  tx: {top_dy_px: -3591, bottom_dy_px: 7151}   # [measured: W4-E row profiles on tx2: top 5572, bottom 16314; origin y 9163]
+  lo: {top_dy_px: -3547, bottom_dy_px: 7087,   # [measured: W4-E: top 4043, bottom 14677; origin y 7590]
+       # LO frames step in on the comb side near the top: above y ~4385 the east outer edge (LO2; west on the mirrored
+       # LO1) sits at +236, below it at +283, joined by a horizontal ring segment [measured F-TX 2026-12-05: row
+       # profiles y 4100-4300: LO2 east dark band +208..+236, LO1 west -234..-208; y 4400-4500 back at +256..+283 /
+       # -282..-256; column profiles LO2 x 16410 / 16440 and LO1 x 12898: band y 4387-4414 -> outer edge 4385]
+       east_top_half_width_px: 236, east_step_dy_px: -3205}
+  clip_layers: [M3, PADOPEN, TEXT, IIIV, HEATER]   # [assumed] laser shapes that interrupt the ring (as the fill-pass clip)
+
+instances:                   # anchor = cell origin in image px; mirror = horizontal flip on screen (DCplxTrans(1, 180, True))
+  tx1_laser: {variant: tx, anchor_px: [3445, 9163], mirror: false}    # [measured: axis 3443 / 3446 / 3447 (DBR N / phase / DBR S columns), TM loop circle west edge 3452 at y 16350; y = tx2 (W2-B anchors 7461 vs 7463)]
+  tx2_laser: {variant: tx, anchor_px: [7917, 9163], mirror: false}    # [measured] reference; tx2 - tx1 = (4472, 0) (catalog correlation said (4468, -2))
+  rx_lo2:    {variant: lo, anchor_px: [16160, 7590], mirror: false}   # [measured: axis; y from the lo1 coupon top (W2-C) and phase rows (lo1 10581 vs tx1 12151: -1570)] = tx1 + (12715, -1573); catalog said -1610
+  rx_lo1:    {variant: lo, anchor_px: [13154, 7590], mirror: true, override: lo1_north}    # [measured: axis 13151.5 / 13154.5 / 13155.5 -> mirror axis x 14657]

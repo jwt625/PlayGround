@@ -1,0 +1,2985 @@
+# Component and subsystem catalog for the Infinera PIC reproduction (Wave 1c, 2026-12-05).
+# Assumptions and measurements only, no logic. Coordinates: full-res display-orientation px (registry frame).
+# Generated once from references/pic_map_data.js + hand-written type definitions; edit this file directly from now on.
+# Human-readable summary: DevLog/DevLog-000-02-component-catalog.md
+
+meta:
+  created: '2026-12-05'
+  author: catalog agent (Wave 1c)
+  frame: full-res display-orientation image px (19091 x 20000), same as references/pic_map_data.js; x right, y down
+  sources:
+  - references/pic_map_data.js (489 components, 329 connections)
+  - native/reduced crops in .scratch/catalog/ (2026-12-05)
+  - phase-correlation of gradient images at 0.5x for copy relations
+  tags:
+    measured: read from crops or correlation in this pass
+    registry: taken from the map registry bbox/desc, not re-measured
+    estimate: judgement with range
+    assumed: not resolvable; gdsfactory default or design guess
+    open: needs a decision or more inspection
+  counts:
+    unit_cell_types: 33
+    registry_components: 489
+    registry_wg_routes: 143
+unit_cells:
+- name: mmi2x2_tapered_split
+  family: passives
+  module: scripts/pic/cells/passives.py
+  base_cell: custom from primitives (start from gf.components.mmi2x2 / mmi_tapered; body is a V-shaped taper that widens toward the outputs)
+  description: 'First-level 1x2 splitter of each IQ modulator: two closely spaced input waveguides (~20 px apart) enter the narrow end of a V-shaped tapered body (~350 px long) that widens to two outputs
+    ~105 px apart; the outputs leave through a U-shaped flare with a small teardrop feature at the notch between them. One input is the laser feed, the other runs ~650 px south and ends in a curled terminator
+    (dummy port).'
+  telltales:
+  - two input lines at the narrow (south) end
+  - V-shaped body
+  - U flare + teardrop at the output notch
+  - one input ends in curl_terminator ~650 px below
+  ports:
+    o1: input, laser feed (east input on TE1 per registry; west on TM1 by mirror)
+    o2: input, dummy -> curl_terminator
+    o3: output west
+    o4: output east
+  params:
+    length_px: ~350 (V body, y~3880-4230) [measured, +-30]
+    output_sep_px: ~105 [measured]
+    input_sep_px: ~20 [measured]
+    teardrop: unresolved feature at notch; draw as small WG island or omit [open]
+  instances:
+  - id: tx1_te_mmi1
+    sub: tx1_te
+    bbox_px: [3220, 3800, 3380, 4250]
+    conf: I
+  - id: tx1_tm_mmi1
+    sub: tx1_tm
+    bbox_px: [3504, 3800, 3664, 4250]
+    conf: I
+    mirrored: true
+  - id: tx2_te_split1
+    sub: tx2_te
+    bbox_px: [7690, 3800, 7800, 4320]
+    conf: I
+  - id: tx2_tm_split1
+    sub: tx2_tm
+    bbox_px: [8020, 3800, 8130, 4320]
+    conf: I
+    mirrored: true
+  reference_instance: tx2_te_split1
+  reference_crop_px: [7650, 3750, 7850, 4250]
+  notes: Registry calls TX1 copies "MMI-like" and TX2 copies "lobed taper/Y"; correlation (TX1->TX2 dx=4468) shows they are the same device. Not the same as the LO/combiner Y-junctions (those have one input
+    and no U flare). Device class (tapered 2x2 MMI vs adiabatic 2x2 coupler) not resolvable at 10x [open].
+- name: y_junction
+  family: passives
+  module: scripts/pic/cells/passives.py
+  base_cell: custom from primitives (gf.components.bend_s arms + taper stem); variants share one function with presets
+  description: 1x2 Y-branch used as splitter, combiner and tap everywhere on the chip (TX and RX). Seen as two trench bands that merge into one with a sharp V notch.
+  telltales:
+  - single stem, two arms, sharp V notch (no MMI body, no dummy port)
+  variants:
+    adiabatic_split: 'TX 2nd-level splitters: long narrow V (~290-350 px from tip to full separation), symmetric, arms parallel north'
+    merge: TX I/Q combiners (one arm straight, one arm angled in, asymmetric geometry), TX IQ combiners and LO1 top split and WLL combiner (symmetric V, opening ~45-60 deg [estimate])
+    tap: 'TX monitor taps (tap_i, tap_q, tap_c) and LO bottom splits: through waveguide continues, branch peels off at a shallow angle; split ratio unknown'
+  ports:
+    o1: stem
+    o2: arm A
+    o3: arm B
+  params:
+    arm_sep_px: per variant [measured per instance by Wave 2]
+    split_ratio: 50/50 [assumed] for all; tap ratio N/A from image
+  instances:
+  - id: tx1_te_spl_i
+    sub: tx1_te
+    bbox_px: [3290, 2900, 3390, 3250]
+    conf: I
+    variant: adiabatic_split
+  - id: tx1_te_spl_q
+    sub: tx1_te
+    bbox_px: [3180, 2900, 3280, 3250]
+    conf: I
+    variant: adiabatic_split
+  - id: tx1_tm_spl_i
+    sub: tx1_tm
+    bbox_px: [3494, 2900, 3594, 3250]
+    conf: I
+    mirrored: true
+    variant: adiabatic_split
+  - id: tx1_tm_spl_q
+    sub: tx1_tm
+    bbox_px: [3604, 2900, 3704, 3250]
+    conf: I
+    mirrored: true
+    variant: adiabatic_split
+  - id: tx2_te_split2_i
+    sub: tx2_te
+    bbox_px: [7765, 3050, 7840, 3340]
+    conf: I
+    variant: adiabatic_split
+  - id: tx2_te_split2_q
+    sub: tx2_te
+    bbox_px: [7660, 3050, 7735, 3340]
+    conf: I
+    variant: adiabatic_split
+  - id: tx2_tm_split2_q
+    sub: tx2_tm
+    bbox_px: [7985, 3050, 8060, 3340]
+    conf: I
+    mirrored: true
+    variant: adiabatic_split
+  - id: tx2_tm_split2_i
+    sub: tx2_tm
+    bbox_px: [8095, 3050, 8170, 3340]
+    conf: I
+    mirrored: true
+    variant: adiabatic_split
+  - id: tx1_te_comb_i
+    sub: tx1_te
+    bbox_px: [1700, 6620, 1800, 6780]
+    conf: I
+    variant: merge
+  - id: tx1_te_comb_q
+    sub: tx1_te
+    bbox_px: [2540, 6580, 2640, 6740]
+    conf: I
+    variant: merge
+  - id: tx1_te_comb_iq
+    sub: tx1_te
+    bbox_px: [2070, 8380, 2180, 8540]
+    conf: I
+    variant: merge
+  - id: tx1_tm_comb_i
+    sub: tx1_tm
+    bbox_px: [4244, 6580, 4344, 6740]
+    conf: I
+    mirrored: true
+    variant: merge
+  - id: tx1_tm_comb_q
+    sub: tx1_tm
+    bbox_px: [5084, 6620, 5184, 6780]
+    conf: I
+    mirrored: true
+    variant: merge
+  - id: tx1_tm_comb_iq
+    sub: tx1_tm
+    bbox_px: [4704, 8380, 4814, 8540]
+    conf: I
+    mirrored: true
+    variant: merge
+  - id: tx2_te_comb_i
+    sub: tx2_te
+    bbox_px: [6150, 6250, 6500, 6750]
+    conf: I
+    variant: merge
+  - id: tx2_te_comb_q
+    sub: tx2_te
+    bbox_px: [6790, 6250, 7160, 6750]
+    conf: I
+    variant: merge
+  - id: tx2_te_comb_iq
+    sub: tx2_te
+    bbox_px: [6450, 8200, 6750, 8520]
+    conf: I
+    variant: merge
+  - id: tx2_tm_comb_i
+    sub: tx2_tm
+    bbox_px: [8630, 6250, 9000, 6750]
+    conf: I
+    mirrored: true
+    variant: merge
+  - id: tx2_tm_comb_q
+    sub: tx2_tm
+    bbox_px: [9300, 6250, 9680, 6750]
+    conf: I
+    mirrored: true
+    variant: merge
+  - id: tx2_tm_comb_iq
+    sub: tx2_tm
+    bbox_px: [9080, 8200, 9380, 8520]
+    conf: I
+    mirrored: true
+    variant: merge
+  - id: rxlo_l1_top_split
+    sub: rx_lo1
+    bbox_px: [13080, 2500, 13220, 2660]
+    conf: L
+    mirrored: true
+    variant: merge
+  - id: rxlo_wll_comb
+    sub: rx_wll
+    bbox_px: [17640, 12350, 17780, 12560]
+    conf: L
+    variant: merge
+  - id: tx1_te_tap_i
+    sub: tx1_te
+    bbox_px: [1690, 7820, 1780, 7960]
+    conf: I
+    variant: tap
+  - id: tx1_te_tap_q
+    sub: tx1_te
+    bbox_px: [2550, 7820, 2650, 7960]
+    conf: I
+    variant: tap
+  - id: tx1_tm_tap_i
+    sub: tx1_tm
+    bbox_px: [4234, 7820, 4334, 7960]
+    conf: I
+    mirrored: true
+    variant: tap
+  - id: tx1_tm_tap_q
+    sub: tx1_tm
+    bbox_px: [5104, 7820, 5194, 7960]
+    conf: I
+    mirrored: true
+    variant: tap
+  - id: tx1_te_tap_c
+    sub: tx1_te
+    bbox_px: [2080, 9330, 2160, 9470]
+    conf: I
+    variant: tap
+  - id: tx1_tm_tap_c
+    sub: tx1_tm
+    bbox_px: [4750, 9280, 4830, 9420]
+    conf: I
+    mirrored: true
+    variant: tap
+  - id: tx2_te_tap_i
+    sub: tx2_te
+    bbox_px: [6120, 7700, 6270, 7910]
+    conf: I
+    variant: tap
+  - id: tx2_te_tap_q
+    sub: tx2_te
+    bbox_px: [6980, 7880, 7100, 8080]
+    conf: I
+    variant: tap
+  - id: tx2_te_tap_cpd
+    sub: tx2_te
+    bbox_px: [6480, 9540, 6650, 9780]
+    conf: I
+    variant: tap
+  - id: tx2_tm_tap_i
+    sub: tx2_tm
+    bbox_px: [8740, 7950, 8880, 8160]
+    conf: I
+    mirrored: true
+    variant: tap
+  - id: tx2_tm_tap_q
+    sub: tx2_tm
+    bbox_px: [9570, 7880, 9720, 8080]
+    conf: I
+    mirrored: true
+    variant: tap
+  - id: tx2_tm_tap_cpd
+    sub: tx2_tm
+    bbox_px: [9190, 9520, 9340, 9720]
+    conf: I
+    mirrored: true
+    variant: tap
+  - id: rxlo_l1_bot_split
+    sub: rx_lo1
+    bbox_px: [13100, 15300, 13260, 15480]
+    conf: I
+    mirrored: true
+    variant: tap
+  - id: rxlo_l2_bot_split
+    sub: rx_lo2
+    bbox_px: [16080, 15250, 16240, 15450]
+    conf: I
+    variant: tap
+  - id: rxlo_l2_top_split
+    sub: rx_lo2
+    bbox_px: [17580, 6650, 17730, 6980]
+    conf: I
+    variant: tap
+  reference_instance:
+    adiabatic_split: tx2_te_split2_q
+    merge: tx2_te_comb_iq
+    tap: tx2_te_tap_i
+  reference_crop_px:
+    adiabatic_split: [7580, 2950, 8250, 3420]
+    merge: [6400, 8200, 6800, 8600]
+    tap: [6000, 7600, 6400, 8000]
+  notes: LO top split, WLL combiner and TX IQ combiner look identical at native resolution (symmetric V). rxlo_l2_top_split is defocused/shadowed; classed as tap by its geometry (branch off a through guide).
+- name: curl_terminator
+  family: passives
+  module: scripts/pic/cells/passives.py
+  base_cell: gf.components.terminator_spiral or custom (taper + bend_euler curling to a point)
+  description: Tapered waveguide that curls into a hook/spiral and ends in a point; dumps unused light. Two sizes.
+  telltales:
+  - J/hook or spiral ending in a dot
+  - width tapers to zero
+  variants:
+    hook: short J hook after monitor PDs (~80-140 px)
+    long_curl: thin tapered line running ~600-900 px beside the used outputs before curling (TX first-splitter dummy, RX hybrid dummies)
+  ports:
+    o1: input
+  instances:
+  - id: tx1_te_term_mmi1
+    sub: tx1_te
+    bbox_px: [3200, 4250, 3290, 4920]
+    conf: I
+    variant: long_curl
+  - id: tx1_tm_term_mmi1
+    sub: tx1_tm
+    bbox_px: [3594, 4250, 3684, 4920]
+    conf: I
+    mirrored: true
+    variant: long_curl
+  - id: rxsig_te1_dummy1
+    sub: rx_te1
+    bbox_px: [12467, 3417, 12690, 4300]
+    conf: I
+    variant: long_curl
+  - id: rxsig_te1_dummy2
+    sub: rx_te1
+    bbox_px: [12725, 3417, 12933, 4300]
+    conf: I
+    variant: long_curl
+  - id: rxsig_te1_dummy3
+    sub: rx_te1
+    bbox_px: [12123, 4477, 12620, 5000]
+    conf: I
+    variant: long_curl
+  - id: rxsig_tm1_dummy1
+    sub: rx_tm1
+    bbox_px: [13972, 3417, 14195, 4300]
+    conf: I
+    variant: long_curl
+  - id: rxsig_tm1_dummy2
+    sub: rx_tm1
+    bbox_px: [14230, 3417, 14438, 4300]
+    conf: I
+    variant: long_curl
+  - id: rxsig_tm1_dummy3
+    sub: rx_tm1
+    bbox_px: [13628, 4477, 14125, 5000]
+    conf: I
+    variant: long_curl
+  - id: rxsig_te2_dummy1
+    sub: rx_te2
+    bbox_px: [14883, 3417, 15085, 4300]
+    conf: I
+    mirrored: true
+    variant: long_curl
+  - id: rxsig_te2_dummy2
+    sub: rx_te2
+    bbox_px: [15120, 3417, 15323, 4300]
+    conf: I
+    mirrored: true
+    variant: long_curl
+  - id: rxsig_te2_dummy3
+    sub: rx_te2
+    bbox_px: [15175, 4477, 15680, 5000]
+    conf: I
+    mirrored: true
+    variant: long_curl
+  - id: rxsig_tm2_dummy1
+    sub: rx_tm2
+    bbox_px: [16388, 3417, 16590, 4300]
+    conf: I
+    mirrored: true
+    variant: long_curl
+  - id: rxsig_tm2_dummy2
+    sub: rx_tm2
+    bbox_px: [16625, 3417, 16828, 4300]
+    conf: I
+    mirrored: true
+    variant: long_curl
+  - id: rxsig_tm2_dummy3
+    sub: rx_tm2
+    bbox_px: [16680, 4477, 17185, 5000]
+    conf: I
+    mirrored: true
+    variant: long_curl
+  - id: tx1_te_term_im
+    sub: tx1_te
+    bbox_px: [1530, 9400, 1650, 9560]
+    conf: I
+    variant: hook
+  - id: tx1_te_term_qm
+    sub: tx1_te
+    bbox_px: [2380, 9520, 2500, 9800]
+    conf: L
+    variant: hook
+  - id: tx1_tm_term_im
+    sub: tx1_tm
+    bbox_px: [4320, 9620, 4460, 9800]
+    conf: L
+    mirrored: true
+    variant: hook
+  - id: tx1_tm_term_qm
+    sub: tx1_tm
+    bbox_px: [5290, 9330, 5400, 9440]
+    conf: L
+    mirrored: true
+    variant: hook
+  - id: tx1_tm_term_cpd
+    sub: tx1_tm
+    bbox_px: [5240, 11650, 5380, 11800]
+    conf: I
+    mirrored: true
+    variant: hook
+  - id: tx2_te_term_im
+    sub: tx2_te
+    bbox_px: [5955, 9300, 6045, 9375]
+    conf: L
+    variant: hook
+  - id: tx2_te_term_qm
+    sub: tx2_te
+    bbox_px: [6950, 9690, 7040, 9810]
+    conf: L
+    variant: hook
+  - id: tx2_te_term_cpd
+    sub: tx2_te
+    bbox_px: [5990, 11690, 6110, 11780]
+    conf: I
+    variant: hook
+  - id: tx2_tm_term_im
+    sub: tx2_tm
+    bbox_px: [8830, 9700, 8910, 9790]
+    conf: L
+    mirrored: true
+    variant: hook
+  - id: tx2_tm_term_qm
+    sub: tx2_tm
+    bbox_px: [9780, 9290, 9880, 9390]
+    conf: L
+    mirrored: true
+    variant: hook
+  - id: tx2_tm_term_cpd
+    sub: tx2_tm
+    bbox_px: [9700, 11760, 9800, 11890]
+    conf: L
+    mirrored: true
+    variant: hook
+  - id: rxlo_l1_mpd_term
+    sub: rx_lo1
+    bbox_px: [13060, 16460, 13140, 16700]
+    conf: I
+    mirrored: true
+    variant: hook
+  - id: rxlo_l2_mpd_term
+    sub: rx_lo2
+    bbox_px: [16200, 16460, 16290, 16700]
+    conf: I
+    variant: hook
+  reference_instance:
+    hook: tx2_te_term_qm
+    long_curl: rxsig_te1_dummy3
+  reference_crop_px:
+    hook: [6850, 9550, 7150, 9900]
+    long_curl: [12050, 3350, 13000, 5100]
+  notes: 'Missing in registry: tx2_te_term_mmi1 ~[7668, 4248, 7758, 4918] and tx2_tm_term_mmi1 ~[8062, 4248, 8152, 4918] (hooks visible at y~4880-4940 in crop 7550-8300 x 4200-5100, i.e. TX1 + 4468); tx1_te_term_cpd
+    (end of TECPD PD at y~11620 is under a wire shadow; inferred by symmetry). Every MPD gets a hook in Wave 3.'
+- name: ssc_facet_port
+  family: passives
+  module: scripts/pic/cells/passives.py
+  base_cell: gf.components.taper / edge_coupler_silicon, custom double-line tip
+  description: 'Waveguide end at the bottom facet: straight final ~550 px, tilted ~6 deg from the facet normal, ending in a narrowing double-line (tip) taper that crosses the light facet band. Vertical
+    label (TE1 ... TM4, WLL) next to it.'
+  telltales:
+  - tilted straight end
+  - double line at the facet
+  - port label written vertically
+  ports:
+    o1: chip side
+    facet: facet side (not a gdsfactory optical port to route to)
+  params:
+    pitch_px: 1503.6 [measured at y=18950, all 9 ports; one empty slot at x~8491]
+    tilt_deg: '~6 [measured: centre shifts -4 px per 40 px at y 18950-18990 and ~60 px over ~530 px per registry; toward -x going south]'
+    trench_band_width_px: ~144 [measured, outer edges at the facet]
+    x_centre_px_at_y18950:
+      TE1: 2477
+      TM1: 3981
+      TE2: 5485
+      TM2: 6988.5
+      TE3: 9994.5
+      TM3: 11498
+      TE4: 13001
+      TM4: 14505
+      WLL: 16008.5
+  instances:
+  - id: tx1_te_port
+    sub: tx1_te
+    bbox_px: [2420, 18600, 2600, 19060]
+    conf: L
+    labels: [TE1]
+  - id: tx1_tm_port
+    sub: tx1_tm
+    bbox_px: [3880, 18600, 4080, 19060]
+    conf: L
+    labels: [TM1]
+    mirrored: true
+  - id: tx2_te_port
+    sub: tx2_te
+    bbox_px: [5420, 18250, 5600, 19050]
+    conf: L
+    labels: [TE2]
+  - id: tx2_tm_port
+    sub: tx2_tm
+    bbox_px: [6935, 18260, 7110, 19050]
+    conf: L
+    labels: [TM2]
+    mirrored: true
+  - id: rxsig_te1_port
+    sub: rx_te1
+    bbox_px: [9940, 18300, 10110, 19050]
+    conf: L
+    labels: [TE3]
+  - id: rxsig_tm1_port
+    sub: rx_tm1
+    bbox_px: [11440, 18300, 11610, 19050]
+    conf: L
+    labels: [TM3]
+  - id: rxsig_te2_port
+    sub: rx_te2
+    bbox_px: [12930, 18300, 13100, 19050]
+    conf: L
+    labels: [TE4]
+    mirrored: true
+  - id: rxsig_tm2_port
+    sub: rx_tm2
+    bbox_px: [14430, 18300, 14600, 19050]
+    conf: L
+    labels: [TM4]
+    mirrored: true
+  - id: rxlo_wll_port
+    sub: rx_wll
+    bbox_px: [15960, 18278, 16070, 18900]
+    conf: L
+    labels: [WLL]
+  reference_instance: tx1_te_port
+  reference_crop_px: [2350, 18550, 2650, 19080]
+- name: hybrid_90_two_section
+  family: passives
+  module: scripts/pic/cells/passives.py
+  base_cell: 'custom: two stacked gf.components.mmi bodies (main + narrower secondary) with tapered multi-finger ports; gf.components.mmi_90degree_hybrid is NOT a match (single-section 2x4)'
+  description: '90-degree hybrid: long main MMI (~110 x 1510 px) with 2 used inputs at the south end (signal, LO; multi-finger taper ports), a width step at y~5090 where the two outer outputs (plus 1 dummy)
+    leave on one side, then a narrower secondary section (~65 x 700 px) whose north end fans into 4 tapered ports: 2 to PDs (diverging V), 2 dummies. Dummy fill is removed around it.'
+  telltales:
+  - long light rectangle
+  - width step ~2/3 up
+  - finger-like tapered ports at both ends
+  - 3 curled dummies
+  ports:
+    in_sig: south
+    in_lo: south
+    out_o1: step side (to bpd_o)
+    out_o2: step side (to bpd_o)
+    out_v1: north (to bpd_v)
+    out_v2: north (to bpd_v)
+    dummy1: north
+    dummy2: north
+    dummy3: step side, outer
+  params:
+    main_px: 110 x 1510 [registry, verify]
+    sec_px: 65 x 700 [registry, verify]
+    step_side: west for TE1/TM1, east for TE2/TM2 (mirrored copies)
+  instances:
+  - id: rxsig_te1_hyb
+    sub: rx_te1
+    bbox_px: [12640, 4390, 12750, 6600]
+    conf: L
+    parts: [rxsig_te1_hyb_main, rxsig_te1_hyb_sec]
+  - id: rxsig_tm1_hyb
+    sub: rx_tm1
+    bbox_px: [14145, 4390, 14255, 6600]
+    conf: L
+    parts: [rxsig_tm1_hyb_main, rxsig_tm1_hyb_sec]
+  - id: rxsig_te2_hyb
+    sub: rx_te2
+    bbox_px: [15060, 4390, 15170, 6600]
+    conf: L
+    mirrored: true
+    parts: [rxsig_te2_hyb_main, rxsig_te2_hyb_sec]
+  - id: rxsig_tm2_hyb
+    sub: rx_tm2
+    bbox_px: [16565, 4390, 16675, 6600]
+    conf: L
+    mirrored: true
+    parts: [rxsig_tm2_hyb_main, rxsig_tm2_hyb_sec]
+  reference_instance: rxsig_te1_hyb
+  reference_crop_px: [12400, 4200, 12950, 6800]
+  notes: 'A wire shadow crosses all four hybrids near y~4880-4920 (just below the step); use TE1 south end and secondary section, cross-check the step on TM1. Internal MMI geometry (port positions inside
+    the body) is not resolvable: use [assumed] 2x4 hybrid port spacings scaled to the measured body.'
+- name: tw_mzm_4lane
+  family: modulator
+  module: scripts/pic/cells/modulator.py
+  base_cell: 'custom: 4x gf.components.straight_pn (or straight_pin) lanes + segmented CPS/T-rail electrodes from rectangles'
+  description: 'Fast traveling-wave section: 4 parallel waveguides (orange doped core lines, lane pitch ~55 px) under a dark red-brown electrode field, ~1000-1050 px long, located on the top straight of
+    the U-shaped arm bundle directly below the GSSGSSG RF pad row. Bright dots every ~40 px along each lane = segmented electrode taps (T-rails).'
+  telltales:
+  - 4 orange lines
+  - periodic bright dots along each lane
+  - directly under the RF pad row
+  ports:
+    o1..o4 west: lane inputs/outputs (light enters on the central-column side)
+    o1..o4 east: ''
+    e_s1,e_s2,e_s3,e_s4: signal feeds from the RF S pads
+    e_g: ground
+  params:
+    lane_pitch_px: ~55 [registry y 2310/2362/2417/2472 on TX2, measured]
+    length_px: ~1000-1050 [registry]
+    segment_pitch_px: ~40 [measured on tw_native crop, +-5]
+  instances:
+  - id: tx1_te_tw
+    sub: tx1_te
+    bbox_px: [1950, 2310, 3000, 2490]
+    lanes: [tx1_te_mod_I1, tx1_te_mod_I2, tx1_te_mod_Q2, tx1_te_mod_Q1]
+    pad_row: tx1_te_pad_rf
+  - id: tx1_tm_tw
+    sub: tx1_tm
+    bbox_px: [3884, 2310, 4934, 2490]
+    lanes: [tx1_tm_mod_Q2, tx1_tm_mod_Q1, tx1_tm_mod_I1, tx1_tm_mod_I2]
+    pad_row: tx1_tm_pad_rf
+    mirrored: true
+  - id: tx2_te_tw
+    sub: tx2_te
+    bbox_px: [6420, 2285, 7420, 2497]
+    lanes: [tx2_te_mod_i1, tx2_te_mod_i2, tx2_te_mod_q2, tx2_te_mod_q1]
+    pad_row: tx2_te_pad_rf
+  - id: tx2_tm_tw
+    sub: tx2_tm
+    bbox_px: [8400, 2285, 9380, 2500]
+    lanes: [tx2_tm_mod_q2, tx2_tm_mod_q1, tx2_tm_mod_i1, tx2_tm_mod_i2]
+    pad_row: tx2_tm_pad_rf
+    mirrored: true
+  reference_instance: tx2_te_tw
+  reference_crop_px: [6600, 2150, 7000, 2550]
+  notes: Registry has one mod_fast id per lane (16); the cell is one 4-lane block per IQ modulator. Drive is 2 differential pairs per block (pad row G S S G S S G).
+- name: amp_tuner
+  family: modulator
+  module: scripts/pic/cells/modulator.py
+  base_cell: gf.components.straight_pin (short) + pad_rectangular; custom tab
+  description: Short (~500 px) doped section on each arm lane (orange core line like the TW lanes) with a short metal tab at y~4150 to a framed probe/bond pad immediately beside it (pad on the east side
+    on TE blocks, west side on TM blocks). Labelled xxA above the pad.
+  telltales:
+  - dark short section with side tab
+  - framed pad with probe scrub marks
+  - label I1A/I2A/Q2A/Q1A
+  ports:
+    o1: south
+    o2: north
+    e1: pad
+  params:
+    length_px: ~500 [registry]
+    pad_px: ~180 x 400 (framed) [registry TX2 pads]
+    lane_to_pad_gap_px: ~75 [estimate]
+    lane_pitch_px: 340
+  instances:
+  - id: tx1_te_amp_I1
+    sub: tx1_te
+    bbox_px: [1655, 3880, 1725, 4380]
+    conf: L
+    labels: [I1A]
+  - id: tx1_te_amp_I2
+    sub: tx1_te
+    bbox_px: [1995, 3880, 2065, 4380]
+    conf: L
+    labels: [I2A]
+  - id: tx1_te_amp_Q2
+    sub: tx1_te
+    bbox_px: [2335, 3880, 2405, 4380]
+    conf: L
+    labels: [Q2A]
+  - id: tx1_te_amp_Q1
+    sub: tx1_te
+    bbox_px: [2675, 3880, 2745, 4380]
+    conf: L
+    labels: [Q1A]
+  - id: tx1_tm_amp_Q2
+    sub: tx1_tm
+    bbox_px: [5159, 3880, 5229, 4380]
+    conf: L
+    labels: [Q2A]
+    mirrored: true
+  - id: tx1_tm_amp_Q1
+    sub: tx1_tm
+    bbox_px: [4819, 3880, 4889, 4380]
+    conf: L
+    labels: [Q1A]
+    mirrored: true
+  - id: tx1_tm_amp_I1
+    sub: tx1_tm
+    bbox_px: [4479, 3880, 4549, 4380]
+    conf: L
+    labels: [I1A]
+    mirrored: true
+  - id: tx1_tm_amp_I2
+    sub: tx1_tm
+    bbox_px: [4139, 3880, 4209, 4380]
+    conf: L
+    labels: [I2A]
+    mirrored: true
+  - id: tx2_te_amp_i1
+    sub: tx2_te
+    bbox_px: [6135, 3880, 6195, 4400]
+    conf: L
+    labels: [I1A]
+  - id: tx2_te_amp_i2
+    sub: tx2_te
+    bbox_px: [6450, 3880, 6510, 4400]
+    conf: L
+    labels: [I2A]
+  - id: tx2_te_amp_q2
+    sub: tx2_te
+    bbox_px: [6780, 3880, 6840, 4400]
+    conf: L
+    labels: [Q2A]
+  - id: tx2_te_amp_q1
+    sub: tx2_te
+    bbox_px: [7120, 3880, 7180, 4400]
+    conf: L
+    labels: [Q1A]
+  - id: tx2_tm_amp_q2
+    sub: tx2_tm
+    bbox_px: [9630, 3880, 9690, 4400]
+    conf: L
+    labels: [Q2A]
+    mirrored: true
+  - id: tx2_tm_amp_q1
+    sub: tx2_tm
+    bbox_px: [9290, 3880, 9350, 4400]
+    conf: L
+    labels: [Q1A]
+    mirrored: true
+  - id: tx2_tm_amp_i1
+    sub: tx2_tm
+    bbox_px: [8955, 3880, 9015, 4400]
+    conf: L
+    labels: [I1A]
+    mirrored: true
+  - id: tx2_tm_amp_i2
+    sub: tx2_tm
+    bbox_px: [8620, 3880, 8680, 4400]
+    conf: L
+    labels: [I2A]
+    mirrored: true
+  pad_ids:
+  - tx2_te_pad_i1a
+  - tx2_te_pad_i2a
+  - tx2_te_pad_q2a
+  - tx2_te_pad_q1a
+  - tx2_tm_pad_i2a
+  - tx2_tm_pad_i1a
+  - tx2_tm_pad_q1a
+  - tx2_tm_pad_q2a
+  reference_instance: tx2_te_amp_i1
+  reference_crop_px: [6100, 3850, 6550, 4450]
+  notes: 'Not SOA-like: no III-V coupon, no taper boxes; same orange core colour as the TW lanes, so a doped-Si (PIN) attenuator is the consistent reading (post: absorptive). TX1 amplitude pads are not
+    separate registry entries (only TX2 has *_pad_*a); Wave 3 adds them by translation.'
+- name: heater_contact_array
+  family: modulator
+  module: scripts/pic/cells/modulator.py
+  base_cell: gf.components.straight_heater_metal (heater strip) + via arrays (gf.components.via_stack in two columns)
+  description: 'Thermal tuner: waveguide flanked by two columns of square contacts (~45 px squares, column separation ~100 px, row pitch ~63-67 px) inside a framed strip. Same construction for IQ thermal
+    phase tuners, laser DBR mirror heaters and laser phase sections; only the length (row count) and lead positions differ.'
+  telltales:
+  - two columns of square contacts
+  - framed narrow strip on the waveguide
+  variants:
+    iq_phase: ~1450-1670 px (~22-25 rows)
+    dbr: ~3100-3350 px (~48-52 rows); grating itself not resolvable
+    laser_phase: ~780 px (~12 rows)
+  ports:
+    o1: south
+    o2: north
+    e1: heater end A
+    e2: heater end B
+  params:
+    contact_pitch_px: ~63-67 [measured ph_native and dbr_native]
+    column_sep_px: ~100 [measured]
+    contact_px: ~45 outer [measured]
+  instances:
+  - id: tx1_te_ph_I1
+    sub: tx1_te
+    bbox_px: [1615, 4380, 1765, 6050]
+    conf: I
+    variant: iq_phase
+  - id: tx1_te_ph_I2
+    sub: tx1_te
+    bbox_px: [1955, 4380, 2105, 6050]
+    conf: I
+    variant: iq_phase
+  - id: tx1_te_ph_Q2
+    sub: tx1_te
+    bbox_px: [2295, 4380, 2445, 6050]
+    conf: I
+    variant: iq_phase
+  - id: tx1_te_ph_Q1
+    sub: tx1_te
+    bbox_px: [2635, 4380, 2785, 6050]
+    conf: I
+    variant: iq_phase
+  - id: tx1_tm_ph_Q2
+    sub: tx1_tm
+    bbox_px: [5119, 4380, 5269, 6050]
+    conf: I
+    mirrored: true
+    variant: iq_phase
+  - id: tx1_tm_ph_Q1
+    sub: tx1_tm
+    bbox_px: [4779, 4380, 4929, 6050]
+    conf: I
+    mirrored: true
+    variant: iq_phase
+  - id: tx1_tm_ph_I1
+    sub: tx1_tm
+    bbox_px: [4439, 4380, 4589, 6050]
+    conf: I
+    mirrored: true
+    variant: iq_phase
+  - id: tx1_tm_ph_I2
+    sub: tx1_tm
+    bbox_px: [4099, 4380, 4249, 6050]
+    conf: I
+    mirrored: true
+    variant: iq_phase
+  - id: tx2_te_ph_i1
+    sub: tx2_te
+    bbox_px: [6110, 4400, 6220, 6070]
+    conf: I
+    labels: [I1P]
+    variant: iq_phase
+  - id: tx2_te_ph_i2
+    sub: tx2_te
+    bbox_px: [6425, 4400, 6535, 6070]
+    conf: I
+    labels: [I2P]
+    variant: iq_phase
+  - id: tx2_te_ph_q2
+    sub: tx2_te
+    bbox_px: [6755, 4400, 6865, 6070]
+    conf: I
+    labels: [Q2P]
+    variant: iq_phase
+  - id: tx2_te_ph_q1
+    sub: tx2_te
+    bbox_px: [7095, 4400, 7205, 6070]
+    conf: I
+    labels: [Q1P]
+    variant: iq_phase
+  - id: tx2_tm_ph_q2
+    sub: tx2_tm
+    bbox_px: [9605, 4400, 9715, 6070]
+    conf: I
+    labels: [Q2P]
+    mirrored: true
+    variant: iq_phase
+  - id: tx2_tm_ph_q1
+    sub: tx2_tm
+    bbox_px: [9265, 4400, 9375, 6070]
+    conf: I
+    labels: [Q1P]
+    mirrored: true
+    variant: iq_phase
+  - id: tx2_tm_ph_i1
+    sub: tx2_tm
+    bbox_px: [8930, 4400, 9040, 6070]
+    conf: I
+    labels: [I1P]
+    mirrored: true
+    variant: iq_phase
+  - id: tx2_tm_ph_i2
+    sub: tx2_tm
+    bbox_px: [8595, 4400, 8705, 6070]
+    conf: I
+    labels: [I2P]
+    mirrored: true
+    variant: iq_phase
+  - id: tx1_dbr_n
+    sub: tx1_laser
+    bbox_px: [3385, 5830, 3505, 9130]
+    conf: L
+    variant: dbr
+  - id: tx1_dbr_s
+    sub: tx1_laser
+    bbox_px: [3385, 12950, 3505, 16050]
+    conf: L
+    variant: dbr
+  - id: tx2_dbr_top
+    sub: tx2_laser
+    bbox_px: [7815, 5805, 8000, 9105]
+    conf: L
+    variant: dbr
+  - id: tx2_dbr_bot
+    sub: tx2_laser
+    bbox_px: [7815, 12960, 8000, 16095]
+    conf: L
+    variant: dbr
+  - id: rxlo_l1_mir_top
+    sub: rx_lo1
+    bbox_px: [13040, 4220, 13250, 7570]
+    conf: L
+    mirrored: true
+    variant: dbr
+  - id: rxlo_l1_mir_bot
+    sub: rx_lo1
+    bbox_px: [13030, 11380, 13250, 14530]
+    conf: L
+    mirrored: true
+    variant: dbr
+  - id: rxlo_l2_mir_top
+    sub: rx_lo2
+    bbox_px: [16060, 4220, 16260, 7570]
+    conf: L
+    variant: dbr
+  - id: rxlo_l2_mir_bot
+    sub: rx_lo2
+    bbox_px: [16050, 11380, 16260, 14530]
+    conf: L
+    variant: dbr
+  - id: tx1_phase
+    sub: tx1_laser
+    bbox_px: [3385, 12080, 3505, 12870]
+    conf: I
+    variant: laser_phase
+  - id: tx2_laser_phase
+    sub: tx2_laser
+    bbox_px: [7815, 12095, 8020, 12870]
+    conf: L
+    variant: laser_phase
+  - id: rxlo_l1_phase
+    sub: rx_lo1
+    bbox_px: [13000, 10500, 13240, 11280]
+    conf: I
+    mirrored: true
+    variant: laser_phase
+  - id: rxlo_l2_phase
+    sub: rx_lo2
+    bbox_px: [16050, 10500, 16260, 11280]
+    conf: I
+    variant: laser_phase
+  reference_instance:
+    iq_phase: tx2_te_ph_i1
+    dbr: tx2_dbr_top
+    laser_phase: rxlo_l1_phase
+  reference_crop_px:
+    iq_phase: [6080, 5200, 6260, 5450]
+    dbr: [7780, 6000, 8050, 6300]
+    laser_phase: [12950, 10450, 13300, 11350]
+  notes: 'DBR grating teeth are below the 10x resolution: draw the WG as a plain straight (or gf.components.dbr with [assumed] period on its own layer) and the heater + contacts from the image.'
+- name: gain_section_comb
+  family: active
+  module: scripts/pic/cells/active.py
+  base_cell: custom from primitives (III-V coupon rectangle + tapers, comb electrode fingers + bus bar)
+  description: 'Laser gain section: blue-tinted InP coupon beside/over the laser waveguide (~2700-2900 px long), covered by a dense comb electrode (fingers ~110 px pitch) that ties into a bus bar on one
+    side; coupon tapers at both ends; flanked by large 3-bond gain pads (pads belong to the laser subsystem).'
+  telltales:
+  - comb fingers
+  - blue-tinted coupon
+  - between the two long heater arrays
+  ports:
+    o1: north (to north DBR)
+    o2: south (to phase section)
+    e_comb: comb bus
+    e_return: other contact
+  params:
+    length_px: 2670-2910 [registry]
+    finger_pitch_px: ~112 [measured gain_tx2]
+    comb_side: east for TX1, TX2, LO2; west for LO1 (mirrored)
+  instances:
+  - id: tx1_gain
+    sub: tx1_laser
+    bbox_px: [3420, 9180, 3650, 11850]
+    conf: L
+  - id: tx2_gain
+    sub: tx2_laser
+    bbox_px: [7810, 9150, 8075, 12060]
+    conf: L
+  - id: rxlo_l1_gain
+    sub: rx_lo1
+    bbox_px: [12840, 7590, 13240, 10480]
+    conf: L
+    mirrored: true
+  - id: rxlo_l2_gain
+    sub: rx_lo2
+    bbox_px: [16050, 7590, 16470, 10470]
+    conf: L
+  reference_instance: tx2_gain
+  reference_crop_px: [7650, 9050, 8300, 9500]
+- name: inp_coupon_section
+  family: active
+  module: scripts/pic/cells/active.py
+  base_cell: custom (III-V coupon rectangle with taper boxes at both ends + strip electrode); gf.components.taper for the mode transitions
+  description: Straight electroded III-V coupon section on a Si waveguide with taper boxes at both ends (~200 px each). Used as TX output SOAs (~3150-3250 px), the two WLL-path SH sections (~2140 px) and
+    one test coupon device (~1140 px).
+  telltales:
+  - long narrow device
+  - taper boxes at both ends
+  - strip electrode to a 2-bond pad
+  variants:
+    soa: TX SOAs, length ~3150-3250 px
+    sh: WLL SH1/SH2 sections, ~2140 px (gain vs shutter N/A)
+    test: misc_test_coupon_wg_device, ~1140 px, curl at one end
+  ports:
+    o1: input
+    o2: output
+    e1: electrode
+  instances:
+  - id: tx1_te_soa
+    sub: tx1_te
+    bbox_px: [2060, 10050, 2180, 13200]
+    conf: L
+    variant: soa
+  - id: tx1_tm_soa
+    sub: tx1_tm
+    bbox_px: [4700, 10050, 4830, 13200]
+    conf: L
+    mirrored: true
+    variant: soa
+  - id: tx2_te_soa
+    sub: tx2_te
+    bbox_px: [6535, 9960, 6670, 13210]
+    conf: L
+    labels: [TESOA]
+    variant: soa
+  - id: tx2_tm_soa
+    sub: tx2_tm
+    bbox_px: [9180, 9960, 9300, 13210]
+    conf: L
+    labels: [TMSOA]
+    mirrored: true
+    variant: soa
+  - id: rxlo_sh_right
+    sub: rx_wll
+    bbox_px: [17800, 8720, 17935, 10860]
+    conf: I
+    labels: [SH1]
+    variant: sh
+  - id: rxlo_sh_left
+    sub: rx_wll
+    bbox_px: [17430, 8720, 17545, 10860]
+    conf: I
+    labels: [SH2]
+    variant: sh
+  - id: misc_test_coupon_wg_device
+    sub: test
+    bbox_px: [11725, 12515, 11853, 13658]
+    conf: I
+    variant: test
+  reference_instance: tx2_te_soa
+  reference_crop_px: [6450, 9900, 6750, 10250]
+  notes: Output end of all TX SOAs is under a wire shadow band (y~13000-13100); use the input end for the taper box geometry and mirror it.
+- name: mpd_waveguide
+  family: active
+  module: scripts/pic/cells/active.py
+  base_cell: 'custom (gf.components.ge_detector_straight_si_contacts is the closest stock analogue: straight absorber with side contacts)'
+  description: 'Monitor PD: long narrow outlined absorber strip (~780-1300 px) on a tap branch with an input taper box, a contact strip to an adjacent pad, and an output taper ending in a curl_terminator
+    (hook).'
+  telltales:
+  - narrow framed strip beside two stacked pads
+  - hook terminator at the far end
+  ports:
+    o1: input
+    o2: output -> curl_terminator(hook)
+    e1: pad contact
+  params:
+    length_px: 780-1315 [registry; IM/QM ~1070-1300, CPD ~780-1080, LO ~780]
+  instances:
+  - id: tx1_te_pd_im
+    sub: tx1_te
+    bbox_px: [1550, 8250, 1630, 9400]
+    conf: L
+    labels: [TEIM]
+  - id: tx1_te_pd_qm
+    sub: tx1_te
+    bbox_px: [2420, 8600, 2530, 9520]
+    conf: I
+  - id: tx1_te_pd_cpd
+    sub: tx1_te
+    bbox_px: [1500, 10840, 1660, 11620]
+    conf: L
+    labels: [TECPD]
+  - id: tx1_tm_pd_im
+    sub: tx1_tm
+    bbox_px: [4340, 8380, 4450, 9620]
+    conf: L
+    labels: [TMIM]
+    mirrored: true
+  - id: tx1_tm_pd_qm
+    sub: tx1_tm
+    bbox_px: [5280, 8350, 5380, 9330]
+    conf: L
+    labels: [TMQM]
+    mirrored: true
+  - id: tx1_tm_pd_cpd
+    sub: tx1_tm
+    bbox_px: [5240, 10720, 5380, 11650]
+    conf: L
+    labels: [TMCPD]
+    mirrored: true
+  - id: tx2_te_pd_im
+    sub: tx2_te
+    bbox_px: [5960, 8240, 6080, 9310]
+    conf: L
+    labels: [TEIM]
+  - id: tx2_te_pd_qm
+    sub: tx2_te
+    bbox_px: [6890, 8385, 7010, 9700]
+    conf: L
+    labels: [TEQ]
+  - id: tx2_te_pd_cpd
+    sub: tx2_te
+    bbox_px: [5990, 10690, 6130, 11700]
+    conf: L
+    labels: [TECPD]
+  - id: tx2_tm_pd_im
+    sub: tx2_tm
+    bbox_px: [8815, 8385, 8955, 9700]
+    conf: L
+    labels: [TMIM]
+    mirrored: true
+  - id: tx2_tm_pd_qm
+    sub: tx2_tm
+    bbox_px: [9745, 8235, 9880, 9300]
+    conf: L
+    labels: [TMQM]
+    mirrored: true
+  - id: tx2_tm_pd_cpd
+    sub: tx2_tm
+    bbox_px: [9710, 10690, 9850, 11770]
+    conf: L
+    labels: [TMCPD]
+    mirrored: true
+  - id: rxlo_l1_mpd
+    sub: rx_lo1
+    bbox_px: [13060, 15680, 13180, 16460]
+    conf: I
+    mirrored: true
+  - id: rxlo_l2_mpd
+    sub: rx_lo2
+    bbox_px: [16150, 15680, 16270, 16460]
+    conf: I
+  reference_instance: tx2_te_pd_im
+  reference_crop_px: [5900, 8150, 6450, 9450]
+- name: rx_pd_balanced_pair
+  family: active
+  module: scripts/pic/cells/active.py
+  base_cell: custom (2 small waveguide PDs ~80 x 180 px with metal fingers, ~150 px apart, shared circular bias node between them, straps to two round RF pads)
+  description: Balanced PD pair at the top of each RX unit. Each input waveguide first passes a rounded box with orange H-shaped edges at y~3020-3250 (trench-to-strip transition or crossing under the y~3160
+    DC rail; identity open), then a thin line up to the PD at y~2590-2770. A circular node at y~2830 between the two PDs ties to the DC rail.
+  telltales:
+  - two small finger devices
+  - circular node between them
+  - straps to round pads
+  ports:
+    o1: PD A input
+    o2: PD B input
+    e_a: to round S pad A
+    e_b: to round S pad B
+    e_bias: circular node
+  params:
+    pd_px: ~80 x 180 [registry]
+    pd_sep_px: ~150 [registry]
+  instances:
+  - id: rxsig_te1_bpd_o
+    sub: rx_te1
+    bbox_px: [11965, 2590, 12225, 2880]
+    conf: I
+    pds: [rxsig_te1_pd_o1, rxsig_te1_pd_o2]
+  - id: rxsig_te1_bpd_v
+    sub: rx_te1
+    bbox_px: [12565, 2590, 12825, 2880]
+    conf: I
+    pds: [rxsig_te1_pd_v1, rxsig_te1_pd_v2]
+  - id: rxsig_tm1_bpd_o
+    sub: rx_tm1
+    bbox_px: [13470, 2590, 13730, 2880]
+    conf: I
+    pds: [rxsig_tm1_pd_o1, rxsig_tm1_pd_o2]
+  - id: rxsig_tm1_bpd_v
+    sub: rx_tm1
+    bbox_px: [14070, 2590, 14330, 2880]
+    conf: I
+    pds: [rxsig_tm1_pd_v1, rxsig_tm1_pd_v2]
+  - id: rxsig_te2_bpd_o
+    sub: rx_te2
+    bbox_px: [15579, 2590, 15832, 2880]
+    conf: I
+    mirrored: true
+    pds: [rxsig_te2_pd_o1, rxsig_te2_pd_o2]
+  - id: rxsig_te2_bpd_v
+    sub: rx_te2
+    bbox_px: [14979, 2590, 15232, 2880]
+    conf: I
+    mirrored: true
+    pds: [rxsig_te2_pd_v1, rxsig_te2_pd_v2]
+  - id: rxsig_tm2_bpd_o
+    sub: rx_tm2
+    bbox_px: [17084, 2590, 17337, 2880]
+    conf: I
+    mirrored: true
+    pds: [rxsig_tm2_pd_o1, rxsig_tm2_pd_o2]
+  - id: rxsig_tm2_bpd_v
+    sub: rx_tm2
+    bbox_px: [16484, 2590, 16737, 2880]
+    conf: I
+    mirrored: true
+    pds: [rxsig_tm2_pd_v1, rxsig_tm2_pd_v2]
+  reference_instance: rxsig_te1_bpd_o
+  reference_crop_px: [11940, 2550, 12260, 3450]
+- name: pad_row_gssgssg
+  family: pads
+  module: scripts/pic/cells/pads.py
+  base_cell: gf.components.pad (round via custom circle) + pad_rectangular; gf.components.pad_gsg as a starting point
+  description: 'TX RF pad row, one per IQ block: G (rect, 1 bond) | S S (round, each in a ring-shaped clearance) | G (wide rect, 2 bonds) | S S | G (rect). Short traces from S pads down to the TW electrode.
+    End labels Q1 / I2 printed in the G pads.'
+  telltales:
+  - round pads with ring outline
+  - rect ground pads at both ends and middle
+  ports:
+    s1..s4: signal pads
+    g1..g3: ground pads
+  params:
+    S_pad_diam_px: ~180 [measured rfpads crops, +-20]
+    S_pitch_px: ~250 [measured]
+    G_end_px: ~210 x 230
+    G_mid_px: ~260 wide
+  instances:
+  - id: tx1_te_pad_rf
+    sub: tx1_te
+    bbox_px: [1480, 1980, 3380, 2280]
+    conf: L
+    labels: [Q1]
+  - id: tx1_tm_pad_rf
+    sub: tx1_tm
+    bbox_px: [3500, 1980, 5400, 2280]
+    conf: L
+    labels: [Q1, I2]
+    mirrored: true
+  - id: tx2_te_pad_rf
+    sub: tx2_te
+    bbox_px: [5950, 1980, 7900, 2260]
+    conf: I
+    labels: [Q1]
+  - id: tx2_tm_pad_rf
+    sub: tx2_tm
+    bbox_px: [7930, 1980, 9900, 2260]
+    conf: I
+    labels: [I2]
+    mirrored: true
+  reference_instance: tx2_te_pad_rf
+  reference_crop_px: [5900, 1950, 7950, 2300]
+- name: pad_row_rx_rf
+  family: pads
+  module: scripts/pic/cells/pads.py
+  base_cell: same primitives as pad_row_gssgssg
+  description: 'RX RF pads: per balanced pair two round wirebonded S pads (y~2370-2560) strapped to the PDs, flanked by large rect G pads in a staggered second row; a DC rail with small square pads at y~3160
+    runs under each unit. Per RX unit: G S S G S S G.'
+  instances:
+  - id: rxsig_te1_pads_o
+    sub: rx_te1
+    bbox_px: [11870, 2370, 12320, 2560]
+    conf: I
+  - id: rxsig_te1_pads_v
+    sub: rx_te1
+    bbox_px: [12470, 2370, 12920, 2560]
+    conf: I
+    labels: [I1R]
+  - id: rxsig_tm1_pads_o
+    sub: rx_tm1
+    bbox_px: [13375, 2370, 13825, 2560]
+    conf: I
+  - id: rxsig_tm1_pads_v
+    sub: rx_tm1
+    bbox_px: [13975, 2370, 14425, 2560]
+    conf: I
+  - id: rxsig_te2_pads_o
+    sub: rx_te2
+    bbox_px: [15480, 2370, 15930, 2560]
+    conf: I
+    mirrored: true
+  - id: rxsig_te2_pads_v
+    sub: rx_te2
+    bbox_px: [14880, 2370, 15330, 2560]
+    conf: I
+    mirrored: true
+  - id: rxsig_tm2_pads_o
+    sub: rx_tm2
+    bbox_px: [16985, 2370, 17435, 2560]
+    conf: I
+    mirrored: true
+  - id: rxsig_tm2_pads_v
+    sub: rx_tm2
+    bbox_px: [16385, 2370, 16835, 2560]
+    conf: I
+    labels: [Q2R]
+    mirrored: true
+  reference_instance: rxsig_te1_pads_o
+  reference_crop_px: [11800, 2300, 12950, 3250]
+- name: pad_rect
+  family: pads
+  module: scripts/pic/cells/pads.py
+  base_cell: gf.components.pad_rectangular / pad (M3 + PADOPEN), with an optional outer frame (ISO_TRENCH)
+  description: Framed rectangular bond/probe pad (gold, pale opening, thin outer frame). Sizes vary from ~170 x 400 (probe pads) to ~500 x 2900 (laser gain pads); many carry a printed label.
+  instances:
+  - id: tx1_pad_gain_w
+    sub: tx1_laser
+    bbox_px: [2920, 9390, 3300, 11840]
+    conf: I
+  - id: tx1_pad_gain_e
+    sub: tx1_laser
+    bbox_px: [3820, 9200, 4120, 12000]
+    conf: I
+  - id: tx1_pad_dbr_n
+    sub: tx1_laser
+    bbox_px: [2830, 6680, 3000, 9130]
+    conf: L
+    labels: [MIRAG]
+  - id: tx1_pad_phase
+    sub: tx1_laser
+    bbox_px: [2900, 12250, 3950, 13300]
+    conf: I
+  - id: tx1_pad_dbr_s
+    sub: tx1_laser
+    bbox_px: [2900, 13000, 3060, 16050]
+    conf: I
+  - id: tx1_te_pad_Q1P
+    sub: tx1_te
+    bbox_px: [2810, 4430, 2930, 6060]
+    conf: L
+    labels: [Q1P]
+  - id: tx1_te_pad_I2P
+    sub: tx1_te
+    bbox_px: [1960, 6600, 2170, 7230]
+    conf: L
+    labels: [I2P]
+  - id: tx1_te_pad_Q2P
+    sub: tx1_te
+    bbox_px: [1950, 7360, 2160, 7930]
+    conf: I
+  - id: tx1_te_pad_I1P
+    sub: tx1_te
+    bbox_px: [1640, 8300, 1800, 8750]
+    conf: L
+    labels: [I1P]
+  - id: tx1_te_pad_im
+    sub: tx1_te
+    bbox_px: [1640, 8780, 1800, 9240]
+    conf: L
+    labels: [TEIM]
+  - id: tx1_te_pad_qm
+    sub: tx1_te
+    bbox_px: [2510, 9985, 2740, 10385]
+    conf: I
+  - id: tx1_te_pad_cpd
+    sub: tx1_te
+    bbox_px: [1500, 11950, 1840, 12460]
+    conf: L
+    labels: [TECPD]
+  - id: tx1_te_pad_soa
+    sub: tx1_te
+    bbox_px: [2400, 12640, 2700, 13440]
+    conf: L
+  - id: tx1_te_pad_picg
+    sub: tx1_te
+    bbox_px: [2300, 10920, 2660, 12080]
+    conf: L
+    labels: [PICG]
+  - id: tx1_tm_pad_I2P
+    sub: tx1_tm
+    bbox_px: [3730, 4480, 3860, 5950]
+    conf: L
+    labels: [I2P]
+    mirrored: true
+  - id: tx1_tm_pad_Q1P
+    sub: tx1_tm
+    bbox_px: [4510, 6900, 4880, 7280]
+    conf: L
+    labels: [Q1P]
+    mirrored: true
+  - id: tx1_tm_pad_I1P
+    sub: tx1_tm
+    bbox_px: [4520, 7420, 4880, 7980]
+    conf: L
+    labels: [I1P]
+    mirrored: true
+  - id: tx1_tm_pad_Q2P
+    sub: tx1_tm
+    bbox_px: [4980, 8300, 5220, 8780]
+    conf: L
+    labels: [Q2P]
+    mirrored: true
+  - id: tx1_tm_pad_qm
+    sub: tx1_tm
+    bbox_px: [4980, 8840, 5220, 9260]
+    conf: L
+    labels: [TMQM]
+    mirrored: true
+  - id: tx1_tm_pad_im
+    sub: tx1_tm
+    bbox_px: [4260, 10400, 4500, 10920]
+    conf: L
+    labels: [TMIM]
+    mirrored: true
+  - id: tx1_tm_pad_cpd
+    sub: tx1_tm
+    bbox_px: [5060, 11940, 5400, 12460]
+    conf: L
+    labels: [TMCPD]
+    mirrored: true
+  - id: tx1_tm_pad_soa
+    sub: tx1_tm
+    bbox_px: [4260, 13080, 4500, 13800]
+    conf: I
+    mirrored: true
+  - id: tx1_tm_pad_picg
+    sub: tx1_tm
+    bbox_px: [4260, 11480, 4600, 12650]
+    conf: L
+    labels: [PICG]
+    mirrored: true
+  - id: tx2_pad_mira
+    sub: tx2_laser
+    bbox_px: [7310, 6760, 7610, 7560]
+    conf: I
+    labels: [MIRA]
+  - id: tx2_pad_mirag
+    sub: tx2_laser
+    bbox_px: [7310, 8530, 7620, 9170]
+    conf: I
+    labels: [MIRAG]
+  - id: tx2_pad_gain_l
+    sub: tx2_laser
+    bbox_px: [7400, 9400, 7770, 11840]
+    conf: I
+  - id: tx2_pad_gain_r
+    sub: tx2_laser
+    bbox_px: [8300, 9210, 8530, 12650]
+    conf: I
+  - id: tx2_pad_phg
+    sub: tx2_laser
+    bbox_px: [7390, 12050, 7620, 12960]
+    conf: I
+    labels: [PHG]
+  - id: tx2_pad_pha
+    sub: tx2_laser
+    bbox_px: [8300, 12720, 8530, 13190]
+    conf: I
+    labels: [PHA]
+  - id: tx2_pad_mirb
+    sub: tx2_laser
+    bbox_px: [7390, 12950, 7570, 16850]
+    conf: I
+  - id: tx2_te_pad_q1p
+    sub: tx2_te
+    bbox_px: [7380, 5240, 7600, 5860]
+    conf: I
+    labels: [Q1P]
+  - id: tx2_te_pad_x1
+    sub: tx2_te
+    bbox_px: [7380, 4540, 7600, 5160]
+    conf: I
+  - id: tx2_te_pad_i2p
+    sub: tx2_te
+    bbox_px: [6420, 6680, 6780, 7260]
+    conf: I
+    labels: [I2P]
+  - id: tx2_te_pad_q2p
+    sub: tx2_te
+    bbox_px: [6460, 7400, 6885, 8015]
+    conf: I
+    labels: [Q2P]
+  - id: tx2_te_pad_i1p
+    sub: tx2_te
+    bbox_px: [6137, 8312, 6362, 8750]
+    conf: I
+    labels: [I1P]
+  - id: tx2_te_pad_im
+    sub: tx2_te
+    bbox_px: [6140, 8860, 6370, 9260]
+    conf: I
+    labels: [TEIM]
+  - id: tx2_te_pad_qm
+    sub: tx2_te
+    bbox_px: [6980, 9980, 7200, 10440]
+    conf: I
+    labels: [TEQ]
+  - id: tx2_te_pad_cpd
+    sub: tx2_te
+    bbox_px: [6010, 12000, 6260, 12410]
+    conf: L
+    labels: [TECPD]
+  - id: tx2_te_pad_soa
+    sub: tx2_te
+    bbox_px: [6880, 12660, 7140, 13420]
+    conf: I
+    labels: [TESOA]
+  - id: tx2_te_pad_picg
+    sub: tx2_te
+    bbox_px: [6780, 10920, 7140, 12100]
+    conf: I
+    labels: [PICG]
+  - id: tx2_tm_pad_i2p
+    sub: tx2_tm
+    bbox_px: [8230, 5230, 8450, 5850]
+    conf: I
+    labels: [I2P]
+    mirrored: true
+  - id: tx2_tm_pad_x1
+    sub: tx2_tm
+    bbox_px: [8230, 4530, 8450, 5170]
+    conf: I
+    mirrored: true
+  - id: tx2_tm_pad_q1p
+    sub: tx2_tm
+    bbox_px: [9070, 6700, 9400, 7250]
+    conf: I
+    labels: [Q1P]
+    mirrored: true
+  - id: tx2_tm_pad_i1p
+    sub: tx2_tm
+    bbox_px: [8994, 7437, 9325, 7987]
+    conf: I
+    labels: [I1P]
+    mirrored: true
+  - id: tx2_tm_pad_q2p
+    sub: tx2_tm
+    bbox_px: [9450, 8300, 9700, 8780]
+    conf: I
+    labels: [Q2P]
+    mirrored: true
+  - id: tx2_tm_pad_qm
+    sub: tx2_tm
+    bbox_px: [9430, 8840, 9700, 9260]
+    conf: I
+    labels: [TMQM]
+    mirrored: true
+  - id: tx2_tm_pad_im
+    sub: tx2_tm
+    bbox_px: [8720, 10440, 8950, 10920]
+    conf: I
+    labels: [TMIM]
+    mirrored: true
+  - id: tx2_tm_pad_cpd
+    sub: tx2_tm
+    bbox_px: [9570, 12000, 9820, 12410]
+    conf: L
+    labels: [TMCPD]
+    mirrored: true
+  - id: tx2_tm_pad_soa
+    sub: tx2_tm
+    bbox_px: [8720, 13060, 8990, 13800]
+    conf: I
+    labels: [TMSOA]
+    mirrored: true
+  - id: tx2_tm_pad_picg
+    sub: tx2_tm
+    bbox_px: [8730, 11480, 9090, 12640]
+    conf: I
+    labels: [PICG]
+    mirrored: true
+  - id: rxlo_l1_pad_mira
+    sub: rx_lo1
+    bbox_px: [13444, 4958, 13694, 6319]
+    conf: L
+    labels: [MIRA]
+    mirrored: true
+  - id: rxlo_l1_pad_mirag
+    sub: rx_lo1
+    bbox_px: [13444, 6361, 13694, 7361]
+    conf: L
+    labels: [MIRAG]
+    mirrored: true
+  - id: rxlo_l1_pad_gain_l
+    sub: rx_lo1
+    bbox_px: [12529, 7643, 12800, 10429]
+    conf: I
+    mirrored: true
+  - id: rxlo_l1_pad_gain_r
+    sub: rx_lo1
+    bbox_px: [13286, 7600, 13814, 10486]
+    conf: I
+    mirrored: true
+  - id: rxlo_l1_pad_ph_r
+    sub: rx_lo1
+    bbox_px: [13440, 10610, 13670, 11080]
+    conf: I
+    mirrored: true
+  - id: rxlo_l1_pad_phase
+    sub: rx_lo1
+    bbox_px: [12600, 11143, 12871, 11657]
+    conf: L
+    labels: [PHASE]
+    mirrored: true
+  - id: rxlo_l1_pad_mirb
+    sub: rx_lo1
+    bbox_px: [13460, 13380, 13690, 13850]
+    conf: I
+    mirrored: true
+  - id: rxlo_l2_pad_mira
+    sub: rx_lo2
+    bbox_px: [15630, 4980, 15860, 5760]
+    conf: L
+    labels: [MIRA]
+  - id: rxlo_l2_pad_mirag
+    sub: rx_lo2
+    bbox_px: [15630, 5830, 15860, 6850]
+    conf: L
+    labels: [MIRAG]
+  - id: rxlo_l2_pad_gain_l
+    sub: rx_lo2
+    bbox_px: [15508, 7611, 16036, 10444]
+    conf: I
+  - id: rxlo_l2_pad_gain_r
+    sub: rx_lo2
+    bbox_px: [16536, 7600, 16786, 10444]
+    conf: I
+  - id: rxlo_l2_pad_phg
+    sub: rx_lo2
+    bbox_px: [15580, 10600, 15800, 11080]
+    conf: L
+    labels: [PHG]
+  - id: rxlo_l2_pad_phase
+    sub: rx_lo2
+    bbox_px: [16457, 11139, 16729, 11650]
+    conf: L
+    labels: [PHASE]
+  - id: rxlo_l2_pad_mirb
+    sub: rx_lo2
+    bbox_px: [15590, 13380, 15800, 13860]
+    conf: L
+    labels: [MIRB]
+  - id: rxlo_pad_sh1
+    sub: rx_wll
+    bbox_px: [17391, 6141, 17621, 6541]
+    conf: L
+    labels: [SH1]
+  - id: rxlo_pad_sh2
+    sub: rx_wll
+    bbox_px: [17292, 12467, 17525, 12983]
+    conf: L
+    labels: [SH2]
+  - id: rxlo_pad_shg
+    sub: rx_wll
+    bbox_px: [17567, 11050, 17800, 11883]
+    conf: L
+    labels: [SHG]
+  reference_instance: tx2_te_pad_i1a
+- name: jump_pad
+  family: pads
+  module: scripts/pic/cells/pads.py
+  base_cell: gf.components.pad_array / pad_rectangular
+  description: 'Relay / jump pads that only carry wirebond hops over metal or waveguides (no device): 12-pad central array, 6-pad TX relay source stack, 4-pad mid stack, mid relay pad, RX jumper pairs (one
+    bond across a vertical strip), LO MPD side pads, left-edge pad groups, test-coupon pads.'
+  instances:
+  - id: rxlo_l1_mpd_pad_l
+    sub: rx_lo1
+    bbox_px: [12320, 15960, 12940, 16480]
+    conf: I
+    mirrored: true
+  - id: rxlo_l1_mpd_pad_r
+    sub: rx_lo1
+    bbox_px: [13290, 15960, 13900, 16480]
+    conf: I
+    mirrored: true
+  - id: rxlo_l2_mpd_pad_l
+    sub: rx_lo2
+    bbox_px: [15420, 15960, 16040, 16480]
+    conf: I
+  - id: rxlo_l2_mpd_pad_r
+    sub: rx_lo2
+    bbox_px: [16388, 15960, 17000, 16480]
+    conf: I
+  - id: misc_pad_coupon_top
+    sub: test
+    bbox_px: [11692, 11975, 11903, 12742]
+    conf: I
+  - id: misc_pad_coupon_bot
+    sub: test
+    bbox_px: [11685, 13789, 11905, 14261]
+    conf: I
+  - id: misc_pad_mid_stack4
+    sub: die
+    bbox_px: [10047, 4729, 10306, 5965]
+    conf: I
+  - id: misc_pad_mid_relay
+    sub: die
+    bbox_px: [10447, 4471, 10682, 5259]
+    conf: I
+  - id: misc_pad_jump_array
+    sub: die
+    bbox_px: [10040, 13440, 10630, 16827]
+    conf: I
+  - id: misc_pad_tx_relay_src
+    sub: die
+    bbox_px: [5876, 14367, 6305, 16010]
+    conf: I
+  - id: misc_pad_left_upper
+    sub: die
+    bbox_px: [1220, 3640, 1460, 5010]
+    conf: I
+  - id: misc_pad_left_lower
+    sub: die
+    bbox_px: [1300, 16088, 1600, 16612]
+    conf: I
+  - id: misc_pad_rx_jumper_1
+    sub: die
+    bbox_px: [12328, 16008, 13892, 16472]
+    conf: I
+  - id: misc_pad_rx_jumper_2
+    sub: die
+    bbox_px: [15428, 16008, 17000, 16472]
+    conf: I
+  reference_instance: misc_pad_jump_array
+- name: ground_plane_pad
+  family: pads
+  module: scripts/pic/cells/pads.py
+  base_cell: gf.components.rectangle (M3) with notch
+  description: Very large plain pad between the TX and RX RF rows, notched around the top-centre fiducial; one wire both ends on itself.
+  instances:
+  - id: misc_pad_top_center
+    sub: die
+    bbox_px: [9948, 1946, 11525, 4064]
+    conf: I
+  reference_instance: misc_pad_top_center
+- name: fiducial_disk_frame
+  family: die_features
+  module: scripts/pic/cells/die_features.py
+  base_cell: gf.components.circle + rectangle frame
+  description: Gold disk r~190 px in an open square frame (top-centre one sits in a notch of the ground pad).
+  instances:
+  - id: misc_mark_fid_bl
+    sub: die
+    bbox_px: [1267, 17293, 1947, 17960]
+    conf: I
+  - id: misc_mark_fid_br
+    sub: die
+    bbox_px: [17267, 17293, 17955, 17979]
+    conf: I
+  - id: misc_mark_fid_tc
+    sub: die
+    bbox_px: [10294, 1946, 11094, 2529]
+    conf: I
+  reference_instance: misc_mark_fid_bl
+- name: small_disk
+  family: die_features
+  module: scripts/pic/cells/die_features.py
+  base_cell: gf.components.circle
+  description: Gold disk r~78 px in the bare top corners.
+  instances:
+  - id: misc_mark_round_tl
+    sub: die
+    bbox_px: [1180, 2069, 1336, 2225]
+    conf: I
+  - id: misc_mark_round_tr
+    sub: die
+    bbox_px: [17864, 2077, 18020, 2233]
+    conf: I
+  reference_instance: misc_mark_round_tl
+- name: corner_edge_marks
+  family: die_features
+  module: scripts/pic/cells/die_features.py
+  base_cell: gf.components.rectangle
+  description: Two small rectangle outlines along each edge at all four corners; bottom pair x 1421-1436/1621-1635/1684-1700/1884-1898 and mirrored at 17319-17795 [measured at y 18950], symmetric about
+    x~9608.
+  instances:
+  - id: misc_mark_corner_tl
+    sub: die
+    bbox_px: [995, 1808, 1887, 2888]
+    conf: I
+  - id: misc_mark_corner_tr
+    sub: die
+    bbox_px: [17317, 1820, 18202, 2892]
+    conf: I
+  - id: misc_mark_corner_bl
+    sub: die
+    bbox_px: [1008, 18120, 1893, 19013]
+    conf: I
+  - id: misc_mark_corner_br
+    sub: die
+    bbox_px: [17325, 18133, 18213, 19027]
+    conf: I
+  reference_instance: misc_mark_corner_tl
+- name: cross_mark_ic1
+  family: die_features
+  module: scripts/pic/cells/die_features.py
+  base_cell: gf.components.cross / align_wafer (custom offset arms)
+  description: Gold square with cut-out cross and offset arms (vernier-like), boxed label IC1.
+  instances:
+  - id: misc_mark_ic1
+    sub: die
+    bbox_px: [6067, 18005, 6595, 18773]
+    conf: L
+    labels: [IC1]
+  reference_instance: misc_mark_ic1
+- name: cross_mark_res1
+  family: die_features
+  module: scripts/pic/cells/die_features.py
+  base_cell: gf.components.cross (custom framed quadrants)
+  description: Framed cross mark of pale quadrants, boxed label RES1.
+  instances:
+  - id: misc_mark_res1
+    sub: die
+    bbox_px: [14973, 17973, 15685, 18832]
+    conf: L
+    labels: [RES1]
+  reference_instance: misc_mark_res1
+- name: layer_mark_column
+  family: die_features
+  module: scripts/pic/cells/die_features.py
+  base_cell: custom small primitives (squares, circles, crosses, L-shapes)
+  description: Columns of small per-layer alignment marks along the left and right die edges.
+  instances:
+  - id: misc_mark_left_column
+    sub: die
+    bbox_px: [970, 6150, 1180, 17733]
+    conf: I
+  - id: misc_mark_right_column
+    sub: die
+    bbox_px: [17850, 3200, 18010, 16000]
+    conf: I
+  reference_instance: misc_mark_left_column
+- name: die_text_id
+  family: die_features
+  module: scripts/pic/cells/die_features.py
+  base_cell: gf.components.text (polygon font) + frame
+  description: Framed "126" and vertical "TR6A_301" (reads bottom-to-top).
+  instances:
+  - id: misc_mark_die_id_126
+    sub: die
+    bbox_px: [1213, 18221, 2080, 18832]
+    conf: L
+    labels: ['126']
+  - id: misc_mark_die_name
+    sub: die
+    bbox_px: [2120, 17533, 2360, 18760]
+    conf: L
+    labels: [TR6A_301]
+  reference_instance: misc_mark_die_id_126
+- name: die_outline
+  family: die_features
+  module: scripts/pic/cells/die_features.py
+  base_cell: gf.components.rectangle on DIE
+  description: Die edge, bottom edge = optical facet.
+  instances:
+  - id: misc_die_outline
+    sub: die
+    bbox_px: [942, 1763, 18222, 19040]
+    conf: I
+  reference_instance: misc_die_outline
+- name: iso_trench_ring
+  family: die_features
+  module: scripts/pic/cells/die_features.py
+  base_cell: custom ring (gf.components.rectangle boolean)
+  description: Recessed rectangular ring / outline (~25 px wide) around pad arrays, around each RX channel (thin olive outlines enclosing hybrid + LO entry) and between TX polarisation blocks. Only two
+    are in the registry; the rest are inventoried in non_registry.trenches.
+  instances:
+  - id: misc_trench_jump_array_ring
+    sub: die
+    bbox_px: [10000, 13400, 10677, 16873]
+    conf: I
+  - id: misc_trench_left_pad_ring
+    sub: die
+    bbox_px: [1190, 3590, 1500, 5060]
+    conf: I
+  reference_instance: misc_trench_jump_array_ring
+- name: test_tlm_ladder
+  family: die_features
+  module: scripts/pic/cells/die_features.py
+  base_cell: gf.components.pad_array + rectangles
+  description: Six probe pads in a vertical ladder linked by narrow strips; labels N / P.
+  instances:
+  - id: misc_test_n_ladder
+    sub: test
+    bbox_px: [10810, 5530, 11365, 7560]
+    conf: I
+    labels: [N]
+  - id: misc_test_p_ladder
+    sub: test
+    bbox_px: [10796, 7708, 11372, 9740]
+    conf: I
+    labels: [P]
+  reference_instance: misc_test_n_ladder
+- name: test_resistor_strip
+  family: die_features
+  module: scripts/pic/cells/die_features.py
+  base_cell: gf.components.resistance_meander-like straight strip + 2 pads
+  description: Long uniform strip (~120 px wide, ~4900 px long) with square contacts at both ends to probe pads.
+  instances:
+  - id: misc_test_long_strip
+    sub: test
+    bbox_px: [10340, 6280, 10568, 11178]
+    conf: I
+  reference_instance: misc_test_long_strip
+- name: test_mesa_array
+  family: die_features
+  module: scripts/pic/cells/die_features.py
+  base_cell: custom (comb bus + 4 mesas + fan-out to 5 probe pads)
+  description: Comb electrode bus feeding 4 small mesas, each fanned out to its own probe pad; B is a mirror copy of A.
+  instances:
+  - id: misc_test_mesa_array_a
+    sub: test
+    bbox_px: [10904, 10075, 11880, 11456]
+    conf: I
+  - id: misc_test_mesa_array_b
+    sub: test
+    bbox_px: [10211, 11707, 11189, 13067]
+    conf: I
+  reference_instance: misc_test_mesa_array_a
+- name: test_mesa
+  family: die_features
+  module: scripts/pic/cells/die_features.py
+  base_cell: custom
+  description: Small mesa test device (~80 x 120 px); a1 and b4 have a triangular interior feature.
+  instances:
+  - id: misc_test_mesa_a1
+    sub: test
+    bbox_px: [11273, 10263, 11353, 10397]
+    conf: I
+  - id: misc_test_mesa_a2
+    sub: test
+    bbox_px: [11417, 10263, 11497, 10397]
+    conf: I
+  - id: misc_test_mesa_a3
+    sub: test
+    bbox_px: [11560, 10263, 11640, 10397]
+    conf: I
+  - id: misc_test_mesa_a4
+    sub: test
+    bbox_px: [11703, 10263, 11783, 10397]
+    conf: I
+  - id: misc_test_mesa_b1
+    sub: test
+    bbox_px: [10308, 11883, 10389, 12000]
+    conf: I
+  - id: misc_test_mesa_b2
+    sub: test
+    bbox_px: [10453, 11883, 10533, 12000]
+    conf: I
+  - id: misc_test_mesa_b3
+    sub: test
+    bbox_px: [10603, 11883, 10667, 12000]
+    conf: I
+  - id: misc_test_mesa_b4
+    sub: test
+    bbox_px: [10739, 11883, 10822, 12000]
+    conf: I
+  reference_instance: misc_test_mesa_a1
+- name: test_via_chain_uct
+  family: die_features
+  module: scripts/pic/cells/die_features.py
+  base_cell: gf.components.via_chain
+  description: Framed column of 8 small square contacts, label UCT.
+  instances:
+  - id: misc_test_uct
+    sub: test
+    bbox_px: [2804, 17319, 3027, 18150]
+    conf: L
+    labels: [UCT]
+  reference_instance: misc_test_uct
+- name: test_window
+  family: die_features
+  module: scripts/pic/cells/die_features.py
+  base_cell: gf.components.rectangle / ellipse in a frame + text
+  description: 'Process monitor windows along the facet row: framed rectangles with a bar, oval or nothing inside, each with a label.'
+  instances:
+  - id: misc_test_mze_ing
+    sub: test
+    bbox_px: [3412, 17719, 3804, 18019]
+    conf: L
+    labels: [MZE-ING]
+  - id: misc_test_bar_unlabeled
+    sub: test
+    bbox_px: [2965, 18381, 3019, 18735]
+    conf: I
+  - id: misc_test_mze
+    sub: test
+    bbox_px: [3173, 18258, 3319, 18750]
+    conf: L
+    labels: [MZE]
+  - id: misc_test_ing
+    sub: test
+    bbox_px: [3435, 18258, 3588, 18750]
+    conf: L
+    labels: [ING]
+  - id: misc_test_grm_ssc
+    sub: test
+    bbox_px: [4470, 17920, 5080, 18750]
+    conf: L
+    labels: [GRM-, -SSC]
+  - id: misc_test_mz_wvg
+    sub: test
+    bbox_px: [9147, 18147, 9547, 18661]
+    conf: L
+    labels: [MZ_WVG]
+  - id: misc_test_wvg_iso_kow_cvr
+    sub: test
+    bbox_px: [10373, 18128, 11200, 18760]
+    conf: L
+    labels: [WVG_ISO_KOW_CVR]
+  - id: misc_test_dit_trn
+    sub: test
+    bbox_px: [11832, 18248, 12221, 18747]
+    conf: L
+    labels: [DIT-TRN]
+  - id: misc_test_pde
+    sub: test
+    bbox_px: [12408, 18208, 12627, 18773]
+    conf: L
+    labels: [PDE]
+  - id: misc_test_res1
+    sub: test
+    bbox_px: [13347, 18253, 13733, 18773]
+    conf: L
+    labels: [RES1]
+  - id: misc_test_oval_14000
+    sub: test
+    bbox_px: [13973, 18365, 14075, 18747]
+    conf: I
+  - id: misc_test_flm
+    sub: test
+    bbox_px: [17432, 18320, 17920, 18779]
+    conf: L
+    labels: [FLM]
+  reference_instance: misc_test_mze_ing
+- name: test_implant_resistor
+  family: die_features
+  module: scripts/pic/cells/die_features.py
+  base_cell: custom (2 large pads + link, H shape)
+  description: Two large open pads joined by a short link (P-IMP) or separated by a thin line (N-IMP).
+  instances:
+  - id: misc_test_p_imp
+    sub: test
+    bbox_px: [7533, 18040, 8053, 18760]
+    conf: L
+    labels: [P-IMP]
+  - id: misc_test_n_imp
+    sub: test
+    bbox_px: [8275, 18040, 8832, 18760]
+    conf: L
+    labels: [N-IMP]
+  reference_instance: misc_test_p_imp
+non_registry:
+  text_labels:
+    note: 'Text is placed per instance AFTER mirroring (die text always reads normally; TM/LO1/RX-mirrored copies must not mirror their labels). Font: block capitals, outline style (stroke font with hollow
+      letters) on the top metal / pale layer; heights ~50-120 px for pad labels, ~115 px for block labels, ~320 px for 126.'
+    measured:
+    - text: TE1
+      bbox_px: [2850, 3467, 3083, 3583]
+      src: measured
+    - text: TM1
+      bbox_px: [3783, 3467, 4033, 3583]
+      src: measured
+    - text: TE2
+      bbox_px: [7318, 3465, 7551, 3581]
+      src: translated from TE1 (+4468,-2); verify
+    - text: TM2
+      bbox_px: [8251, 3465, 8501, 3581]
+      src: translated; verify
+    - text: I1A
+      bbox_px: [1783, 3817, 1933, 3867]
+      src: measured
+    - text: I2A
+      bbox_px: [2117, 3817, 2267, 3867]
+      src: measured
+    - text: Q2A
+      bbox_px: [2450, 3817, 2617, 3867]
+      src: measured
+    - text: Q1A
+      bbox_px: [2783, 3817, 2933, 3867]
+      src: measured
+    - text: I2A
+      bbox_px: [3933, 3817, 4083, 3867]
+      src: measured
+    - text: I1A
+      bbox_px: [4283, 3817, 4433, 3867]
+      src: measured
+    - text: Q1A
+      bbox_px: [4617, 3817, 4767, 3867]
+      src: measured
+    - text: Q2A
+      bbox_px: [4950, 3817, 5100, 3867]
+      src: measured
+    - text: TE1
+      bbox_px: [12270, 3860, 12500, 4015]
+      src: measured (RX)
+    - text: TM1
+      bbox_px: [13730, 3860, 14040, 4015]
+      src: measured (RX)
+    - text: TE2
+      bbox_px: [15350, 3860, 15650, 4015]
+      src: measured (RX)
+    - text: TM2
+      bbox_px: [16850, 3860, 17150, 4015]
+      src: measured (RX)
+    - text: MIRA
+      bbox_px: [13690, 5515, 13810, 5820]
+      src: measured (LO1, vertical)
+    - text: MIRAG
+      bbox_px: [13690, 6515, 13810, 6820]
+      src: measured (LO1, vertical)
+    - text: MIRA
+      bbox_px: [15500, 5200, 15580, 5500]
+      src: measured (LO2, vertical)
+    - text: MIRAG
+      bbox_px: [15500, 6200, 15580, 6500]
+      src: measured (LO2, vertical)
+    - text: SH1
+      bbox_px: [17380, 6000, 17540, 6080]
+      src: measured
+    - text: TE1
+      bbox_px: [2580, 18700, 2660, 18880]
+      src: measured, vertical
+    - text: TM1
+      bbox_px: [3840, 18580, 3920, 18800]
+      src: measured, vertical
+    - text: TE2
+      bbox_px: [5360, 18580, 5440, 18780]
+      src: measured, vertical
+    - text: TM2
+      bbox_px: [6860, 18580, 6940, 18780]
+      src: measured, vertical
+    - text: TE3
+      bbox_px: [9860, 18540, 9940, 18780]
+      src: measured, vertical
+    - text: TM3
+      bbox_px: [11375, 18575, 11475, 18775]
+      src: measured, vertical
+    - text: TE4
+      bbox_px: [12850, 18550, 12950, 18775]
+      src: measured, vertical
+    - text: TM4
+      bbox_px: [14375, 18550, 14475, 18775]
+      src: measured, vertical
+    - text: WLL
+      bbox_px: [15875, 18525, 15975, 18775]
+      src: measured, vertical
+    - text: '126'
+      bbox_px: [1280, 18360, 2000, 18680]
+      src: measured, framed
+    - text: TR6A_301
+      bbox_px: [2140, 17540, 2360, 18740]
+      src: measured, vertical bottom-to-top
+    - text: UCT
+      bbox_px: [2820, 17360, 3000, 17420]
+      src: measured
+    - text: MZE-ING
+      bbox_px: [3400, 17740, 3720, 17800]
+      src: measured
+    - text: MZE
+      bbox_px: [3160, 18270, 3300, 18330]
+      src: measured
+    - text: ING
+      bbox_px: [3430, 18270, 3580, 18330]
+      src: measured
+    - text: (illegible)
+      bbox_px: [2900, 18280, 2980, 18320]
+      src: measured position, text N/A
+    - text: GRM-
+      bbox_px: [4480, 17920, 4680, 17980]
+      src: measured
+    - text: -SSC
+      bbox_px: [4860, 17920, 5060, 17980]
+      src: measured
+    - text: IC1
+      bbox_px: [6220, 18660, 6440, 18740]
+      src: measured, boxed
+    - text: P-IMP
+      bbox_px: [7640, 18680, 7860, 18740]
+      src: measured
+    - text: N-IMP
+      bbox_px: [8400, 18680, 8680, 18740]
+      src: measured
+    - text: MZ_WVG
+      bbox_px: [9160, 18160, 9380, 18220]
+      src: measured
+    - text: WVG_ISO_KOW_CVR
+      bbox_px: [10380, 18140, 11150, 18200]
+      src: measured, right end approximate
+    - text: DIT-TRN
+      bbox_px: [11825, 18250, 12175, 18325]
+      src: measured
+    - text: PDE
+      bbox_px: [12425, 18250, 12625, 18325]
+      src: measured, boxed
+    - text: RES1
+      bbox_px: [13400, 18250, 13650, 18325]
+      src: measured
+    - text: (illegible, P?M)
+      bbox_px: [13925, 18250, 14100, 18325]
+      src: measured position
+    - text: RES1
+      bbox_px: [15175, 18700, 15425, 18775]
+      src: measured, boxed (mark label)
+    - text: FLM
+      bbox_px: [17550, 18340, 17800, 18425]
+      src: measured
+    registry_attached:
+    - text: MIRAG
+      near: tx1_pad_dbr_n
+      anchor_bbox_px: [2830, 6680, 3000, 9130]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: I1A
+      near: tx1_te_amp_I1
+      anchor_bbox_px: [1655, 3880, 1725, 4380]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: I2A
+      near: tx1_te_amp_I2
+      anchor_bbox_px: [1995, 3880, 2065, 4380]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: Q2A
+      near: tx1_te_amp_Q2
+      anchor_bbox_px: [2335, 3880, 2405, 4380]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: Q1A
+      near: tx1_te_amp_Q1
+      anchor_bbox_px: [2675, 3880, 2745, 4380]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: Q2A
+      near: tx1_tm_amp_Q2
+      anchor_bbox_px: [5159, 3880, 5229, 4380]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: Q1A
+      near: tx1_tm_amp_Q1
+      anchor_bbox_px: [4819, 3880, 4889, 4380]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: I1A
+      near: tx1_tm_amp_I1
+      anchor_bbox_px: [4479, 3880, 4549, 4380]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: I2A
+      near: tx1_tm_amp_I2
+      anchor_bbox_px: [4139, 3880, 4209, 4380]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: TEIM
+      near: tx1_te_pd_im
+      anchor_bbox_px: [1550, 8250, 1630, 9400]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: TECPD
+      near: tx1_te_pd_cpd
+      anchor_bbox_px: [1500, 10840, 1660, 11620]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: Q1
+      near: tx1_te_pad_rf
+      anchor_bbox_px: [1480, 1980, 3380, 2280]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: Q1P
+      near: tx1_te_pad_Q1P
+      anchor_bbox_px: [2810, 4430, 2930, 6060]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: I2P
+      near: tx1_te_pad_I2P
+      anchor_bbox_px: [1960, 6600, 2170, 7230]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: I1P
+      near: tx1_te_pad_I1P
+      anchor_bbox_px: [1640, 8300, 1800, 8750]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: TEIM
+      near: tx1_te_pad_im
+      anchor_bbox_px: [1640, 8780, 1800, 9240]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: TECPD
+      near: tx1_te_pad_cpd
+      anchor_bbox_px: [1500, 11950, 1840, 12460]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: PICG
+      near: tx1_te_pad_picg
+      anchor_bbox_px: [2300, 10920, 2660, 12080]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: TMIM
+      near: tx1_tm_pd_im
+      anchor_bbox_px: [4340, 8380, 4450, 9620]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: TMQM
+      near: tx1_tm_pd_qm
+      anchor_bbox_px: [5280, 8350, 5380, 9330]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: TMCPD
+      near: tx1_tm_pd_cpd
+      anchor_bbox_px: [5240, 10720, 5380, 11650]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: Q1
+      near: tx1_tm_pad_rf
+      anchor_bbox_px: [3500, 1980, 5400, 2280]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: I2
+      near: tx1_tm_pad_rf
+      anchor_bbox_px: [3500, 1980, 5400, 2280]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: I2P
+      near: tx1_tm_pad_I2P
+      anchor_bbox_px: [3730, 4480, 3860, 5950]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: Q1P
+      near: tx1_tm_pad_Q1P
+      anchor_bbox_px: [4510, 6900, 4880, 7280]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: I1P
+      near: tx1_tm_pad_I1P
+      anchor_bbox_px: [4520, 7420, 4880, 7980]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: Q2P
+      near: tx1_tm_pad_Q2P
+      anchor_bbox_px: [4980, 8300, 5220, 8780]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: TMQM
+      near: tx1_tm_pad_qm
+      anchor_bbox_px: [4980, 8840, 5220, 9260]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: TMIM
+      near: tx1_tm_pad_im
+      anchor_bbox_px: [4260, 10400, 4500, 10920]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: TMCPD
+      near: tx1_tm_pad_cpd
+      anchor_bbox_px: [5060, 11940, 5400, 12460]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: PICG
+      near: tx1_tm_pad_picg
+      anchor_bbox_px: [4260, 11480, 4600, 12650]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: MIRA
+      near: tx2_pad_mira
+      anchor_bbox_px: [7310, 6760, 7610, 7560]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: MIRAG
+      near: tx2_pad_mirag
+      anchor_bbox_px: [7310, 8530, 7620, 9170]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: PHG
+      near: tx2_pad_phg
+      anchor_bbox_px: [7390, 12050, 7620, 12960]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: PHA
+      near: tx2_pad_pha
+      anchor_bbox_px: [8300, 12720, 8530, 13190]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: I1A
+      near: tx2_te_amp_i1
+      anchor_bbox_px: [6135, 3880, 6195, 4400]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: I1P
+      near: tx2_te_ph_i1
+      anchor_bbox_px: [6110, 4400, 6220, 6070]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: I2A
+      near: tx2_te_amp_i2
+      anchor_bbox_px: [6450, 3880, 6510, 4400]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: I2P
+      near: tx2_te_ph_i2
+      anchor_bbox_px: [6425, 4400, 6535, 6070]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: Q2A
+      near: tx2_te_amp_q2
+      anchor_bbox_px: [6780, 3880, 6840, 4400]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: Q2P
+      near: tx2_te_ph_q2
+      anchor_bbox_px: [6755, 4400, 6865, 6070]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: Q1A
+      near: tx2_te_amp_q1
+      anchor_bbox_px: [7120, 3880, 7180, 4400]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: Q1P
+      near: tx2_te_ph_q1
+      anchor_bbox_px: [7095, 4400, 7205, 6070]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: TEIM
+      near: tx2_te_pd_im
+      anchor_bbox_px: [5960, 8240, 6080, 9310]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: TEQ
+      near: tx2_te_pd_qm
+      anchor_bbox_px: [6890, 8385, 7010, 9700]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: TECPD
+      near: tx2_te_pd_cpd
+      anchor_bbox_px: [5990, 10690, 6130, 11700]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: TESOA
+      near: tx2_te_soa
+      anchor_bbox_px: [6535, 9960, 6670, 13210]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: I1A
+      near: tx2_te_pad_i1a
+      anchor_bbox_px: [6240, 3940, 6420, 4340]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: I2A
+      near: tx2_te_pad_i2a
+      anchor_bbox_px: [6580, 3940, 6760, 4340]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: Q2A
+      near: tx2_te_pad_q2a
+      anchor_bbox_px: [6920, 3940, 7100, 4340]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: Q1A
+      near: tx2_te_pad_q1a
+      anchor_bbox_px: [7260, 3940, 7430, 4340]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: Q1P
+      near: tx2_te_pad_q1p
+      anchor_bbox_px: [7380, 5240, 7600, 5860]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: I2P
+      near: tx2_te_pad_i2p
+      anchor_bbox_px: [6420, 6680, 6780, 7260]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: Q2P
+      near: tx2_te_pad_q2p
+      anchor_bbox_px: [6460, 7400, 6885, 8015]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: I1P
+      near: tx2_te_pad_i1p
+      anchor_bbox_px: [6137, 8312, 6362, 8750]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: TEIM
+      near: tx2_te_pad_im
+      anchor_bbox_px: [6140, 8860, 6370, 9260]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: TEQ
+      near: tx2_te_pad_qm
+      anchor_bbox_px: [6980, 9980, 7200, 10440]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: TECPD
+      near: tx2_te_pad_cpd
+      anchor_bbox_px: [6010, 12000, 6260, 12410]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: TESOA
+      near: tx2_te_pad_soa
+      anchor_bbox_px: [6880, 12660, 7140, 13420]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: PICG
+      near: tx2_te_pad_picg
+      anchor_bbox_px: [6780, 10920, 7140, 12100]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: Q1
+      near: tx2_te_pad_rf
+      anchor_bbox_px: [5950, 1980, 7900, 2260]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: Q2A
+      near: tx2_tm_amp_q2
+      anchor_bbox_px: [9630, 3880, 9690, 4400]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: Q2P
+      near: tx2_tm_ph_q2
+      anchor_bbox_px: [9605, 4400, 9715, 6070]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: Q1A
+      near: tx2_tm_amp_q1
+      anchor_bbox_px: [9290, 3880, 9350, 4400]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: Q1P
+      near: tx2_tm_ph_q1
+      anchor_bbox_px: [9265, 4400, 9375, 6070]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: I1A
+      near: tx2_tm_amp_i1
+      anchor_bbox_px: [8955, 3880, 9015, 4400]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: I1P
+      near: tx2_tm_ph_i1
+      anchor_bbox_px: [8930, 4400, 9040, 6070]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: I2A
+      near: tx2_tm_amp_i2
+      anchor_bbox_px: [8620, 3880, 8680, 4400]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: I2P
+      near: tx2_tm_ph_i2
+      anchor_bbox_px: [8595, 4400, 8705, 6070]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: TMIM
+      near: tx2_tm_pd_im
+      anchor_bbox_px: [8815, 8385, 8955, 9700]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: TMQM
+      near: tx2_tm_pd_qm
+      anchor_bbox_px: [9745, 8235, 9880, 9300]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: TMCPD
+      near: tx2_tm_pd_cpd
+      anchor_bbox_px: [9710, 10690, 9850, 11770]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: TMSOA
+      near: tx2_tm_soa
+      anchor_bbox_px: [9180, 9960, 9300, 13210]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: I2A
+      near: tx2_tm_pad_i2a
+      anchor_bbox_px: [8400, 3940, 8570, 4340]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: I1A
+      near: tx2_tm_pad_i1a
+      anchor_bbox_px: [8740, 3940, 8910, 4340]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: Q1A
+      near: tx2_tm_pad_q1a
+      anchor_bbox_px: [9080, 3940, 9250, 4340]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: Q2A
+      near: tx2_tm_pad_q2a
+      anchor_bbox_px: [9410, 3940, 9590, 4340]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: I2P
+      near: tx2_tm_pad_i2p
+      anchor_bbox_px: [8230, 5230, 8450, 5850]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: Q1P
+      near: tx2_tm_pad_q1p
+      anchor_bbox_px: [9070, 6700, 9400, 7250]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: I1P
+      near: tx2_tm_pad_i1p
+      anchor_bbox_px: [8994, 7437, 9325, 7987]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: Q2P
+      near: tx2_tm_pad_q2p
+      anchor_bbox_px: [9450, 8300, 9700, 8780]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: TMQM
+      near: tx2_tm_pad_qm
+      anchor_bbox_px: [9430, 8840, 9700, 9260]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: TMIM
+      near: tx2_tm_pad_im
+      anchor_bbox_px: [8720, 10440, 8950, 10920]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: TMCPD
+      near: tx2_tm_pad_cpd
+      anchor_bbox_px: [9570, 12000, 9820, 12410]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: TMSOA
+      near: tx2_tm_pad_soa
+      anchor_bbox_px: [8720, 13060, 8990, 13800]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: PICG
+      near: tx2_tm_pad_picg
+      anchor_bbox_px: [8730, 11480, 9090, 12640]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: I2
+      near: tx2_tm_pad_rf
+      anchor_bbox_px: [7930, 1980, 9900, 2260]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: I1R
+      near: rxsig_te1_pads_v
+      anchor_bbox_px: [12470, 2370, 12920, 2560]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: Q2R
+      near: rxsig_tm2_pads_v
+      anchor_bbox_px: [16385, 2370, 16835, 2560]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: MIRA
+      near: rxlo_l1_pad_mira
+      anchor_bbox_px: [13444, 4958, 13694, 6319]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: MIRAG
+      near: rxlo_l1_pad_mirag
+      anchor_bbox_px: [13444, 6361, 13694, 7361]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: PHASE
+      near: rxlo_l1_pad_phase
+      anchor_bbox_px: [12600, 11143, 12871, 11657]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: MIRA
+      near: rxlo_l2_pad_mira
+      anchor_bbox_px: [15630, 4980, 15860, 5760]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: MIRAG
+      near: rxlo_l2_pad_mirag
+      anchor_bbox_px: [15630, 5830, 15860, 6850]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: PHG
+      near: rxlo_l2_pad_phg
+      anchor_bbox_px: [15580, 10600, 15800, 11080]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: PHASE
+      near: rxlo_l2_pad_phase
+      anchor_bbox_px: [16457, 11139, 16729, 11650]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: MIRB
+      near: rxlo_l2_pad_mirb
+      anchor_bbox_px: [15590, 13380, 15800, 13860]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: SH1
+      near: rxlo_sh_right
+      anchor_bbox_px: [17800, 8720, 17935, 10860]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: SH2
+      near: rxlo_sh_left
+      anchor_bbox_px: [17430, 8720, 17545, 10860]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: SH1
+      near: rxlo_pad_sh1
+      anchor_bbox_px: [17391, 6141, 17621, 6541]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: SH2
+      near: rxlo_pad_sh2
+      anchor_bbox_px: [17292, 12467, 17525, 12983]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    - text: SHG
+      near: rxlo_pad_shg
+      anchor_bbox_px: [17567, 11050, 17800, 11883]
+      src: registry label; exact text position to be measured in Wave 2/3 (desc often gives it)
+    other_seen_not_located:
+    - small "0"/glyph inside the TX middle G pad of every RF row (e.g. ~(2450, 2160))
+    - tiny illegible text beside each layer mark in the left/right mark columns
+    - Q1 / ?2 / I2 end labels in RF G pads (registry desc)
+    - I1R / Q2R near RX RF pads (registry)
+    - N and P under the TLM ladders (registry)
+  dummy_fill:
+    pattern:
+      type: square grid of small square dots (ringed look)
+      pitch_px: 44-45 [measured, nearest-neighbour median at 3 sites]
+      dot_px: ~16-24 [measured, threshold-dependent; use 20 +-4]
+      grid_angle: 0 deg (nn angles cluster at 0/90 deg)
+      layer: DUMMY_FILL
+    regions:
+    - name: tx_open_field
+      bbox_px: [1300, 3700, 9900, 17800]
+      note: all non-metal open field between devices and routes in both TX units
+    - name: rx_open_field
+      bbox_px: [11500, 7000, 17900, 17800]
+      note: between LO lasers, RX signal routes, around LO MPD pads
+    - name: middle_column
+      bbox_px: [9900, 4000, 11900, 17500]
+      note: around test structures and jump-pad array
+    - name: facet_row
+      bbox_px: [1000, 16500, 18200, 18850]
+      note: between facet routes and test windows
+    exclusion_rules:
+    - 'keep-out band along every waveguide route: ~100-150 px each side of the WG band [estimate; measure on fill_ctx crop 8800-10100 x 12500-17500]'
+    - no fill under any metal (pads, traces, gold fields) or text
+    - 'wide clear zones around MMIs, the four hybrids and all PDs (blog: fill removed around MMIs and detectors; CMP-dishing fringes visible there)'
+    - clear inside RX channel trench frames near the hybrids (light open field around hybrid bodies)
+    - clear around test windows and marks (frame + ~50 px)
+    unexplained_voids: Fill in the facet row and open TX field has irregular curved voids (maze/fingerprint-like) not tied to any visible feature (see facet_a/b/c crops). Reproduce only rule-based exclusions;
+      record voids as [unresolved], do not trace them.
+    reference_crops:
+      native: [9400, 13900, 9900, 14300]
+      context: [8800, 12500, 10100, 17500]
+      clean_grid: [6900, 16900, 7500, 17300]
+  trenches:
+  - name: rf_signal_pad_rings
+    where: ring around every round RF S pad (TX 16, RX 16)
+    conf: measured (visible ring outline)
+  - name: framed_pad_outlines
+    where: thin outer frame around most rect pads (amp pads, PD pads, laser pads)
+    conf: measured (visible); trench vs passivation step not distinguishable
+  - name: rx_channel_frames
+    where: thin outlines enclosing each RX channel (hybrid + PD pairs + LO entry), e.g. around TE1 x~12050-12950, y~3300-7000 with stepped corners
+    conf: 'measured outline, function inferred (blog: trenches around the four receiving channels)'
+  - name: tx_polarisation_divider
+    where: central column along each TX laser axis (x~3444 and ~7915) between TE and TM halves
+    conf: inferred from the blog; not separately visible at 10x [open]
+  - name: jump_array_ring / left_pad_ring
+    where: registry misc_trench_*
+    conf: registry
+  - name: waveguide trench bands
+    where: every WG is drawn as a dark band bounded by trench lines (DEEP_ETCH outline); include in the WG cross-section, not as separate trench cells
+    conf: measured
+  facet_bands:
+  - name: ssc_zone
+    bbox_px: [1000, 18150, 18200, 18850]
+    note: teal-coloured band along the whole bottom edge where the SSCs and test windows sit; may be a cladding-thickness colour change rather than a drawn layer [open]; boundary varies ~18100-18250
+  - name: facet_edge_band
+    bbox_px: [1000, 18880, 18200, 19040]
+    note: light strip at the facet; SSC tips cross it
+  test_structures_not_in_registry:
+  - small square/oval windows without labels in the facet row between ports (inspect facet_a/b/c crops; e.g. bar at ~(2965, 18381-18735) is in registry, others not checked)
+  - two pairs of small rectangle marks at each bottom corner beside the die edge (part of corner_edge_marks)
+  metal_routing_classes:
+  - class: rf_tx
+    count: 4 blocks x 2 differential pairs (GSSGSSG)
+    from: pad_row_gssgssg S pads
+    to: tw_mzm_4lane electrodes
+    note: short vertical traces (<300 px); ground = large gold field inside the U bundle
+  - class: rf_rx
+    count: 4 units x 2 pairs (16 PD straps)
+    from: round S pads
+    to: rx_pd_balanced_pair
+    note: short straps (~100-200 px)
+  - class: rx_pd_bias_rail
+    count: 4 (one horizontal rail per RX unit at y~3160 with small square pads)
+    note: crosses the PD input waveguides; rail narrows at crossings
+  - class: dc_amp_tuner
+    count: 16
+    note: tab (y~4150) from lane to adjacent pad; no long routing
+  - class: dc_phase_tuner
+    count: 16 x 2 leads
+    note: from tuner ends (y~4400 / ~6070) to xxP pads placed in a vertical stack inside each IQ block (y 4400-8800); leads run in the channels between lanes and narrow where they cross waveguides
+  - class: dc_mpd
+    count: 12 TX + 2 LO
+    note: PD contact strip to adjacent pad (IM/QM/CPD); LO MPD sits between two large pads bridged by a wirebond
+  - class: dc_soa
+    count: 4 TX SOA + 2 SH + SHG return
+    note: strip electrode to 2-bond pads; PICG large pads beside each SOA
+  - class: dc_laser
+    count: 4 lasers x (gain 2 large pads, MIRA, MIRAG, PHA/PHASE, PHG, MIRB)
+    note: leads land at section boundaries (gaps y~9110, ~12900 on TX; ~7450, ~11300, ~14500 on LO)
+  - class: jump_relay
+    count: 12-pad central array, 6-pad TX relay source, 4-pad mid stack, mid relay, 2 RX jumper pairs, left-edge groups
+    note: only wirebond hops (wirebonds out of scope); draw pads only
+  - class: ground_fields
+    count: TX U-bundle gold fields (4), PICG pads (4), top-centre ground pad (1)
+    note: large M3 areas
+subsystems:
+- name: tx_iq_modulator
+  module: scripts/pic/subsystems/tx_iq_modulator.py
+  config: config/tx_iq_modulator.yaml
+  contents: mmi2x2_tapered_split + curl dummy, 2x y_junction(adiabatic_split), 4-lane TW section + pad_row_gssgssg + U-bundle gold field, 4 amp_tuner + pads, 4 heater_contact_array(iq_phase) + xxP pads,
+    2 y_junction(merge) I/Q, 2 taps + IM/QM mpd + hooks, IQ y_junction(merge), CPD tap + mpd + hook, SOA (inp_coupon_section soa) + pad + PICG, labels; internal WG routes (25 per block in registry) and
+    local DC leads
+  ports:
+    o_in: feed into first splitter (from laser)
+    o_out: SOA output (to facet route, chip level)
+  instances:
+  - id: tx1_te
+    transform: reference
+    mirror_x_px: null
+    origin_note: TX1 laser axis x=3444
+  - id: tx1_tm
+    transform: 'mirror about x = 3444 (+-3) [measured: rfrow 3443, amp 3443, phase 3443, splitter 3444, mpd 3445, soa 3447]'
+    arm_label_map: TE W->E I1 I2 Q2 Q1; TM W->E I2 I1 Q1 Q2 = mirror of TE with I<->Q names swapped
+  - id: tx2_te
+    transform: tx1_te translated (+4468, -2) [measured, q 7-35 over 5 strips]
+  - id: tx2_tm
+    transform: mirror about x = 7915 (+-3) [measured 7915-7918] (= tx1_tm translated +4468,-2)
+  per_instance_params:
+  - 'TM variant (both TX units): TMIM pad shifted ~+450 px in y vs mirrored TE (TE QM pad 9985-10385 -> TM IM pad 10400-10920), PICG pad ~+560 px, SOA pad ~+400 px [registry bboxes, consistent in TX1 and
+    TX2]'
+  - 'TM variant: IM PD runs straight south from the tap (TMIM) while mirrored TE QM PD sits on a peeled branch; check tap orientation per copy'
+  - arm label permutation (above) and RF end labels (Q1 ... I2)
+  - label text unmirrored
+  notes: Upper half (RF row to I/Q combiners) mirrors cleanly; the monitor/SOA pad stack (y 6600-13800) does not, so the pad stack is a parameter set, not a mirror.
+- name: dbr_laser
+  module: scripts/pic/subsystems/dbr_laser.py
+  config: config/dbr_laser.yaml
+  contents: heater_contact_array(dbr) north, gain_section_comb, heater_contact_array(laser_phase), heater_contact_array(dbr) south, cavity WG, section leads, laser pads
+  ports:
+    o_north: north DBR end
+    o_south: south DBR end
+  instances:
+  - id: tx1_laser
+    transform: reference; axis x=3444, sections y 5830-16050
+  - id: tx2_laser
+    transform: tx1 translated (+4468, -2)
+  - id: rx_lo2
+    transform: 'tx1 core translated (+12715, -1610) [measured: DBR N, phase, DBR S strips agree; gain strip ambiguous by comb period]'
+  - id: rx_lo1
+    transform: mirror of rx_lo2 about x = 14656 (axis x~13150) [measured]
+  per_instance_params:
+  - 'pad_frame: tx (long side pads MIRA/MIRAG column west, gain pads 380x2450 / 300x2800, PHA/PHG, MIRB long strip) vs lo (gain pads ~270-530 x 2850 both sides, MIRA/MIRAG east of LO1 / west of LO2, PHASE/PHG,
+    MIRB)'
+  - comb side (east except LO1)
+  - section lengths agree within registry error (TX DBR N 3300 / LO 3350, gain 2670-2910) -> one set [measured within +-50]
+  notes: Same optical core for TX and LO lasers; only the pad frame differs. Laser cavity WG = registry tx1_wg_cavity.
+- name: tx_unit
+  module: scripts/pic/subsystems/tx_unit.py
+  config: config/tx_unit.yaml
+  contents: dbr_laser(tx) + tx_iq_modulator TE + tx_iq_modulator TM (mirrored) + north feed WG + south TM feed loop (U-turn bottom y~17060) + unit-local relay pads
+  instances:
+  - id: tx1
+    transform: reference
+  - id: tx2
+    transform: tx1 translated (+4468, -2) [measured, holds for y 1950-17500 incl. TM loop]
+  per_instance_params:
+  - facet output routes are NOT part of the unit (TE1 2477, TM1 3981, TE2 5485, TM2 6988.5 at the facet; offsets 4468 vs port pitch 1503.6 differ)
+  - 'TX2 has the 6-pad relay source stack (misc_pad_tx_relay_src) and TX1 the left-edge pad groups: chip level'
+  notes: Whole TX unit is a pure translation copy at 0.5x correlation; differences are wirebonds, facet routes, die-level pads.
+- name: rx_receiver
+  module: scripts/pic/subsystems/rx_receiver.py
+  config: config/rx_receiver.yaml
+  contents: hybrid_90_two_section + 3 curl dummies + 2 rx_pd_balanced_pair + pad_row_rx_rf + DC bias rail + channel trench frame + output routes + label
+  ports:
+    o_sig: hybrid signal input
+    o_lo: hybrid LO input
+  instances:
+  - id: rx_te1
+    transform: reference (hybrid centre x~12695)
+  - id: rx_tm1
+    transform: rx_te1 translated (+1507, 0) [measured, q=36]
+  - id: rx_tm2
+    transform: mirror of rx_te1 about x = 14656 [measured 14655-14663]
+  - id: rx_te2
+    transform: mirror of rx_tm1 about x = 14656
+  per_instance_params:
+  - 'signal route from facet (TE3/TM3/TE4/TM4) and LO entry route: chip level'
+  - label text
+  - pad labels (I1R, Q2R ...)
+  notes: RX TE1 -> TM1 offset (1507) equals the facet pitch (1503.6) within 4 px.
+- name: rx_lo_block
+  module: scripts/pic/subsystems/rx_lo_block.py
+  config: config/rx_lo_block.yaml
+  contents: dbr_laser(lo) + top-end y_junction + bottom-end y_junction(tap) + LO MPD + hook + 2 large MPD side pads (jumper) + LO routes to its two hybrids
+  instances:
+  - id: rx_lo1
+    transform: mirror of rx_lo2 core about x = 14656
+  - id: rx_lo2
+    transform: reference for the laser core (comb east)
+  per_instance_params:
+  - 'top-end routing is NOT mirror symmetric: LO1 top split sits at the die top (13150, 2580) feeding TE1 (left loop) + WLL branch along the top edge; LO2 top output runs to a branch on the right edge (17580-17730,
+    6650-6980) feeding TM2 U-turn + WLL branch'
+  - bottom split + MPD mirror cleanly (y~15300-16700)
+  notes: 'Mirror pairing: LO1-top->TE1 maps to LO2-top->TM2, LO1-bottom->TM1 maps to LO2-bottom->TE2, so the RX half is a mirror pair except the WLL branch.'
+- name: wll_path
+  module: scripts/pic/subsystems/wll_path.py
+  config: config/wll_path.yaml
+  contents: ssc_facet_port WLL, route up the right edge, y_junction(merge) at (17710, 12500), two inp_coupon_section(sh) SH1/SH2 (x 17430-17935, y 8720-10860), SH1/SH2/SHG pads, branches to LO1/LO2 top
+    ends
+  instances:
+  - id: rx_wll
+    transform: single
+  notes: Right-edge region is defocused; possible crossing near (17730, 7230) swaps SH1/SH2 pairing [open, registry caveat].
+- name: die_frame
+  module: scripts/pic/subsystems/die_frame.py
+  config: config/die_frame.yaml
+  contents: die outline, facet bands, corner marks, fiducials, small disks, layer-mark columns, die id + name, IC1 / RES1 marks, facet-row test windows + labels, middle-column test structures (ladders,
+    strip, mesa arrays, coupon device), central jump-pad array + trench ring, mid stacks, top-centre ground pad, left-edge pad groups + ring
+  instances:
+  - id: die
+    transform: single
+  - id: test
+    transform: single (registry sub test)
+  notes: Corner marks symmetric about x~9608; facet port grid is not centred on the die (port span centre 9243).
+work_packages:
+  concurrency_limit: 10
+  wave2_unit_cells:
+  - id: W2-A passives
+    agent: 1
+    owns:
+    - scripts/pic/cells/passives.py
+    - config/cells_passives.yaml
+    cells:
+    - mmi2x2_tapered_split
+    - y_junction (3 variants)
+    - curl_terminator (2 variants)
+    - ssc_facet_port
+    - hybrid_90_two_section
+    - WG cross-section(s) incl. trench band
+    inputs:
+    - reference crops in this catalog
+    - config/scale.yaml
+    - config/layers.yaml
+    seams: port names o1..oN as listed per cell; publishes the WG cross-section name used by everyone (trench_wg)
+  - id: W2-B modulator + thermal
+    agent: 1
+    owns:
+    - scripts/pic/cells/modulator.py
+    - config/cells_modulator.yaml
+    cells:
+    - tw_mzm_4lane
+    - amp_tuner
+    - heater_contact_array (iq_phase, dbr, laser_phase)
+    inputs:
+    - 'W2-A cross-section name (fixed up front: trench_wg)'
+    seams: electrical ports e1/e2 on M2/M3 for Wave 3/4 routing; lane pitch 55 px exposed as param
+  - id: W2-C active (III-V + PDs)
+    agent: 1
+    owns:
+    - scripts/pic/cells/active.py
+    - config/cells_active.yaml
+    cells:
+    - gain_section_comb
+    - inp_coupon_section (soa, sh, test)
+    - mpd_waveguide
+    - rx_pd_balanced_pair
+    inputs:
+    - IIIV and PD_ABS layers
+    seams: mpd o2 meets curl_terminator(hook) from W2-A; comb side param
+  - id: W2-D pads
+    agent: 1
+    owns:
+    - scripts/pic/cells/pads.py
+    - config/cells_pads.yaml
+    cells:
+    - pad_row_gssgssg
+    - pad_row_rx_rf
+    - pad_rect (sizes as params)
+    - jump_pad arrays
+    - ground_plane_pad
+    inputs:
+    - pad bboxes in this catalog
+    seams: pad electrical ports (e_*) on M3 with NET_LABEL text
+  - id: W2-E die features
+    agent: 1
+    owns:
+    - scripts/pic/cells/die_features.py
+    - config/cells_die_features.yaml
+    cells:
+    - marks (fiducial, disks, corner, IC1, RES1, layer columns)
+    - die text (polygon font) incl. 126 / TR6A_301
+    - text helper used by all (unmirrored placement)
+    - iso_trench_ring
+    - all test_* cells
+    - dummy_fill generator (grid + keep-out from a region and a list of polygons)
+    inputs:
+    - non_registry.text_labels, dummy_fill, trenches
+    seams: fill(region, keepout_polygons) API used in Wave 4; text(label, size) API used by Wave 3
+  wave3_subsystems:
+  - id: W3-A tx_iq_modulator
+    owns:
+    - scripts/pic/subsystems/tx_iq_modulator.py
+    - config/tx_iq_modulator.yaml
+    inputs:
+    - W2-A/B/C/D cells
+    - registry tx1_te* / tx2_te* routes
+    seams: ports o_in, o_out; DC pad ports; placement origin = laser axis x, y of RF row
+  - id: W3-B dbr_laser + tx_unit
+    owns:
+    - scripts/pic/subsystems/dbr_laser.py
+    - scripts/pic/subsystems/tx_unit.py
+    - config/dbr_laser.yaml
+    - config/tx_unit.yaml
+    inputs:
+    - W2-B heater array, W2-C gain, W3-A cell (import only)
+    seams: dbr_laser variants tx/lo consumed by W3-D; tx_unit ports o_te_out, o_tm_out
+  - id: W3-C rx_receiver
+    owns:
+    - scripts/pic/subsystems/rx_receiver.py
+    - config/rx_receiver.yaml
+    inputs:
+    - W2-A hybrid + curls, W2-C PD pairs, W2-D RX pads
+    seams: ports o_sig, o_lo; origin = hybrid centre x
+  - id: W3-D rx_lo_block + wll_path
+    owns:
+    - scripts/pic/subsystems/rx_lo_block.py
+    - scripts/pic/subsystems/wll_path.py
+    - config/rx_lo_block.yaml
+    - config/wll_path.yaml
+    inputs:
+    - dbr_laser(lo) from W3-B (start once W3-B publishes the signature; stub meanwhile)
+    seams: LO ports o_lo_te1, o_lo_tm1 ... and WLL branch ports
+  - id: W3-E die_frame
+    owns:
+    - scripts/pic/subsystems/die_frame.py
+    - config/die_frame.yaml
+    inputs:
+    - W2-D, W2-E
+    seams: facet port x grid (1503.6 px pitch) published in config/die_frame.yaml for W4
+  wave4_integration:
+  - id: W4-A chip placement + optical routing
+    owns:
+    - scripts/pic/chip.py
+    - scripts/build_pic.py
+    - config/chip.yaml
+    - scripts/pic/routing/optical.py
+    scope: place all subsystem instances with the transforms above; facet routes TX (4) and RX signal (4) + WLL; LO routes; TM feed loops if not inside tx_unit
+    seams: publishes instance port coordinates (config/chip.yaml) consumed by W4-B..E
+  - id: W4-B metal TX1 region
+    owns:
+    - scripts/pic/routing/metal_tx1.py
+    - config/metal_tx1.yaml
+    scope: 'x < 5700: DC leads not inside subsystems, left-edge pads'
+    seams: boundary x=5700
+  - id: W4-C metal TX2 region
+    owns:
+    - scripts/pic/routing/metal_tx2.py
+    - config/metal_tx2.yaml
+    scope: x 5700-9900 incl. TX relay source stack
+    seams: boundaries x=5700, 9900
+  - id: W4-D metal middle + RX region
+    owns:
+    - scripts/pic/routing/metal_mid_rx.py
+    - config/metal_mid_rx.yaml
+    scope: 'x > 9900: jump array, mid relays, RX bias rails, LO/SH leads'
+    seams: boundary x=9900
+  - id: W4-E fill + trenches + text pass
+    owns:
+    - scripts/pic/routing/fill_pass.py
+    - config/fill.yaml
+    scope: global dummy fill with keep-outs from the merged layout, trench rings not owned by cells, die-level text check (no mirrored text)
+    seams: runs last on the merged GDS; read-only on other modules
+  peak_concurrency: 'Wave 2: 5 agents; Wave 3: 5 (W3-D starts after W3-B signature); Wave 4: W4-A first, then W4-B..E in parallel (4); audits 1-2. Never above 10.'

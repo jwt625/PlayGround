@@ -1,0 +1,5 @@
+references/tiles/
+references/*.jpg
+references/overview_8x.png
+__pycache__/
+.scratch/

@@ -1,0 +1,38 @@
+# Render classes for scripts/harness/render.py (render-only assumptions, no layout logic).
+# Classes are drawn in list order (first = bottom). Each class rasterizes one or more GDS layers.
+#   color:   RGB. [measured] = median of an NxN px window of the micrograph at the given image px point
+#            (sampled 2026-12-05 from references/tiles via crop.py); [assumed] = no clean sample found.
+#   alpha:   opacity of the class (coverage x alpha).
+#   grow_px: render-only sizing of the polygons, in IMAGE px (converted with um_per_px), to emulate how
+#            the waveguide looks at 10x (trench bands much wider than the core). Ignored with grow=False.
+#   appearance_only: class is skipped with grow=False (true-geometry renders, e.g. region figures).
+# Waveguide grow values [measured] from the cross profile of the TE1 output waveguide, image x 2470-2630,
+# y 17650-17750: outer edges of the light flanks at x ~2517 and ~2621 (~104 px), dark band x ~2550-2600
+# (~50 px), thin centre line x ~2573-2575. With a 0.5 um core (1.7 px at 0.30 um/px):
+# halo grow (104 - 1.7) / 2 ~ 51 px, trench grow (50 - 1.7) / 2 ~ 24 px, core grow 1 px.
+
+background: [144, 126, 114]   # [measured] outside the die, 9x9 at (400, 10000)
+
+classes:
+  - {name: DIE,        layers: [[64, 0]], color: [129, 127, 89],  alpha: 1.0, src: "[measured] green oxide field, 9x9 at (12186, 5357); lower die field is greyer (122, 109, 96) at (10000, 17300)"}
+  - {name: SSC,        layers: [[86, 0]], color: [72, 110, 98],  alpha: 0.8, src: "[measured] teal facet band, ~[72, 110, 98] per W3-E (2026-12-05); the earlier sample at (2475, 18967) was the pale bottom margin; G-DIE 2026-12-05: drawn right above DIE (below windows, fill, outlines and trench walls), so the band no longer needs cut-outs"}
+  - {name: MARK_BAND,  layers: [[87, 0]], color: [56, 89, 158],  alpha: 1.0, src: "[measured] median of 38 band points 9x9 at x 17840-17850 (B - R > 45; IQR R 39-73, G 61-109, B 131-171), G-DIE 2026-12-05; below windows and outlines"}
+  - {name: TEST_WINDOW, layers: [[88, 0]], color: [97, 106, 115], alpha: 1.0, src: "[measured] median of 15 points 13x13 in the RES1, FLM, UCT and WVG test windows (range (87-116, 97-115, 103-122)), G-DIE 2026-12-05"}
+  - {name: WINDOW,     layers: [[85, 0]], color: [180, 164, 168], alpha: 1.0, src: "[measured] median of 15x15 medians at 6 fiducial-window points (1350,17400) (1850,17880) (17380,17400) (17880,17880) (10420,2050) (10960,2050) and 4 die-margin points (1300,2290) (17900,2300) (9400,1880) (13300,1880); W3-E"}
+  - {name: DUMMY_FILL, layers: [[83, 0]], color: [54, 59, 83],    alpha: 1.0, src: "[measured] darkest 5% of a fill-dot field, 120x120 at (10000, 17300) (dark dot rings)"}
+  - {name: ISO_TRENCH, layers: [[82, 0]], color: [116, 98, 62],   alpha: 1.0, src: "[measured] 5x5 on the trench ring at (10010, 13650)"}
+  - {name: SLAB,       layers: [[2, 0], [3, 0]], color: [67, 32, 26],    alpha: 0.8, src: "[measured] median of x 6700-7000, y 2325-2345 (dark maroon field between lanes 1 and 2 of tx2_te_tw); 9x9 at (6800, 2335): (64, 28, 28)"}
+  - {name: DEEP_ETCH,  layers: [[3, 6]], color: [27, 28, 57],    alpha: 1.0, src: "[measured] dark trench band 9x9 at (2580, 17700); drawn geometry since W2-A (trench_wg DEEP_ETCH section), so layer 1/0 is no longer grown for appearance (2026-12-05)"}
+  - {name: WG_CORE,    layers: [[1, 0]], color: [75, 69, 58],    alpha: 1.0, grow_px: 1, src: "[measured] centre line, column mean over y 17650-17750 at x 2574"}
+  - {name: DOPING,     layers: [[20, 0], [21, 0]], color: [190, 96, 18], alpha: 0.6, src: "[measured] median of x 6700-7000, y 2366-2368 (lane 2 orange core line of tx2_te_tw, between segment dots and wire shadows; lanes 3/1: (190, 90, 20) / (181, 73, 32))"}
+  - {name: TEST_STRIP, layers: [[89, 0]], color: [162, 204, 165], alpha: 1.0, src: "[measured] median of 12 points 13x13 along the test strip x 10457, y 7300-10050, G-DIE 2026-12-05"}
+  - {name: IIIV,       layers: [[80, 0]], color: [106, 118, 122], alpha: 1.0, src: "[measured] 7x7 on the TX1 gain coupon at (3540, 9760)"}
+  - {name: PD_ABS,     layers: [[81, 0]], color: [153, 110, 102], alpha: 1.0, src: "[measured] 5x5 on PD rxsig_te1_pd_o1 at (12017, 2683)"}
+  - {name: HEATER,     layers: [[47, 0]], color: [85, 104, 122],  alpha: 1.0, src: "[measured] 15x15 on a hatched tuner strip at (1712, 5000)"}
+  - {name: M1,         layers: [[41, 0]], color: [150, 120, 70],  alpha: 0.9, src: "[assumed] no isolated M1 sample identified"}
+  - {name: VIA,        layers: [[40, 0], [44, 0]], color: [208, 221, 168], alpha: 1.0, src: "[measured] 3x3 on a heater contact square at (1737, 4875)"}
+  - {name: M2,         layers: [[45, 0]], color: [243, 173, 119], alpha: 1.0, src: "[measured] 15x15 on the bright horizontal trace at (12186, 3177)"}
+  - {name: VIA2,       layers: [[43, 0]], color: [208, 221, 168], alpha: 1.0, src: "[assumed] same as VIA"}
+  - {name: M3,         layers: [[49, 0]], color: [181, 135, 52],  alpha: 1.0, src: "[measured] 15x15 on a gold field at (1600, 3600); (175, 133, 55) at (3050, 3750)"}
+  - {name: PADOPEN,    layers: [[46, 0]], color: [255, 239, 166], alpha: 1.0, src: "[measured] 15x15 in a pad at (10160, 2540); (255, 241, 163) at (10200, 13560)"}
+  - {name: TEXT,       layers: [[66, 0]], color: [86, 61, 26],    alpha: 1.0, src: "[measured] darkest 5% of the TE1 label window (2850-3100, 3475-3600)"}

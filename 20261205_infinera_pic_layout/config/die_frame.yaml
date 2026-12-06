@@ -1,0 +1,248 @@
+# W3-E die_frame subsystem (scripts/pic/subsystems/die_frame.py). Assumptions and measurements only, no logic.
+# Units: full-res display-orientation image px (x right, y down) unless a key ends in _um / _deg.
+# Tags: [measured: how/where] = intensity / colour profiles of tile crops (2026-12-05, helper scripts in .scratch/W3-E/);
+#       [estimate: range] = judgement from blurred features; [assumed] = chosen, not resolvable;
+#       [cell: <config>] = anchor measured by a unit-cell agent and reused unchanged.
+date: 2026-12-05
+
+# --- die-level features placed from W2-E (cells_die_features.yaml anchors, die_features.placements()) ----------------
+die_features:
+  source: "[cell: cells_die_features] all die_features.placements() items (fiducials, small disks, corner marks, IC1 / RES1,
+    mark columns, die id 126, die name TR6A_301, jump-array trench ring, TLM ladders, resistor strip, mesa arrays A / B,
+    UCT via chain, test windows, implant resistors) at their W2-E anchors, plus die_outline on DIE"
+  replace: [misc_trench_left_pad_ring]   # re-measured below (Open seam W2-E -> W3-E)
+
+# --- trench ring around the left-edge upper pad column (re-measured) -----------------------------------------------
+left_pad_ring:
+  ref: misc_trench_left_pad_ring
+  box_px: [1178, 3591, 1495, 5065]   # [measured: outer dark line centres x 1183 (y 3900) / 1490 (y 3900, 4500), y 3596 (x 1320) / 5060 (x 1320); box = line centres +-5 px]
+  ring_px: 25                        # [estimate: 17-43; band from the outer line to the pad M3 frames is 38 (W), 29 (E), 17 (N), 43 (S); one uniform width drawn]
+  corner_radius_px: 0                # [estimate: square at 1.5x, slight rounding at the bottom-right corner]
+  previous: "registry bbox 1190-1500 x 3590-5060, ring 25 (W2-E, not re-measured)"
+
+# --- field outline and bare margin (WINDOW) --------------------------------------------------------------------------
+# The die field (green / teal oxide colours) is bounded by a sharp dark line; outside it, up to the die edge, a pale
+# lavender margin (bottom: pale blue) holds the corner marks, small disks and mark columns. Edges = half-step of the
+# bright margin into the dark field line.
+field:
+  left_px: 1194        # [measured: half-steps 1192.5 (y 2600) / 1196 (y 9000)]
+  right_px: 18006      # [measured: half-step 18006 (y 2600); y 9000 is wire-shadowed]
+  top_px: 1940         # [measured: half-steps 1939.5 (x 9400) / 1941.5 (x 13300)]
+  bottom_px: 18897     # [measured: half-steps 18896-18899 at x 3150 / 8950 / 13800 / 17000; pale strip from 18900 at every 100 px column from 1300 to 18000]
+  notch_tl_px: [1412, 2359]   # [measured: top-left corner region of the margin extends to x 1412 (y 2250) and y 2359 (x 1300)]
+  notch_tr_px: [17787, 2367]  # [measured: top-right corner region from x 17787 (y 2250), to y 2367 (x 17900)]
+  concave_corner_radius_px: 0 # [estimate: ~15 px rounding at the notch corners, not drawn]
+
+window:
+  layer: WINDOW
+  color_rgb: [180, 164, 168]  # [measured: median of 15x15 medians at fiducial windows (1350,17400) (1850,17880) (17380,17400) (17880,17880) (10420,2050) (10960,2050) and margin (1300,2290) (17900,2300) (9400,1880) (13300,1880)]
+  bottom_margin_rgb: [134, 154, 163]   # [measured: (3150, 18900-19020)] the bottom margin strip is pale blue, not lavender: drawn on WINDOW anyway (same field outline)
+  fiducials: [misc_mark_fid_bl, misc_mark_fid_br, misc_mark_fid_tc]   # window = W2-E window_px (inner ring edge), corner radius 16 [cell: cells_die_features]
+  die_id_inset_px: 12               # die id box window = box_px inset by its ring [cell: cells_die_features die_id]
+  # window = W2-E test window `outer` box inset by the outline ring (8 px) [cell]; id: layer
+  test_windows:
+    misc_test_mze_ing: WINDOW       # [measured: 0.25x crops, pale / interference rings; G-DIE 2026-12-05 quarter
+                                    #  points (123-125, 126-132, 101-107): neither window colour, kept]
+    misc_test_wvg_iso_kow_cvr: TEST_WINDOW   # [measured: G-DIE 2026-12-05, grey-blue (96-101, 109-110, 114-116) between
+                                    #  the outer and inner outlines at x 10530 / 11060; custom layer config/layers.yaml]
+    misc_test_pde: TEST_WINDOW      # [measured: F-DIE grey-blue (90-105, 105-114, 116-123)]
+    misc_test_res1: TEST_WINDOW     # [measured: G-DIE (96-107, 106-115, 115-122) at 4 interior points]
+    misc_test_flm: TEST_WINDOW      # [measured: G-DIE (111-116, 106-114, 115-119) at 3 interior points]
+  not_windows: [misc_test_mze, misc_test_ing, misc_test_bar_unlabeled, misc_test_dit_trn, misc_test_oval_14000,
+                misc_test_grm_ssc, misc_test_mz_wvg]   # bar outlines only, interior = band colour
+  # F-DIE 2026-12-05: grm_ssc and mz_wvg removed from test_windows [measured: 13x13 medians inside the outer boxes
+  #  (4680, 18400) (70, 106, 95), (4870, 18600) (67, 109, 99), (9200, 18450) (68, 107, 97), (9480, 18450) (67, 108, 96)
+  #  = facet band colour (72, 110, 98), not the pale window colour (190, 174, 170)]. The remaining band windows (wvg,
+  #  pde, res1, flm) read grey-blue (90-105, 105-114, 116-123): neither band nor window colour; G-DIE 2026-12-05:
+  #  moved to the custom layer TEST_WINDOW
+
+# --- chip-wide facet band (SSC) --------------------------------------------------------------------------------------
+facet_band:
+  layer: SSC
+  x_px: [1194, 18006]   # [measured: = field left / right edges; teal between the fill dots also at x 16300-17300 (the "absent at x 17000" reading came from the dense fill there, 0.55x crop)]
+  top_px: 18166         # [measured: median half-step of the pink-to-teal transition over 124 columns (100 px wide, 80th percentile of G-R); IQR 18138-18202, range ~18110-18290; soft 40-100 px colour gradient, not a sharp mask edge]
+  bottom_px: 18897      # [measured: teal reaches the field bottom line; W2-A's 18790-18820 is the last fill-dot row]
+  shape: rectangle      # [estimate: top edge wanders +-60 px without a step pattern; drawn straight]
+  # G-DIE 2026-12-05: the F-DIE cut-outs (band minus the die-feature shapes inside it) are removed: SSC now renders
+  #  right above DIE (config/render.yaml), so the test-window outlines, windows and labels show their own colour on
+  #  top of the band [measured: 0.25-0.5x crops of the bottom test row: outlines dark, windows pale / pink, labels
+  #  dark on the teal band]
+  colour_rgb: [72, 110, 98]   # [measured: 9x9 medians at (3150, 18500) and (4650, 18600)] NOTE render.yaml SSC colour (139,152,135) was sampled at (2475, 18967), in the bottom margin, not in the band
+
+# --- facet port grid (Wave 4 seam) -------------------------------------------------------------------------------------
+# x = symmetric centre of the two trench walls (core within ~1 px, W2-A walls at -21 / +23 px), least-squares line over
+# 14 rows y 18340-18860 per port, rms 0.1-0.2 px. All 9 ports tilt the same way (south end towards the west): NOT
+# mirrored between TE and TM. ssc_facet_port(input_bend=False) placed with rotation 270 + tilt, o1 = start of the
+# straight tilted section, o2 = facet end (exported as o_edge_<name>).
+facet_ports:
+  y_ref_px: 18950            # [assumed] reference row at which the port x positions below are quoted
+  pitch_px: 1503.4            # [measured: linear fit over slots 0-9 (slot 4 empty), residuals <= 0.6 px]
+  slot0_x_px: 2481.5          # [measured: fit intercept]
+  empty_slot_x_px: 8495.2     # [measured: fit, slot 4; no port drawn]
+  tilt_deg: -6.98             # [measured: per-port -6.95..-7.01 (mean -6.98); W2-A cell default -6.9]
+  section_start_y_px: 18255   # [measured: C-RX 2026-12-05: start of the straight tilted section = o1 (no input bend in
+                              #  the cell). Core tracked by mirror symmetry of 7-row cross profiles (+-40 px) upward
+                              #  from y 18600 on all 9 ports: on the fitted tilt line within 0.7 px from y 18260 down;
+                              #  above it every band is still curving (TE1 vertical at x 2574.5 to y ~18120, then bends
+                              #  into the tilt, R ~1100 px; the others approach from the east and meet the line at y
+                              #  ~18200-18260); dark-wall onset 18250-18258 (W3-E). Was 18270 with a 381 px input bend
+                              #  in the cell from a vertical o1 at y 18223.7 (forced curvature into the routes)]
+  o1_orientation: "90 + tilt_deg (GDS deg; 83.02): along the tilted axis [measured: same tracks]"
+  bottom_y_px: 19051          # [measured: config/scale.yaml die bottom edge] taper length = (19051 - 18255) / cos(tilt)
+  ports:                      # name: [registry id, x at y_ref (px), measured tilt deg] [measured: per-port
+                              #  least-squares wall-centre lines, 14 rows y 18340-18860, rms 0.1-0.2 px (above)]
+    te1: [tx1_te_port, 2481.4, -6.98]
+    tm1: [tx1_tm_port, 3984.9, -6.98]
+    te2: [tx2_te_port, 5488.6, -6.97]
+    tm2: [tx2_tm_port, 6992.4, -6.98]
+    te3: [rxsig_te1_port, 9998.3, -6.95]
+    tm3: [rxsig_tm1_port, 11501.5, -6.99]
+    te4: [rxsig_te2_port, 13005.4, -6.95]
+    tm4: [rxsig_tm2_port, 14509.1, -7.00]
+    wll: [rxlo_wll_port, 16012.7, -7.01]
+  brief_values_x_at_18950: {te1: 2477, tm1: 3981, te2: 5485, tm2: 6988.5, te3: 9994.5, tm3: 11498, te4: 13001, tm4: 14505, wll: 16008.5}   # earlier list (catalog); measured values are +3.5..4.4 px
+  labels:                     # port labels, text axis along the port (reads bottom-to-top), rotation = 90 + tilt
+    height_px: 72             # [measured: TE1 x 2585-2665, TM1 x 3835-3905 (gridded 1.2x crops)]
+    width_px: 45              # [estimate: 40-50]
+    pitch_px: 55              # [estimate: TE1 length ~150 px, TM1 ~170 px for 3 glyphs]
+    stroke_px: 10             # [estimate: as W2-E I1A sample]
+    y_px: 18688               # [measured: TE1 18610-18760, TM1 18605-18775]
+    dx_from_port_px: -147     # [measured: TM1 centre 3870 vs port core 4017 at y 18688; same offset on TE2..WLL within ~10 px (0.5x tiled crops)]
+    dx_overrides: {te1: 111}  # [measured: TE1 label is east of its port, centre 2625]
+    text: {te1: TE1, tm1: TM1, te2: TE2, tm2: TM2, te3: TE3, tm3: TM3, te4: TE4, tm4: TM4, wll: WLL}
+
+# --- top-margin bar groups (F-DIE 2026-12-05) ------------------------------------------------------------------------
+# Nine identical groups of four tilted bright bars in the top WINDOW margin (y 1772-1940), one per facet-port slot.
+# Drawn as one cell (die_frame.top_bar_group) instanced 9x: a U outline (two walls and a bottom, open at the die edge)
+# and four interior dark lines, all on ISO_TRENCH [assumed: dark outline lines as the other margin marks], sheared
+# along the bar tilt. x offsets from the left wall centre line at y ref_y_px.
+top_bars:
+  layer: ISO_TRENCH           # [assumed]
+  ref_y_px: 1850              # [assumed] reference row for the x values
+  x0_px: 2387                 # [measured: left wall centre line of group 0 at y 1850, 4x gridded crops]
+  pitch_px: 1503.3            # [measured: wall positions of all 9 groups; = facet port pitch 1503.4 within 0.1 px]
+  slots: [0, 1, 2, 3, 5, 6, 7, 8, 9]   # [measured: no group at slot 4, as for the facet ports]
+  wall_dx_px: [0, 127]        # [measured: left / right wall centre lines]
+  line_dx_px: [30.5, 52.5, 75, 97]   # [measured: interior dark line centres]
+  line_px: 8                  # [measured: dark line width ~8 px]
+  top_y_px: 1772              # [measured: bars run to the die edge (config/scale.yaml die top 1772)]
+  bottom_wall_y_px: 1920      # [measured: centre line of the U bottom]
+  line_end_y_px: 1910         # [measured: interior lines end ~10 px above the U bottom]
+  corner_radius_px: 16        # [estimate: 15-20, U bottom corners]
+  shear_dx_per_dy: -0.124     # [measured: x of the walls changes by -0.124 px per px down (tops lean east)]
+
+# --- TX relay-pad trench frames (F-DIE 2026-12-05, moved from config/fill.yaml trenches) ----------------------------
+# Thin single ISO_TRENCH line around each TX relay pad column, centred on a closed centre-line polygon, plus a FILL_EXCL
+# ring = the line grown by (fill_clear_px - fill FILL_EXCL clearance 32) so the fill keeps fill_clear_px from the line
+# on both sides (no fill inside: pads only).
+relay_frames:
+  ring_px: 12                 # [estimate: 10-16, thin single lines; config cells_die_features common.dark_line_px 8-12]
+  fill_excl_clearance_px: 32  # = config/fill.yaml fill.clearance_px.FILL_EXCL [measured there]
+  frames:
+    tx2:                      # [measured: 1:1 profiles 2026-12-05 (fill.yaml W4-E): upper section left 5996, right 6343,
+                              #  top 14317 (weak, wire traces), steps 15173 (west) / 15152 (east), lower section left
+                              #  5835, right 6182, bottom 16052]
+      points_px: [[5996, 14317], [6343, 14317], [6343, 15152], [6182, 15152], [6182, 16052], [5835, 16052],
+                  [5835, 15173], [5996, 15173]]
+      fill_clear_px: 60       # [measured lower bound: smallest good-dot gap 68 px (outside), minus alignment margin]
+    tx1:                      # [measured: left 1272, right 1616, bottom 16656; top 15775 [estimate: 15765-15790,
+                              #  wire-shadowed]]
+      points_px: [[1272, 15775], [1616, 15775], [1616, 16656], [1272, 16656]]
+      fill_clear_px: 55       # [measured lower bound: smallest good-dot gap 62 px (outside), minus alignment margin]
+
+# --- pads placed here (not inside a subsystem) -------------------------------------------------------------------------
+# Anchors and geometry [cell: cells_pads]; port names e_<group>_<n> (group = registry id without 'misc_pad_').
+pads:
+  placed:
+    misc_pad_top_center: {group: top_center, ports: "e1 W, e2 N (left shoulder), e3 E, e4 S"}
+    misc_pad_jump_array: {group: jump_array, ports: "e1..e12 W edge, top to bottom"}
+    misc_pad_tx_relay_src_top: {group: tx_relay_src_top, ports: "e1..e3 W edge"}
+    misc_pad_tx_relay_src_bot: {group: tx_relay_src_bot, ports: "e1..e3 W edge"}
+    misc_pad_mid_stack4: {group: mid_stack4, ports: "e1..e4 W edge"}
+    misc_pad_mid_relay: {group: mid_relay, ports: "e1 W edge"}
+    misc_pad_left_upper: {group: left_upper, ports: "e1 (tall pad) .. e4 E edge"}
+    misc_pad_left_lower: {group: left_lower, ports: "e1..e2 E edge"}
+    misc_pad_coupon_top: {group: coupon_top, ports: "e1 S edge (also tied to the coupon electrode by the M3 trace)"}
+    misc_pad_coupon_bot: {group: coupon_bot, ports: "e1 N edge"}
+  # Ground-pad ISO_TRENCH ring parts left to a neighbouring subsystem's frame, so each wall is drawn once (absolute
+  # image px boxes subtracted from the pad's ring; the pad is placed without its ring and the ring as its own cell).
+  # The top-margin bar groups at slots 5 and 6 end on the ground ring's top wall (U bottoms at y 1913-1924 over x
+  # 9905-10025 and 11397-11528 drawn by both, 78.5 / 84.9 um2; die: the U bottom merges into the horizontal ring line,
+  # 1.5x crop x 9860-10120, y 1760-1990, P 2026-12-05): the ring yields the parts the bar groups draw.
+  ring_yield_top_bars: true
+  ring_yield:
+    misc_pad_top_center:
+      # West ring wall (x 9905-9924 = opening 9958 - 53 / - 34, cells_pads ground_plane_pad) along y 1969-2280 is
+      # also the east wall of the TX2 TM RF pad-row frame (cells_pads pad_row_gssgssg field top 1991 - frame ring 22,
+      # field bottom 2280; ISO_TRENCH AND die_frame x tx2 = 472.6 um2 there, P 2026-12-05). One wall on the die: the
+      # 1x / 2x crops x 9750-10100, y 1880-2500 show one double line from the top line (y ~1947) down past 2280 along
+      # the ground pad. Both subsystems need it (TX1 TM has the same pad-row east wall alone, crop x 5300-5650), and
+      # tx1 / tx2 are one shared cell, so the die frame yields that piece to the pad row (as the receiver frames
+      # yield to the LO laser walls). Boxes = the pad-row frame where it covers the ring [cell: cells_pads; read
+      # off the built GDS 2026-12-05: pad-row east wall x 9906-9928 for y 1991-2280, top bar y 1969-1991 from x 9880;
+      # ground ring west wall x 9905-9924], so the remaining ring abuts the pad-row frame with no gap: the 1 px of
+      # ring west of x 9906 stays below y 1991.
+      - [9906, 1969, 9940, 2280]
+      - [9890, 1969, 9940, 1991]
+  left_to_others:
+    - "tx1_te_pad_rf / tx1_tm_pad_rf / tx2_te_pad_rf / tx2_tm_pad_rf: W3-A (tx_iq_modulator devices.pad_rf)"
+    - "amp tuner, phase, monitor, CPD, PICG, SOA, X1 pads (tx*_te/tm_pad_*): W3-A (tx_iq_modulator pads / amp_pad_*)"
+    - "laser pads (tx1_pad_*, tx2_pad_*): W3-B (dbr_laser variant tx)"
+    - "rxsig_* pad rows: W3-C (rx_receiver, pad_row_rx_rf)"
+    - "rxlo_l1/l2 laser pads, rxlo_pad_sh1 / sh2 / shg: W3-D (dbr_laser variant lo, wll_path)"
+    - "misc_pad_rx_jumper_1 / misc_pad_rx_jumper_2 (= rxlo_l1/l2_mpd_pad_l/_r): W3-D (Open seam; ambiguous: registry sub 'die', LO MPD pads)"
+
+# --- pads moved here from the metal modules (orchestrator Decision 2026-12-05, cleanup pass C-RX)
+# ----------------------
+# Each entry: group -> ports e_<group>_<first_index + i> (i = 0 top / first), NET_LABEL <group>_<k> on each pad (checker
+# name die_frame/<group>_<k>). n > 1: pads.jump_pad column (axis y); n = 1: pads.pad_rect. size_px = PADOPEN opening,
+# frame_inset_px None = cells_pads common (17); ring_px = (inner, outer) ISO_TRENCH double frame offsets.
+extra_pads:
+  tx_pad_column:              # 8 framed wirebond pads between TX1 TM and TX2 TE (was metal_tx2 pad_column, labels
+                              #  padcol_k)
+    size_px: [206, 255]       # [cell: cells_pads pad_rect side_dc]
+    n: 8
+    pitch_px: 325.4           # [measured: W4-C (pad 1 centre 4210 -> pad 8 ~6486); C-RX re-check 2026-12-05: opening
+                              #  bottom edges at x 5765 4343 / 4665 / 5308 vs drawn 4337.5 / 4662.9 / 5314.1 (<= 6 px);
+                              #  0.6x gridded crops of all 8 pads: openings inside the drawn PADOPEN within ~10 px]
+    anchor_px: [5675, 4210]   # [measured: W4-C opening x 5572-5783 (y 4146), 5575-5768 (y 4660); pad 1 y ~4093-4338]
+    port_side: W              # [assumed] one port per pad on the W edge; TX2 TE traces land on pads 1/3/5/7 from the E
+                              #  side, TX1 TM traces on pads 2/4/6/8 from the W side (metal_tx1 / metal_tx2)
+    first_index: 1
+  left_lower:                 # third lower-left pad, above left_lower_1 / _2 (was metal_tx1 pads.tx1_te_mon_im, "pad
+                              #  A")
+    size_px: [250, 192]       # [cell: cells_pads misc_pad_left_lower size; top edge hidden under a wire shadow]
+    n: 1
+    anchor_px: [1450, 15928]  # [measured: C-RX 2026-12-05 bottom half-step 16022 (x 1565 profile; left_lower_1 bottom
+                              #  16307 by the same method = its config value), left edge 1323 (row y 15990-16000) vs
+                              #  left_lower 1325; W4-B bottom 16017-16030]. Pitch to left_lower_1 = 283 (same as the
+                              #  lower pair)
+    port_side: E
+    first_index: 3
+  relay_center:               # stand-alone two-bond relay pad between RX TM1 and TE2 (was metal_mid_rx
+                              #  relay_pad_center)
+    size_px: [217, 611]       # [measured: W4-D opening x 14558-14775, y 4867-5478; C-RX re-check 2026-12-05: x
+                              #  14558-14775 (rows 4930 / 5400), y 4869-5473 / 4872-5472 (x 14580 / 14760, threshold 150
+                              #  of 33-223)]
+    n: 1
+    anchor_px: [14666.5, 5172.5]
+    ring_px: [34, 53]         # [measured: W4-D dark lines at 14506 / 14526 and 4818 / 4836 (52 / 32 px outside the
+                              #  opening); same double frame as the ground pad (cells_pads ring 34 / 53); visible on the
+                              #  0.7x C-RX crop]
+    port_side: W
+    first_index: 1
+
+# --- test coupon device (registry misc_test_coupon_wg_device, sub test) -------------------------------------------------
+coupon_device:
+  cell: "[cell: cells_active inp_coupon_section instances.misc_test_coupon_wg_device] o1 (11790, 12604), rotation -90"
+  curl:                       # input end: core runs north from the taper box, then curls west into a spiral
+    straight_length_px: 34    # [measured: core leaves the box top at y 12604, bends at ~12570 (1.6x crop)]
+    radii_px: [28, 14, 8]     # [estimate: curl outer radius ~27 px, spiral centre ~(11745, 12532)]
+    angles_deg: [150, 150, 120]  # [estimate]
+    turn: 1                   # heading north, curls west (CCW)
+    trench_width_px: 28       # [measured: F-RX 2026-12-05, hook curl trench FWHM x 11773-11801]
+  trace:                      # M3 strap from the top pad to the coupon electrode tab
+    width_px: 28              # [measured: x 11881-11909 (1.6x crop)]
+    points_px: [[11895, 12440], [11895, 12690]]   # [measured: vertical from the pad, kink at y ~12690; then diagonal to the tab port]
+  output_end: open            # [measured: core ends at the bottom taper box (y 13656), no continuation]
+  not_drawn: thin double frame line around the whole coupon test site (x ~11640-11960, y 11920-14330)

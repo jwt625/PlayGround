@@ -1,0 +1,50 @@
+# Layer map for the Infinera PIC reproduction (assumptions only, no logic).
+# Generic = gdsfactory generic PDK layer (gdsfactory.generic_tech.LAYER), same number and name.
+# Custom = added for feature classes seen on this chip; numbers chosen in the 80-90 range, which the
+# generic PDK leaves unused. Feature evidence: crops inspected 2026-12-05 (px = display-orientation image px).
+# Render colors live in config/render.yaml; electrical connectivity for checks is at the bottom of this file.
+
+layers:
+  # --- optical ---------------------------------------------------------------------------------
+  WG:          {layer: [1, 0],   src: generic, desc: "waveguide core (all optical routes and passive devices); seen as the dark trench-bounded bands, e.g. px (2517-2621, 17700)"}
+  SLAB150:     {layer: [2, 0],   src: generic, desc: "partial-etch slab (rib cross-sections), if a cell needs one"}
+  SLAB90:      {layer: [3, 0],   src: generic, desc: "partial-etch slab (rib cross-sections), if a cell needs one"}
+  DEEP_ETCH:   {layer: [3, 6],   src: generic, desc: "deep etch next to waveguides (trench outline) where drawn explicitly"}
+  SSC:         {layer: [86, 0],  src: custom,  desc: "spot-size converter / facet taper region at the bottom facet ports (tilted double-line tapers, e.g. px 2420-2600, 18600-19060)"}
+  N:           {layer: [20, 0],  src: generic, desc: "n doping of silicon modulator/attenuator sections (orange core lines of the TW lanes and amplitude tuners; polarity not resolvable at 10x)"}
+  P:           {layer: [21, 0],  src: generic, desc: "p doping, paired with N in the TW lanes and amplitude tuners"}
+  # --- active / III-V ---------------------------------------------------------------------------
+  IIIV:        {layer: [80, 0],  src: custom,  desc: "III-V (InP) coupon: laser gain, SOA, LO gain, WLL sections (blue-tinted coupons with tapered ends, e.g. px 3460-3570, 9180-11850)"}
+  PD_ABS:      {layer: [81, 0],  src: custom,  desc: "photodetector absorber mesa (RX balanced PDs, monitor PDs; e.g. px 11980-12060, 2590-2770)"}
+  # --- electrical -------------------------------------------------------------------------------
+  HEATER:      {layer: [47, 0],  src: generic, desc: "resistive heater (DBR, phase sections, thermal phase tuners: square-hatched strips with contact squares)"}
+  VIAC:        {layer: [40, 0],  src: generic, desc: "contact from device (III-V / doped) to M1"}
+  M1:          {layer: [41, 0],  src: generic, desc: "first metal: device electrodes (comb electrodes on gain coupons, PD contacts)"}
+  VIA1:        {layer: [44, 0],  src: generic, desc: "via HEATER/M1 -> M2 (generic via_stack_heater_mtop convention)"}
+  M2:          {layer: [45, 0],  src: generic, desc: "second metal: thin bright interconnect traces (e.g. px 12186, 3177 bar)"}
+  VIA2:        {layer: [43, 0],  src: generic, desc: "via M2 -> M3"}
+  M3:          {layer: [49, 0],  src: generic, desc: "top (thick gold) metal: pads, RF lines, wide routing, large gold fields"}
+  PADOPEN:     {layer: [46, 0],  src: generic, desc: "passivation opening over pads (pale yellow pad interiors, e.g. px 10200, 13560)"}
+  # --- die level --------------------------------------------------------------------------------
+  DIE:         {layer: [64, 0],  src: generic, generic_name: FLOORPLAN, desc: "die outline / die area (config/scale.yaml die_px = geom.DIE_BBOX_PX, px 938-18223, 1772-19051 [measured])"}
+  ISO_TRENCH:  {layer: [82, 0],  src: custom,  desc: "isolation / recessed trench rings around pad arrays (registry misc_trench_*, ring width ~25 px)"}
+  DUMMY_FILL:  {layer: [83, 0],  src: custom,  desc: "dummy fill dots (small ringed squares on a regular grid in open field areas, e.g. px 10000, 17300)"}
+  FILL_EXCL:   {layer: [84, 0],  src: custom,  desc: "fill exclusion / keep-out zones (areas left free of fill around waveguides and devices); not rendered"}
+  WINDOW:      {layer: [85, 0],  src: custom,  desc: "window / bare-field regions with no dielectric stack color (pale pink or teal-green squares around fiducials, die id box, test windows); identity [assumed]; render color set by W3-E from a measured sample"}
+  MARK_BAND:   {layer: [87, 0],  src: custom,  desc: "blue band behind the right-edge mark columns (x 17830-17998, y 3168-6112 / 13100-16020); identity [assumed]; sampled (56, 89, 158) median of 38 points 9x9 at x 17840-17850 (G-DIE 2026-12-05); was drawn on HEATER"}
+  TEST_WINDOW: {layer: [88, 0],  src: custom,  desc: "grey-blue test-structure windows (UCT frame interior, WVG / PDE / RES1 / FLM windows in the facet band); identity [assumed]; sampled (97, 106, 115) median of 15 points 13x13, e.g. (2850, 17650), (13400, 18420), (17500, 18520) (G-DIE 2026-12-05); was WINDOW / none"}
+  TEST_STRIP:  {layer: [89, 0],  src: custom,  desc: "mint-green resistor test strip (misc_test_long_strip, x 10403-10516, y 7022-10412); identity [assumed]; sampled (162, 204, 165) median of 12 points 13x13 along x 10457, y 7300-10050, no other layer colour within 44 RGB units (G-DIE 2026-12-05); was N"}
+  TEXT:        {layer: [66, 0],  src: generic, desc: "labels and die id drawn as polygons (TE1, I1A, 126, TR6A_301 ...)"}
+  NET_LABEL:   {layer: [90, 0],  src: custom,  desc: "GDS text labels naming electrical nets, placed on metal; used by checks.py metal short check; not rendered"}
+  # --- bookkeeping (not rendered) ----------------------------------------------------------------
+  PADDING:     {layer: [67, 0],  src: generic, desc: "padding / keep-out used by gdsfactory cells"}
+  DEVREC:      {layer: [68, 0],  src: generic, desc: "device recognition box"}
+
+# Electrical connectivity used by scripts/harness/checks.py (metal short check).
+# Conductors in probe order (top metal first) and via links [lower, via, upper].
+connectivity:
+  # HEATER is a resistor, not a net conductor: nets on the two ends of a heater are distinct (orchestrator 2026-12-05).
+  conductors: [M3, M2, M1]
+  vias:
+    - [M1, VIA1, M2]
+    - [M2, VIA2, M3]

@@ -1,0 +1,144 @@
+# W4-C metal routing, TX2 region (image x 5700-9900 px). Owner: W4-C. Read by scripts/pic/routing/metal_tx2.py.
+# Assumptions and measurements only, no logic. Units: image px (x right, y down). Chip frame, cell placed at identity.
+# Tags: [measured: how/where] / [estimate: range or basis] / [assumed] / [cell: <config>] (value taken from a cell).
+# Measurement helpers: .scratch/W4-C/prof.py / profb.py (brightness-run profiles); crop names below are scratch-only.
+#
+# Seam decisions (coordinator, 2026-12-05): W4-D draws the TX2 TM amp-tuner buses (4 x M2 to mid_stack4 pads), the
+# three TM monitor traces to the jump array and the TM-side M3 strip east of the W3-A field (x ~9903-10135), even
+# their parts west of x 9900. This module therefore only carries the TX2 TE side and the TX relay source top pads.
+#
+# Layer identity [assumed]: the thin pale traces (colour ~(250, 236, 165), same as the pad openings) are drawn on M2
+# (layers.yaml: "thin bright interconnect traces"); they stay pale where they cross the saturated gold fields
+# (~(255, 225, 112)), so the fields are drawn on M3 as the W3-A fields are. M2 traces meet M3 pads / electrodes
+# through a VIA2 joint (metal_common.via).
+date: 2026-12-05
+
+via_px: 24                    # [assumed] M2/VIA2/M3 joint square at every trace end that lands on an M3 pad
+
+# --- die-level pad column between TX1 TM and TX2 TE -------------------------------------------------------------
+# 8 framed wirebond pads, x 5553-5816 (frames). Drawn by die_frame since the C-RX cleanup 2026-12-05 (extra_pads
+# tx_pad_column, ports e_tx_pad_column_1..8, labels die_frame/tx_pad_column_<k>). The TX2 TE amp-tuner traces land on
+# pads 1 / 3 / 5 / 7 (east side, vias at x ~5765); TX1 TM traces (metal_tx1) on pads 2 / 4 / 6 / 8.
+# The fallback copy of the column that used to live here was removed (F-TX 2026-12-05).
+
+# --- traces (M2). points_px: polyline vertices; width_px; vias: indices of vertices that get a VIA2 joint ------------
+# Bus geometry: 45-degree chamfers [measured: 60-70 px legs at the top corners (m_bus_w), jogs from m_chamf 2x crops];
+# each bus peels off into the top-right corner of its pad while the inner buses step one lane west (64-68 px).
+traces:
+  # pad 1 -> I1 amplitude-tuner west tab (port tx2 e_te_amp_I1_w at 6107, 4147)
+  # [measured: y 4132-4161 at x 5800-5880; tuner tab end 6107 (W2-B)]
+  tx2_te_amp_I1_w:
+    segments:
+      - {points_px: [[5765, 4147], [6112, 4147]], width_px: 28, vias: [0]}
+    label_px: [5860, 4147]    # between pad 1 and the M3 strip (the checker probes M3 first)
+  # I2 tuner rail (x 6500) -> bus y 4392 -> lane x 5846 -> pad 3
+  # rail extension [measured: bright rail x ~6500 down to the bus (m_amp_mid 1x); width = cell rail 6 px]
+  # bus [measured: y 4378-4406 (profiles x 6250-6450), ends at x ~6500-6540; vertical 5834-5859]
+  tx2_te_amp_I2_w:
+    segments:
+      - {points_px: [[6500, 4140], [6500, 4392]], width_px: 6}
+      - {points_px: [[6512, 4392], [5906, 4392], [5846, 4452], [5846, 4680], [5766, 4760]], width_px: 28,
+         vias: [4]}
+  # Q2 tuner rail (x 6839) -> bus y 4460 -> lane 5910 -> lane 5846 -> pad 5
+  # [measured: y 4446-4475 to x ~6800; vertical 5893-5927 at y 4600, 5846 at y 5450-6000; jog 5910 -> 5846 under a
+  #  wire shadow at y ~4700-4780 (estimate +-40); enters pad 5 top-right at y ~5370-5410]
+  tx2_te_amp_Q2_w:
+    segments:
+      - {points_px: [[6839, 4140], [6839, 4460]], width_px: 6}
+      - {points_px: [[6851, 4460], [5970, 4460], [5910, 4520], [5910, 4710], [5846, 4774], [5846, 5330], [5766, 5410]],
+         width_px: 28, vias: [6]}
+  # Q1 tuner rail (x 7177) -> bus y 4528 -> lanes 5978 / 5910 / 5846 -> pad 7
+  # [measured: y 4515-4544 to x ~7150; vertical 5962-5994 at y 4600; jog y ~4810-4850 (m_chamf); chamfer 5867-5908 at
+  #  y 5400; enters pad 7 top-right at y ~6025-6060]
+  tx2_te_amp_Q1_w:
+    segments:
+      - {points_px: [[7177, 4140], [7177, 4528]], width_px: 6}
+      - {points_px: [[7189, 4528], [6038, 4528], [5978, 4588], [5978, 4785], [5910, 4853], [5910, 5390], [5846, 5454],
+                     [5846, 5990], [5766, 6070]], width_px: 28, vias: [8]}
+  # TX relay source top pads (die_frame e_tx_relay_src_top_1..3) -> TX2 TE monitor nets [measured: m_relay_pads 0.5x,
+  # m_relay_up 0.45x, r_te_mid 0.4x, c_im 0.9x; widths 18-25 px on the green field, profiles y 13500-14100]
+  # top_1 west edge -> north at x 5782 -> IM monitor-PD electrode bottom-west (M3 x 5961-6077, bottom 9134)
+  # [measured: vertical 5772-5794; turn y 14395-14416 (x 5900); end stripe y 9107-9142 meets the PD at x ~5967]
+  tx2_relay_top1:
+    segments:
+      - {points_px: [[6075, 14405], [5782, 14405], [5782, 9125], [5985, 9125]], width_px: 22, vias: [0, 3]}
+  # top_2 east edge -> loop east (x 6380) -> north at x 5859 -> TEQM pad west edge
+  # [measured: vertical 5849-5871; x 6368-6392 at y 14600; y 14674-14696 at x 6350; y 14264-14273 at x 6200;
+  #  y 10033-10051 at x 6300]
+  tx2_relay_top2:
+    segments:
+      - {points_px: [[6265, 14685], [6380, 14685], [6380, 14262], [5859, 14262], [5859, 10042], [7010, 10042]],
+         width_px: 22, vias: [0, 5]}
+  # top_3 east edge -> loop east (x 6465) -> north at x 6045 -> TECPD pad bottom
+  # [measured: vertical 6034-6058; x 6450-6478 at y 14600 / 14900; y 14958-14985 at x 6420; top turn y ~14160
+  #  (0.5x crop, +-20, wire-shadowed)]
+  tx2_relay_top3:
+    segments:
+      - {points_px: [[6265, 14971], [6465, 14971], [6465, 14160], [6045, 14160], [6045, 12405]], width_px: 22,
+         vias: [0, 4]}
+
+# --- gold field extensions (M3), rectangles x0 y0 x1 y1 -------------------------------------------------------------
+fields:
+  # West gold strip of the U-bundle field, TX2 TE only. The W3-A u_bundle outline now runs down to y 4372 (C-TX
+  # 2026-12-05) but its TE west edge is 5987 below y 3580 because the same cell is TX1 TE, where the die_frame
+  # left_upper pads (x <= 1461) sit at TE x 1515; on TX2 TE the gold reaches x 5948 there, so this strip adds the
+  # 41 px. [measured C-TX 2026-12-05: TX2 TE west gold edge 5948 for y 3580-4372 (W4-C: 5946); bottom 4372 as the
+  # W3-A strip; was [5946, 3880, 6114, 4373] below the old W3-A stop at y 3900]. Unlabelled (part of the W3-A field).
+  tx2_te_west_field:
+    rect_px: [5946, 3560, 5995, 4372]
+    label: false
+  # PIC ground field west of the W3-A picg outline (TE x 5850 since C-TX 2026-12-05; was 5926), up to x 5700.
+  # [measured: top edge y 8107 spans x 5400-5936 (c_strip_top 0.7x); bottom edge 13411 across x 5350-6250
+  #  (c_strip_bot); continues west of 5700 into metal_tx1 tm_picg_e]; east edge 5870 overlaps the W3-A field by 20 px
+  tx2_te_picg_w:
+    rect_px: [5700, 8107, 5870, 13411]
+    joins: tx2/mod_te/te_picg
+
+# --- not drawn (no visible metal or not resolvable) ------------------------------------------------------------------
+unresolved:
+  - >-
+    tx2 e_te_t1..t4 / e_tm_t1..t4 (TW lane termination ends): no trace leaves the lane ends in 0.9-1.2x crops
+    (TE x 6300-7600, TM x 8300-9500, y 2100-2650); the ends sit under RF wire shadows; nothing drawn
+  - >-
+    tx2 e_te_amp_I2_w / Q2_w / Q1_w (W2-B west tab bars, rail -> 54 px west): no west bar visible on I2 / Q2 / Q1
+    (m_amp_mid 1x); their rails continue south to the buses instead (drawn here as rail extensions); the cell bars
+    stay dangling
+  - >-
+    relay top_1 end: the stripe meets the IM monitor PD at its bottom-west corner; which PD contact it lands on (vs
+    the IM pad tab at the top) is not resolvable; drawn onto the PD electrode M3 (te_mpd_im net)
+  - >-
+    layer of the traces inside gold fields: they look like same-metal traces in field cut-outs (thin gap lines on
+    both sides); drawn as M2 under the M3 fields instead (electrically equivalent for the checks, no edits to W3-A
+    fields); region figures therefore hide them where a field covers them (render draws M3 over M2)
+
+# --- region boundary crossings (for neighbours) ----------------------------------------------------------------------
+crossings:
+  x5700_W4-B:
+    - >-
+      picg field: M3 edge at x 5700 from y 8107 to 13411; gold continues west to the TX1 TM picg field (x ~5510);
+      metal_tx1 draws x < 5700 (tm_picg_e) and declares its joins (the direct tm_picg <-> te_picg join is removed,
+      C-TX 2026-12-05)
+    - >-
+      pad column x 5553-5816 drawn by die_frame (tx_pad_column_1..8); metal_tx1 lands its TX1 TM traces on the
+      west sides of pads 2 / 4 / 6 / 8 (centres y 4535.4, 5186.2, 5837.0, 6487.8)
+    - >-
+      relay bot_1..3 traces (W4-B): leave the bot pads' west edge (x 5883.5, inside this region) at y ~15270 /
+      15524 / 15824 [measured 0.5x], run west to x ~5610 / 5506 / 5326, then north into the TX1 TM side; not drawn
+  x9900_W4-D:
+    - >-
+      none drawn by W4-C; TM amp buses (lanes x ~9865 / 9935 / 10005 / 10075, horizontals y ~4148 / 4392 / 4461 /
+      4529), TM monitor traces and the TM-side field strip are W4-D's
+
+# --- declared net joins (checks.py unions these before evaluating shorts / splits) -----------------------------------
+net_joins:
+  - [metal_tx2/tx2_te_amp_I1_w, die_frame/tx_pad_column_1, "M2 trace from the I1 west tab lands on tx pad column 1"]
+  - [metal_tx2/tx2_te_amp_I2_w, die_frame/tx_pad_column_3, "M2 bus from the I2 tuner rail lands on tx pad column 3"]
+  - [metal_tx2/tx2_te_amp_Q2_w, die_frame/tx_pad_column_5, "M2 bus from the Q2 tuner rail lands on tx pad column 5"]
+  - [metal_tx2/tx2_te_amp_Q1_w, die_frame/tx_pad_column_7, "M2 bus from the Q1 tuner rail lands on tx pad column 7"]
+  - [metal_tx2/tx2_relay_top1, die_frame/tx_relay_src_top_1, "W4-C relay trace lands on relay source pad top_1"]
+  - [metal_tx2/tx2_relay_top1, tx2/mod_te/te_mpd_im, "W4-C relay trace lands on the TX2 TE IM monitor PD"]
+  - [metal_tx2/tx2_relay_top2, die_frame/tx_relay_src_top_2, "W4-C relay trace lands on relay source pad top_2"]
+  - [metal_tx2/tx2_relay_top2, tx2/mod_te/te_mpd_qm, "W4-C relay trace lands on the TX2 TEQM pad"]
+  - [metal_tx2/tx2_relay_top3, die_frame/tx_relay_src_top_3, "W4-C relay trace lands on relay source pad top_3"]
+  - [metal_tx2/tx2_relay_top3, tx2/mod_te/te_mpd_cpd, "W4-C relay trace lands on the TX2 TECPD pad"]
+  - [metal_tx2/tx2_te_picg_w, tx2/mod_te/te_picg, "W4-C M3 strip extends the TX2 TE PIC ground field"]

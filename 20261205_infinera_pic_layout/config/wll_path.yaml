@@ -1,0 +1,141 @@
+# W3-D wll_path subsystem: measured parameters (assumptions only, no logic). Owner: W3-D.
+# Code: scripts/pic/subsystems/wll_path.py. Measured 2026-12-05 from tile crops and intensity / gold-colour profiles
+# (scripts in .scratch/W3-D/, gitignored). Units: absolute image px (x right, y down) unless the key ends in _deg.
+# The cell is placed at the identity (absolute chip frame, like die_frame). Tags: [measured] / [estimate] / [assumed].
+#
+# Topology (registry rx_wll): LO1 top-split WLL arm -> along the die top edge -> down the right edge (outer guide)
+# -> SH1 section (rxlo_sh_right); LO2 edge-split east arm -> S-curve west -> SH2 section (rxlo_sh_left); both SH
+# outputs -> Y combiner (apex down) -> straight down the right edge -> S-curve to the WLL facet port (die_frame).
+# Light direction is not readable: the Y is drawn as a merge (W2-A y_junction 'merge'), ratio 50/50 [assumed].
+date: 2026-12-05
+
+# --- LO1 branch (rxlo_wll_l1_branch): starts at rx_lo_block lo1 o_wll ------------------------------------------------
+lo1_branch:
+  top_y_px: 2189              # [measured: band centre y 2187 / 2189.5 / 2192.5 / 2190.5 at x 14000 / 14400 / 14800 / 16000 (column profiles)]
+  first_corner_r_px: 450      # [estimate: <= 495 to fit between the 24 deg arm end and the top line; registry (13316, 2345) / (13450, 2210) within ~20 px]
+  edge_x_px: 17778            # [measured: outer right-edge guide band centre 17773.5-17778.5 (rows 3500-4500), 17783.5 (7000), 17786.5 (7500)]
+  edge_corner_r_px: 560       # [estimate: 520-620; concentric-looking with the LO2 inner corner (R 520) in the 0.4x crop; centre-line gap stays >= 69 px]
+  s_upper: [17778, 7350]      # [measured: the outer guide leaves x ~17780 below y ~7400 (17805.5 at 7600) and reaches the SH1 axis 17866 by y ~8600 (17865.5)]
+  s_lower: [17866, 8200]
+  s_r_px: 1000                # [estimate: 600-2000]
+
+# --- LO2 branch (rxlo_wll_l2_branch): starts at rx_lo_block lo2 o_wll (edge split east arm, 8 deg) -------------------
+lo2_branch:
+  # G-RX 2026-12-05 (audit 2A N11): refit. Core centres by matching a single-guide template (row profile of the WLL
+  # facet route, y 13870, +-45 px; offset +4 px checked on the isolated legs at y 7550-7650, NCC 0.97-0.99, against
+  # the W3-D values 17627 / 17805.5 at y 7600): arm 17702 (6900), 17708-17711 (6950-7050), then west 17681 (7300),
+  # 17661 (7400), 17645 (7500), 17628 (7600), 17612 (7675), plus the W3-D points 17549 (8000), 17516.5 (8200),
+  # 17499 (8400). Least-squares fit of corner 1 on the 8 deg arm ray, corner 2 on the SH2 axis and both radii:
+  # rms 1.9 px, max 5.1 px (the W3-D route: rms 22.4, max 44.4 px, its turn sat ~30 px east of the measured arm).
+  # Identity: near-touch, not a crossing (pairing LO1 -> SH1, LO2 -> SH2 kept): the outer guide stays at x
+  # 17779-17795 down to the apex and continues smoothly into the east leg (17784 at 7300 .. 17805 at 7600); the arm
+  # never gets east of ~17711, so the cores stay >= ~70 px apart and only the defocused trench halos merge into the
+  # A shape near (17730, 7230). A crossing would need the outer guide to jump ~100 px west into the west leg.
+  kiss_y_px: 7082             # [measured: fit above, corner 1 at (17723.7, 7082) on the arm ray]
+  kiss_r_px: 922              # [measured: fit above]
+  lower_corner: [17496, 8292.8] # [measured: fit above]
+  lower_r_px: 2356            # [measured: fit above]
+
+# --- SH sections (W2-C inp_coupon_section 'sh', instances rxlo_sh_right / rxlo_sh_left at the W2-C anchors) ---------
+sh:
+  # right SH ground strips [measured: the SH1 trace comes down the right SH's west edge at x ~17720 (gold profile
+  #  rows 7900 / 8880) onto the tab, so there is no west ground-edge strip above the tab; below it the SHG field covers
+  #  that edge (row 10620: gold to x 17767, coupon edge 17793)] (W2-C default [+y, -y]). G-RX 2026-12-05: the west
+  #  strip is drawn below the tab only (right_gnd_after_tab), under the SHG field, so the field and the east strip
+  #  are one net through the SH1 section n-contact (was ["+y"] only: east strip floating)
+  right_gnd_sides: ["+y", "-y"]
+  right_gnd_after_tab: ["-y"]
+  # (it lies under the SHG field and gives the SH1 section its SHG contact on the west side; the east strip carries
+  # the field strip east of the SH1 guide, which no gold joins to the SHG field on the die: one node through the
+  # section's n-contact, as on the TX SOAs)
+  left_gnd_sides: ["+y", "-y"]   # [measured: gold on both sides: SHG field east, SH2 strip west (inner edge x 17400 = W2-C -y edge strip position)]
+  left_tab: none              # [measured: no tab visible on the left SH; a ~40 px dark gap separates the SH2 strip from the electrode over y 8960-10700 (1:1 crop); ends partly wire-shadowed] -> electrode port exported open (e_sh2_electrode)
+
+# --- SH outputs -> Y combiner (rxlo_wll_comb) ---------------------------------------------------------------------
+combiner:
+  junction_px: [17724, 12780] # [estimate: arm-separation profile (rows 12250-12450: 278 / 249 / 216 / 181 / 134 px) fitted with merge arms R 595 + straight; x = mean of the arm centres (17712 at 12450) and the vertical below (17722 at 13500, 17731 at 15000)]
+  arm_radius_px: 595          # [assumed: W2-A merge preset]
+  arm_angle_deg: 19           # [measured: joint fit of 13 arm points, rms 10.7 px]
+  left_corner_r_px: 560       # [measured: same fit, 559]
+  right_corner_r_px: 2000     # [measured: same fit, 2086 (the right arm stays near-vertical, then bends late)]
+
+# --- combiner -> WLL facet port --------------------------------------------------------------------------------------
+facet_route:
+  # end: die_frame o_facet_wll, read from the die frame cell (start of the tilted SSC straight, y 18255, orientation
+  # 83.02); the last corner lies on that tilted axis at last_corner_y_px (cleanup pass C-RX 2026-12-05).
+  corners_px: [[17733.9, 16360.4], [17287.0, 16995.1], [16543.2, 17383.8]]
+  # [measured: C-RX refit 2026-12-05 to absolute core centres: mirror-symmetry centres along the route (n 157,
+  #  y < 17500) plus the facet core track (n 67, y 17500-18240; the band keeps curving down to y ~18250); rms 4.1,
+  #  p95 5.2, max 24.1 px (W3-D corners with the new end: rms 8.8, p95 21.6). W3-D values [[17724, 16351],
+  #  [17333, 16966], [16610, 17329], [16098.8, 17941]], radii [529, 609, 721, 770], vertical end at y 18223.7]
+  last_corner_y_px: 17927.9     # [measured: same fit]
+  radii_px: [500, 775, 1009, 1235]   # [measured: same fit (last 1243 -> 1235 so the arc ends ~6 px before the port),
+                                     #  lower bound 381 (trench_wg radius)]
+
+# --- pads, traces and fields (M3) -------------------------------------------------------------------------------------
+pads:                         # opening bbox px = registry pad bbox minus the W2-D 17 px frame [estimate +-15]
+  sh1:
+    open_px: [17389, 6144, 17617, 6611]
+    net: sh1
+    frame_ring: {box_px: [17339, 6094, 17634, 6661], ring_px: 33, open_side: right}
+  # frame_ring [measured: G-RX 2026-12-05 (audit 2A N3): outer edges x 17337-17342, y 6090-6096 / 6660-6666; band from
+  #  the M3 frame line (17 px outside the opening) to the outer edge (49-52 px outside) = 33 px; no band east of the pad
+  #  (the LO2 guide keep-out sits at x ~17620), so the ring ends at the M3 frame edge x 17634 and is open on the east]
+  # [measured: G-RX 2026-12-05 (audit 2A N3): opening half-drop edges x 17389 (row 6480) / 17617 (shadowed right side,
+  #  audit 2A), y 6144-6147 (column 17440) / 6611 (bottom, under the wire shadow); M3 frame line ~17 px outside
+  #  (x 17372, y 6127); outer frame ring drawn as an ISO_TRENCH ring (frame_ring) [assumed layer, as the other framed
+  #  pads]. Was [17408, 6158, 17604,
+  #  6524] (registry minus frame, ~86 px short, no ring)]
+  shg: {open_px: [17570, 10927, 17790, 11860], net: shg}   # [measured: F-RX 2026-12-05 (audit 1A M4): 1x crop: frame line
+  #  x ~17555 / ~17800, pale 17570-17790; column x 17680: frame line 10918-10926 (top, right under the SHG label),
+  #  11861-11868 (bottom); was [17584, 11067, 17783, 11866] (registry minus frame, top ~155 px low)]
+  sh2: {open_px: [17309, 12484, 17508, 12966], net: sh2}
+sh1_trace:
+  width_px: 40                # [measured: gold run width 32-45 px (rows 6800-7650, 7900)]
+  # [measured: x 17489.5-17496 (rows 6800-7650), diagonal 7650-7900, x 17720.5 (row 7900, 8880 run end 17742); ends
+  #  on the W2-C tab (y 8891.5-8936.5): last point at the tab centre so the square end (half width) stays inside the
+  #  tab (G-RX 2026-12-05; was 8936, end 20 px below the tab, 4 px from the SHG field)]
+  points_px: [[17493, 6510], [17493, 7660], [17720, 7887], [17720, 8914]]
+sh2_strip:                    # rectangles [x0, y0, x1, y1] px
+  - [17335, 8700, 17400, 12500]    # [measured: gold x 17333-17400 at y 8750 / 9000 / 10450; top end at the SH input box y ~8700 (0.9x crop)]
+  - [17335, 10900, 17433, 12500]   # [measured: gold x 17335-17433 at y 10950 / 11300 / 11700]
+shg_field:
+  - [17570, 8960, 17768, 11080]    # [measured: gold x 17564-17768 at y 9000 / 10450; top kept below the SH1 tab (8936.5) by ~24 px; joins the SHG pad frame]
+shg_field_lower:              # F-RX 2026-12-05 (audit 1A M4): one gold field below the SH sections
+  # [measured: field bottom edge y 12351-12357 on columns x 17360 / 17700 / 17960 (row runs: gold to 12355, field
+  #  absent at 12380); left edge = east side of the SH2 strip gap (gold line 17436-17440, field from 17441, rows
+  #  11600 / 12300); right edge x ~17989 (rows 12300 / 12340: gold to 17985-17989); right column x ~17930-17990 gold
+  #  continuous from y 10740 (column x 17960) where it meets the SH1 section east ground strip; top y 10870 below the
+  #  SH taper boxes (1x crop 17250-18050 x 10700-11150). The bottom is straight: the V seen below it is the
+  #  combiner trench band, not field metal.] Outline px, clockwise:
+  points_px: [[17433, 10870], [17930, 10870], [17930, 10740], [17990, 10740], [17990, 12356], [17433, 12356]]
+  # G-RX 2026-12-05 (audit 2B B7): left edge 17440 -> 17433 (= sh2_strip east edge): the gold wedge west of the SH2
+  # output guide (y ~11990-12356) is the east gold rim of the SH2 strip: the line between the pale strip and the
+  # wedge (x 17437) has the same contrast as the line inside the drawn strip (x 17389): row 12300 (225, 164, 135)
+  # vs (229, 170, 107); both gold rims end at the common field bottom y 12356 while the pale strip runs on to the SH2
+  # pad (1x crop x 17300-17520, y 11850-12480). The guide windows cut this field full height (bottom edge 12356 has
+  # separate rounded ends per piece, rows 12300-12370), so it is drawn as three pieces: wedge = SH2, centre = SHG,
+  # east strip = SHG through the SH1 section (sh.right_gnd_after_tab).
+  window_margin_px: 12        # [measured: non-gold window around the SH output guides 17456-17530 (core 17494) and
+                              #  17832-17904 (core 17868), row 11600: 72-74 px = 50 px band + 12 px each side]
+shg_field_upper:              # G-RX 2026-12-05 (audit 2A N4): one gold field with a straight top edge at the north end
+  # [measured: top edge half-drop y 8510-8512 (columns x 17600 / 17660 / 17780 / 17960, 1x crop 17250-18060 x
+  #  8350-9100); left corner x 17335 (2x crop); right edge x ~17986 (row 8540: gold to 17980, field off at 17990);
+  #  east of the SH1 input guide the gold reaches y >= 8650 (column 17960; a wire shadow covers 8675-8750, grey from
+  #  8775): drawn to 8700 where the SH1 section east ground strip starts [estimate: 8650-8775]. Across the centre the
+  #  outline runs to y 8980, overlapping the shg_field box (top 8960) and the SH2 strip (top 8700).]
+  points_px: [[17335, 8510], [17986, 8510], [17986, 8700], [17866, 8700], [17866, 8980], [17335, 8980]]
+  window_margin_px: 12        # [measured: SH2 input guide window x ~17455-17530 at row 8540 (75 px = 50 px band +
+                              #  12 each side), same as the lower field]
+  sh1_gap_px: 8               # [measured: dark separation lines ~5 px wide centred at x 17700 / 17745 (row 8540)
+                              #  beside the pale SH1 feed (17708-17742; drawn 17700-17740)]
+field_labels:                 # NET_LABEL on field pieces without a pad port of their own
+  - {net: wll_shg, at_px: [17960, 11600]}   # strip east of the SH1 output guide (SHG through the SH1 section)
+labels:                       # [measured: glyph bboxes: SH1 x 17394-17537 y 6003-6073; SHG x 17594-17739 y 10828-10900; SH2 x 17358-17508 y 13005-13080]
+  height_px: 72
+  width_px: 40
+  pitch_px: 52
+  items:                      # [measured: centres of the glyph bboxes above]
+    - {text: SH1, center_px: [17465, 6038]}
+    - {text: SHG, center_px: [17666, 10864]}
+    - {text: SH2, center_px: [17433, 13042]}

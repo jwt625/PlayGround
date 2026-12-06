@@ -1,0 +1,102 @@
+# Check settings for scripts/harness/checks.py (assumptions and allowlists only, no logic). Owner: harness (agent H).
+# Every allowlist / exception entry carries a reason. Names are as checks.py prints them (instance paths relative to
+# the checked top: instance name where set, else `<cell>#<k>`; `[j]` per array element).
+# Tags: [measured: where] / [assumed] / [estimate: range].
+date: 2026-12-05
+
+bends:
+  # Project minimum bend radius = the smallest bend measured on the micrograph, read from this config entry
+  # (file, key path) and converted px -> um with config/scale.yaml um_per_px. Not hard-coded here.
+  min_radius_from: {file: cells_passives.yaml, key: [xsection, radius_px], unit: px}  # 381 px = 110.5 um [measured]
+  # Cells without radius info: minimum curvature radius estimated from the WG polygon edges (3-point circle over a
+  # sliding window along runs between corners; single-vertex kinks such as taper and MMI corners are ignored).
+  # The estimate reads 2-7 % low on arcs with known radius (e.g. 15.6 vs 15.95 um, 104 vs 110.5 um) [measured:
+  # outputs/layout.gds 2026-12-05], so geometry-only cells are flagged below threshold * (1 - geometry_tolerance).
+  geometry_tolerance: 0.07   # [estimate: 0.02-0.07]
+  geometry_window_um: 3.0    # [assumed] window arc length
+  geometry_corner_deg: 10.0  # [assumed] a vertex turning more than this ends a run (corner, not curvature)
+  # Cells with radius info are flagged below threshold * (1 - info_tolerance): the same 381 px measurement is stored
+  # as 110.49 / 110.488 / 110.2 um (380 px) by different modules after rounding.
+  info_tolerance: 0.005      # [assumed: px rounding, 1-2 px of 381]
+  # Exceptions: a cell is exempt when EVERY instance path of it matches one entry (`path` regex on the instance path
+  # AND `cell` regex on the cell name; an omitted key matches anything) and its radius is >= the entry's floor
+  # min_radius_um. Device-internal arcs and non-guiding terminations only; routing bends below the project minimum are
+  # findings for their owners, not exceptions. Every entry carries both a path and a cell filter (2026-12-05, audit 2B
+  # B5: a path-only curl entry also matched 19 straights); the checker prints per entry how many cells it exempts and
+  # how many placements it matches, and warns on entries that exempt nothing.
+  exceptions:
+    - path: '(^|/)(curl\d|hook_[a-z]+|mpd_term|[a-z0-9_]*_curl|curl_terminator_[^/]*)/[^/]*$'
+      cell: '^spiral_taper_'
+      min_radius_um: 1.5
+      reason: "curl_terminator spiral (passives.curl_terminator: rxsig curl1-3, TX hook_im/hook_cpd, MMI dummy curl, LO mpd_term, coupon curl): device-internal absorber at an unused port, radii 7-40 px tapering to the tip [measured/estimate: cells_passives.yaml curl_terminator, rx_receiver.yaml dummies, rx_lo_block.yaml mpd curl]; not a guiding bend"
+    - path: '(^|/)mmi/bend_s_out_[np]$'
+      cell: '^bend_s_'
+      min_radius_um: 20.0
+      reason: "output S-bends of the tapered 2x2 MMI (passives.mmi2x2_tapered_split: 80 px long, 15 px lateral = 23.2 x 4.35 um, R 84 px = 24.4 um): arms leave the U at y ~3880-3900 and reach the 106 px output pitch by ~3800-3820 (2.5x crop x 7660-7850, y 3700-3980, TX2 TE); S length 60-100 px gives R 14-38 um, a 110.5 um bend needs ~150 px; individual arcs below the 10x resolution [measured: G-RX 2026-12-05]"
+    - path: '^(rxsig_(te|tm)\d/)?out_o[12]$'
+      cell: '^rx_route_'
+      min_radius_um: 15.0
+      reason: "RX hybrid step-finger fan-out S-bends (60 px radius): unresolvable; the step-finger guides o3/o4/o5 start 15 px apart inside merged trench bands, wire-shadowed on TE1/TM1 (y 4880-5050), unshadowed on TE2 (3x crop x 15080-15280, y 4840-5120) but the cores are not separable before y ~4930, where the routes are on their measured straights (layout 15189 / 15216 vs band centres 15184-15189 / 15217) [estimate, unresolvable: G-RX 2026-12-05]; the rest of the route uses 300-434 px"
+    - path: '^(rxsig_(te|tm)\d/)?dummy[123]$'
+      cell: '^rx_route_'
+      min_radius_um: 15.0
+      reason: "RX hybrid dummy-port terminations (no signal) ending in curls: dummy1/2 150 px corners [measured line path]; dummy3 55 px fan-out unresolvable: guides start 15 px apart inside merged trench bands, wire-shadowed on TE1/TM1 (y 4880-5050), cores not separable before y ~4930 on unshadowed TE2 (3x crop x 15080-15280, y 4840-5120) [estimate, unresolvable: G-RX 2026-12-05]"
+    - path: '(^|/)(mod_t[em]|tx[12]_t[em])/up_(I1|I2|Q2|Q1)$'
+      cell: '^wg_route_'
+      min_radius_um: 84.0
+      reason: "TX U-bundle east turn (2nd-level splitter arms -> TW lanes): all four arcs at the same radius, fillet fit to 4-6 centre-line points each, tx2_te 299-309 px, tx1_te 292-312 px (84.7-90.5 um), rms 0.9-3.8 px [measured: F-TX 2026-12-05]; drawn 300 px = 87.0 um (tx_iq_modulator.yaml routes.up_*)"
+    - path: '(^|/)(mod_t[em]|tx[12]_t[em])/ret_Q1$'
+      cell: '^wg_route_'
+      min_radius_um: 90.0
+      reason: "TX U-bundle west turn, innermost arm Q1: circle fit R 311-323 px (90.2-93.7 um), centre (6428, 2807), rms 0.8-1.0 px, tx1_te [measured: F-TX 2026-12-05]; drawn 320 px = 92.8 um"
+    - path: '^(lo[12]/)?rx_top$'
+      cell: '^rxlo_route_'
+      min_radius_um: 57.5
+      reason: "LO-to-receiver approach bend above the receiver seam (y 6800 px): least-squares polyline fit of the lo1 U (18 band-centre points, rms 2.1 px) gives 199.5 px = 57.9 um; LO and signal guides both shift 6-30 px west between y 6800 and 6920 [measured: rx_lo_block.yaml rx_top.approach_r_px]; R 381 px refits fail (arc needs 21-46 um straight before the fixed seam, 17-26 um available)"
+
+metal:
+  # Minimum spacing between two different conductor islands on one metal layer (islands merged through device_joins
+  # count as one); M2 under M3 without a via is not a spacing case. 1.0 um [assumed]: the smallest intended gaps on the
+  # 2026-12-05 layout are 1.40 um (wll_shg / wll_sh1 M3) and 1.70 um (LO phase lead / laser east field), the defect
+  # slivers 0.146 um (modulator field cut vs square pad frames, audit 2B B1) [measured: island-pair scan of a fresh
+  # build, .scratch/G-H/logs/near_short6_*.log].
+  min_spacing_um: 1.0
+  # Heater contacts: VIA1 shapes inside a HEATER polygon's overlap with M2 that lie within this distance of each other
+  # count as one contact place; each heater needs 2 places (both ends). 2.0 um [assumed: contact via arrays are
+  # 0.7 um vias on ~1-2 um pitch, heater ends are > 20 um apart; 28 heaters on the 2026-12-05 layout all give 2].
+  heater_contact_cluster_um: 2.0
+  # Ports of one device that are one node through the device itself, not through drawn metal: unioned for split
+  # detection (regex on the cell name and on the instance path; port names exact). The WLL SH sections reuse the
+  # coupon cell; on sh_left the two strips carry different nets (SH2, SHG), so paths limit the joins to the TX SOAs
+  # and to sh_right.
+  device_joins:
+    - cell: '^inp_coupon_section_'
+      path: '^((tx[12]/)?(mod_t[em]/)?|tx[12]_t[em]/)soa$'
+      ports: ['e_gnd1', 'e_gnd1b', 'e_gnd2']
+      reason: "SOA n-contact strips on both sides of the mesa: one conductor through the n-InP contact layer; no gold across the coupon input end (1x crops of all four TX copies, x 6516-6702, y 10100-10260 on TX2) [measured: F-TX 2026-12-05]. e_gnd1b = the short strip piece between the electrode tab and the output end (tab side; the tab cuts that strip), touched by the gold piece below the tab (8147 um2 TE / 8412 um2 TM per copy, TX2 near px 6734 / 9098, 13038): same n-contact, no gold to the long strip across the tab [P 2026-12-05]. Path alternative tx[12]_t[em]/ = the instance names of the tx_iq_modulator module check (outputs/subsystems/tx_iq_modulator.gds), where the same islands otherwise show as FLOATING"
+    - cell: '^inp_coupon_section_'
+      path: '^(wll/)?sh_right$'
+      ports: ['e_gnd1', 'e_gnd2']
+      reason: "WLL SH1 section n-contact strips: one conductor through the n-InP contact layer; the east strip carries the field east of the SH1 guide, the west strip (below the feed tab) lies under the SHG field; no gold joins them (guide windows cut the field full height, 1x crops x 17250-18060, y 8350-12480) [measured: G-RX 2026-12-05]"
+  # Ports of one device that are separate conductors inside the device cell but one net by design (joined by the
+  # parent's metal); a device short is not reported when every port on the shared island matches `ports`, the cell
+  # name matches `cell` and the instance path matches `path` (omitted: any). Paths are relative to the checked top;
+  # optional leading groups let the same entry hold when a subsystem is checked alone (2026-12-05).
+  device_same_net:
+    - cell: '^pad_row_rx_rf'
+      path: '^(rxsig_(te|tm)[12]/)?pads$'
+      ports: '^e_g(1|2w|2e|3)$'
+      reason: "RX RF pad row: the three framed G pads (pads.py pad_row_rx_rf e_g1, e_g2w/e, e_g3) are the ground of the S S | S S row, joined by the receiver's PD bias bar / ground straps (rx_receiver); one ground net by design [measured: continuous gold bias bar with via ring from the left to the centre to the right G pad frame, TE1 x 11930-12560 and TM2 x 16300-16930, y 2750-2980]"
+
+ports:
+  # Optical ports allowed to stay unmated (regex on `<container>/<instance>.<port>`).
+  optical_open_allow:
+    - pattern: '(^|/)die_frame\.o_(edge|facet)_[a-z0-9]+$'
+      reason: "facet edge couplers (die_frame SSC ports): chip optical I/O; normally exported as top ports o_edge_*, listed here so a subsystem-level check of the frame does not fail on them"
+    - pattern: '(^|/)ss_die_frame[^/]*/misc_test_coupon_wg_device\.o2$'
+      reason: "test coupon waveguide device o2: open by measurement (the coupon waveguide ends on the die without a continuation) [measured: G-DIE 2026-12-05, 1:1 crop x 11640-11940, y 13450-13900: the coupon's bottom taper box ends at y ~13640-13656 at x ~11790; no waveguide band continues to the bottom pad (top y ~13760)]"
+  # Electrical ports allowed to stay open (no metal of another instance on their island and no bond opening), regex
+  # on the terminal name `<path>.<port>`. Keep empty unless the micrograph shows the terminal is really unconnected.
+  electrical_open_allow:
+    - pattern: '^(die_frame/)?misc_test_p_ladder\.e[1-6]$'
+      reason: "P TLM test ladder probe pads: M1 with a pad opening, no gold on the die (pale pads, no wirebond) [measured: F-DIE 2026-12-05]; the checker counts only PADOPEN over the top metal as a bond site so that an M2 tab under an opened M3 pad stays an OPEN"

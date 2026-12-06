@@ -1,0 +1,472 @@
+# W2-E die features: marks, die text, text font, trench rings, test structures, dummy fill.
+# Assumptions only, no logic. All lengths in full-res display-orientation image px (x right, y down), converted to
+# um in scripts/pic/cells/die_features.py with harness geom (um_per_px from config/scale.yaml).
+# Tags: [measured: where/how] = from crops / intensity profiles of the micrograph (2026-12-05);
+#       [assumed] = chosen, not resolvable at 10x (layer choices, sub-resolution sizes);
+#       [estimate: range] = judgement from blurred features.
+# Anchors (anchor_px) are the cell origin in image px; every cell origin is its main feature centre (see docstrings).
+
+common:
+  round_segments: 64          # [assumed] polygon segments for full circles
+  dark_line_px: 10            # [estimate: 8-12] true width of the thin dark outline rings seen with a 14-16 px half-depth width (5 px edge spread, config/scale.yaml)
+
+# --- text font ---------------------------------------------------------------------------------------------------------
+# Die font: block capitals with 45-degree chamfered corners, "1" with flag and base, "I" with serifs, "6"/"G" chamfered;
+# letters look hollow at 10x (polygon edges seen as lines). Closest stock font: klayout std_font (the font behind
+# gf.components.text_klayout), squeezed in x and re-biased to the measured stroke. [measured: glyph comparison
+# of gf.text, text_rectangular and klayout std_font against TE1 / I1A / 126 / TR6A_301 crops]
+text:
+  font: std_font
+  default:                    # ratios to the cap height; [measured: TX TE1 label at (2850-3083, 3467-3583): H 117, W 67, pitch 92, stroke 16]
+    width_ratio: 0.57
+    pitch_ratio: 0.79
+    stroke_ratio: 0.135
+  samples:                    # [measured] cap height H, glyph width W, char pitch, stroke (outer outline width) in px
+    TE1_tx: {H: 117, W: 67, pitch: 92, stroke: 16, where: "2850-3083 x 3467-3583"}
+    TE1_rx: {H: 114, W: 64, pitch: 96, stroke: 12, where: "12270-12500 x 3874-3988"}
+    I1A_tx: {H: 72, W: 35, pitch: 50, stroke: 10, where: "1783-1933 x 3794-3866"}
+    "126":  {H: 264, W: 150, pitch: 256, stroke: 28, where: "1303-1965 x 18398-18662"}
+    TR6A_301: {H: 215, W: 120, pitch: 152, stroke: 28, where: "2140-2355 x 17543-18729, rotated 90 (reads bottom to top)"}
+
+# --- marks ---------------------------------------------------------------------------------------------------------------
+fiducial:
+  disk_d_px: 380              # [measured: disk edges x 1412/1792 (BL), 10500/10880 (TC), 17426/17807 (BR)]
+  ring_px: 14                 # [measured: dark window ring FWHM 14 at x 1265-1279, 1926-1944 (BL)]
+  outer_line_gap_px: 6        # [measured: thin outer line at x 1256, 9 px outside the ring outer edge; line ~5 px]
+  outer_line_px: 5            # [estimate: 4-6]
+  corner_radius_px: 16        # [estimate: 12-20, rounded ring corners in the 0.8x crop]
+  layers: {disk: [M3, PADOPEN], ring: ISO_TRENCH, window: FILL_EXCL}   # [assumed] gold disk = M3 + pad opening; window = clear field
+  instances:
+    # window_px = inner window edges relative to the disk centre (left, top, right, bottom), image px (y down)
+    misc_mark_fid_bl: {anchor_px: [1602, 17630.5], window_px: [-322, -322.5, 323, 319.5], open_top: false}   # [measured: window 1280-1925 x 17308-17950]
+    misc_mark_fid_br: {anchor_px: [17616.5, 17636.5], window_px: [-322.5, -322.5, 325.5, 319.5], open_top: false}  # [measured: window 17294-17942 x 17314-17956]
+    # TC: frame U inside the ground-pad notch (W2-D notch x 10283-11097, bottom 2541); ring 61-77 px inside the notch
+    misc_mark_fid_tc: {anchor_px: [10690, 2152], window_px: [-326, -186, 326, 312], open_top: true}  # [measured: ring 10344-10364 / 11016-11036, bottom 2464-2480; disk 10500-10880 x 1962-2342]
+
+small_disk:
+  d_px: 151                   # [measured: edges 1184/1334, 2074/2224 (TL); 17867/18019, 2081/2232 (TR)]
+  layers: [M3, PADOPEN]       # [assumed] same pale gold as the fiducial disks
+  instances:
+    misc_mark_round_tl: {anchor_px: [1259, 2149]}      # [measured]
+    misc_mark_round_tr: {anchor_px: [17943, 2156.5]}   # [measured]
+
+corner_marks:
+  # two rectangle outlines per edge at each corner; size = outline centre-line box (long x short), pitch along the long axis
+  long_px: 196                # [measured: line centres 1424/1620, 2425/2621, 1431/1627, 17329/17524 ...]
+  short_px: 84                # [measured: 85, 83, 85, 83, 80, 86 at the four corners]
+  pitch_px: 263               # [measured: 1424 -> 1687, 2425 -> 2688, 1431 -> 1695, 18134 -> 18396]
+  line_px: 10                 # [estimate: 8-12, FWHM 14-16 px]
+  layer: ISO_TRENCH           # [assumed]
+  instances:                  # first rectangle centre (px) and axis of the pair ('x' = rects side by side along x)
+    misc_mark_corner_tl: {pairs: [{c_px: [1522, 1856.5], axis: x}, {c_px: [1042.5, 2523], axis: y}]}    # [measured]
+    misc_mark_corner_tr: {pairs: [{c_px: [17415.5, 1863], axis: x}, {c_px: [18159, 2531.5], axis: y}]}  # [measured: x lines 17318/17513, 17581/17776; y estimate from TL/BL symmetry, top line not profiled (wire)]
+    misc_mark_corner_bl: {pairs: [{c_px: [1529, 18974.5], axis: x}, {c_px: [1049.5, 18231.5], axis: y}]}  # [measured]
+    misc_mark_corner_br: {pairs: [{c_px: [17426.5, 18980], axis: x}, {c_px: [18168.5, 18236], axis: y}]}  # [measured]
+
+cross_marks:
+  # pinwheel cross: square minus a cross cut-out (cut_w) plus a centre cross bar (bar_w) plus 4 tabs (tab_len) that
+  # close one side of each arm; tabs turn clockwise on screen: up-arm left side, right-arm top, down-arm right, left-arm bottom
+  ic1:
+    ref: misc_mark_ic1
+    anchor_px: [6331, 18271]  # [measured: square 6068-6594 x 18008-18534; bar centres x 6331.5, y 18272]
+    size_px: 526              # [measured]
+    bar_px: 35                # [measured: gold bar 6314-6349, 18255-18289]
+    slot_px: 57               # [measured: 6254-6312, 6350-6406; 18196-18252, 18292-18346]
+    tab_px: 38                # [measured: 18008-18046 at x 6290]
+    layer: M3                 # [measured: gold colour]
+    frame: null
+    label: {text: IC1, center_px: [6326, 18684], height_px: 82, box_px: [6209, 18599, 6452, 18780], window: true}   # [estimate: from 0.8x crop, +-8 px]
+    # window: label box interior drawn on WINDOW [measured: F-DIE 2026-12-05, interior (140, 109, 135) at
+    #  (6230, 18640), pink-lavender like the die margin windows, outlined]
+  res1:
+    ref: misc_mark_res1
+    anchor_px: [15331, 18328.5]   # [measured: inner square 15052-15610 x 18050-18607]
+    size_px: 558
+    bar_px: 62                # [measured: slot line pairs 15278-15295 / 15364-15393 and 18267-18296 / 18363-18390]
+    slot_px: 28               # [measured]
+    tab_px: 62                # [estimate: slot end at y ~18112 in the 0.9x crop]
+    layer: HEATER             # [assumed] pale blue-grey pattern; the name RES1 suggests the resistor (heater) layer
+    slot_layer: DEEP_ETCH     # [assumed] the slots show as dark lines
+    frame: {box_px: [14986, 17980, 15681, 18676], ring_px: 14, corner_radius_px: 25}   # [measured: ring centres 14993 / 15674, 17987 / 18669]
+    label: {text: RES1, center_px: [15323, 18737], height_px: 78, box_px: [15181, 18648, 15481, 18837]}  # [estimate: from 0.9x crop]
+
+layer_marks:
+  # per-layer alignment marks of the left/right edge columns (dimensions [measured] on 2x crops of sites at y 15657,
+  # 16390, 16879, 17121 of the left column)
+  box_px: 145                 # frame outer size [measured: 1020-1167 x 15585-15730]
+  frame_px: 10                # [measured: frame line ~10 px]
+  frame_corner_radius_px: 14  # [estimate: 10-18]
+  bar_len_px: 38              # bars4: 4 thin bars inside the frame [measured: 37-40]
+  bar_w_px: 6                 # [assumed: below resolution, 6 px floor]
+  bar_off_px: 41.5            # [measured: bars at +-41.5 from the centre]
+  stadium_len_px: 50          # o4: 4 stadiums around the centre [measured: 50 x 20, at +-41]
+  stadium_w_px: 20
+  stadium_off_px: 41
+  stadium_small_scale: 0.55   # o4 drawn inside a box frame is smaller [estimate: 0.5-0.6 from the 0.7x crops]
+  square_px: 36               # centre square (sq) [measured: 32-40]
+  plus_len_px: 110            # plus mark [estimate: 100-120, right column, wire shadowed]
+  plus_w_px: 36               # [estimate]
+  layers: {frame: ISO_TRENCH, bars: M2, stadium: ISO_TRENCH, square: ISO_TRENCH, plus: M3}   # [assumed]
+  line_px: 6                  # stadium / plaque / comb outline width = 0.6 x common.dark_line_px [estimate: 5-8]
+  # Text plaques: a rounded outline box under (almost) every mark, ~85-95 px below the mark centre. The text inside is
+  # illegible on every plaque except the two pale "RES1-PCM" plaques of the right column (drawn); not invented elsewhere.
+  plaque:
+    size_px: [130, 42]        # [measured: (1030-1155) x (16950-16990) at 2x; (1022-1152) x (9040-9085) at 2x]
+    corner_radius_px: 12      # [estimate: 10-16]
+    text_res1: {H: 28, W: 13, pitch: 16.4, stroke: 4}   # [measured: RES1-PCM glyphs 17858-17985 x 3362-3390, 4x crop]
+  # Comb (vernier) mark of the left column: 3 vertical finger outlines (up arm), 3 horizontal finger outlines (right
+  # arm, middle one longer), 1 horizontal outline on the lower left. Offsets from the origin = finger 2 x, middle bar y.
+  comb:                       # [measured: intensity profiles of the y 9946 comb (1x, wall minima): finger walls x
+                              #  1011/1026.5, 1040/1056, 1069.5/1085; finger caps y 9863 / 9916-9926; bar walls y
+                              #  9909/9925, 9938/9953, 9967/9981.5; middle bar caps x 1080 / 1177; left outline walls
+                              #  x ~1030 / 1058, y 9941 / 9966]
+    width_px: 25              # outline outer width of every finger [measured: wall centres 15.5 apart + line]
+    fingers_dx_px: [-29, 0, 29]
+    fingers_y_px: [-88, -24]  # top / bottom of the vertical fingers relative to the middle bar
+    bars_dy_px: [-28.5, 0, 28.5]
+    bars_x_px: [[27, 86], [27, 134], [27, 86]]   # [x0, x1] per bar relative to finger 2
+    left_box_px: [-30, -10, 24, 25]               # x0 y0 x1 y1 of the lower-left outline [estimate: +-5]
+  columns:
+    misc_mark_left_column:
+      x_px: 1094              # [measured: column centre 1091-1095]
+      sites:                  # [y_px, variant]; variants: box, box_bars4, box_bars4_o4, box_bars4_sq, box_o4, box_sq, o4, o4_sq, plus
+        - [6279, box_bars4]       # [estimate +-10 from 0.7x crop]
+        - [6524, box_bars4_o4]    # [measured: frame edges 6455 / 6593]
+        - [6764, box]             # wire shadowed
+        - [7013, box_bars4]       # [measured: frame edges 6945 / 7082]
+        - [7264, box]             # wire shadowed
+        - [7503, box_o4]          # [measured: frame edges 7434 / 7570]
+        - [7750, box]             # wire shadowed
+        - [7990, box]             # [estimate]
+        - [8229, o4_sq]           # [estimate]
+        - [8719, o4]              # [estimate: F-DIE 2026-12-05, top stadium ~8679 and both side stadiums seen through a
+                                  #  wire shadow (flat 1.2x crop); on the 245 px site pitch 8229 / 8475 / 8719 / 8966]
+        - [8965, o4]              # [measured: F-DIE 2x crop, stadia at (1090, 8926) / (1052, 8965) / (1132, 8965) /
+                                  #  (1090, 9005)]
+        - [14922, box]            # [measured: F-DIE frame top line y 14850 (x 1022-1170), 0.8x crop; contents shadowed]
+        - [15170, box]            # [measured: F-DIE frame top line y 15097; contents not resolved]
+        - [15413, box_bars4_sq]   # [measured: frame edges 15343 / 15481]
+        - [15657, box_bars4]      # [measured: 15585 / 15730]
+        - [15900, box]            # wire shadowed
+        - [16150, box_o4]         # [estimate]
+        - [16390, box_sq]         # [measured: 16323 / 16457]
+        - [16633, box]            # [measured: 16565 / 16702]
+        - [16879, o4_sq]          # [measured]
+        - [17122, o4]             # [measured]
+        - [17364, o4]             # [measured]
+        - [17607, o4]             # [measured]
+      # site 8475 (plaque at 8560 seen) and sites ~9210 / ~9455 lie under wire shadows: mark variant not resolvable,
+      # not drawn (F-DIE 2026-12-05, flattened crops)
+      plaques:                # [y_px] or [y_px, w_px, h_px]; x = column x
+        - [8320]              # [measured: 8312 (0.5x flattened) / 8328 (box-filtered darkness), plaque of site 8229]
+        - [8560]              # [measured: dark box 1020-1150 x 8540-8580, 1.2x flattened crop; its mark is shadowed]
+        - [9063]              # [measured: 2x crop, 1022-1152 x 9040-9085]
+        - [15017, 160, 50]    # [measured: 3x crop, 1012-1172 x 14992-15042, plaque of site 14922]
+        - [15510]             # [measured: box-filtered darkness maximum (130 x 36 px filter), +-5]
+        - [15752]             # [measured: same]
+        - [16243]             # [measured: same]
+        - [16483]             # [measured: same]
+        - [16729]             # [measured: same]
+        - [16970]             # [measured: 2x crop 16950-16990; filter 16973]
+        - [17218]             # [measured: box-filtered darkness]
+        - [17462]             # [measured: same]
+        - [17706]             # [measured: same]
+      extras:                 # comb and framed marks between the regular sites (F-DIE 2026-12-05)
+        - {kind: comb, x_px: 1048, y_px: 9663.5}    # [measured: middle bar walls y 9658 / 9669 at x 1150-1162; x
+                                                     #  [estimate: as the 9946 comb]]
+        - {kind: comb, x_px: 1048, y_px: 9946}      # [measured: walls 9939 / 9953; finger 2 walls x 1040 / 1056]
+        - {kind: comb, x_px: 1048, y_px: 10227.5}   # [measured: walls 10221 / 10234; x [estimate]]
+        - {kind: comb, x_px: 1048, y_px: 10510.5}   # [measured: walls 10505 / 10516; x [estimate]]
+        - {kind: frame, box_px: [980, 10750, 1205, 10857],          # [measured: side walls x 985 / 1200 (row profile
+           lines_px: [[1085, 10785, 1185, 10785], [1085, 10822, 1130, 10822]]}   # y 10800-10830), bottom 10852; top
+                                                     #  [estimate: 10755, shadow edge]; inner lines [estimate: 1x crop]
+        - {kind: frame, box_px: [980, 10914, 1205, 11021],          # [measured: top wall 10919; bottom [estimate: as
+           stadium_px: [1036, 10925, 1061, 10995]}  #  frame 1 height]; inner vertical outline walls x 1041 / 1056]
+        - {kind: frame, box_px: [980, 11285, 1205, 11420]}          # [measured: bottom wall 11415, side walls 985 /
+                                                     #  1200; top [estimate: 11290, bright interior onset]]
+    misc_mark_right_column:
+      x_px: 17923             # [estimate: from 0.7x crop; F-DIE: pale windows x 17862-17986 -> centre 17924]
+      sites:
+        - [3280, box_bars4_o4]    # [estimate: F-DIE window bottom 3342 measured, window 125 tall; was 3293]
+        - [3527, box_bars4_o4]    # [measured: F-DIE pale window y 3464-3590 (x 17866-17878 / 17964-17976); was 3536]
+        - [3771.5, box_bars4_sq]  # [measured: window 3708-3835; was 3779]
+        - [4015.5, box_bars4]     # [measured: window 3952-4079; was 4021]
+        - [4264, box]             # wire shadowed
+        - [4514, box_bars4_o4]    # [estimate +-10 from 0.7x crop]
+        - [4750, box_bars4_sq]    # [estimate]
+        - [5000, box_bars4_o4]    # [estimate]
+        - [5232, o4_sq]           # [measured: F-DIE 1.4x crop, side stadiums y 5215-5250 at x ~17868 / 17950, top
+                                  #  stadium ~5195; was 5229 plus]
+        - [5482, o4_sq]           # [measured: side stadiums 5460-5500, top ~5440; was 5471 plus]
+        - [5725, o4]              # [measured: G-DIE 2026-12-05, contrast-stretched 3x crop: top / bottom / side stadiums
+                                  #  through the wire shadow on a dark square, centre unresolved (as 5967); was box]
+        - [5967, o4]              # [measured: F-DIE 2x crop, top / bottom stadiums ~5920 / 6015, side walls x 17877 /
+                                  #  17887 and 17960 / 17970 (row profile y 5950-5990); plaque below ends ~6080]
+        - [13207, box_bars4_o4]   # [estimate +-10 from 0.7x crop]
+        - [13443, box_bars4_o4]
+        - [13686, box]            # wire shadowed
+        - [13922.5, box_bars4]    # [measured: F-DIE window 13858-13987; was 13929]
+        - [14171, box_bars4]
+        - [14407, box]
+        - [14657, box_bars4_sq]
+        - [14907, box]            # wire shadowed
+        - [15164, o4_sq]          # [measured: G-DIE 2026-12-05, 1.5x crop: four stadiums around an orange centre square,
+                                  #  as 5232 / 5482; was plus]
+        - [15393, o4_sq]          # [measured: same, red-orange centre square; was plus]
+        - [15650, box_o4]
+        - [15893, box]            # wire shadowed
+      # removed 2026-12-05 (F-DIE): site [14493, box] was the text plaque of site 14407 (1x crop: one mark 14330-14470,
+      # plaque 14480-14500, next window 14570-14720)
+      plaque_size_px: [140, 42]   # [measured: plaques span x ~17855-17990, 1x / 3x crops]
+      plaques:                # [y_px] or [y_px, w, h, text]
+        - [3375, 147, 46, RES1-PCM]   # [measured: 4x crop, plaque 17848-17995 x 3352-3398, text legible]
+        - [3618]              # [measured: 3x crop 3598-3640, text illegible]
+        - [3868]              # [measured: 3x crop 3848-3890]
+        - [4112]              # [measured: 3x crop 4093-4135]
+        - [4597]              # [measured: 3x crop 4580-4615]
+        - [5082]              # [measured: 3x crop 5065-5100]
+        - [5570]              # [measured: F-DIE 0.8x crop, dark text row 5555-5585 under site 5482]
+        - [5800]              # [measured: F-DIE 0.8x crop, text row 5790-5810 under site 5725]
+        - [6062]              # [measured: 2x crop 6045-6080]
+        - [13276, 147, 46, RES1-PCM]  # [measured: pale run 13261-13289 at x 17866-17878, same plaque as at 3375]
+        - [13525]             # [estimate: 0.8x crop, +-10]
+        - [13765]             # [estimate: same]
+        - [14010]             # [estimate: same]
+        - [14255]             # [estimate: same]
+        - [14490]             # [measured: 1x crop 14480-14500]
+        - [14740]             # [estimate: 0.8x crop, +-10]
+        - [14985]             # [estimate: same]
+        - [15465]             # [estimate: same]
+        - [15718]             # [estimate: same]
+      windows:                # pale WINDOW squares around marks (y = site centre), size window_px
+        window_px: [124, 125]       # [measured: x 17862-17986; y 3464-3590 / 3708-3835 / 3952-4079 / 13858-13987]
+        corner_radius_px: 10        # [estimate: 6-14]
+        y_px: [3527, 3771.5, 4015.5, 4264, 13443, 13686, 13922.5, 14171, 14407]
+                                    # [measured: G-DIE 2026-12-05, 9x9 medians at the 4 diagonals (+-32 px) of every
+                                    #  site: pale (193-199, 182-188, 184-198) at 3527 / 3771.5 / 4015.5 / 13443 /
+                                    #  13686 / 13922.5, pale under a shadow at 4264 / 14171 ((145-152, 137-141,
+                                    #  145-154)); blue (112-130, 139-157, 157-184), B - R 35-65 = framed mark on the
+                                    #  band without a pale window at 3280 / 4514 / 4750 / 5000 / 13207 / 14657
+                                    #  (removed). 14407 fully shadowed (44-50 grey): kept [estimate]]
+      band:                   # blue band behind the column; layer [assumed: HEATER: blue hue matches the RES1 cross
+                              #  pattern (sample (69, 119, 171) at (15150, 18150)) drawn on HEATER, and the plaque reads
+                              #  RES1-PCM; band samples (39, 78, 153) at (17836, 3500), (52, 86, 131) at (17920, 14300)]
+        layer: MARK_BAND      # G-DIE 2026-12-05: custom layer (config/layers.yaml), was HEATER [assumed]
+        boxes_px:
+          - [17830, 3168, 17990, 6112]    # [measured: B-R > 45 runs, rows y 3410-3440 / 3640-3660 and column x
+                                          #  17830-17845; top edge 3167-3188 dark line, bottom 6112]
+          - [17842, 13100, 17998, 16020]  # [measured: same criterion, rows 13110 / 13800 / 14540 / 15800 / 16000,
+                                          #  columns x 17850 / 17975]
+
+die_id:
+  ref: misc_mark_die_id_126
+  box_px: [1214, 18220, 2071, 18871]      # [measured: 0.35x crop; dark frame lines]
+  ring_px: 12                              # [estimate: 10-16]
+  text: {text: "126", center_px: [1634, 18530], H: 264, W: 150, pitch: 256, stroke: 28}   # [measured]
+die_name:
+  ref: misc_mark_die_name
+  text: {text: TR6A_301, center_px: [2247, 18136], H: 215, W: 120, pitch: 152, stroke: 28, rotation: 90}  # [measured: x 2140-2355, y 17543-18729]
+
+die_outline:
+  ref: misc_die_outline
+  box_px: [938, 1772, 18223, 19051]       # [measured: config/scale.yaml die_px]
+
+# --- trench rings --------------------------------------------------------------------------------------------------------
+trench:
+  layer: ISO_TRENCH           # same layer as the W2-D pad clearance / frame rings [assumed]
+  default_ring_px: 25         # [registry: ring width ~25 px]
+  default_box_px: [693, 3460] # [registry: misc_trench_jump_array_ring bbox size, code default of iso_trench_ring; every
+                              #  placed ring passes its own measured box]
+  instances:
+    misc_trench_jump_array_ring:
+      box_px: [9987, 13424, 10680, 16878]   # [measured: olive band outer edge x 9987 (2x crop) / 10680, y 13425 (2x crop) / 16877; ~50 px outside the relay pad openings, W2-D]
+      ring_px: 36                           # [measured: olive band 13425-13461 / 9987-10030, ends at the pad frame line (W2-D M3 edge)]
+      corner_radius_px: 0                   # [estimate: square corners at 1x]
+    misc_trench_left_pad_ring:
+      box_px: [1190, 3590, 1500, 5060]      # [registry bbox, not re-measured; W2-D misc_pad_left_upper draws its own pad rings]
+      ring_px: 25                           # [assumed: registry default]
+      corner_radius_px: 0                   # [assumed]
+
+# --- test structures -----------------------------------------------------------------------------------------------------
+tests:
+  pad:                        # framed probe pad used by the test cells (M3 + PADOPEN inset + ISO_TRENCH frame ring)
+    open_inset_px: 12         # [estimate: 8-16, dark line inside the gold edge]
+    corner_radius_px: 14      # [estimate]
+    frame_gap_px: 21          # [measured: TLM pad metal 10835, frame outer line 10814]
+    frame_ring_px: 12         # [estimate: 10-14]
+  tlm:
+    n_pads: 6                 # [measured]
+    pad_px: [498, 162]        # [measured: x 10835-11333, y 5560-5722]
+    pitch_px: 336             # [measured: 5560 -> 5896 -> 6232]
+    link_w_px: 160            # [measured: link edges 11002 / 11162 at y 5780]
+    label_h_px: 60            # [estimate: N / P letters under the ladders]
+    instances:
+      # anchor = ladder centre [measured: pads 5560-7402]
+      misc_test_n_ladder: {anchor_px: [11084, 6481], link_layer: N, pad_layers: [M3, PADOPEN], label: N,
+        label_box: {box_px: [11010, 7433, 11160, 7548], box_layer: M3, ring_px: 10,
+                    glyph: {center_px: [11084, 7493.5], H: 93, W: 54, stroke: 13, rotation: 90}}}
+      # label_box [measured: G-DIE 2026-12-05, 2x gridded crop and profiles: tan interior (164, 141, 98) x 11010-11160
+      #  (row y 7450 half-steps 11010 / 11160), y 7433-7548 (column x 11015); dark outline ~10 px around it (dips x
+      #  10995-11007, 11160-11168; y 7550-7570); glyph = bright gold (238, 209, 105) letter N turned 90 deg (reads
+      #  bottom to top; extents x 11038-11130 = cap height 93, y 7467-7520 = width 54, stroke 11-15)]. Interior on M3
+      #  [assumed identity: gold box, darker than the gold fields]; glyph on TEXT
+      misc_test_p_ladder: {anchor_px: [11083, 8669], link_layer: P, pad_layers: [M1, PADOPEN], label: P,
+        pad_px: [562, 222], pitch_px: 338.3, open_inset_px: 22, frame_gap_px: 2, frame_ring_px: 10,
+        label_box: {box_px: [11003, 9645, 11180, 9735], box_layer: WINDOW, ring_px: 10,
+                    glyph: {center_px: [11082, 9677], H: 89, W: 49, stroke: 8, rotation: 90}}}
+      # P ladder [measured: G-DIE 2026-12-05, row / column profiles: pale rim outer half-steps x 10802 / 11364, y 7711
+      #  / 7934 (pad 1) -> metal 562 x 222 (was 498 x 162 copied from N); pale pink opening (243, 222, 217) x
+      #  10824-11341, y 7734-7909 -> inset 22; opening tops 7733 / 8072 / 8410 / 8748 / 9086 / 9425 -> pitch 338.3,
+      #  centre y 8669; dark frame line centres 6-9 px outside the metal (x 10796 / 11370, y 7704 / 7943), ~10 px
+      #  wide]. label_box [measured: teal interior (105, 145, 135) x 11003-11180, y 9645-9735 (row y 9725, column x
+      #  11150); dark outline ~10-12 px (x 10990-11000 / 11183-11195, y 9627-9642 / 9740-9750); glyph pale green
+      #  (154, 182, 146) letter P turned 90 deg (stem at the bottom, bowl at the left: reads bottom to top), extents x
+      #  11038-11126 = cap height 89, y 9653-9701 = width 49, stroke ~8]. Interior on WINDOW [assumed identity: teal
+      #  window; the WINDOW render colour is the lavender margin]; glyph on TEXT. pale pads = no gold, M1 assumed
+  resistor_strip:
+    ref: misc_test_long_strip
+    anchor_px: [10457, 8725]  # strip centre [measured: strip x 10400-10515; pads 6270-6888 / 10560-11180 -> centre 8725]
+    strip_w_px: 115           # [measured]
+    pad_px: [216, 618]        # [measured: x 10346-10562]
+    pad_gap_px: 3672          # [measured: 6888 -> 10560]
+    feed_w_px: 90             # [measured: 10410-10500]
+    contact_px: [140, 132]    # [measured: contact boxes 7022-7154, 10288-10412 (y), 10390-10530 (x)]
+    contact_inset_px: 22      # [estimate: inner square ~ 90 px]
+    contact_from_pad_px: 134  # [measured: pad edge 6888 -> contact box 7022]
+    strip_layer: TEST_STRIP   # [measured: G-DIE 2026-12-05, mint green (162, 204, 165) along the strip, edges x 10403 /
+                              #  10516 (row y 8500); no layer colour of config/render.yaml within 44 RGB units (nearest
+                              #  WINDOW, VIA); custom layer, identity [assumed]; was N]
+  mesa:
+    size_px: [83, 134]        # [measured: 11272-11355 x 10262-10397]
+    contact_inset_px: 12      # [estimate]
+    layers: {mesa: IIIV, contact: M1, via: VIAC}  # [assumed]
+  mesa_array:
+    # A: pad column on the west, comb bus on the north, 4 mesas, fan-out traces to pads 2-5. B = A mirrored on screen
+    # about x = axis, shifted by dy (b1 <-> a4).
+    pad_px: [278, 212]        # [measured: x 10910-11188]
+    pad_pitch_px: 285         # [measured: pad tops 10097, 10380, 10667, 10950, 11237]
+    pad_x_px: 11049           # pad column centre [measured]
+    pad1_y_px: 10203          # pad 1 centre [measured]
+    bus_px: [11197, 10079, 11880, 10158]  # [measured: bus bar x0 y0 x1 y1]
+    finger_x_px: [11242, 11388, 11530, 11672, 11817]  # [measured: finger centres]
+    finger_w_px: 42           # [measured]
+    finger_bottom_px: 10379   # [measured]
+    mesa_x_px: [11312, 11449, 11595, 11739]   # [measured: gold stem centres on row profiles y 10430; registry bbox centres 11313-11743]
+    mesa_y_px: 10330          # [measured]
+    trace_w_px: 25            # [estimate: 20-30]
+    traces:                   # waypoints px: mesa stem -> knee -> diagonal -> horizontal to the pad east edge (pads 2-5)
+                              # [measured: yellowness peaks on rows y 10430-11200, slopes 0.9 / 0.67 / 0.565]
+      - [[11312, 10397], [11312, 10462], [11188, 10462]]
+      - [[11449, 10397], [11449, 10466], [11236, 10692], [11188, 10692]]
+      - [[11595, 10397], [11595, 10455], [11236, 10990], [11188, 10990]]
+      - [[11739, 10397], [11739, 10485], [11285, 11287], [11188, 11287]]
+    stub_bottom_px: 10542     # mesa stems continue below the junction [measured]
+    pad_layers: [M3, PADOPEN]
+    metal_layer: M3           # [measured: gold bus / traces]
+    instances:
+      misc_test_mesa_array_a: {mirror: false, dy_px: 0}
+      misc_test_mesa_array_b: {mirror: true, axis_x_px: 11046, dy_px: 1611.5}   # [measured: b mesa centres 10348..10780 = mirror of a about 11046; y 11941.5 vs 10330]
+    tri_mesas: [misc_test_mesa_a1, misc_test_mesa_b4]   # [measured: triangular interior]
+  via_chain_uct:
+    ref: misc_test_uct
+    anchor_px: [2915, 17747]  # frame centre [measured: frame 2802-3029 x 17344-18151]
+    frame_px: [227, 807]
+    capsule_px: [93, 694]     # [measured: 2869-2962 x 17433-18127]
+    capsule_center_dy_px: 33  # [measured]
+    via_px: 30                # [measured: 2896-2931]
+    via_y_px: [17504, 17576, 17711, 17778, 17844, 17911, 17978, 18049]   # [measured: 8 squares, gap at ~17644]
+    label: {text: UCT, center_px: [2914, 17389], height_px: 60}          # [estimate]
+    interior_layer: TEST_WINDOW   # [measured: G-DIE 2026-12-05, frame interior grey-blue (87-97, 97-104, 102-113) at
+                                  #  x 2850 / 2985, y 17450-18050]: whole frame interior, capsule and vias drawn above
+    layers: {frame: ISO_TRENCH, capsule: M1, via: VIAC}                  # [assumed]
+  windows:
+    # each: outer (frame outline box, optional), inner (filled shape), label(s); boxes x0 y0 x1 y1 px [estimate +-8 px from 0.3-0.5x crops]
+    layers: {outer: ISO_TRENCH, inner: PADOPEN}  # [assumed] outlines = thin dark lines; inner bars = pale open windows (passivation opening reading)
+    ring_px: 8                # [estimate: 6-10]
+    label_h_px: 66            # [estimate: MZE / ING letters]
+    instances:
+      misc_test_mze_ing: {outer: [3413, 17833, 3591, 18011], inner: [3425, 17845, 3579, 17999], inner_shape: rect_outline, labels: [[MZE-ING, 3607, 17761, 60]]}
+      misc_test_bar_unlabeled: {outer: null, inner: [2955, 18378, 3021, 18740], inner_shape: rect_outline, labels: []}
+      # F-DIE 2026-12-05: [measured: outline walls x 2955 / 3021 (row profiles y 18450-18650), top 18378-18380, bottom
+      #  18737-18740; interior (82, 120, 106) ~ band colour, i.e. a faint outlined window, not a bright pad opening (was
+      #  rounded PADOPEN 2969-3013 x 18378-18722)]. Faint label above at ~(2950, 18295): illegible, not drawn
+      misc_test_mze: {outer: [3220, 18378, 3296, 18744], inner: null, inner_shape: none, labels: [[MZE, 3246, 18300, 66]],
+                      oval: [3143, 18334, 3380, 18790]}
+      # oval: stadium outline around the MZE bar, centre-line box [measured: F-DIE side walls x 3143 / 3377-3385 (row
+      #  profiles y 18450-18650), top 18350 / bottom 18764-18774 at x 3190 / 3320 -> 18334 / 18790 at the centre for
+      #  semicircular ends (r 118)]
+      misc_test_ing: {outer: [3476, 18378, 3562, 18744], inner: null, inner_shape: none, labels: [[ING, 3511, 18300, 66]]}
+      misc_test_grm_ssc: {outer: [4630, 18130, 4916, 18690], inner: [4740, 18090, 4810, 18740], inner_shape: rect_outline, labels: [[GRM-, 4580, 17965, 70], [-SSC, 4968, 17965, 70]]}
+      misc_test_mz_wvg: {outer: [9150, 18250, 9533, 18650], inner: [9283, 18250, 9367, 18633], inner_shape: rect, labels: [[MZ_WVG, 9317, 18183, 67]],
+                         inner_layer: WINDOW}   # [measured: F-DIE inner bar (129, 104, 124) at (9325, 18450): pink
+                                                #  window, not a bright opening]
+      misc_test_wvg_iso_kow_cvr: {outer: [10483, 18267, 11100, 18733], inner: [10650, 18300, 10950, 18700], inner_shape: rect_outline, ticks: [[10400, 18500, 10467, 18514], [11117, 18500, 11183, 18514]], labels: [[WVG_ISO_KOW_CVR, 10790, 18172, 62]]}   # [measured: label spans 10380-11200 in the 0.25x compare]
+      misc_test_dit_trn: {outer: null, inner: [12000, 18363, 12067, 18730], inner_shape: rect_outline, labels: [[DIT-TRN, 12020, 18290, 62]]}   # [measured: label spans 11830-12210 in the 0.25x compare]
+      misc_test_pde: {outer: [12450, 18347, 12593, 18780], inner: [12483, 18380, 12550, 18730], inner_shape: rounded_outline,
+                      label_box: [12404, 18207, 12628, 18341], label_box_inner: [12438, 18237, 12594, 18310],
+                      labels: [[PDE, 12517, 18285, 66]]}
+      # label_box / label_box_inner [measured: G-DIE 2026-12-05, profiles row y 18253 / column x 12599: double dark
+      #  frame, outer line centres x 12408 / 12624, y 18211 / 18337, inner x 12442 / 12590, y 18241 / 18306; boxes =
+      #  line centres + 4 (8 px ring drawn inward); was one ring at 12417-12617 x 18240-18330]
+      # rounded_outline [measured: F-DIE bar interior (97, 110, 111) at (12515, 18550), grey, outlined; was a bright
+      #  PADOPEN pill]
+      misc_test_res1: {outer: [13350, 18340, 13733, 18773], inner: [13500, 18360, 13575, 18750], inner_shape: rect, labels: [[RES1, 13530, 18290, 66]]}
+      misc_test_oval_14000: {outer: null, inner: [13973, 18365, 14075, 18747], inner_shape: rounded_outline, labels: []}   # label unreadable, not drawn
+      # rounded_outline [measured: F-DIE interior (87, 96, 101) at (14024, 18550), grey, outlined; was a bright PADOPEN
+      #  pill]
+      misc_test_flm: {outer: [17440, 18464, 17914, 18774], inner: null, inner_shape: none, labels: [[FLM, 17675, 18385, 110]]}
+  implant_resistor:
+    pad_layers: [M3, PADOPEN]
+    instances:
+      misc_test_p_imp: {pads: [[7537, 18050, 7712, 18562], [7875, 18050, 8055, 18562]], link: [7712, 18287, 7875, 18312], link_layer: P, label: [P-IMP, 7775, 18706, 80]}   # [estimate: 0.4x crop]
+      misc_test_n_imp: {pads: [[8275, 18050, 8495, 18562], [8612, 18050, 8825, 18562]], link: [8525, 18050, 8550, 18562], link_layer: N, label: [N-IMP, 8543, 18706, 80]}
+
+# --- dummy fill ----------------------------------------------------------------------------------------------------------
+fill:
+  dot_px: 17                  # [measured: dark edge lines of one dot 17 px apart in x (9844/9861), 16 in y (17129/17145)]
+                              # reference half size 8.5 used by every fill clearance measurement (config/fill.yaml)
+  # Dot shape (F-DIE 2026-12-05): ring. Mean of 209 aligned dots (9640-10360 x 16840-17560, 1x): bright centre (140),
+  # dark annulus with its minimum at r 10.4 px (all 24 directions 9.5-11.75: round, not square), half-depth radii 6.8 /
+  # 15.9 (background 119). Line FWHM 9.1 px minus the ~5 px edge spread (config/scale.yaml) -> true line ~7.6 px.
+  dot_ring:
+    outer_d_px: 28            # [measured: 2 x (10.4 + 7.6 / 2), rounded]
+    inner_d_px: 13            # [measured: 2 x (10.4 - 7.6 / 2), rounded]
+    segments: 24              # [assumed] polygon points per circle
+  # Lattice: NOT axis aligned and not square. Least-squares fits of dot centroids (8 coherent 600 px windows across the
+  # facet row, 3500-11800 x 16400-17700) give one rhombic basis everywhere: u (row vector) and v (column vector), image px.
+  # u angle -4.83 deg, v angle 94.72 deg (rows rise to the east, columns lean west going down); |u| 45.13, |v| 45.10.
+  u_px: [44.97, -3.80]        # [measured: median of 8 window fits, sd (0.10, 0.14)]
+  v_px: [-3.71, 44.95]        # [measured: sd (0.17, 0.17)]
+  # The lattice phase is NOT global: neighbouring windows differ by 10-22 px (no linear drift), i.e. the fill is
+  # patchy (separate fill regions or image-mosaic seams). origin_px = default (reference window 6300-6900 x 17100-17700);
+  # patches = measured local origins (a dot centre) of the coherent windows; use the nearest for a fill region.
+  origin_px: [6618.6, 17419.6]   # [measured]
+  patches:                    # [window x0, y0, x1, y1] -> origin dot [x, y]  [measured: fixed-basis phase fit; 17 of 108
+                              # sampled 600 px windows have >= 70% of dots within 6 px of one lattice, the rest hold
+                              # phase defects (dislocations / bent rows) inside the window]
+    - {win: [3500, 17100, 4100, 17700], origin: [3810.7, 17414.3]}     # n 173, 0.87
+    - {win: [4200, 16400, 4800, 17000], origin: [4513.6, 16701.9]}     # n 51, 0.80
+    - {win: [4900, 17100, 5500, 17700], origin: [5204.9, 17410.7]}     # n 184, 0.90
+    - {win: [6300, 16400, 6900, 17000], origin: [6590.3, 16708.9]}     # n 72, 0.88
+    - {win: [6300, 17100, 6900, 17700], origin: [6618.5, 17419.8]}     # n 191, 0.91
+    - {win: [7000, 16400, 7600, 17000], origin: [7307.3, 16693.0]}     # n 55, 0.73
+    - {win: [7000, 17100, 7600, 17700], origin: [7291.0, 17408.2]}     # n 162, 0.79
+    - {win: [8400, 16400, 9000, 17000], origin: [8719.0, 16679.7]}     # n 67, 0.81
+    - {win: [9100, 17100, 9700, 17700], origin: [9377.7, 17404.7]}     # n 182, 0.80
+    - {win: [10500, 17100, 11100, 17700], origin: [10815.8, 17399.8]}  # n 171, 0.80
+    - {win: [11200, 17100, 11800, 17700], origin: [11490.0, 17390.8]}  # n 189, 0.84
+    - {win: [11900, 16400, 12500, 17000], origin: [12177.5, 16710.6]}  # n 58, 0.79
+    - {win: [15400, 16400, 16000, 17000], origin: [15677.4, 16716.4]}  # n 47, 0.70
+    - {win: [17500, 16400, 18100, 17000], origin: [17788.6, 16702.2]}  # n 57, 0.70
+    - {win: [9800, 6600, 10400, 7200], origin: [10105.5, 6914.2]}      # n 64, 0.73
+    - {win: [11200, 15000, 11800, 15600], origin: [11520.7, 15306.4]}  # n 37, 0.81
+    - {win: [15400, 15000, 16000, 15600], origin: [15679.3, 15305.5]}  # n 39, 0.90
+  clearance_wg_px: 83         # keep-out from a WG core edge to the dot edge [measured: nearest dot centres 90-114 px from the WG centre at the TE1 output (x 2574) and the TX2 TM route (y 17295)]
+  clearance_metal_px: 20      # from the outermost pad / frame ring to the dot edge [measured: nearest dot edge 24 px from the TLM pad ring]
+  clearance_device_px: 100    # around MMIs, hybrids, PDs [estimate: 80-150, blog: fill cleared around them]
+  unresolved: >
+    Irregular curved voids (columns and rows missing in maze-like patterns, e.g. 11800-12400 x 7600-8400) and local
+    lattice bending (e.g. 6600-6800 x 17100-17500) are not tied to a visible feature; not reproduced.
+  validation_rois:
+    open_field: [9500, 16800, 10500, 17800]
+    near_wg: [2300, 16800, 2850, 17800]

@@ -1,0 +1,51 @@
+# W3-B ss_tx_unit: measured parameters (assumptions only, no logic). Owner: W3-B. Code: scripts/pic/subsystems/tx_unit.py
+# Units: full-res display-orientation image px (x right, y down); converted with um_per_px (config/scale.yaml).
+# Tags: [measured: where/how] / [estimate: range or basis] / [assumed]. Date 2026-12-05.
+# Unit frame = the TX1 laser frame (config/dbr_laser.yaml: origin = laser axis at the gain coupon north end); all
+# absolute px below are on TX1, the unit is a pure translation copy for TX2.
+date: 2026-12-05
+
+laser_instance: tx1_laser           # dbr_laser instance that defines the unit origin (tx variant)
+
+modulator:
+  # ss_tx_iq_modulator (W3-A) frame: origin = laser axis x, RF pad-row y. TE placed as is, TM mirrored about the
+  # origin x (horizontal flip). Instance origins are read from config/tx_iq_modulator.yaml (W3-A) for tx1_te / tx1_tm.
+  te_instance: tx1_te
+  tm_instance: tx1_tm
+  placeholder:                      # used only while W3-A's cell does not build: ports in the W3-A cell frame (TE)
+    o_in_px:  [-153, 2148]          # [measured: TX2 TE splitter feed input x 7759 at the end of the parallel input run y 4290 (cells_passives), minus origin (7912, 2142); TX1 TE feed trace x 3294-3296 at y 4950-5050]
+    o_out_px: [-1312, 11063]        # [estimate: tx2_te_soa o1 (6600, 10125) + soa length 3080 (cells_active) minus origin]
+
+te_feed:
+  # laser north end -> TE splitter input: straight north, S-bend west (two equal arcs, no straight), straight north.
+  sbend_start_y_px: 5548            # [measured: band-centre trace x 3442 at y 5550, 3433 at 5450, 3401 at 5350, 3359 at 5250, 3320 at 5150, 3300 at 5050; same on TX2 - 4472]
+  sbend_radius_px: 545              # [measured: fit of the trace above, two arcs of ~30 deg; lateral 149-154 px over ~550 px]
+
+tm_feed:
+  # laser south end -> loop -> TM splitter input.
+  loop_start_y_px: 16300            # [measured: trench band of the loop starts at y ~16275-16300 (0.8x crop); loop circle west edge x 3452 at y 16350]
+  loop_radius_px: 750               # [measured: circle centre (4202, 16300) R 750 from band centres x 3457 (16400), 3478 (16500), 3535 (16650), 4952 (16300), 4890 (16000), 4804 (15850); TX2 identical at +4472]
+  reverse_radius_px: 735            # [measured: reverse arc tangent to x 4200 at y ~15000: x 4208 (15100), 4228 (15200), 4264 (15300), 4318 (15400), 4394 (15500)]
+  up_x_px: 4196                     # [measured: straight north run x 4195-4197 at y 8100-8600 (TX1), 8666-8668 on TX2 (+4472)]
+  sbend_start_y_px: 8019            # [measured: diagonal x = 4089 + 0.2513 (y - 7500) meets x 4196 at y 7926; + R tan(phi/2)]
+  sbend_radius_px: 750              # [estimate: 600-900; bends at y ~7900-8000 and ~5450-5650 are short; same as the loop radius]
+  sbend_angle_deg: 14.1             # [measured: diagonal slope 0.2513 (x 4089 at 7500 -> 3712 at 6000), TX1 and TX2]
+
+instances:                          # unit origin = the instance's laser origin
+  tx1: {anchor_px: [3445, 9163]}    # [measured: config/dbr_laser.yaml tx1_laser]
+  tx2: {anchor_px: [7917, 9163]}    # [measured: tx1 + (4472, 0): heater columns, TM loop circle and TM up-run all give +4472 +-1 (catalog correlation said (4468, -2))]
+
+# Channel-centre trench between the TE and TM modulator halves (audit 2A N8: brownish line on the TX channel centre).
+# Identified as an ISO_TRENCH strip [measured 2026-12-05 G-TX]: ochre double-edged band, peak colour (129-130,
+# 111-114, 60-62) on TX2 y 4200 / 4600 and (141-150, 118-126, 64-67) on TX1, same hue as config/render.yaml
+# ISO_TRENCH (116, 98, 62); two edge lines 17-23 px apart (TX2 rows 2650: 7912 / 7935, 4400: 7914 / 7932, 5250:
+# 7938 / 7955) like the laser trench ring; it continues the 24 px ISO_TRENCH strip already drawn in the RF pad gap
+# (x 7904-7928 on TX2, y 1980-2290) down to the top of the laser trench frame (y 5572; column x 7942: band ends at
+# 5590). Upper run centre 7916-7921 on TX2 (band 7904-7939 at y 2650, 7906-7934 at 4400) and 3443-3448 on TX1
+# (+4472); 45-degree east jog between y 4893 and 4927 (TX1 gridded 3x crop, TX2 the same); lower run band 7930-7962
+# (TX2 y 5250) / 3451-3485 (TX1 3x crop) -> centre 7943 / 3471. Points in TX1 px (unit frame), TX2 = +4472.
+# Clipped by the drawn DEEP_ETCH (the TE feed trench, which it meets near y 5450 where the feed bends west).
+centre_trench:
+  points_px: [[3444, 2280], [3444, 4893], [3471, 4920], [3471, 5572]]
+  # [measured: = the pad-gap strip 7904-7928; band edges 26-35 px wide incl. ~5 px blur]
+  width_px: 24

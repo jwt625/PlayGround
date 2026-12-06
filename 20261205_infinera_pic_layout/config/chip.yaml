@@ -1,0 +1,132 @@
+# W4-A chip integration: placement table and inter-subsystem optical routes (assumptions only, no logic).
+# Owner: W4-A. Code: scripts/pic/chip.py, scripts/pic/routing/optical.py.
+# Units: full-res display-orientation image px (x right, y down), converted with um_per_px (config/scale.yaml).
+# Tags: [measured: where/how] / [estimate: range or basis] / [assumed] / [cfg: value read from another config].
+date: 2026-12-05
+
+top_cell: infinera_pic
+
+# --- placement -------------------------------------------------------------------------------------------------------
+# Every instance takes its transform from the owning subsystem config (single source of truth); this table only names
+# the instance, the builder and where the transform lives. Instance names = map-registry style ids.
+instances:
+  die_frame: {builder: die_frame, transform: identity}                                    # [cfg: die_frame.py chip frame]
+  tx1:       {builder: tx_unit, transform: "tx_unit.yaml instances.tx1.anchor_px"}         # [cfg] (3445, 9163)
+  tx2:       {builder: tx_unit, transform: "tx_unit.yaml instances.tx2.anchor_px"}         # [cfg] tx1 + (4472, 0)
+  rxsig_te1: {builder: rx_receiver, transform: "rx_receiver.yaml instances.rxsig_te1"}     # [cfg] (12694, 6585)
+  rxsig_tm1: {builder: rx_receiver, transform: "rx_receiver.yaml instances.rxsig_tm1"}     # [cfg] (14197, 6585)
+  rxsig_te2: {builder: rx_receiver, transform: "rx_receiver.yaml instances.rxsig_te2"}     # [cfg] (15115, 6585) mirrored
+  rxsig_tm2: {builder: rx_receiver, transform: "rx_receiver.yaml instances.rxsig_tm2"}     # [cfg] (16618, 6585) mirrored
+  lo1:       {builder: rx_lo_block, transform: "rx_lo_block.block_trans(lo1)"}             # [cfg] mirrored
+  lo2:       {builder: rx_lo_block, transform: "rx_lo_block.block_trans(lo2)"}             # [cfg]
+  wll:       {builder: wll_path, transform: identity}                                      # [cfg: chip frame]
+
+# --- TX block names (TEXT, unmirrored; C-RX 2026-12-05) ---------------------------------------------------------------
+# TX1 and TX2 share the modulator cell, so the block names are placed here on the top cell (die_features.add_label, no
+# mirror flags). Font: die_features TE1_tx sample (H 117, W 67, pitch 92, stroke 16). The RX block names (TE1 / TM1 /
+# TE2 / TM2) are drawn by rx_receiver (per-instance label config) and are not repeated here.
+# centre_px [measured 2026-12-05: outline-stroke extents of each label, 1:1 and 3x crops, +-3 px; TM2 T bar under a
+#  wire shadow, its left edge = stem centre 8293 - 33 (TE2 T bar half width)]:
+#  TE1 x 2842.5-3079, y 3462-3582; TM1 x 3789.5-4026, y 3462-3583; TE2 x 7312-7559, y 3466-3585;
+#  TM2 x ~8260-8505, y ~3463-3586 (TX2 - TX1 = 4474.5 / 4474.3; W3-A's TE2 (7440, 3545) is 20 px low).
+block_labels:                 # [measured: centres and height from the extents listed above]
+  - {text: TE1, centre_px: [2961, 3522], height_px: 117}
+  - {text: TM1, centre_px: [3908, 3522.5], height_px: 117}
+  - {text: TE2, centre_px: [7435.5, 3525.5], height_px: 117}
+  - {text: TM2, centre_px: [8382.5, 3524.5], height_px: 117}   # [measured: extents above; T bar wire-shadowed]
+
+# --- optical routes between subsystems (W4-A) -------------------------------------------------------------------------
+# Model (scripts/pic/routing/optical.py): start port -> anchors -> end port; consecutive anchors joined by a cubic Bezier
+# with control lengths ctrl_px [a, b] along the two headings (gdsfactory bend_s construction with unequal arms), or by an
+# exact straight when both headings lie on the chord (port-axis runs). anchors_px: [x, y, heading]; x "start"/"end" =
+# on that port's axis; heading in screen degrees (0 E, 90 S, 180 W, 270 N) or E/S/W/N. Cross-section: trench_wg.
+# Measurement (2026-12-05): band centres traced on the micrograph tiles every 20 px along the route (normalised
+# cross-correlation of the cross profile with a band template taken from the same route stretch; samples under wire
+# shadows rejected at ncc < 0.7), then anchors / headings / control lengths fitted by robust least squares (soft-L1,
+# 4 px scale) with the end points fixed to the subsystem ports. The registry polylines were only the starting guess.
+# Cleanup pass C-RX (2026-12-05): the facet ports now end at the start of the straight tilted SSC section (y 18255,
+# orientation along the -6.98 deg axis; config/die_frame.yaml), so every route curves into the tilt itself. All 8
+# routes refitted to ABSOLUTE core centres (mirror-symmetry centre of normal cross profiles; the template correlation
+# above is relative to the line and cannot see a constant offset, e.g. TX1 TE ran 6.5 px west of its band), with
+# soft-L1 data residuals (4 px) plus quadratic penalties on curvature jumps at interior anchors (G2) and radii below
+# 400 px; fitter .scratch/C-RX/fit_routes.py, data .scratch/C-RX/abs_<route>.npy.
+# fit: n = accepted band samples; rms / p95 / max = distance of those samples to the fitted centre line (px);
+# Rmin = smallest radius of curvature (px) per piece. ignore_y_px: stretches excluded from the deviation statistics.
+optical_routes:
+  tx1_te:   # TX1 TE SOA output -> facet TE1: vertical, long S east (444 px), vertical into the facet
+    from: [tx1, o_te_out]
+    to: [die_frame, o_facet_te1]
+    anchors_px: [[start, 14196.6, S], [2574.1, 16977.9, S], [2574.1, 17764.6, S]]
+    # [measured: C-RX refit 2026-12-05 to absolute core centres (mirror symmetry of 7-sample cross profiles, +-40 px,
+    #  every 20 px; n 137), end at the tilted facet o1; rms 2.2, p95 5.0, max 8.5 px]
+    ctrl_px: [[0, 0], [1658, 1338], [0, 0], [323, 88]]
+    # [measured: same fit; Rmin per piece -/2559/-/862 px; curvature jump at interior anchors (2000 px / R)
+    #  0.22/0.34/0.04; G2 penalty weight 8]
+    ignore_y_px: [[14450, 15600]]   # [measured: band under 4 wire shadows, trace locks onto the wire edge]
+  tx1_tm:   # TX1 TM SOA output -> facet TM1: vertical, S east to a slightly tilted run outside the laser loop, sweep west
+    from: [tx1, o_tm_out]
+    to: [die_frame, o_facet_tm1]
+    anchors_px: [[start, 13235.0, S], [5049.8, 15589.7, 85.23], [5071.0, 16174.9, 90.11]]
+    # [measured: C-RX refit 2026-12-05 to absolute core centres (mirror symmetry of 7-sample cross profiles, +-40 px,
+    #  every 20 px; n 214), end at the tilted facet o1; rms 2.5, p95 5.4, max 6.5 px]
+    ctrl_px: [[0, 0], [1323, 986], [254, 36], [1266, 1011]]
+    # [measured: same fit; Rmin per piece -/4688/2949/1121 px; curvature jump at interior anchors (2000 px / R)
+    #  0.15/0.23/0.00; G2 penalty weight 8]
+  tx2_te:   # TX2 TE SOA output -> facet TE2: vertical, one long S west (1020 px) straight into the facet
+    from: [tx2, o_te_out]
+    to: [die_frame, o_facet_te2]
+    anchors_px: [[start, 15131.9, S], [6054.2, 16923.8, 122.38]]
+    # [measured: C-RX refit 2026-12-05 to absolute core centres (mirror symmetry of 7-sample cross profiles, +-40 px,
+    #  every 20 px; n 167), end at the tilted facet o1; rms 2.6, p95 5.5, max 10.7 px]
+    ctrl_px: [[0, 0], [972, 193], [407, 531]]
+    # [measured: same fit; Rmin per piece -/3205/3011 px; curvature jump at interior anchors (2000 px / R) 0.62/0.00;
+    #  G2 penalty weight 8]
+  tx2_tm:   # TX2 TM SOA output -> facet TM2: vertical, S east, run outside the laser loop, turn west under it, sweep down
+    from: [tx2, o_tm_out]
+    to: [die_frame, o_facet_tm2]
+    anchors_px: [[start, 13235.0, S], [9540.4, 15981.8, 88.67], [9544.8, 16218.7, 89.69], [8418.7, 17297.9, 185.43]]
+    # [measured: C-RX refit 2026-12-05 to absolute core centres (mirror symmetry of 7-sample cross profiles, +-40 px,
+    #  every 20 px; n 279), end at the tilted facet o1; rms 2.4, p95 5.0, max 7.2 px]
+    ctrl_px: [[0, 0], [1466, 1285], [34, 56], [1187, 30], [938, 376]]
+    # [measured: same fit; Rmin per piece -/5050/2214/438/772 px; curvature jump at interior anchors (2000 px / R)
+    #  0.17/0.00/0.00/0.00; G2 penalty weight 60]
+  rx_te1:   # facet TE3 -> TE1 receiver signal input: sweep NE, vertical at x 12081, S east into the hybrid input
+    from: [die_frame, o_facet_te3]
+    to: [rxsig_te1, o_sig]
+    anchors_px: [[11081.7, 16815.3, 332.21], [12081.1, 15114.4, N], [12081.1, 8362.1, N]]
+    # [measured: C-RX refit 2026-12-05 to absolute core centres (mirror symmetry of 7-sample cross profiles, +-40 px,
+    #  every 20 px; n 520), end at the tilted facet o1; rms 3.2, p95 5.1, max 20.1 px]
+    ctrl_px: [[605, 607], [82, 1181], [0, 0], [826, 711]]
+    # [measured: same fit; Rmin per piece 1734/1246/-/838 px; curvature jump at interior anchors (2000 px / R)
+    #  0.00/0.89/1.26; G2 penalty weight 25]
+    ignore_y_px: [[6700, 6950]]     # [measured: LO band of the same receiver runs alongside, 62 px pitch]
+  rx_tm1:   # facet TM3 -> TM1 receiver signal input: sweep NE to a shallow run, turn north onto the o_sig axis
+    from: [die_frame, o_facet_tm3]
+    to: [rxsig_tm1, o_sig]
+    anchors_px: [[12417.3, 17290.9, 345.4], [end, 16104.2, N]]
+    # [measured: C-RX refit 2026-12-05 to absolute core centres (mirror symmetry of 7-sample cross profiles, +-40 px,
+    #  every 20 px; n 184), end at the tilted facet o1; rms 4.8, p95 9.4, max 9.6 px]
+    ctrl_px: [[505, 440], [825, 1140], [0, 0]]
+    # [measured: same fit; Rmin per piece 1096/734/- px; curvature jump at interior anchors (2000 px / R) 0.94/1.04; G2
+    #  penalty weight 8]
+    ignore_y_px: [[6700, 15600]]    # [measured: the lo1 bottom LO route runs in the same trench at x ~14166 above its U-turn (y ~15500); the merged band cannot be split]
+  rx_te2:   # facet TE4 -> TE2 receiver signal input: sweep NE, turn north onto the o_sig axis
+    from: [die_frame, o_facet_te4]
+    to: [rxsig_te2, o_sig]
+    anchors_px: [[13845.8, 17284.5, 338.78], [end, 16143.1, N]]
+    # [measured: C-RX refit 2026-12-05 to absolute core centres (mirror symmetry of 7-sample cross profiles, +-40 px,
+    #  every 20 px; n 241), end at the tilted facet o1; rms 4.5, p95 7.5, max 10.8 px]
+    ctrl_px: [[699, 190], [603, 826], [0, 0]]
+    # [measured: same fit; Rmin per piece 1046/774/- px; curvature jump at interior anchors (2000 px / R) 0.00/1.32; G2
+    #  penalty weight 8]
+    ignore_y_px: [[6700, 7300]]     # [measured: LO band alongside near the hybrid]
+  rx_tm2:   # facet TM4 -> TM2 receiver signal input: sweep east, vertical at x 17236, S west into the hybrid input
+    from: [die_frame, o_facet_tm4]
+    to: [rxsig_tm2, o_sig]
+    anchors_px: [[15544.8, 17262.7, 350.07], [16706.3, 17024.2, 333.47], [17238.3, 16160.9, N], [17238.3, 8361.8, N]]
+    # [measured: C-RX refit 2026-12-05 to absolute core centres (mirror symmetry of 7-sample cross profiles, +-40 px,
+    #  every 20 px; n 356), end at the tilted facet o1; rms 3.2, p95 5.8, max 17.9 px]
+    ctrl_px: [[413, 626], [961, 153], [595, 78], [0, 0], [768, 649]]
+    # [measured: same fit; Rmin per piece 1076/592/890/-/829 px; curvature jump at interior anchors (2000 px / R)
+    #  1.41/0.00/0.00/1.47; G2 penalty weight 8]
+    ignore_y_px: [[6700, 6950]]     # [measured: LO band alongside near the hybrid]
