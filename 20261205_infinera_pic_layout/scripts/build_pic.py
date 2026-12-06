@@ -89,7 +89,9 @@ def main() -> None:
         from render import die_compare
 
         canonical = out.resolve() == CANONICAL_GDS.resolve()
-        die_compare(out, DIE_COMPARE_PNG if canonical else out.with_name(f"{out.stem}_die_compare_1_8.png"))
+        png = DIE_COMPARE_PNG if canonical else out.with_name(f"{out.stem}_die_compare_1_8.png")
+        die_compare(out, png)
+        die_compare(out, png.with_name(f"{png.stem}_two_panel.png"), overlay=False)
     if a.check:
         r = subprocess.run([sys.executable, str(ROOT / "scripts" / "harness" / "checks.py"), str(out)], check=False)
         sys.exit(r.returncode)

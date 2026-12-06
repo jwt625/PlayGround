@@ -243,9 +243,11 @@ def _edges(mask: np.ndarray) -> np.ndarray:
 
 
 def compare(obj, bbox_px, scale: float, out_png, cell: str | None = None, alpha: float = 0.5,
-            grow: bool = True, edges: bool = True, header: str | None = None, labels: list[str] | None = None) -> Path:
+            grow: bool = True, edges: bool = True, header: str | None = None, labels: list[str] | None = None,
+            overlay: bool = True) -> Path:
     """Write micrograph | layout | overlay (alpha blend; cyan = layout outlines of WG core and metals). header /
-    labels: figure header line and the three panel labels (default: window in px, short panel names)."""
+    labels: figure header line and the panel labels (default: window in px, short panel names). overlay=False:
+    micrograph | layout only."""
     t = time.time()
     masks = class_masks(obj, bbox_px, scale, cell, grow)
     lay = compose(masks)
@@ -260,7 +262,9 @@ def compare(obj, bbox_px, scale: float, out_png, cell: str | None = None, alpha:
         ov = Image.fromarray(a)
     x0, y0, x1, y1 = bbox_px
     tag = header or f"px {x0:.0f},{y0:.0f}-{x1:.0f},{y1:.0f} x{scale:g}"
-    fig = panels([mic, lay, ov], labels or ["micrograph", "layout", f"overlay a={alpha:g}"], header=tag)
+    imgs = [mic, lay, ov] if overlay else [mic, lay]
+    labs = labels or ["micrograph", "layout", f"overlay a={alpha:g}"]
+    fig = panels(imgs, labs[: len(imgs)], header=tag)
     out = Path(out_png)
     out.parent.mkdir(parents=True, exist_ok=True)
     fig.save(out)
@@ -268,13 +272,14 @@ def compare(obj, bbox_px, scale: float, out_png, cell: str | None = None, alpha:
     return out
 
 
-def die_compare(gds, out_png, scale: float = 1 / 8) -> Path:
+def die_compare(gds, out_png, scale: float = 1 / 8, overlay: bool = True) -> Path:
     """Full-die micrograph | layout | overlay over DIE_FIGURE_BBOX_PX (the outputs/compare/die_compare_1_8.png
-    figure), header and panel labels in plain words."""
+    figure; overlay=False: micrograph | layout, die_compare_1_8_two_panel.png), header and panel labels in plain
+    words."""
     x0, y0, x1, y1 = DIE_FIGURE_BBOX_PX
     header = (f"Full die, scale 1:{1 / scale:g} of the micrograph; image px x {x0}-{x1}, y {y0}-{y1}")
     labels = ["Micrograph", "gdsfactory layout", "Overlay: 50 % blend, cyan = layout outlines"]
-    return compare(gds, DIE_FIGURE_BBOX_PX, scale, out_png, header=header, labels=labels)
+    return compare(gds, DIE_FIGURE_BBOX_PX, scale, out_png, header=header, labels=labels, overlay=overlay)
 
 
 # --- unit-cell placement --------------------------------------------------------------------------------

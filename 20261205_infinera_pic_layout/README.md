@@ -44,7 +44,7 @@ infinera_pic
 Uses the gdsfactory 9.23 environment in `../20251129_gdsfactory/.venv`.
 ```
 cd scripts
-../../20251129_gdsfactory/.venv/bin/python build_pic.py --compare      # outputs/layout.gds + die compare figure
+../../20251129_gdsfactory/.venv/bin/python build_pic.py --compare      # outputs/layout.gds + die compare figures (with and without overlay)
 ../../20251129_gdsfactory/.venv/bin/python harness/checks.py ../outputs/layout.gds
 ../../20251129_gdsfactory/.venv/bin/python harness/checks.py --selftest
 ```
@@ -84,7 +84,7 @@ Micrograph (left or top) against the layout rendered from `outputs/layout.gds` a
 | `scripts/pic/routing/` | Optical routes, metal routing by region, dummy fill and its void map |
 | `scripts/pic/chip.py`, `scripts/build_pic.py` | Top-level placement and build |
 | `scripts/harness/` | Tiles, crops, rendering, region figures, connectivity and geometry checks |
-| `outputs/` | `layout.gds` and module GDS, `compare/` die figure, `roi/` region figures; unit-cell galleries, subsystem and region figures (`cells/`, `subsystems/`, `regions/`) are written by each module's `__main__` and not committed |
+| `outputs/` | `layout.gds` and module GDS, `compare/` die figures (three-panel with overlay, two-panel without), `roi/` region figures; unit-cell galleries, subsystem and region figures (`cells/`, `subsystems/`, `regions/`) are written by each module's `__main__` and not committed |
 | `DevLog/` | Plan, scale estimate, component catalog, build tracker with decisions and audit history |
 
 ## Method
