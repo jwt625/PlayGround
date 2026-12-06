@@ -6,7 +6,7 @@ Generated 2026-12-05 by `scripts/export_lvs_manifest.py`. Schema `gdsjam.lvs/1` 
 
 | Check | Result |
 |---|---|
-| Manifest file size | 568289 bytes (555.0 KiB) |
+| Manifest file size | 577692 bytes (564.2 KiB) |
 | Schema shape (C4 keys, enums, ISO date, colors) | pass |
 | Component paths resolve in the GDS | 543 resolved |
 | Component ids unique | pass (489 ids) |
@@ -14,9 +14,13 @@ Generated 2026-12-05 by `scripts/export_lvs_manifest.py`. Schema `gdsjam.lvs/1` 
 | Hierarchy ids unique, parents exist | pass (507 nodes) |
 | Connection endpoints exist | pass (329 connections) |
 | Schematic items (comps exist, no script/on*/href/url) | 451 items, 328 components drawn |
+| Schematic item kinds (optional) | device 181, frame 9, label 85, wire 176 |
+| Subsystem nodes with registry color / desc (optional) | 15 / 15 |
 | layoutOnly paths resolve | 406 of 406 |
 | Net labels (NET_LABEL 90/0 text occurrences) | 289 labels in 257 nets |
 | Golden paths re-resolved (cell, level, bbox) | 60 |
+| C1 formatter/parser unit checks (`scripts/lvs/test_gds_tree.py`) | test_escape_roundtrip pass; test_format_parse pass; test_synthetic_gds pass |
+| Conventions | viewBox [x, y, w, h]; group bboxes [x0, y0, x1, y1] inside the viewBox; root path `/` |
 | Errors | 0 |
 
 ## Match statistics

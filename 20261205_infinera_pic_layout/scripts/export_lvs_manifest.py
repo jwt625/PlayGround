@@ -329,7 +329,8 @@ def schematic_section(sch: dict, reg: dict, hierarchy: list[dict]) -> dict:
         bb = it["bbox"]
         anchor = it["anchor"] or ([(bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2] if bb else [0, 0])
         items.append({"comps": comps, "anchor": anchor, "draw": it["draw"],
-                      "hit": it["hit"] if comps else "", "highlight": it["highlight"] if comps else ""})
+                      "hit": it["hit"] if comps else "", "highlight": it["highlight"] if comps else "",
+                      "kind": it["kind"]})  # optional C4 amendment 2026-12-05: device | wire | label | frame
         subs = {sub_of[c] for c in comps}
         if len(subs) == 1 and bb:
             s = subs.pop()
@@ -404,7 +405,13 @@ def build_hierarchy(raw: dict) -> list[dict]:
     for u, (name, _) in TX_UNITS.items():
         h.append({"id": u, "name": name, "kind": "subsystem", "parent": root, "category": None})
     for sid, s in subs.items():
-        h.append({"id": sid, "name": s["name"], "kind": "subsystem", "parent": unit_of.get(sid, root), "category": None})
+        node = {"id": sid, "name": s["name"], "kind": "subsystem", "parent": unit_of.get(sid, root), "category": None}
+        # optional C4 amendment 2026-12-05: color and desc only where the registry has them
+        if s.get("color"):
+            node["color"] = s["color"]
+        if s.get("desc"):
+            node["desc"] = s["desc"]
+        h.append(node)
     for c in raw["components"]:
         par = c.get("parent")
         h.append({"id": c["id"], "name": c["name"], "kind": "part" if par else "component",
@@ -684,8 +691,15 @@ def check(extra: dict | None = None) -> bool:
             errors.append(f"categories.{k}.color")
     hid = [h["id"] for h in m["hierarchy"]]
     for h in m["hierarchy"]:
-        hk = {k: v for k, v in h.items() if k != "layout"}  # optional additive `layout`, same shape as component.layout
+        opt = [k for k in h if k in ("color", "desc", "layout")]  # optional C4 additions, in this order, after the base keys
+        hk = {k: v for k, v in h.items() if k not in opt}
         keys(hk, "hierarchy", f"hierarchy.{h.get('id')}")
+        if list(h.keys()) != C4_KEYS["hierarchy"] + opt or opt != [k for k in ("color", "desc", "layout") if k in h]:
+            errors.append(f"hierarchy.{h['id']}: optional key order {list(h.keys())}")
+        if "color" in h and not re.fullmatch(r"#[0-9a-fA-F]{6}", h["color"]):
+            errors.append(f"hierarchy.{h['id']}.color")
+        if "desc" in h and not isinstance(h["desc"], str):
+            errors.append(f"hierarchy.{h['id']}.desc")
         if "layout" in h:
             keys(h["layout"], "layout", f"hierarchy.{h['id']}.layout")
             if list(h.keys())[-1] != "layout" or h["layout"]["match"] not in ("exact", "alias", "geometry"):
@@ -743,9 +757,22 @@ def check(extra: dict | None = None) -> bool:
         keys(g, "group", f"schematic.groups.{g.get('id')}")
         if g["id"] not in hid:
             errors.append(f"schematic.groups.{g['id']} not in hierarchy")
+    m_by_id = {c["id"]: c for c in m["components"]}
+    vb = s["viewBox"]
+    if not (vb[2] > 0 and vb[3] > 0):
+        errors.append("schematic.viewBox must be [x, y, w, h] with w, h > 0")
+    for g in s["groups"]:
+        b = g["bbox"]
+        if not (b[0] < b[2] and b[1] < b[3] and vb[0] <= b[0] and b[2] <= vb[0] + vb[2] and vb[1] <= b[1]
+                and b[3] <= vb[1] + vb[3]):
+            errors.append(f"schematic.groups.{g['id']}: bbox not [x0, y0, x1, y1] inside the viewBox")
     bad_svg = re.compile(r"<script|\son\w+=|href=|url\(", re.I)
     for i, it in enumerate(s["items"]):
-        keys(it, "item", f"schematic.items[{i}]")
+        keys({k: v for k, v in it.items() if k != "kind"}, "item", f"schematic.items[{i}]")
+        if it.get("kind", "device") not in ("device", "wire", "label", "frame"):
+            errors.append(f"schematic.items[{i}].kind")
+        if it.get("kind") == "wire" and it["comps"] and not all(m_by_id[c]["category"] == "wg" for c in it["comps"]):
+            errors.append(f"schematic.items[{i}]: wire item with non-waveguide components")
         for c in it["comps"]:
             if c not in cset:
                 errors.append(f"schematic.items[{i}].comps {c}")
@@ -791,7 +818,16 @@ def check(extra: dict | None = None) -> bool:
                 bb = bbox_union(bb, tree.resolve(p)[2])
             ious[c["id"]] = iou(bb, px_bbox_to_dbu(geom.registry_bbox_px(c["id"]), dbu_per_um))
 
-    write_report(m, size, counts, errors, extra, {
+    import test_gds_tree as t1  # C1 formatter/parser unit checks (synthetic GDS in a temp dir)
+    unit = []
+    for f in (t1.test_escape_roundtrip, t1.test_format_parse, t1.test_synthetic_gds):
+        try:
+            f()
+            unit.append(f"{f.__name__} pass")
+        except AssertionError as e:
+            errors.append(f"unit check {f.__name__}: {e}")
+            unit.append(f"{f.__name__} FAIL")
+    write_report(m, size, counts, errors, extra, {"unit": unit,
         "resolved_component_paths": resolved, "layout_only_resolved": lo_res, "net_labels": n_lab, "golden": n_golden,
         "schematic_items": len(s["items"]), "schematic_comps": len(sch_comps), "no_comp_conn": len(no_comp_conn),
         "ious": ious})
@@ -816,9 +852,13 @@ def write_report(m, size, counts, errors, extra, st):
              f"| Hierarchy ids unique, parents exist | {'pass' if not any(e.startswith('hierarchy') or 'duplicate hierarchy' in e for e in errors) else 'FAIL'} ({len(m['hierarchy'])} nodes) |",
              f"| Connection endpoints exist | {'pass' if not any(e.startswith('connections') for e in errors) else 'FAIL'} ({len(m['connections'])} connections) |",
              f"| Schematic items (comps exist, no script/on*/href/url) | {st['schematic_items']} items, {st['schematic_comps']} components drawn |",
+             f"| Schematic item kinds (optional) | {', '.join(f'{k} {v}' for k, v in sorted(Counter(it.get('kind') for it in m['schematic']['items']).items()))} |",
+             f"| Subsystem nodes with registry color / desc (optional) | {sum(1 for h in m['hierarchy'] if 'color' in h)} / {sum(1 for h in m['hierarchy'] if 'desc' in h)} |",
              f"| layoutOnly paths resolve | {st['layout_only_resolved']} of {len(m['layoutOnly'])} |",
              f"| Net labels (NET_LABEL 90/0 text occurrences) | {st['net_labels']} labels in {len(m['nets'])} nets |",
              f"| Golden paths re-resolved (cell, level, bbox) | {st['golden']} |",
+             f"| C1 formatter/parser unit checks (`scripts/lvs/test_gds_tree.py`) | {'; '.join(st['unit'])} |",
+             f"| Conventions | viewBox [x, y, w, h]; group bboxes [x0, y0, x1, y1] inside the viewBox; root path `/` |",
              f"| Errors | {len(errors)} |", ""]
     if errors:
         lines += ["Errors:", ""] + [f"- {e}" for e in errors] + [""]

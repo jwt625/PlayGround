@@ -41,7 +41,8 @@
 | `scripts/lvs/gds_tree.py` | Raw GDSII record reader, C1 segments, transforms, hierarchical bboxes, path resolver |
 | `scripts/lvs/schematic_export.js` | Node runner for `references/pic_map_schematic.js` with a DOM shim; prints items as SVG fragments |
 | `config/lvs_aliases.yaml` | Alias table (assumptions only): explicit ids, block prefix tables, `extend` |
-| `outputs/lvs/infinera_pic.lvs.json` | Manifest (C4 + optional hierarchy `layout`), 568,289 bytes |
+| `outputs/lvs/infinera_pic.lvs.json` | Manifest (C4 with the 2026-12-05 amendments), 577,692 bytes |
+| `scripts/lvs/test_gds_tree.py` | C1 formatter/parser unit checks (escaping, duplicates, unnamed, AREF elements; synthetic GDS via gdstk in a temp dir); also run by `--check` |
 | `outputs/lvs/golden_paths.json` | 60 golden paths (C1) with cell, level, world bbox in DBU |
 | `outputs/lvs/report.md` | Validation, match statistics, unmatched list, geometry matches, low-IoU review list |
 
@@ -83,6 +84,12 @@ Run: `../20251129_gdsfactory/.venv/bin/python scripts/export_lvs_manifest.py` (e
 
 11. **Hierarchy `layout` blocks** (2026-12-05, accepted by the gdsjam orchestrator as an additive optional C4 field; schema id stays `gdsjam.lvs/1`): `layout {paths, match: "alias", note}` on 16 nodes, listed in `config/lvs_aliases.yaml` `hierarchy:`: `infinera_pic` -> `/`, `tx_unit_1/2` -> `/tx1`, `/tx2`, `tx{1,2}_laser` -> `/tx{1,2}/laser`, `tx{1,2}_te/_tm` -> `/tx{1,2}/mod_te`, `/mod_tm`, `rx_te1/tm1/te2/tm2` -> `/rxsig_*`, `rx_lo1/2` -> `/lo1`, `/lo2`, `rx_wll` -> `/wll`. Omitted: `die` and `test` (both inside `/die_frame`, which also holds the TX/RX facet ports, so neither owns it alone). The note counts mapped member paths inside the block (e.g. `tx1_te` 61 of 64; the outside ones are the facet route, the feed and the die-frame port). `--check` validates the field (shape, last key, match enum, paths resolve).
 
+12. **C4/C1 amendments 2026-12-05** (master plan commit `b609680`, sections C1 and C4 "Amendments 2026-12-05"):
+    - Hierarchy: optional `color` and `desc` on the 15 registry subsystem nodes, copied from `PIC_DATA.subsystems` (all 15 have both). Root `infinera_pic` and `tx_unit_1/2` have none (the registry has no such entries). Key order: base keys, `color`, `desc`, `layout`.
+    - Schematic: optional `items[].kind` from the schematic.js builder that made the item (`scripts/lvs/schematic_export.js` `itemKind`): `wire()` -> wire (176); `device()` -> device (181), except kind `group` (BPD pair frames, border-only hit) -> frame (8); `text()` -> label (85); `line()` (TX/RX divider) -> frame (1). Totals: device 181, wire 176, label 85, frame 9 (451). `--check` also asserts that wire items reference only waveguide components.
+    - C1 escaping: `%`, `/`, `[`, `]`, `@` inside names are percent-encoded (`%25 %2F %5B %5D %40`) when formatting and decoded when parsing (`gds_tree.escape_name / unescape_name / format_segment / parse_segment`); sibling uniqueness is decided on raw names; `resolve` parses segments with `parse_segment` and matches the canonical form. Unit checks pass. Infinera paths unchanged: component, layoutOnly, net and hierarchy paths and the golden file are identical to the previous commit (no such characters in this GDS).
+    - Conventions verified by `--check`: `schematic.viewBox` = [x, y, w, h] = [-70, -55, 1740, 1055] (w, h > 0); group bboxes [x0, y0, x1, y1] inside the viewBox; root path `/`.
+
 ## Open seams / gaps for the UI
 - Contract notes for the orchestrator: (a) readers must skip `$$$CONTEXT_INFO$$$`; (b) KLayout `a`/`b` naming of array vectors is the reverse of GDS col/row; (c) hierarchy-node `layout` block: proposed and accepted (decision 11, implemented); (d) C4 has no per-item `wire` flag (the blog viewer layers wires below devices; item order already encodes it: wires first).
 - Show `match` and `note` per component; 11 name/alias matches have bbox IoU below 0.05 (listed in `outputs/lvs/report.md`), mostly small combiner boxes offset by 100-250 px and the four TX1 TM swap exceptions.
@@ -95,6 +102,7 @@ Run: `../20251129_gdsfactory/.venv/bin/python scripts/export_lvs_manifest.py` (e
 - https://huggingface.co/datasets/jwt625/gdsii/resolve/main/infinera_pic_layout_20261205.gds : HTTP 200, 2,136,354 bytes, sha256 `3a6f54f5170fae569e4b2d7113c157d9528477e1241601f14581815fb963b670` (= `outputs/layout.gds`)
 - https://huggingface.co/datasets/jwt625/gdsii/resolve/main/infinera_pic_layout_20261205.lvs.json : HTTP 200, 566,238 bytes, sha256 `2dbac4e6a64b30131e1a80bc8dceb7005b25ff36a93e5149c5c9dd158db78c55` (= `outputs/lvs/infinera_pic.lvs.json`)
 - 2026-12-05 manifest update (hierarchy `layout` blocks): commit `0ffd53b78e3f6a611489fd39987a341be9f64f8e` ("Update Infinera PIC LVS manifest: optional layout blocks on hierarchy nodes"); the client again timed out after the commit landed. Resolve URL of the manifest: HTTP 200, 568,289 bytes, sha256 `1a6c1ba37c5834873e1ded9f0dcbdfb2c5bbb4a2ebbee23e2bb7c0ad62a482b8` (= local file). GDS unchanged (HEAD: x-linked-size 2,136,354, x-linked-etag = the sha256 above).
+- 2026-12-05 manifest update (amendments: subsystem color/desc, item kinds): commit `34eb30f027c6ff9dcba2c68bb50ca9b6efd6f987`. Resolve URL of the manifest: HTTP 200, 577,692 bytes, sha256 `bc9f33d444ba507a06574642ca6fb3ddf53a9db212cd71372aa3e0c26cfe59ec` (= local file). GDS unchanged.
 - If the layout or the manifest changes, re-run the exporter and re-upload both files under new dated names (the manifest's `design.gdsFile` names the published GDS).
 
 ## Progress
@@ -102,7 +110,8 @@ Run: `../20251129_gdsfactory/.venv/bin/python scripts/export_lvs_manifest.py` (e
 - 2026-12-05: raw reader + C1 enumeration; KLayout order and bbox cross-check pass. Geometry candidate survey for all unmatched registry ids; alias table written by hand (blocks + explicit ids); TM swap found and verified per entry.
 - 2026-12-05: exporter, schematic runner, nets, layoutOnly, golden paths, `--check` and report. Validation: 0 errors. Golden paths and nets cross-checked with KLayout.
 - 2026-12-05: HF upload and verification (above). Local commit in PlayGround `3696d20` (not pushed).
-- 2026-12-05: orchestrator accepted the hierarchy `layout` extension; implemented (decision 11), check 0 errors, report updated, manifest re-uploaded and verified, local commit (not pushed).
+- 2026-12-05: orchestrator accepted the hierarchy `layout` extension; implemented (decision 11), check 0 errors, report updated, manifest re-uploaded and verified, local commit `ec21ca2` (not pushed).
+- 2026-12-05: contract amendments (decision 12): subsystem color/desc, schematic item kinds, C1 escaping with unit checks; check 0 errors; manifest re-uploaded and verified; local commit (not pushed).
 
 ## Handoff
 - gdsjam W1: diff `outputs/lvs/golden_paths.json` (60 paths, `semantics` block states the bbox rule; compare with a 1-2 DBU tolerance because of non-orthogonal rotations). Paths include `@ordinal` segments, AREF wholes, AREF elements, a path through an AREF element, mirrored and rotated references.

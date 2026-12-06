@@ -54,12 +54,29 @@ vm.runInContext(fs.readFileSync(dataPath, 'utf8'), ctx, { filename: 'pic_map_dat
 vm.runInContext(fs.readFileSync(schPath, 'utf8'), ctx, { filename: 'pic_map_schematic.js' });
 const SCH = window.buildSchematic(window.PIC_DATA);
 const COL = 'currentColor';
+// Item kind from the schematic.js builder that made the item (no change to the generator):
+//   wire()   sets it.wire = true                                   -> 'wire'
+//   device() sets hit/highlight; kind 'group' (BPD pair frame) has a border-only hit rect (pointer-events="stroke")
+//            -> 'frame', every other device kind -> 'device'
+//   text()   no hit, draws one <text>                               -> 'label'
+//   line()   no hit, draws one <polyline> (TX/RX divider)           -> 'frame'
+function itemKind(it, gd, hit) {
+  if (it.wire) return 'wire';
+  if (it.hit) {
+    const pe = (hit.attrs.find(a => a[0] === 'pointer-events') || [])[1];
+    return hit.tag === 'rect' && pe === 'stroke' ? 'frame' : 'device';
+  }
+  if (gd.children.length === 1 && gd.children[0].tag === 'text') return 'label';
+  if (gd.children.length === 1 && gd.children[0].tag === 'polyline') return 'frame';
+  throw new Error('unclassified schematic item: ' + JSON.stringify(gd.children.map(c => c.tag)));
+}
 const items = SCH.items.map(it => {
   const gd = new El('g'); it.draw(gd, COL);
   const hit = it.hit ? it.hit() : null;
   const gh = new El('g'); if (it.highlight) it.highlight(gh, COL, 1);
   const bb = bbox(gd, [Infinity, Infinity, -Infinity, -Infinity]);
   return {
+    kind: itemKind(it, gd, hit),
     comps: it.comps || [],
     anchor: it.anchor || null,
     wire: !!it.wire,

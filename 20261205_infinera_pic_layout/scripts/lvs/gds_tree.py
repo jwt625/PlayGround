@@ -7,7 +7,8 @@ construction (no library re-sorting). Only what the LVS manifest needs is decode
 - library units.
 
 Instance path (C1): segments from the top cell; segment = instance name when the record carries one that is unique among
-its siblings, else `@<ordinal>` (unnamed) or `<name>@<ordinal>` (duplicated name). ordinal = 0-based index of the
+its siblings, else `@<ordinal>` (unnamed) or `<name>@<ordinal>` (duplicated name). `%`, `/`, `[`, `]`, `@` inside names
+are percent-encoded (%25 %2F %5B %5D %40); paths are matched in this canonical form. ordinal = 0-based index of the
 SREF/AREF record among the SREF/AREF records of its parent, in file record order. AREF element suffix `[col,row]`.
 
 Affine convention: (a, b, c, d, tx, ty) with x' = a*x + c*y + tx, y' = b*x + d*y + ty (SVG matrix order).
@@ -247,21 +248,75 @@ def read_gds(path: str | Path) -> Library:
     return lib
 
 
+# C1 escaping (amendment 2026-12-05): only these characters inside an instance name are percent-encoded
+_ESC = {"%": "%25", "/": "%2F", "[": "%5B", "]": "%5D", "@": "%40"}
+_UNESC = {v: k for k, v in _ESC.items()}
+
+
+def escape_name(name: str) -> str:
+    return "".join(_ESC.get(ch, ch) for ch in name)
+
+
+def unescape_name(text: str) -> str:
+    """Inverse of escape_name; only the five C1 escapes are decoded (uppercase hex, as escape_name writes them)."""
+    out, i = [], 0
+    while i < len(text):
+        tok = text[i:i + 3]
+        if tok in _UNESC:
+            out.append(_UNESC[tok])
+            i += 3
+        else:
+            out.append(text[i])
+            i += 1
+    return "".join(out)
+
+
+def format_segment(name: str | None, ordinal: int, unique: bool, element: tuple[int, int] | None = None) -> str:
+    """C1 segment: escaped name if named and unique among siblings, else '@<ordinal>' or '<escaped name>@<ordinal>';
+    optional AREF element suffix '[col,row]'."""
+    if not name:
+        seg = f"@{ordinal}"
+    elif unique:
+        seg = escape_name(name)
+    else:
+        seg = f"{escape_name(name)}@{ordinal}"
+    return seg + (f"[{element[0]},{element[1]}]" if element is not None else "")
+
+
+def parse_segment(seg: str) -> tuple[str | None, int | None, tuple[int, int] | None]:
+    """C1 segment -> (unescaped name | None, ordinal | None, (col, row) | None). Raises ValueError if malformed.
+    Unescaped '@', '[' and ']' only occur as separators, since they are escaped inside names."""
+    elem = None
+    if "[" in seg:
+        head, tail = seg.split("[", 1)
+        if not tail.endswith("]") or "[" in tail[:-1] or "]" in tail[:-1]:
+            raise ValueError(f"bad element suffix in {seg!r}")
+        c, r = tail[:-1].split(",")
+        elem = (int(c), int(r))
+        seg = head
+    if "]" in seg:
+        raise ValueError(f"stray ']' in {seg!r}")
+    ordinal = None
+    if "@" in seg:
+        head, o = seg.split("@", 1)
+        if not o.isdigit():
+            raise ValueError(f"bad ordinal in {seg!r}")
+        ordinal = int(o)
+        seg = head
+    name = unescape_name(seg) if seg else None
+    if name is None and ordinal is None:
+        raise ValueError("empty segment")
+    return name, ordinal, elem
+
+
 def _assign_segments(lib: Library) -> None:
+    """Uniqueness is decided on the raw (unescaped) names."""
     for cell in lib.cells.values():
         counts: dict[str, int] = {}
         for r in cell.refs:
             if r.name:
                 counts[r.name] = counts.get(r.name, 0) + 1
-        segs = []
-        for r in cell.refs:
-            if not r.name:
-                segs.append(f"@{r.ordinal}")
-            elif counts[r.name] > 1:
-                segs.append(f"{r.name}@{r.ordinal}")
-            else:
-                segs.append(r.name)
-        cell.segments = segs
+        cell.segments = [format_segment(r.name, r.ordinal, bool(r.name) and counts[r.name] == 1) for r in cell.refs]
 
 
 class Tree:
@@ -310,11 +365,12 @@ class Tree:
         name, m = self.top, IDENTITY
         segs = [s for s in path.split("/") if s] if path not in ("", "/") else []
         for si, seg in enumerate(segs):
-            elem = None
-            if seg.endswith("]") and "[" in seg:
-                seg, idx = seg[:-1].split("[", 1)
-                c, r = idx.split(",")
-                elem = (int(c), int(r))
+            try:
+                _n, _o, elem = parse_segment(seg)
+            except ValueError as e:
+                raise KeyError(f"{path}: {e}") from None
+            if elem is not None:
+                seg = seg[: seg.index("[")]
             cell = self.lib.cells[name]
             if seg not in cell.segments:  # exact, case-sensitive (C1 strings are compared verbatim)
                 raise KeyError(f"{path}: segment {seg!r} not in {name}")
