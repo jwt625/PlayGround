@@ -1,0 +1,673 @@
+{
+ "schema": "gdsjam.golden-paths/1",
+ "gdsFile": "infinera_pic_layout_20261205.gds",
+ "topCell": "infinera_pic",
+ "dbuPerUm": 1000.0,
+ "semantics": {
+  "path": "C1: segment = instance name (SREF/AREF PROPATTR 0) if unique among siblings, else @<ordinal> or <name>@<ordinal>; ordinal = 0-based index among the SREF/AREF records of the parent structure in file record order; AREF element suffix [col,row], 0-based",
+  "level": "number of segments; '/' = top cell = level 0",
+  "bbox": "world [xmin, ymin, xmax, ymax] in DBU (1 DBU = 1 nm), float, rounded to 0.001; = axis-aligned bbox of the 4 corners of the cell's hierarchical bbox under the composed top-to-occurrence transform; hierarchical bbox = own BOUNDARY/BOX/PATH vertices (TEXT excluded) united with each reference's transformed child-bbox corners (AREF: 4 corner elements); a whole AREF path gives the bbox of all its elements"
+ },
+ "paths": [
+  {
+   "path": "/",
+   "cell": "infinera_pic",
+   "level": 0,
+   "bbox": [
+    272020.0,
+    272667.503,
+    5284670.0,
+    5286120.0
+   ]
+  },
+  {
+   "path": "/die_frame",
+   "cell": "ss_die_frame_FTrue_PTrue_WTrue_BTrue_LTrue",
+   "level": 1,
+   "bbox": [
+    272020.0,
+    272667.503,
+    5284670.0,
+    5286120.0
+   ]
+  },
+  {
+   "path": "/tx1",
+   "cell": "ss_tx_unit_Mauto",
+   "level": 1,
+   "bbox": [
+    399620.0,
+    839264.0,
+    1597900.0,
+    5228990.0
+   ]
+  },
+  {
+   "path": "/tx2",
+   "cell": "ss_tx_unit_Mauto",
+   "level": 1,
+   "bbox": [
+    1696500.0,
+    839264.0,
+    2894780.0,
+    5228990.0
+   ]
+  },
+  {
+   "path": "/rxsig_te1",
+   "cell": "ss_rx_receiver_Irxsig_te1_NPNone_WTTrue_WFTrue",
+   "level": 1,
+   "bbox": [
+    3408080.0,
+    3804365.0,
+    3784065.0,
+    5126620.0
+   ]
+  },
+  {
+   "path": "/rxsig_te2",
+   "cell": "ss_rx_receiver_Irxsig_te2_NPNone_WTTrue_WFTrue",
+   "level": 1,
+   "bbox": [
+    4279385.0,
+    3804365.0,
+    4655370.0,
+    5120530.0
+   ]
+  },
+  {
+   "path": "/rxsig_tm2",
+   "cell": "ss_rx_receiver_Irxsig_tm2_NPNone_WTTrue_WFTrue",
+   "level": 1,
+   "bbox": [
+    4716415.0,
+    3804365.0,
+    5092400.0,
+    5126660.0
+   ]
+  },
+  {
+   "path": "/lo1",
+   "cell": "ss_rx_lo_block_Ilo1",
+   "level": 1,
+   "bbox": [
+    3358635.0,
+    948042.0,
+    4128730.0,
+    5161420.0
+   ]
+  },
+  {
+   "path": "/lo2",
+   "cell": "ss_rx_lo_block_Ilo2",
+   "level": 1,
+   "bbox": [
+    4373925.0,
+    943660.0,
+    5146070.0,
+    5161415.0
+   ]
+  },
+  {
+   "path": "/wll",
+   "cell": "ss_wll_path_WTTrue",
+   "level": 1,
+   "bbox": [
+    3817062.0,
+    504076.0,
+    5221595.0,
+    5181430.0
+   ]
+  },
+  {
+   "path": "/fill",
+   "cell": "ss_fill",
+   "level": 1,
+   "bbox": [
+    349046.0,
+    322661.0,
+    5218960.0,
+    5238415.0
+   ]
+  },
+  {
+   "path": "/metal_mid_rx",
+   "cell": "ss_metal_mid_rx",
+   "level": 1,
+   "bbox": [
+    2508210.0,
+    1704040.0,
+    2938570.0,
+    4600705.0
+   ]
+  },
+  {
+   "path": "/route_rx_tm2",
+   "cell": "optical_route_PU4232p315_506p05_4232p4113_506p829_4232p_b2862f03",
+   "level": 1,
+   "bbox": [
+    4216195.0,
+    504076.0,
+    5015347.0,
+    3828000.0
+   ]
+  },
+  {
+   "path": "/label_tm1",
+   "cell": "label_TTM1_HP117_HUNone_WPNone_PPNone_SPNone_LTEXT_Jcenter",
+   "level": 1,
+   "bbox": [
+    1096845.0,
+    4761199.0,
+    1169795.0,
+    4795752.0
+   ]
+  },
+  {
+   "path": "/tx1/laser",
+   "cell": "ss_dbr_laser_Vtx_CSNone_DNRNone_DSRNone_PRNone_PESNone__b2971321",
+   "level": 2,
+   "bbox": [
+    806884.0,
+    912050.0,
+    1198280.0,
+    4184120.0
+   ]
+  },
+  {
+   "path": "/tx1/mod_te",
+   "cell": "ss_tx_iq_modulator_Vte_NPte_",
+   "level": 2,
+   "bbox": [
+    399620.0,
+    1897180.0,
+    1002240.0,
+    5228990.0
+   ]
+  },
+  {
+   "path": "/tx1/mod_tm",
+   "cell": "ss_tx_iq_modulator_Vtm_NPtm_",
+   "level": 2,
+   "bbox": [
+    1001660.0,
+    1795100.0,
+    1597900.0,
+    5228990.0
+   ]
+  },
+  {
+   "path": "/tx2/mod_tm",
+   "cell": "ss_tx_iq_modulator_Vtm_NPtm_",
+   "level": 2,
+   "bbox": [
+    2298540.0,
+    1795100.0,
+    2894780.0,
+    5228990.0
+   ]
+  },
+  {
+   "path": "/tx2/feed_tm",
+   "cell": "wg_path_Ss_60p551999999999786_a_217p49999999999997_240p_48545a0d",
+   "level": 2,
+   "bbox": [
+    2279690.0,
+    839264.0,
+    2747164.0,
+    4374650.0
+   ]
+  },
+  {
+   "path": "/die_frame/tx1_te_port",
+   "cell": "ssc_facet_port_TDm6p98_LP801p9_TOPNone_TLWPNone_TWUNone_4fec07a6",
+   "level": 2,
+   "bbox": [
+    695152.559,
+    272667.503,
+    765151.176,
+    508605.018
+   ]
+  },
+  {
+   "path": "/die_frame/rxlo_wll_port",
+   "cell": "ssc_facet_port_TDm6p98_LP801p9_TOPNone_TLWPNone_TWUNone_4fec07a6",
+   "level": 2,
+   "bbox": [
+    4619229.559,
+    272667.503,
+    4689228.176,
+    508605.018
+   ]
+  },
+  {
+   "path": "/fill/fill_dots",
+   "cell": "fill_dots",
+   "level": 2,
+   "bbox": [
+    349046.0,
+    322661.0,
+    5218960.0,
+    5223214.0
+   ]
+  },
+  {
+   "path": "/fill/fill_edge_dots",
+   "cell": "fill_edge_dots",
+   "level": 2,
+   "bbox": [
+    1588910.0,
+    5226235.0,
+    1649810.0,
+    5238415.0
+   ]
+  },
+  {
+   "path": "/lo1/mpd_pads",
+   "cell": "jump_pad_SP591_440_N2_PP963_Ax_FIPNone_PSS",
+   "level": 2,
+   "bbox": [
+    3572655.0,
+    1020220.0,
+    4033175.0,
+    1157680.0
+   ]
+  },
+  {
+   "path": "/rxsig_te1/pads",
+   "cell": "pad_row_rx_rf_RTrue",
+   "level": 2,
+   "bbox": [
+    3408080.0,
+    4855180.0,
+    3784065.0,
+    5120530.0
+   ]
+  },
+  {
+   "path": "/rxsig_te1/curl3",
+   "cell": "curl_terminator_Vlong_curl_SLP0_RP24_10_AD200_200_T1_WT_6b54abcd",
+   "level": 2,
+   "bbox": [
+    3499448.713,
+    4453566.606,
+    3564502.666,
+    4518839.713
+   ]
+  },
+  {
+   "path": "/rxsig_te2/curl3",
+   "cell": "curl_terminator_Vlong_curl_SLP0_RP24_10_AD200_200_T1_WT_6b54abcd",
+   "level": 2,
+   "bbox": [
+    4500107.334,
+    4453566.606,
+    4565161.287,
+    4518839.713
+   ]
+  },
+  {
+   "path": "/wll/sh_left",
+   "cell": "inp_coupon_section_Vsh_BLPNone_BIPNone_BOPNone_GS+y_my_T_GAT",
+   "level": 2,
+   "bbox": [
+    5033385.0,
+    2653210.0,
+    5114295.0,
+    3275260.0
+   ]
+  },
+  {
+   "path": "/die_frame/misc_test_mesa_array_b",
+   "cell": "test_mesa_array_Nmisc_test_mesa_array_b",
+   "level": 2,
+   "bbox": [
+    2951910.0,
+    2002885.0,
+    3252350.0,
+    2419325.0
+   ]
+  },
+  {
+   "path": "/tx1/mod_te/mmi",
+   "cell": "mmi2x2_tapered_split_WDTrue_DRPNone_TTrue_WU0p5",
+   "level": 3,
+   "bbox": [
+    917786.0,
+    4358303.0,
+    983106.0,
+    4714240.0
+   ]
+  },
+  {
+   "path": "/tx1/mod_tm/amp_I1",
+   "cell": "amp_tuner_LPNone_TXPNone_TWTrue",
+   "level": 3,
+   "bbox": [
+    1485525.0,
+    4531250.0,
+    1523225.0,
+    4673350.0
+   ]
+  },
+  {
+   "path": "/tx2/mod_tm/tap_q",
+   "cell": "y_junction_Vtap_ASPNone_LPNone_ARPNone_AAD25_TRPNone_TA_f79da528",
+   "level": 3,
+   "bbox": [
+    2520003.363,
+    3416607.925,
+    2621941.762,
+    3537543.714
+   ]
+  },
+  {
+   "path": "/tx1/mod_te/tap_c",
+   "cell": "y_junction_Vtap_ASPNone_LPNone_ARP640_AAD20_TRP60_TAD0__aee87a3b",
+   "level": 3,
+   "bbox": [
+    583466.0,
+    3015722.0,
+    632160.0,
+    3116340.0
+   ]
+  },
+  {
+   "path": "/tx1/mod_tm/tw",
+   "cell": "tw_mzm_4lane_LPPNone_LXPNone_SPPNone_WFTrue",
+   "level": 3,
+   "bbox": [
+    1132015.0,
+    5076015.0,
+    1431005.0,
+    5162580.0
+   ]
+  },
+  {
+   "path": "/rxsig_te2/bpd_o/taper_wg_2",
+   "cell": "taper_gdsfactorypcomponentsptapersptaper_L29_W0p5_W9p28_2cc8eb60",
+   "level": 3,
+   "bbox": [
+    4529220.0,
+    5002500.0,
+    4538500.0,
+    5031500.0
+   ]
+  },
+  {
+   "path": "/rxsig_tm1/pads/@3",
+   "cell": "pad_round_ODPNone_MDPNone_CDP0",
+   "level": 3,
+   "bbox": [
+    3877735.0,
+    5048755.0,
+    3940085.0,
+    5111105.0
+   ]
+  },
+  {
+   "path": "/rxsig_te1/hyb/main_body",
+   "cell": "rectangle_gdsfactorypcomponentspshapesprectangle_S427p7_be4c74e7",
+   "level": 3,
+   "bbox": [
+    3668500.0,
+    3890350.0,
+    3694020.0,
+    4318100.0
+   ]
+  },
+  {
+   "path": "/lo1/laser/gain",
+   "cell": "gain_section_comb_CSeast_CLPNone_NFNone_FPPNone_FFPNone",
+   "level": 3,
+   "bbox": [
+    3729110.0,
+    2758770.0,
+    3853810.0,
+    3598900.0
+   ]
+  },
+  {
+   "path": "/lo2/laser/dbr_n",
+   "cell": "heater_contact_array_Vdbr_NR43_PPNone_ESNone_ESNone",
+   "level": 3,
+   "bbox": [
+    4664940.0,
+    3608586.0,
+    4707860.0,
+    4575214.0
+   ]
+  },
+  {
+   "path": "/tx1/laser/dbr_n/@0",
+   "cell": "straight_gdsfactorypcomponentspwaveguidespstraight_L962_f1387ef6",
+   "level": 4,
+   "bbox": [
+    998800.0,
+    3154446.0,
+    999300.0,
+    4117014.0
+   ]
+  },
+  {
+   "path": "/lo1/mpd_pads/@0",
+   "cell": "pad_array_gdsfactorypcomponentsppadsppad_PFpad_rect_Mpi_c6680f66",
+   "level": 3,
+   "bbox": [
+    3572655.0,
+    1020220.0,
+    4033175.0,
+    1157680.0
+   ]
+  },
+  {
+   "path": "/die_frame/misc_test_mesa_array_b/mesa4",
+   "cell": "test_mesa_TFalse",
+   "level": 3,
+   "bbox": [
+    2990335.0,
+    2317535.0,
+    3014405.0,
+    2356395.0
+   ]
+  },
+  {
+   "path": "/tx1/mod_te/tw/@0",
+   "cell": "straight_gdsfactorypcomponentspwaveguidespstraight_L254_9f6db723",
+   "level": 4,
+   "bbox": [
+    595660.0,
+    5122125.0,
+    849700.0,
+    5134015.0
+   ]
+  },
+  {
+   "path": "/tx1/mod_tm/tw/@3",
+   "cell": "straight_gdsfactorypcomponentspwaveguidespstraight_L238_1c0a24ba",
+   "level": 4,
+   "bbox": [
+    1177400.0,
+    5076015.0,
+    1415490.0,
+    5087325.0
+   ]
+  },
+  {
+   "path": "/tx2/mod_tm/tw/@2",
+   "cell": "straight_gdsfactorypcomponentspwaveguidespstraight_L254_40b91ebd",
+   "level": 4,
+   "bbox": [
+    2458910.0,
+    5087325.0,
+    2713530.0,
+    5104725.0
+   ]
+  },
+  {
+   "path": "/lo1/mpd_pads/@0/@0",
+   "cell": "pad_rect_SP591_440_FIPNone_CRPNone_RPNone_PO270_PONone_LNone",
+   "level": 4,
+   "bbox": [
+    3572655.0,
+    1020220.0,
+    4033175.0,
+    1157680.0
+   ]
+  },
+  {
+   "path": "/lo1/mpd_pads/@0/@0[1,0]",
+   "cell": "pad_rect_SP591_440_FIPNone_CRPNone_RPNone_PO270_PONone_LNone",
+   "level": 4,
+   "bbox": [
+    3851925.0,
+    1020220.0,
+    4033175.0,
+    1157680.0
+   ]
+  },
+  {
+   "path": "/lo2/mpd_pads/@0/@0[0,0]",
+   "cell": "pad_rect_SP591_440_FIPNone_CRPNone_RPNone_PO270_PONone_LNone",
+   "level": 4,
+   "bbox": [
+    4471800.0,
+    1020075.0,
+    4653050.0,
+    1157535.0
+   ]
+  },
+  {
+   "path": "/tx1/mod_te/comb_i/arm_lo",
+   "cell": "_arc_R172p55_A15_Xcore_wg",
+   "level": 4,
+   "bbox": [
+    502320.0,
+    3781600.0,
+    508691.0,
+    3826324.0
+   ]
+  },
+  {
+   "path": "/tx1/mod_tm/comb_q/arm_lo",
+   "cell": "_arc_R172p55_A15_Xcore_wg",
+   "level": 4,
+   "bbox": [
+    1238559.0,
+    3784500.0,
+    1244930.0,
+    3829224.0
+   ]
+  },
+  {
+   "path": "/tx1/laser/gain/bus_contact",
+   "cell": "via_stack_gdsfactorypcomponentspviaspvia_stack_S770p53__2b42cd07",
+   "level": 4,
+   "bbox": [
+    1058500.0,
+    2336820.0,
+    1082280.0,
+    3107350.0
+   ]
+  },
+  {
+   "path": "/tx2/mod_te/soa/electrode/@2",
+   "cell": "compass_gdsfactorypcomponentspshapespcompass_S813p45_34_3406c14e",
+   "level": 5,
+   "bbox": [
+    1895150.0,
+    2011150.0,
+    1929950.0,
+    2824600.0
+   ]
+  },
+  {
+   "path": "/lo2/mpd_pads/@0/@0[1,0]/@0",
+   "cell": "pad_gdsfactorypcomponentsppadsppad_S181p25_137p46_L49_0_d52ab69b",
+   "level": 5,
+   "bbox": [
+    4751505.0,
+    1020075.0,
+    4932755.0,
+    1157535.0
+   ]
+  },
+  {
+   "path": "/tx1/laser/gain/bus_contact/@3",
+   "cell": "via_gdsfactorypcomponentspviaspvia_S0p7_0p7_E1_LVIA1_BL_0068d91e",
+   "level": 5,
+   "bbox": [
+    1060040.0,
+    2338735.0,
+    1080740.0,
+    3105435.0
+   ]
+  },
+  {
+   "path": "/tx1/laser/gain/bus_contact/@3[383,10]",
+   "cell": "via_gdsfactorypcomponentspviaspvia_S0p7_0p7_E1_LVIA1_BL_0068d91e",
+   "level": 5,
+   "bbox": [
+    1080040.0,
+    2338735.0,
+    1080740.0,
+    2339435.0
+   ]
+  },
+  {
+   "path": "/fill/fill_dots/@6768",
+   "cell": "fill_dot",
+   "level": 3,
+   "bbox": [
+    4704573.0,
+    527434.0,
+    5208251.0,
+    577430.0
+   ]
+  },
+  {
+   "path": "/fill/fill_dots/@6768[0,38]",
+   "cell": "fill_dot",
+   "level": 3,
+   "bbox": [
+    5200131.0,
+    569310.0,
+    5208251.0,
+    577430.0
+   ]
+  },
+  {
+   "path": "/fill/fill_edge_dots/@0",
+   "cell": "fill_dot",
+   "level": 3,
+   "bbox": [
+    1588910.0,
+    5226235.0,
+    1597030.0,
+    5234355.0
+   ]
+  },
+  {
+   "path": "/lo1/laser/dbr_n/@1/@0",
+   "cell": "compass_gdsfactorypcomponentspshapespcompass_S4p06_4p06_23d5ac27",
+   "level": 5,
+   "bbox": [
+    3812630.0,
+    3608586.0,
+    3816690.0,
+    3612646.0
+   ]
+  },
+  {
+   "path": "/lo1/laser/dbr_n/@1/@1",
+   "cell": "compass_gdsfactorypcomponentspshapespcompass_S4p06_4p06_2d9e741e",
+   "level": 5,
+   "bbox": [
+    3812630.0,
+    3608586.0,
+    3816690.0,
+    3612646.0
+   ]
+  }
+ ]
+}

@@ -1,0 +1,357 @@
+# LVS alias table: map-registry component id -> layout instance path(s) (gdsjam contract C1). Assumptions only, no
+# logic: read by scripts/export_lvs_manifest.py (stage 3 of the mapping cascade, after exact leaf name and joined path,
+# before the geometry fallback). Reviewed by hand 2026-12-05 against references/pic_map_data.js (ids, names, desc,
+# connections) and the instance names in outputs/layout.gds. Every alias result is cross-checked by the exporter with
+# the bbox IoU between the registry shapes (image px -> um via geom.py) and the layout occurrence; IoU is written into
+# the manifest note and outputs/lvs/report.md lists the low ones.
+#
+# Lookup order per registry id (case-insensitive):
+#   1. ids:     explicit entry (paths: [] means "no layout counterpart", note says why)
+#   2. blocks:  longest matching registry-id prefix -> layout path prefix; the rest of the id (local name) is looked up
+#               in the block's table; if the table has no entry and the table allows identity, the same local name
+#               is tried under the layout prefix. Table values are relative to the block path, or absolute ("/...").
+#               A list value = one registry component drawn by several layout instances.
+#   Ids that resolve to nothing here fall through to the geometry fallback.
+#   extend:     paths appended to the result of any stage (one-to-many completion; the match type of the stage that
+#               found the primary path is kept and the note names the extension)
+
+blocks:
+  - {prefix: tx1_te_, path: /tx1/mod_te, table: tx1_te}
+  - {prefix: tx1_tm_, path: /tx1/mod_tm, table: tx1_tm}
+  - {prefix: tx2_te_, path: /tx2/mod_te, table: tx2_te}
+  - {prefix: tx2_tm_, path: /tx2/mod_tm, table: tx2_tm}
+  - {prefix: tx1_, path: /tx1/laser, table: tx1_laser}
+  - {prefix: tx2_, path: /tx2/laser, table: tx2_laser}
+  - {prefix: rxsig_te1_, path: /rxsig_te1, table: rx}
+  - {prefix: rxsig_tm1_, path: /rxsig_tm1, table: rx}
+  - {prefix: rxsig_te2_, path: /rxsig_te2, table: rx}
+  - {prefix: rxsig_tm2_, path: /rxsig_tm2, table: rx}
+  - {prefix: rxlo_l1_, path: /lo1, table: lo}
+  - {prefix: rxlo_l2_, path: /lo2, table: lo}
+  - {prefix: rxlo_, path: /wll, table: wll}
+
+tables:
+  # TX1 TE modulator: registry local name -> instance name in ss_tx_iq_modulator (route names from
+  # config/tx_iq_modulator.yaml `routes:` from/to ports). Fast-modulator lanes (mod_*) are unnamed children of `tw`
+  # and are left to the geometry fallback (tw/@k).
+  tx1_te:
+    _identity: true          # amp_*, ph_*, spl_*, comb_*, tap_*, soa, pad_* have the same local name
+    mmi1: mmi
+    term_mmi1: mmi/dummy_curl          # curled dummy-port terminator inside the tapered 2x2 splitter cell
+    wg_mmi_i: mmi_i
+    wg_mmi_q: mmi_q
+    wg_I1_up: up_I1
+    wg_I2_up: up_I2
+    wg_Q2_up: up_Q2
+    wg_Q1_up: up_Q1
+    wg_I1_ret: ret_I1
+    wg_I2_ret: ret_I2
+    wg_Q2_ret: ret_Q2
+    wg_Q1_ret: ret_Q1
+    wg_I1_m: hc_I1                     # phase tuner -> arm combiner
+    wg_I2_m: hc_I2
+    wg_Q2_m: hc_Q2
+    wg_Q1_m: hc_Q1
+    wg_i: ct_i                         # I combiner -> I tap
+    wg_q: ct_q
+    wg_i2iq: ti_iq                     # I tap -> IQ combiner
+    wg_q2iq: tq_iq
+    wg_im: ti_pd                       # I tap -> monitor PD
+    wg_qm: tq_pd
+    wg_c: iq_c                         # IQ combiner -> CPD tap
+    wg_cpd: c_pd
+    wg_soa: c_soa
+    pd_im: mpd_im
+    pd_qm: mpd_qm
+    pd_cpd: mpd_cpd
+    term_im: hook_im
+    term_qm: hook_qm
+
+  # TX1 TM modulator. The layout TM block is the TE cell placed mirrored, so its instance names are TE-frame names.
+  # The registry labels the TM arms from the die text (I1A, Q2A, ... read on the TM block), which sits on the mirror
+  # image of the TE lane with the swapped label: registry TM I1 <-> layout (TE-frame name) Q2, I2 <-> Q1, I <-> Q, im <-> qm.
+  # Evidence: amp/ph/ret/hc, monitor PDs, hooks and pads all overlap their swapped counterpart (IoU 0.4-0.9) and not
+  # their same-name instance; the layout's own TM text labels agree (in /tx1/mod_tm, text_Q2A sits by amp_I1).
+  # The registry boxes of tx1_tm_spl_i/spl_q and tx1_tm_wg_mmi_i/_q are copied from TE
+  # without the swap (conf I, "geometry mirrored from TE1"); they follow the same swap here so that the registry
+  # connections (spl_i -> wg_I1_up) stay consistent. Their IoU is low by construction; see the report.
+  tx1_tm:
+    _identity: false
+    mmi1: mmi
+    term_mmi1: mmi/dummy_curl
+    spl_i: spl_q
+    spl_q: spl_i
+    wg_mmi_i: mmi_q
+    wg_mmi_q: mmi_i
+    wg_I1_up: up_Q2
+    wg_I2_up: up_Q1
+    wg_Q2_up: up_I1
+    wg_Q1_up: up_I2
+    wg_I1_ret: ret_Q2
+    wg_I2_ret: ret_Q1
+    wg_Q2_ret: ret_I1
+    wg_Q1_ret: ret_I2
+    amp_I1: amp_Q2
+    amp_I2: amp_Q1
+    amp_Q2: amp_I1
+    amp_Q1: amp_I2
+    ph_I1: ph_Q2
+    ph_I2: ph_Q1
+    ph_Q2: ph_I1
+    ph_Q1: ph_I2
+    wg_I1_m: hc_Q2
+    wg_I2_m: hc_Q1
+    wg_Q2_m: hc_I1
+    wg_Q1_m: hc_I2
+    comb_i: comb_q
+    comb_q: comb_i
+    wg_i: ct_q
+    wg_q: ct_i
+    tap_i: tap_q
+    tap_q: tap_i
+    wg_i2iq: tq_iq
+    wg_q2iq: ti_iq
+    wg_im: tq_pd
+    wg_qm: ti_pd
+    pd_im: mpd_qm
+    pd_qm: mpd_im
+    term_im: hook_qm
+    term_qm: hook_im
+    comb_iq: comb_iq
+    wg_c: iq_c
+    tap_c: tap_c
+    wg_cpd: c_pd
+    pd_cpd: mpd_cpd
+    term_cpd: hook_cpd
+    wg_soa: c_soa
+    soa: soa
+    pad_rf: pad_rf
+    pad_I1P: pad_q2p
+    pad_I2P: pad_q1p
+    pad_Q2P: pad_i1p
+    pad_Q1P: pad_i2p
+    pad_im: pad_qm
+    pad_qm: pad_im
+    pad_cpd: pad_cpd
+    pad_soa: pad_soa
+    pad_picg: pad_picg
+
+  # TX2 TE modulator: same cell as TX1 (tx_unit reused); the registry uses different local names for TX2.
+  tx2_te:
+    _identity: true
+    split1: mmi
+    split2_i: spl_i
+    split2_q: spl_q
+    wg_mmi_i: mmi_i
+    wg_mmi_q: mmi_q
+    wg_i1_up: up_I1
+    wg_i2_up: up_I2
+    wg_q2_up: up_Q2
+    wg_q1_up: up_Q1
+    wg_i1_ret: ret_I1
+    wg_i2_ret: ret_I2
+    wg_q2_ret: ret_Q2
+    wg_q1_ret: ret_Q1
+    wg_i1_m: hc_I1
+    wg_i2_m: hc_I2
+    wg_q2_m: hc_Q2
+    wg_q1_m: hc_Q1
+    wg_i: ct_i
+    wg_q: ct_q
+    wg_i2iq: ti_iq
+    wg_q2iq: tq_iq
+    wg_tap_i: ti_pd
+    wg_tap_q: tq_pd
+    wg_out1: iq_c                      # "single waveguide from the final combiner ... CPD tap"
+    tap_cpd: tap_c
+    wg_tap_cpd: c_pd
+    wg_soa: c_soa
+    pd_im: mpd_im
+    pd_qm: mpd_qm
+    pd_cpd: mpd_cpd
+    term_im: hook_im
+    term_qm: hook_qm
+    term_cpd: hook_cpd
+
+  # TX2 TM modulator: TX2 names with the TM label swap explained at tx1_tm (here the registry splitter boxes follow
+  # the swap too: tx2_tm_split2_q overlaps layout spl_i).
+  tx2_tm:
+    _identity: false
+    split1: mmi
+    split2_i: spl_q
+    split2_q: spl_i
+    wg_mmi_i: mmi_q
+    wg_mmi_q: mmi_i
+    wg_i1_up: up_Q2
+    wg_i2_up: up_Q1
+    wg_q2_up: up_I1
+    wg_q1_up: up_I2
+    wg_i1_ret: ret_Q2
+    wg_i2_ret: ret_Q1
+    wg_q2_ret: ret_I1
+    wg_q1_ret: ret_I2
+    wg_i1_m: hc_Q2
+    wg_i2_m: hc_Q1
+    wg_q2_m: hc_I1
+    wg_q1_m: hc_I2
+    amp_i1: amp_Q2
+    amp_i2: amp_Q1
+    amp_q2: amp_I1
+    amp_q1: amp_I2
+    ph_i1: ph_Q2
+    ph_i2: ph_Q1
+    ph_q2: ph_I1
+    ph_q1: ph_I2
+    comb_i: comb_q
+    comb_q: comb_i
+    wg_i: ct_q
+    wg_q: ct_i
+    wg_i2iq: tq_iq
+    wg_q2iq: ti_iq
+    tap_i: tap_q
+    tap_q: tap_i
+    wg_tap_i: tq_pd
+    wg_tap_q: ti_pd
+    pd_im: mpd_qm
+    pd_qm: mpd_im
+    term_im: hook_qm
+    term_qm: hook_im
+    comb_iq: comb_iq
+    wg_out1: iq_c
+    wg_soa: c_soa
+    tap_cpd: tap_c
+    wg_tap_cpd: c_pd
+    pd_cpd: mpd_cpd
+    term_cpd: hook_cpd
+    soa: soa
+    pad_rf: pad_rf
+    pad_i1a: pad_q2a
+    pad_i2a: pad_q1a
+    pad_q2a: pad_i1a
+    pad_q1a: pad_i2a
+    pad_i1p: pad_q2p
+    pad_i2p: pad_q1p
+    pad_q2p: pad_i1p
+    pad_q1p: pad_i2p
+    pad_x1: pad_x1
+    pad_im: pad_qm
+    pad_qm: pad_im
+    pad_cpd: pad_cpd
+    pad_soa: pad_soa
+    pad_picg: pad_picg
+
+  # TX lasers (ss_dbr_laser 'tx'). Pads whose registry names describe position (gain_w/e, gain_l/r, dbr_n/s pad
+  # columns) are left to the geometry fallback.
+  tx1_laser:
+    _identity: true                    # dbr_n, gain, phase, dbr_s
+    # optical guide through the cavity: DBR core, link, gain core, link, phase core, link, DBR core (section cores are
+    # the unnamed straight @0 of each heater_contact_array and the named core of gain_section_comb)
+    wg_cavity: [dbr_n/@0, link_n, gain/core, link_ph, phase/@0, link_s, dbr_s/@0]
+  tx2_laser:
+    _identity: true                    # gain, pad_mira, pad_mirag, pad_mirb, pad_phg
+    dbr_top: dbr_n
+    dbr_bot: dbr_s                     # tx2_laser_phase matches /tx2/laser/phase as a joined path (stage 2)
+    pad_pha: pad_ph                    # die text PHA; layout pad_ph carries the PHA label
+
+  # Coherent receivers (ss_rx_receiver): hybrid sections are children of the hybrid cell.
+  rx:
+    _identity: true
+    hyb_main: hyb/main_body
+    hyb_sec: hyb/secondary_body
+
+  # LO blocks (ss_rx_lo_block, docstring in scripts/pic/subsystems/rx_lo_block.py).
+  lo:
+    _identity: true                    # mpd, mpd_term
+    mir_top: laser/dbr_n
+    mir_bot: laser/dbr_s
+    gain: laser/gain
+    phase: laser/phase
+    pad_mira: laser/pad_mira
+    pad_mirag: laser/pad_mirag
+    pad_mirb: laser/pad_mirb
+    pad_phase: laser/pad_ph
+    pad_phg: laser/pad_phg
+    # laser north port -> strip section -> S-bend -> contact section -> route to the top Y (one optical guide; the
+    # strip and contact sections are the layout's assumed in-channel sections on it, README "Known limits")
+    top_out: [top_feed, top_strip, top_sbend, top_section, feed_top]
+    top_split: split_top
+    bot_out: feed_bot
+    bot_split: split_bot
+    mpd_wg: mpd_feed
+
+  # Wavelength-locker path (ss_wll_path).
+  wll:
+    _identity: true                    # sh_right, sh_left, pad_sh1, pad_sh2, pad_shg
+    wll_l1_branch: br_lo1
+    wll_l2_branch: br_lo2
+    wll_arm_right: arm_right
+    wll_arm_left: arm_left
+    wll_comb: comb
+    wll_route: to_facet
+
+ids:
+  # feeds and facet routes that live outside the modulator block
+  tx1_te_wg_feed: {paths: [/tx1/feed_te]}
+  tx1_tm_wg_feed: {paths: [/tx1/feed_tm]}
+  tx2_wg_laser_top: {paths: [/tx2/feed_te]}
+  tx2_wg_laser_bot: {paths: [/tx2/feed_tm]}
+  tx1_te_wg_out: {paths: [/route_tx1_te]}
+  tx1_tm_wg_out: {paths: [/route_tx1_tm]}
+  tx2_te_wg_out2: {paths: [/route_tx2_te]}
+  tx2_tm_wg_out2: {paths: [/route_tx2_tm]}
+  # signal guide facet -> hybrid = chip-level facet route + the receiver's input straight (rx_receiver docstring)
+  rxsig_te1_sig_wg: {paths: [/route_rx_te1, /rxsig_te1/in_sig]}
+  rxsig_tm1_sig_wg: {paths: [/route_rx_tm1, /rxsig_tm1/in_sig]}
+  rxsig_te2_sig_wg: {paths: [/route_rx_te2, /rxsig_te2/in_sig]}
+  rxsig_tm2_sig_wg: {paths: [/route_rx_tm2, /rxsig_tm2/in_sig]}
+  # LO routes to the receivers (registry sub rx_lo*, layout children of the LO block / receiver block)
+  rxlo_lo1_te1_route: {paths: [/lo1/rx_top]}
+  rxlo_lo1_tm1_route: {paths: [/lo1/rx_bot]}
+  rxlo_lo2_tm2_route: {paths: [/lo2/rx_top]}
+  rxlo_lo2_te2_route: {paths: [/lo2/rx_bot]}
+  rxlo_lo_in_te1: {paths: [/rxsig_te1/in_lo]}
+  rxlo_lo_in_tm1: {paths: [/rxsig_tm1/in_lo]}
+  rxlo_lo_in_te2: {paths: [/rxsig_te2/in_lo]}
+  rxlo_lo_in_tm2: {paths: [/rxsig_tm2/in_lo]}
+  # Receiver PDs: the absorber mesas are polygons of the pair cell (rx_pd_balanced_pair), not instances; each PD is
+  # addressed by its own input taper and top contact (side a = taper_wg/top_contact_a, side b = taper_wg_2/
+  # top_contact_b). Side per PD from bbox overlap with the registry box; TE2/TM2 are mirrored blocks (sides swap).
+  rxsig_te1_pd_o1: {paths: [/rxsig_te1/bpd_o/taper_wg, /rxsig_te1/bpd_o/top_contact_a], note: "PD side a"}
+  rxsig_te1_pd_o2: {paths: [/rxsig_te1/bpd_o/taper_wg_2, /rxsig_te1/bpd_o/top_contact_b], note: "PD side b"}
+  rxsig_te1_pd_v1: {paths: [/rxsig_te1/bpd_v/taper_wg, /rxsig_te1/bpd_v/top_contact_a], note: "PD side a"}
+  rxsig_te1_pd_v2: {paths: [/rxsig_te1/bpd_v/taper_wg_2, /rxsig_te1/bpd_v/top_contact_b], note: "PD side b"}
+  rxsig_tm1_pd_o1: {paths: [/rxsig_tm1/bpd_o/taper_wg, /rxsig_tm1/bpd_o/top_contact_a], note: "PD side a"}
+  rxsig_tm1_pd_o2: {paths: [/rxsig_tm1/bpd_o/taper_wg_2, /rxsig_tm1/bpd_o/top_contact_b], note: "PD side b"}
+  rxsig_tm1_pd_v1: {paths: [/rxsig_tm1/bpd_v/taper_wg, /rxsig_tm1/bpd_v/top_contact_a], note: "PD side a"}
+  rxsig_tm1_pd_v2: {paths: [/rxsig_tm1/bpd_v/taper_wg_2, /rxsig_tm1/bpd_v/top_contact_b], note: "PD side b"}
+  rxsig_te2_pd_o1: {paths: [/rxsig_te2/bpd_o/taper_wg_2, /rxsig_te2/bpd_o/top_contact_b], note: "PD side b (mirrored block)"}
+  rxsig_te2_pd_o2: {paths: [/rxsig_te2/bpd_o/taper_wg, /rxsig_te2/bpd_o/top_contact_a], note: "PD side a (mirrored block)"}
+  rxsig_te2_pd_v1: {paths: [/rxsig_te2/bpd_v/taper_wg_2, /rxsig_te2/bpd_v/top_contact_b], note: "PD side b (mirrored block)"}
+  rxsig_te2_pd_v2: {paths: [/rxsig_te2/bpd_v/taper_wg, /rxsig_te2/bpd_v/top_contact_a], note: "PD side a (mirrored block)"}
+  rxsig_tm2_pd_o1: {paths: [/rxsig_tm2/bpd_o/taper_wg_2, /rxsig_tm2/bpd_o/top_contact_b], note: "PD side b (mirrored block)"}
+  rxsig_tm2_pd_o2: {paths: [/rxsig_tm2/bpd_o/taper_wg, /rxsig_tm2/bpd_o/top_contact_a], note: "PD side a (mirrored block)"}
+  rxsig_tm2_pd_v1: {paths: [/rxsig_tm2/bpd_v/taper_wg_2, /rxsig_tm2/bpd_v/top_contact_b], note: "PD side b (mirrored block)"}
+  rxsig_tm2_pd_v2: {paths: [/rxsig_tm2/bpd_v/taper_wg, /rxsig_tm2/bpd_v/top_contact_a], note: "PD side a (mirrored block)"}
+  # die frame
+  misc_pad_tx_relay_src: {paths: [/die_frame/misc_pad_tx_relay_src_top, /die_frame/misc_pad_tx_relay_src_bot],
+                          note: "six pads drawn as two groups of three"}
+  # registry items that are not in the layout (README Known limits / DevLog-001 open seams)
+  tx2_laser_topbox: {paths: [], note: "not modelled: small box on the TX2 north feed (DevLog-001 open seams)"}
+  tx2_te_xarr: {paths: [], note: "not modelled: 4-waveguide transition block, function N/A in the registry"}
+  tx2_tm_xarr: {paths: [], note: "not modelled: 4-waveguide transition block, function N/A in the registry"}
+
+extend:
+  # registry "dummy port termination" = thin dummy guide + curled terminator; the exact/joined stage finds the guide
+  # (/rxsig_*/dummyN), the curl is the separate child curlN (rx_receiver: name f"curl{N}" per dummyN)
+  rxsig_te1_dummy1: [/rxsig_te1/curl1]
+  rxsig_te1_dummy2: [/rxsig_te1/curl2]
+  rxsig_te1_dummy3: [/rxsig_te1/curl3]
+  rxsig_tm1_dummy1: [/rxsig_tm1/curl1]
+  rxsig_tm1_dummy2: [/rxsig_tm1/curl2]
+  rxsig_tm1_dummy3: [/rxsig_tm1/curl3]
+  rxsig_te2_dummy1: [/rxsig_te2/curl1]
+  rxsig_te2_dummy2: [/rxsig_te2/curl2]
+  rxsig_te2_dummy3: [/rxsig_te2/curl3]
+  rxsig_tm2_dummy1: [/rxsig_tm2/curl1]
+  rxsig_tm2_dummy2: [/rxsig_tm2/curl2]
+  rxsig_tm2_dummy3: [/rxsig_tm2/curl3]
