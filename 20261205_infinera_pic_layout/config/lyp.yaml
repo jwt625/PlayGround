@@ -1,0 +1,67 @@
+# KLayout layer properties (.lyp) choices for scripts/export_lyp.py (choices only, no logic).
+# Keys are layer names from config/layers.yaml (L/D comes from there). Fill and frame colors come from the
+# config/render.yaml class that rasterizes the layer (contrast-lifted, below); `color` here is only for layers
+# without a render class.
+# pattern: KLayout standard dither pattern index I<n>, verified 2026-12-05 against the installed klayout 0.30.5
+#   (LayoutView.get_stipple) and KLayout's layDitherPattern.cc (v0.30.5); table and orientation in DevLog-003.
+#   Orientation on screen: left-hatched = "\" (top-left to bottom-right), right-hatched = "/".
+# visible: default visibility in the viewer. width: frame line width in screen px.
+# Groups are written in this order; layers in a group in list order. A layer in the config but absent from
+# outputs/layout.gds is skipped and reported; a GDS layer missing here is an error.
+
+output: outputs/infinera_pic.lyp
+hf_name: infinera_pic_layout_20261205.lyp
+default_width: 1
+# Legibility on the viewer: render.yaml colors were sampled against the bright micrograph field; several are too dark
+# for gdsjam's canvas. A color below min_contrast (WCAG 2 contrast ratio) against `background` has its HLS lightness
+# raised until it reaches min_contrast; hue and saturation are kept. Lifted colors are listed in DevLog-003.
+background: [26, 26, 26]   # gdsjam WebGL2 canvas clear color #1a1a1a (src/lib/gl/glBackend.ts, 2026-12-05)
+min_contrast: 3.0          # [assumed] WCAG 2 minimum for non-text graphics
+
+groups:
+  - name: Optical
+    layers:
+      WG:        {name: "WG - waveguide core", pattern: I0, visible: true, why: "solid: thin cores must read at any zoom"}
+      DEEP_ETCH: {name: "DEEP_ETCH - deep-etch trench beside waveguides", pattern: I5, visible: true, why: "lightly left-hatched, under the solid core"}
+      SLAB150:   {name: "SLAB150 - partial-etch slab", pattern: I11, visible: true, why: "strongly right-hatched sparse, distinct from SLAB90"}
+      SLAB90:    {name: "SLAB90 - partial-etch slab (modulator lanes)", pattern: I9, visible: true, why: "lightly right-hatched, opposite direction to DEEP_ETCH"}
+      SSC:       {name: "SSC - spot-size converter and facet band", pattern: I40, visible: true, why: "large band (1.0 mm2): sparse horizontal lines"}
+  - name: Active and doping
+    layers:
+      IIIV:      {name: "IIIV - InP coupon (laser gain, SOA, LO gain, wavelength locker)", pattern: I25, visible: true, why: "67.5 degree hatch, an angle no other layer uses"}
+      PD_ABS:    {name: "PD_ABS - photodetector absorber mesa", pattern: I14, visible: true, why: "2 px checkerboard: small mesas, dense"}
+      N:         {name: "N - n doping (modulator and tuner sections)", pattern: I2, visible: true, why: "dotted"}
+      P:         {name: "P - p doping (modulator and tuner sections)", pattern: I3, visible: true, why: "coarsely dotted, same color as N in render.yaml"}
+  - name: Metal and via
+    layers:
+      HEATER:    {name: "HEATER - resistive heater", pattern: I43, visible: true, why: "grid, like the square-hatched heater strips of the micrograph"}
+      VIAC:      {name: "VIAC - contact, device to M1", pattern: I12, visible: true, why: "cross-hatched"}
+      M1:        {name: "M1 - first metal (device electrodes)", pattern: I8, visible: true, why: "right-hatched 45 degree"}
+      VIA1:      {name: "VIA1 - via, heater or M1 to M2", pattern: I13, visible: true, why: "lightly cross-hatched"}
+      M2:        {name: "M2 - second metal (interconnect traces)", pattern: I4, visible: true, why: "left-hatched 45 degree, opposite to M1"}
+      VIA2:      {name: "VIA2 - via, M2 to M3", pattern: I27, visible: true, why: "22.5 degree cross-hatched"}
+      M3:        {name: "M3 - top gold metal (pads, RF lines, gold fields)", pattern: I23, visible: true, why: "largest metal (6.7 mm2): sparse 22.5 degree hatch"}
+      PADOPEN:   {name: "PADOPEN - pad passivation opening", pattern: I1, visible: true, why: "hollow: frame inside each M3 pad"}
+  - name: Die and markers
+    layers:
+      DIE:         {name: "DIE - die outline", pattern: I1, visible: true, width: 2, why: "hollow frame of the 25 mm2 die box"}
+      ISO_TRENCH:  {name: "ISO_TRENCH - isolation trench rings", pattern: I33, visible: true, why: "vertical lines"}
+      TEXT:        {name: "TEXT - labels and die id", pattern: I0, visible: true, why: "solid: polygon text must stay legible"}
+      TEST_STRIP:  {name: "TEST_STRIP - resistor test strip (identity assumed)", pattern: I37, visible: true, why: "dense horizontal"}
+      DUMMY_FILL:  {name: "DUMMY_FILL - dummy fill dots", pattern: I0, visible: false, why: "solid dots; hidden"}
+      FILL_EXCL:   {name: "FILL_EXCL - fill keep-out", pattern: I1, visible: false, color: [200, 200, 200], why: "hollow; hidden; no render class (not rendered), color [assumed]"}
+      WINDOW:      {name: "WINDOW - die margin and bare-field windows (identity assumed)", pattern: I45, visible: false, why: "sparse grid; hidden"}
+      MARK_BAND:   {name: "MARK_BAND - band behind right-edge mark columns (identity assumed)", pattern: I35, visible: false, why: "sparse vertical; hidden"}
+      TEST_WINDOW: {name: "TEST_WINDOW - test-structure windows (identity assumed)", pattern: I36, visible: false, why: "sparse thick vertical; hidden"}
+      NET_LABEL:   {name: "NET_LABEL - net name texts", pattern: I1, visible: false, color: [255, 255, 255], why: "texts only; hidden; no render class, color [assumed]"}
+      PADDING:     {name: "PADDING - gdsfactory keep-out", pattern: I1, visible: false, color: [128, 128, 128], why: "bookkeeping; no render class, color [assumed]"}
+      DEVREC:      {name: "DEVREC - device recognition box", pattern: I1, visible: false, color: [128, 128, 128], why: "bookkeeping; no render class, color [assumed]"}
+
+# Why each hidden layer is hidden (copied into DevLog-003):
+hidden_reasons:
+  DUMMY_FILL: "35,507 fill dots over the open field (1.4 mm2): clutter at die view, no device function"
+  FILL_EXCL: "keep-out zones that drive the fill generator (5.8 mm2, overlaps every waveguide and device): drawing aid"
+  WINDOW: "die margin ring and fiducial windows drawn only to match micrograph color (1.3 mm2, identity assumed): appearance aid that covers the die edge and marks"
+  MARK_BAND: "2 polygons drawn only to match the blue band behind the right-edge marks (identity assumed): appearance aid under the marks"
+  TEST_WINDOW: "5 boxes drawn only to match the grey-blue test-structure windows (identity assumed): appearance aid under the test structures"
+  NET_LABEL: "289 net-name texts for the connectivity checker: text clutter over the metal"
