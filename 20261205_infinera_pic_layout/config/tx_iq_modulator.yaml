@@ -63,14 +63,22 @@ devices:
   # centre offsets 48 px at y 9567 / 107 px at 9700) [measured 2026-12-05 C-TX: tx2_tm 1x crop, mirrored into this
   # frame; same on tx1_te]; was anchored at y 9600 with a 30 deg / R 537 branch (branch 150-250 px too low)
   tap_c: {anchor_px: [6595, 9310], rotation: 270, mirror: true, through_len_px: 60, branch_radius_px: 640, branch_angle_deg: 20}
-  mpd_im: {o1_px: [6019, 8255], tabs: [{along_px: 527, w_px: 85, len_px: 56, side: +y}], gnd_sides: [-y], hook_turn: 1}   # [cell: cells_active mpd_waveguide tx2_te_pd_im]
+  # IM / CPD hooks (2026-12-06): curl west on screen on TE (hook_turn -1 on IM, +1 on CPD; was +1 / -1, curled east)
+  # [measured 2026-12-06, 4x crops: TX2 TE IM x 5932-6112 y 9250-9430 eye (5980, 9348) west of the core 6020; TX2 TM IM
+  # x 9720-9900 eye 9852 east of the core 9816 (= west in this frame); TX2 TM CPD x 9690-9870 y 11750-11930 eye 9737
+  # west of the core 9780 (= east in this frame)]. hook_straight_px: core lowest point (bright core in column profiles)
+  # IM y 9361 (TX2 TM col 9837; TX2 TE col 5995 9361), CPD y 11852 (TX2 TM col 9750) -> straight = bottom - o2
+  # (9297 / 11732) - first radius 38 (QM hook: 55, curl_terminator.hook). hook_trench_px: dark band half-max width
+  # across the hook straight, TX2 TM IM row 9322 x 9802-9828 (26), TX2 TM CPD row 11805 x 9763-9787 (24); QM the same
+  # method 6936-6971 (35, = hook default 36), so the IM / CPD bands are narrower; was the hook default 36.
+  mpd_im: {o1_px: [6019, 8255], tabs: [{along_px: 527, w_px: 85, len_px: 56, side: +y}], gnd_sides: [-y], hook_turn: -1, hook_straight_px: 26, hook_trench_px: 25}   # [cell: cells_active mpd_waveguide tx2_te_pd_im]; hook: see above
   # QM tab at the PD's south-east corner, where the lead leaves diagonally [measured 2026-12-05 C-TX: tx2_te pale run
   # of the lead x 6968-7026 at y 9540, opening ends y ~9530; tab end e1 = o1 + 135 + along]
   mpd_qm: {o1_px: [6955, 8655], tabs: [{along_px: 735, w_px: 40, len_px: 20, side: +y}], gnd_sides: [], hook_turn: 1}     # [measured: hook start y 9697 (cells_passives curl_terminator hook ref) - PD length 1042]
   # CPD tab: the lead leaves the electrode's south-east corner directly (no stub tab): tab = lead width, 2 px beyond the
   # electrode, centre y 11570 on the body end [measured 2026-12-05 G-TX: TX2 TM pale lead rows 11580 / 11600 run out of
   # the electrode to TE x 6112, lead width 33 px (vertical 9601-9634); was w 60 / len 40]
-  mpd_cpd: {o1_px: [6054, 10690], tabs: [{along_px: 745, w_px: 34, len_px: 2, side: +y}], gnd_sides: [], hook_turn: -1}  # [measured: PD 10690-11700; x 6054 = opening 6000-6108 centre on tx1_tm / tx2_tm (mirrored) and tx2_te (2026-12-05 C-TX; was 6046)]
+  mpd_cpd: {o1_px: [6054, 10690], tabs: [{along_px: 745, w_px: 34, len_px: 2, side: +y}], gnd_sides: [], hook_turn: 1, hook_straight_px: 82, hook_trench_px: 25}  # [hook: see mpd_im] [measured: PD 10690-11700; x 6054 = opening 6000-6108 centre on tx1_tm / tx2_tm (mirrored) and tx2_te (2026-12-05 C-TX; was 6046)]
   soa: {o1_px: [6595, 10125], tab: {along_px: 2510, w_px: 150, len_px: 240, side: +y}}   # [cell: cells_active tx2_te_soa (x 6600 estimate) -> x 6595 = IQ-combiner axis; tab = TE values]
 
 # --- pads (pad_rect), opening centre and size; frame inset = pad_rect default ------------------------------------
@@ -143,17 +151,20 @@ routes:
   up_I2: {from: spl_i.o3, to: tw.o6, corners_px: [auto], radius_px: 300}
   up_Q2: {from: spl_q.o2, to: tw.o7, corners_px: [auto], radius_px: 300}
   up_Q1: {from: spl_q.o3, to: tw.o8, corners_px: [auto], radius_px: 300}
-  # west side of the U (return arms): TW lane west end -> west turn (concentric) -> down -> fan-out diagonal ->
-  # down into the amplitude tuner. [estimate: west verticals 5960/6020/6080/6140 from the bundle edges 5935-6165
-  # at y 2800 (g_westU); diagonal corners from gB / gB2 crops, tuned on the overlay]
-  ret_I1: {from: tw.o4, to: amp_I1.o2, corners_px: [[5960, 2307.5], [5960, 3080], [6161.5, 3560]], radius_px: [520, 400, 400]}
-  ret_I2: {from: tw.o3, to: amp_I2.o2, corners_px: [[6020, 2367.5], [6020, 3060], [6499.5, 3580]], radius_px: [460, 400, 400]}
-  ret_Q2: {from: tw.o2, to: amp_Q2.o2, corners_px: [[6080, 2427.5], [6080, 3040], [6838, 3600]], radius_px: [395, 400, 400]}
-  # ret_Q1 west turn: circle fit R 311 (lane y fixed) / 323 (free), centre (6428, 2807) [measured 2026-12-05 F-TX:
-  # 9 centre-line points rows y 2500-2700 / columns x 6150-6300, tx1_te, rms 0.8-1.0 px]; below the 381 px minimum,
-  # exception requested. The image bundle is concentric about (~6435, 2808) with verticals 25-35 px west of the
-  # drawn 5960-6140 (I2 6008-6020, Q2 6057-6064, Q1 6105-6112 at y 2800) [open: not re-fitted here]
-  ret_Q1: {from: tw.o1, to: amp_Q1.o2, corners_px: [[6140, 2487.5], [6140, 3070], [7175.5, 3640]], radius_px: [320, 400, 400]}
+  # west side of the U (return arms): TW lane west end -> west turn -> down -> fan-out diagonal -> down into the
+  # amplitude tuner. West turn refit 2026-12-06 [measured: core points = midpoint of the two dark minima flanking the
+  # bright core line, along rays from (6435, 2808) every 7.5 deg from 97.5 to 180 deg, 5 px wide, on TX2 TE, TX2 TM and
+  # TX1 TM (mirrored, x' = 15832 - x / 11360 - x); least-squares circle tangent to the lane (centre y = lane y + R):
+  # I1 R 497.1, vertical 5960.3 (10 pts, rms 1.7 px); I2 R 437.9, 6008.8 (16, 1.7); Q2 R 375.0, 6059.4 (24, 1.4);
+  # Q1 R 314.9, 6108.7 (22, 1.4; free fit 316.6 / 6108.6, previous F-TX fit 311-323)]. The arcs are not concentric
+  # (lane pitch 60, vertical pitch 49-51). Verticals were 5960 / 6020 / 6080 / 6140 and radii 520 / 460 / 395 / 320
+  # [estimate: bundle edges 5935-6165 at y 2800 (g_westU)]. Q2 375 px and Q1 315 px are below the 381 px minimum:
+  # bend exceptions in config/checks.yaml (the image shows them). Diagonal corners unchanged [estimate: gB / gB2 crops,
+  # tuned on the overlay]; the second corner keeps the new vertical x.
+  ret_I1: {from: tw.o4, to: amp_I1.o2, corners_px: [[5960, 2307.5], [5960, 3080], [6161.5, 3560]], radius_px: [497, 400, 400]}
+  ret_I2: {from: tw.o3, to: amp_I2.o2, corners_px: [[6009, 2367.5], [6009, 3060], [6499.5, 3580]], radius_px: [438, 400, 400]}
+  ret_Q2: {from: tw.o2, to: amp_Q2.o2, corners_px: [[6059, 2427.5], [6059, 3040], [6838, 3600]], radius_px: [375, 400, 400]}
+  ret_Q1: {from: tw.o1, to: amp_Q1.o2, corners_px: [[6109, 2487.5], [6109, 3070], [7175.5, 3640]], radius_px: [315, 400, 400]}
   # amplitude tuner -> phase tuner: straight (same axis) [measured 2026-12-05 C-TX, see amp_x_px; was a 21 px jog]
   ah_I1: {from: amp_I1.o1, to: ph_I1.o2, corners_px: []}
   ah_I2: {from: amp_I2.o1, to: ph_I2.o2, corners_px: []}
@@ -222,12 +233,26 @@ fields:
     #   tx1_tm 5950-6127) and east lobe 7501-7850 to y 4400 (7501-7710 on all four, cut by the WG keep-out); the
     #   middle stops at the amp-pad frames (y 3900).
     outline_px: [[5948, 2515], [7850, 2515], [7850, 4400], [7501, 4400], [7501, 3900], [6125, 3900], [6125, 4372], [5987, 4372], [5987, 3580], [5948, 3580]]
-    # pale opening (PADOPEN): measured corner outline [measured: c1_top overlay, gB, g_eastbend +-15 px] with a circular
-    # fillet on the top-left corner (R ~120 px [estimate: 80-200]); was 11 listed points incl. 4 sampled arc points
-    # (F-TX 2026-12-05: the arc is now a fillet primitive, same corners)
+    # pale opening (PADOPEN) [measured 2026-12-06: half-max of the pale level against the dark rim line, 3 px profiles
+    # on TX2 TE, TX1 TE (+4472) and TX2 / TX1 TM mirrored (x' = 15832 - x / 11360 - x); copies agree within 2-3 px where
+    # not wire-shadowed]:
+    #   west edge x 6352 (rows 2700 / 2990 / 3010: 6352-6354 on all four); top edge y 2565 (cols TE 6375 / 7000 on
+    #   TX1 TE 2563, TX2 TM 2566, TX1 TM 2564, TX2 TE x 7000 2564); top-left corner near square (edge 6358 / 6356 / 6354
+    #   at y 2572 / 2576 / 2584, TX1 TE -> R ~20); west of it a C-shaped strip of covered gold to x ~6185 (field M3);
+    #   top-right: 45 deg chamfer, edge x = 7534 + (y - 2700) (TX1 TM rows 2660-2720, 7495 / 7515 / 7534 / 7554; the
+    #   wire shadow hides y < 2620, line extended to the top edge at 7399); east edge x 7595 (rows 2800-3380: TX2 TE
+    #   7594, TX2 TM 7596, TX1 TE 7594); bottom edge y 3414 (cols 7250-7570: TX2 TE 3413-3415, TX1 TE 3411-3413),
+    #   bottom-right corner R ~25 (col 7580 3410.6, row 3395 7592.5); SW edges: shallow diagonal y = 3152 + 0.34 (x - 6700)
+    #   (cols 6400 / 6650 / 6700 / 6750 / 6800: 3050 / 3135 / 3152 / 3168.5 / 3186 TX2 TE; TX2 TM / TX1 TM 3049-3051 at
+    #   6400, 3150-3152.5 at 6700), steep diagonal x = 6872 + 1.133 (y - 3220) (TX2 TM rows 3220-3400: 6872 / 6894 /
+    #   6917 / 6963 / 7008 / 7054 / 7076; TX2 TE wire ball there), corners at their intersections (6352, 3034),
+    #   (6852, 3203), (7092, 3414); SW corner R ~20 (row 3030 edge 6357.7).
+    #   Was [[6230, 2575], [7560, 2575], [7600, 2640], [7600, 3330], [6850, 3330], [6280, 3085], [6230, 2960]] with a
+    #   120 px top-left fillet (c1_top overlay, gB, g_eastbend +-15 px): opening 122 px too far west, SW diagonal 90 px
+    #   too low, bottom 84 px too high.
     window:
-      outline_px: [[6230, 2575], [7560, 2575], [7600, 2640], [7600, 3330], [6850, 3330], [6280, 3085], [6230, 2960]]
-      corner_radius_px: [120, 0, 0, 0, 0, 0, 0]   # [estimate: 80-200] top-left corner only
+      outline_px: [[6352, 2565], [7399, 2565], [7595, 2761], [7595, 3414], [7092, 3414], [6852, 3203], [6352, 3034]]
+      corner_radius_px: [20, 0, 0, 25, 0, 0, 20]   # [measured: corner profiles above, +-5 px] (was [120, 0, 0, 0, 0, 0, 0])
     keep: []
     # [assumed] M3 strip joining the pad-row field to this field east of the TW lane ends (wire-shadowed on all four);
     # bottom 2650 (was 2530, which stopped above the WG-cut field edge, so the field floated) [F-TX 2026-12-05]
@@ -296,6 +321,10 @@ field_keepouts_px:
   im_pd_west:  {rect: [5918, 8250, 5962, 9200]}     # IM PD frame, west side: dark 5916-5968 at y 8400-9100
   im_pd_east:  {rect: [6070, 8400, 6146, 9200]}     # IM PD frame, east side: dark 6068-6147
   im_band:     {rect: [5997, 9300, 6064, 10350]}    # band from the IM hook down to the CPD branch: dark 5994-6069, y 9450-10500
+  # grey envelope around the IM hook below the PD (the hook keep-out closed it until the hook was turned west, 2026-12-06)
+  # [measured 2026-12-06, yellowness rows on TX2 TE and TX2 TM (mirrored): gold ends at 5942 (y 9240-9320) / 5932
+  # (9360) on the west and starts at 6144-6146 (9220), 6142 (9340), 6138 (9380), 6118 (9410) on the east]
+  im_hook:     {rect: [5942, 9200, 6142, 9395]}
   cpd_pd_west: {rect: [5952, 10800, 5996, 11700]}   # CPD PD frame, west side: dark 5952-6005, y 10900-11600
   cpd_pd_east: {rect: [6108, 10850, 6155, 11650]}   # CPD PD frame, east side: dark 6107-6158
   cpd_pad_west: {rect: [5950, 11900, 6024, 12460]}  # CPD pad frame, west side: dark 5949-6028, y 12000-12400 (none at 12500)
@@ -331,6 +360,13 @@ field_keepouts_px:
   cpd_pocket_n: {rect: [6133, 11600, 6175, 11690]}
   qm_channel: {points_px: [[6905, 8645], [6830, 8645], [6680, 8795], [6680, 10050]], width_px: 75}
 field_clearance_px: 12        # [estimate: 8-20] gold edge beyond the WG keep-out / leads (thin light rim along every band)
+# Instances whose field cut is their DEEP_ETCH band grown by field_clearance_px instead of their FILL_EXCL keep-out
+# (112 px envelope). The IM / CPD hooks sit in the grey channels already cut by field_keepouts_px; their full keep-out
+# reached ~40 px into the CPD lead strip and split it once the hook curls toward the lead (2026-12-06 hook_turn fix)
+# [measured 2026-12-06: TX2 TM CPD 1.5x crop x 9560-9900 y 11550-12050: gold strip edge straight at screen 9699-9700
+# (this frame 6132-6133) past the hook, hook band east edge ~9725 (this frame ~6107); TX2 TE IM 4x crop: grey envelope
+# west edge ~5945 beside the hook, field edge 5918 unchanged]
+field_cut_trench_only: [hook_im, hook_cpd]
 field_min_width_px: 24        # [assumed] field islands narrower than this (bbox) are dropped: slivers left between
                               # the field edge and a lead / keep-out (none seen in the micrograph); 2 x clearance
 field_frame_cut_px: 32        # [estimate] electrode / RF-row opening -> field edge (openings that are not framed pads)
@@ -362,7 +398,11 @@ leads:
   # TM x 8550 (TE 7282), thin part y 6089-6099 (10 px, blur-limited) to the heater via]
   lead_ph_Q1: {from: ph_Q1.e1, corners_px: [[7405.5, 6095.3]], to_pad: q1p, side: S, at_px: 7405.5, width_px: 14, layer: M2,
                wide: {from_px: [7282, 6095.3], width_px: 40}}
-  lead_ph_common: {from: ph_I1.e2, corners_px: [], to_pad: x1, side: W, at_px: 4611.7, width_px: 14, layer: M2}   # bus over all four top via stacks
+  # common bus: width 27 [measured 2026-12-06: bright lead half-max in columns, TX2 TE x 6700 4604-4630.5 / x 6950
+  # 4603.4-4629.9, TX1 TM (mirrored, this frame 6700 / 6950) 4602.5-4629.5 / 4602.2-4629.8: 26.5-27.6 px, centre
+  # 4616-4617; TX1 TE / TX2 TM wire-shadowed]; was 14. The centre stays on the heater top contacts (ph_*.e2, y 4611.7,
+  # cells_modulator), 5 px north of the measured centre, so the lead keeps its port mates; edges 4598-4625.
+  lead_ph_common: {from: ph_I1.e2, corners_px: [], to_pad: x1, side: W, at_px: 4611.7, width_px: 27, layer: M2}   # bus over all four top via stacks
   # QM leads leave the PD's south-east corner diagonally, then run straight down [measured 2026-12-05 C-TX, pale-run
   # centres: TE (7033, 9560) (7062, 9600) (7097, 9640), vertical 7100; TM (mirrored) (7024, 9560) (7051, 9600),
   # vertical 7056 (tx2_tm 8756-8797)]

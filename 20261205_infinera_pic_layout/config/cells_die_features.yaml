@@ -177,11 +177,20 @@ layer_marks:
         - {kind: comb, x_px: 1048, y_px: 9946}      # [measured: walls 9939 / 9953; finger 2 walls x 1040 / 1056]
         - {kind: comb, x_px: 1048, y_px: 10227.5}   # [measured: walls 10221 / 10234; x [estimate]]
         - {kind: comb, x_px: 1048, y_px: 10510.5}   # [measured: walls 10505 / 10516; x [estimate]]
-        - {kind: frame, box_px: [980, 10750, 1205, 10857],          # [measured: side walls x 985 / 1200 (row profile
+        - {kind: frame, box_px: [980, 10690, 1205, 10857],          # [measured: side walls x 985 / 1200 (row profile
            lines_px: [[1085, 10785, 1185, 10785], [1085, 10822, 1130, 10822]]}   # y 10800-10830), bottom 10852; top
-                                                     #  [estimate: 10755, shadow edge]; inner lines [estimate: 1x crop]
-        - {kind: frame, box_px: [980, 10914, 1205, 11021],          # [measured: top wall 10919; bottom [estimate: as
-           stadium_px: [1036, 10925, 1061, 10995]}  #  frame 1 height]; inner vertical outline walls x 1041 / 1056]
+                                                     #  [estimate: 10685-10700, 2026-12-06: top wall under a wire
+                                                     #  shadow; side-wall minima at x 981-984 / 1194-1200 on raw rows
+                                                     #  10700 / 10720, none at 10680; interior (x 1100-1180) minus
+                                                     #  outside (x 1212-1235) rises from 0.3 at y 10686 to 10 at 10702
+                                                     #  -> wall centre ~10695. Was 10750 (shadow edge 10755)]; inner
+                                                     #  lines [estimate: 1x crop]
+        - {kind: frame, box_px: [980, 10914, 1205, 11138],          # [measured: top wall 10919; bottom wall 11133,
+           stadium_px: [1036, 10925, 1061, 10995]}  #  2026-12-06: raw column minima 11133-11134 at x 1100-1120 /
+                                                     #  1160-1180 (55 / 54 between 76-104 and 86-97; left half under a
+                                                     #  wire shadow), side-wall minima x 985 / 1197-1199 on flattened
+                                                     #  rows 11050-11125, none at 11145. Was 11021 [estimate: as frame
+                                                     #  1 height]]; inner vertical outline walls x 1041 / 1056
         - {kind: frame, box_px: [980, 11285, 1205, 11420]}          # [measured: bottom wall 11415, side walls 985 /
                                                      #  1200; top [estimate: 11290, bright interior onset]]
     misc_mark_right_column:

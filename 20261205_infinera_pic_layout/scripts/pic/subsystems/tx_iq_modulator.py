@@ -252,7 +252,9 @@ def ss_tx_iq_modulator(variant: str = "te", net_prefix: str = "") -> gf.Componen
         d = dv[k]
         R[k] = _place(c, active.mpd_waveguide(gnd_sides=tuple(d["gnd_sides"]), tabs=_tabs(d["tabs"])), k,
                       d["o1_px"], -90)
-        h = c.add_ref(passives.curl_terminator("hook", turn=int(d["hook_turn"])), name=f"hook_{k[4:]}")
+        h = c.add_ref(passives.curl_terminator("hook", turn=int(d["hook_turn"]),
+                                               straight_length_px=d.get("hook_straight_px"),
+                                               trench_width_px=d.get("hook_trench_px")), name=f"hook_{k[4:]}")
         h.connect("o1", R[k].ports["o2"])
     tab = q["tm_overrides"]["soa_tab"] if variant == "tm" else dv["soa"]["tab"]
     R["soa"] = _place(c, active.inp_coupon_section("soa", tabs=_tabs([tab])), "soa", dv["soa"]["o1_px"], -90)
@@ -340,7 +342,10 @@ def _fields(c: gf.Component, variant: str = "te", prefix: str = "") -> None:
     cl, fc = round(_u(q["field_clearance_px"]) / dbu), round(_u(q["field_frame_cut_px"]) / dbu)
     lc = round(_u(q["lead_clearance_px"]) / dbu)
     leads = [i for i in c.insts if i.name.startswith("lead_")]
-    base_cut = _region(c, "FILL_EXCL").sized(cl) + _region(c, "M3", leads).sized(lc) + _region(c, "M2", leads).sized(lc)
+    tonly = set(q.get("field_cut_trench_only", []))  # instances cut by their trench band, not their keep-out
+    base_cut = (_region(c, "FILL_EXCL", [i for i in c.insts if i.name not in tonly]).sized(cl)
+                + _region(c, "DEEP_ETCH", [i for i in c.insts if i.name in tonly]).sized(cl)
+                + _region(c, "M3", leads).sized(lc) + _region(c, "M2", leads).sized(lc))
     base_cut += _keepouts(c)
     gaps = q["field_pad_gap_px"]
     framed = {f"pad_{k}" for k in _pad_cfg(variant)} | {f"pad_{a.lower()}a" for a in ARMS}

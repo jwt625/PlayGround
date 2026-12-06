@@ -48,7 +48,11 @@ bends:
     - path: '(^|/)(mod_t[em]|tx[12]_t[em])/ret_Q1$'
       cell: '^wg_route_'
       min_radius_um: 90.0
-      reason: "TX U-bundle west turn, innermost arm Q1: circle fit R 311-323 px (90.2-93.7 um), centre (6428, 2807), rms 0.8-1.0 px, tx1_te [measured: F-TX 2026-12-05]; drawn 320 px = 92.8 um"
+      reason: "TX U-bundle west turn, innermost arm Q1: circle fit R 311-323 px (90.2-93.7 um), centre (6428, 2807), rms 0.8-1.0 px, tx1_te [measured: F-TX 2026-12-05]; drawn 315 px = 91.4 um since the 2026-12-06 lane-tangent refit (was 320 px = 92.8 um), see the ret_Q2 entry"
+    - path: '(^|/)(mod_t[em]|tx[12]_t[em])/ret_Q2$'
+      cell: '^wg_route_'
+      min_radius_um: 107.0
+      reason: "TX U-bundle west turn, arm Q2: lane-tangent circle fit to 24 core points (rays from (6435, 2808), 97.5-180 deg, TX2 TE / TX2 TM / TX1 TM) R 375.0 px = 108.8 um, rms 1.4 px [measured: 2026-12-06]; drawn 375 px (tx_iq_modulator.yaml routes.ret_Q2). Same refit moved ret_Q1 to 315 px = 91.4 um (Q1 entry floor 90 um still holds)"
     - path: '^(lo[12]/)?rx_top$'
       cell: '^rxlo_route_'
       min_radius_um: 57.5

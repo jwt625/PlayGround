@@ -25,6 +25,7 @@ import sys
 from pathlib import Path
 
 import gdsfactory as gf
+import klayout.db as kdb
 
 from pic.cells.xsections import CORE_WIDTH_UM, RADIUS_UM, add_trench, cfg, core_wg, trench_wg
 
@@ -170,8 +171,9 @@ def mmi2x2_tapered_split(with_dummy: bool = True, dummy_run_px: float | None = N
     """TX first splitter as a tapered 2x2 MMI [identity assumed]: two close inputs fan into the narrow end of a
     V-shaped (linearly tapered) body; two output tapers at the wide end, then S-bends to the output pitch.
     Origin = centre of the body's narrow end. with_dummy: the +y input runs dummy_run_px parallel to the feed and
-    ends in curl_terminator('long_curl') curling away from the feed; the feed (o1) is extended to the level where
-    the curl's first arc ends. The trench band is added before the curl (the curl sits outside the band).
+    ends in curl_terminator('long_curl') curling away from the feed; the feed (o1) is extended by feed_ext_px. The
+    J curl gets its own narrow band (long_curl trench_width_px); with the dummy, the input run gets the
+    measured band polygon input_band_px (config) on top of the per-core bands.
     overrides: any key of config mmi2x2_tapered_split (px)."""
     def g(k: str) -> float:
         return float(overrides.get(k, cfg()["mmi2x2_tapered_split"][k]))
@@ -210,8 +212,7 @@ def mmi2x2_tapered_split(with_dummy: bool = True, dummy_run_px: float | None = N
     feed, dummy = ins
     if with_dummy:
         run_px = float(dummy_run_px if dummy_run_px is not None else g("dummy_run_px"))
-        r0_px = float(cfg()["curl_terminator"]["long_curl"]["radii_px"][0])
-        ext = c.add_ref(gf.components.straight(length=_u(run_px + r0_px), cross_section=xs), name="feed_ext")
+        ext = c.add_ref(gf.components.straight(length=_u(g("feed_ext_px")), cross_section=xs), name="feed_ext")
         ext.connect("o2", feed)
         c.add_port("o1", port=ext.ports["o1"])
     else:
@@ -219,10 +220,24 @@ def mmi2x2_tapered_split(with_dummy: bool = True, dummy_run_px: float | None = N
         c.add_port("o2", port=dummy)
     c.add_port("o3", port=outs[0])
     c.add_port("o4", port=outs[1])
-    if trench:
+    band = cfg()["mmi2x2_tapered_split"].get("input_band_px")
+    if trench and not (with_dummy and band):
         add_trench(c)
+    elif trench:
+        # measured band over the input run (config input_band_px: [d below the V tip, west, east] px, + = local +y):
+        # from the body band edges at the V tip through the measured rows, then narrowing to the feed band at o1. The
+        # per-core DEEP_ETCH bands are kept on the body and outputs only (x >= 0); the keep-out covers everything.
+        add_trench(c, trench_width_um=0.0)
+        add_trench(c, keepout_width_um=0.0, clip=kdb.DBox(0.0, -1.0e4, 1.0e4, 1.0e4))
+        half_t = (len_px_to_um(float(cfg()["xsection"]["trench_width_px"])) - width_um) / 2
+        tip = w_in / 2 + half_t
+        fy = float(feed.center[1])
+        fx1 = min(float(ext.ports["o1"].center[0]), -_u(g("input_band_end_px")))  # band may run past o1 (over the route)
+        west = [(0.0, tip)] + [(-_u(d), _u(w)) for d, w, _ in band] + [(fx1, fy + width_um / 2 + half_t)]
+        east = [(0.0, -tip)] + [(-_u(d), _u(e)) for d, _, e in band] + [(fx1, fy - width_um / 2 - half_t)]
+        c.add_polygon(west + east[::-1], layer=layer("DEEP_ETCH"))
     if with_dummy:
-        term = c.add_ref(curl_terminator("long_curl", straight_length_px=run_px, turn=-1, trench=False,
+        term = c.add_ref(curl_terminator("long_curl", straight_length_px=run_px, turn=-1, trench=True,
                                          width_um=width_um), name="dummy_curl")
         term.connect("o1", dummy)
     c.info["identity"] = "tapered 2x2 MMI [assumed]; teardrop at the output notch omitted [open]"
@@ -295,13 +310,40 @@ def ssc_wedges(section_um: float, length_um: float, offset_um: float, tip_len_um
 
 
 # --- 90-degree hybrid -------------------------------------------------------------------------------
+def _hybrid_envelope(c: gf.Component, env: dict, Lm: float, Wm: float, Ls: float, Ws: float, y_sec0: float) -> None:
+    """Measured trench envelope of the hybrid (config hybrid_90_two_section.trench_envelope, px margins outside the
+    body edges, [west = local +y, east = local -y]): one straight-sided DEEP_ETCH outline (main-width part from the
+    south taper to main_north_ext past the step, a straight step_taper to the secondary width, secondary-width part
+    to the north taper) merged with the cell's
+    add_trench band, and a FILL_EXCL box merged with the keep-out band."""
+    hw, ys0, ys1 = Wm / 2, y_sec0, y_sec0 + Ws
+    mw, me = (_u(v) for v in env["main_margin_px"])
+    sw, se = (_u(v) for v in env["sec_margin_px"])
+    xj = Lm + _u(env["main_north_ext_px"])
+    st = [(-_u(d), hw + _u(a), -hw - _u(b)) for d, a, b in reversed(env["south_taper_px"])]
+    st += [(xj, hw + mw, -hw - me), (xj + _u(env.get("step_taper_px", 0)), ys1 + sw, ys0 - se)]
+    st += [(Lm + Ls + _u(d), ys1 + _u(a), ys0 - _u(b)) for d, a, b in env["north_taper_px"]]
+    pts = [(x, yw) for x, yw, _ in st] + [(x, ye) for x, _, ye in reversed(st)]
+    dbu = c.kcl.dbu
+    kw, kx = [_u(v) for v in env["keepout_margin_px"]], [_u(v) for v in env["keepout_y_px"]]
+    adds = {"DEEP_ETCH": kdb.Region(kdb.DPolygon([kdb.DPoint(x, y) for x, y in pts]).to_itype(dbu)),
+            "FILL_EXCL": kdb.Region(kdb.DBox(-kx[0], -hw - kw[1], Lm + Ls + kx[1], hw + kw[0]).to_itype(dbu))}
+    for name, reg in adds.items():
+        li = c.kcl.layer(*layer(name))
+        merged = (kdb.Region(c.shapes(li)) + reg).merged()
+        c.shapes(li).clear()
+        c.shapes(li).insert(merged)
+
+
 @gf.cell
 def hybrid_90_two_section(in_used: tuple[int, int] | None = None, trench: bool = True,
-                          width_um: float = CORE_WIDTH_UM, **overrides) -> gf.Component:
+                          width_um: float = CORE_WIDTH_UM, envelope: bool = True, **overrides) -> gf.Component:
     """Two stacked MMI bodies (rectangles on WG): main (main_length x main_width, west face at x = 0, centred on
     y = 0) and a narrower secondary on its east face, flush with the -y side minus sec_inset. Finger ports are
     gf tapers: 7 input fingers on the west face (2 used, the rest end in tips), 3 step-side fingers on the main
-    east face beside the secondary, 4 fingers on the secondary east face. See module docstring for port names."""
+    east face beside the secondary, 4 fingers on the secondary east face. See module docstring for port names.
+    trench: add_trench band; envelope (with trench): the measured wider trench envelope and keep-out box around
+    the bodies (config trench_envelope)."""
     def g(k: str) -> float:
         return float(overrides.get(k, cfg()["hybrid_90_two_section"][k]))
 
@@ -348,6 +390,9 @@ def hybrid_90_two_section(in_used: tuple[int, int] | None = None, trench: bool =
         c.add_port(f"o{k}", port=p)
     if trench:
         add_trench(c)
+        env = cfg()["hybrid_90_two_section"].get("trench_envelope")
+        if envelope and env:
+            _hybrid_envelope(c, env, Lm, Wm, Ls, Ws, y_sec0)
     c.info["port_roles"] = {"o1": "input (assumed finger)", "o2": "input (assumed finger)", "o3": "step dummy",
                             "o4": "step out", "o5": "step out", "o6": "north dummy", "o7": "north out",
                             "o8": "north out", "o9": "north dummy"}

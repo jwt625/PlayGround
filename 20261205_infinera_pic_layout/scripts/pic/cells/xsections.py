@@ -68,7 +68,9 @@ def core_wg(width: float = CORE_WIDTH_UM, radius: float = RADIUS_UM) -> gf.Cross
 
 def add_trench(c: gf.Component, trench_width_um: float | None = None, keepout_width_um: float | None = None,
                clip: kdb.DBox | None = None) -> gf.Component:
-    """Add DEEP_ETCH and FILL_EXCL to `c` as the WG region (hierarchical, merged) grown by half the band widths.
+    """Add DEEP_ETCH and FILL_EXCL to `c` as the WG region (hierarchical, merged) grown so that each band has the
+    same total width as the trench_wg sections on a CORE_WIDTH_UM core ((w - core) / 2 per side; growing by w / 2
+    made cell bands one core width wider than the route bands, a visible step at every cell boundary).
     Width 0 skips a layer. clip: optional box (um) the added regions are limited to. Returns c."""
     tw = TRENCH_WIDTH_UM if trench_width_um is None else trench_width_um
     kw = KEEPOUT_WIDTH_UM if keepout_width_um is None else keepout_width_um
@@ -77,7 +79,8 @@ def add_trench(c: gf.Component, trench_width_um: float | None = None, keepout_wi
     for name, w in (("DEEP_ETCH", tw), ("FILL_EXCL", kw)):
         if w <= 0:
             continue
-        r = wg.sized(round(w / 2 / dbu), round(w / 2 / dbu), 2)
+        d = round(max(w - CORE_WIDTH_UM, 0.0) / 2 / dbu)
+        r = wg.sized(d, d, 2)
         if clip is not None:
             r &= kdb.Region(clip.to_itype(dbu))
         c.shapes(c.kcl.layer(*layer(name))).insert(r)

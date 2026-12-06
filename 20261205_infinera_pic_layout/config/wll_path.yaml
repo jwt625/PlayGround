@@ -53,11 +53,16 @@ sh:
 
 # --- SH outputs -> Y combiner (rxlo_wll_comb) ---------------------------------------------------------------------
 combiner:
-  junction_px: [17724, 12780] # [estimate: arm-separation profile (rows 12250-12450: 278 / 249 / 216 / 181 / 134 px) fitted with merge arms R 595 + straight; x = mean of the arm centres (17712 at 12450) and the vertical below (17722 at 13500, 17731 at 15000)]
-  arm_radius_px: 595          # [assumed: W2-A merge preset]
-  arm_angle_deg: 19           # [measured: joint fit of 13 arm points, rms 10.7 px]
-  left_corner_r_px: 560       # [measured: same fit, 559]
-  right_corner_r_px: 2000     # [measured: same fit, 2086 (the right arm stays near-vertical, then bends late)]
+  # Refit 2026-12-06 (DevLog-004): the old fit put the trench V apex at y ~12605; micrograph inner trench edges meet at
+  #  ~(17713, 12515) (1.5x crop x 17520-17920, y 12150-12650). Grid over junction y / arm R / arm angle / corner radii
+  #  against the arm-centre separations 278 / 249 / 216 / 181 / 134 px at rows 12250-12450 plus core separation 48.3 px
+  #  (band 50 minus core) at row 12515: rms 10.6 px (old parameters 28.3). Residual pattern (-12 px at 12450, +13 at
+  #  12515) is the tangent-arc merge model; the micrograph arms meet at a sharper angle.
+  junction_px: [17724, 12665] # [measured: grid fit above; was 12780 (estimate)]
+  arm_radius_px: 381          # [estimate: grid fit pinned at the route bend floor (trench_wg radius), the fit prefers smaller; was 595 (W2-A merge preset)]
+  arm_angle_deg: 25           # [measured: grid fit; was 19]
+  left_corner_r_px: 800       # [estimate: 400-800, grid fit insensitive over that range; was 560]
+  right_corner_r_px: 450      # [measured: grid fit; was 2000]
 
 # --- combiner -> WLL facet port --------------------------------------------------------------------------------------
 facet_route:

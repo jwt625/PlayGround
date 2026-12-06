@@ -28,6 +28,13 @@ core:
     center_dy_px: 5370       # [measured: tx2_dbr_bot first square 13207-13213, last 15850-15855 (1.5x crops), centre ~14531 - 9163]
     n_rows: 40               # [measured: W2-B config/cells_modulator.yaml dbr check2 tx2_dbr_bot n_rows 40; first square 13207 in the 1.5x crop]
   link_trench: false         # [assumed] short core pieces between sections drawn as bare core (heater cells carry their own narrow trench)
+  # Bare core north of the DBR N end (o_n moves north by this length; the feed trench starts there). Was 0 (feed
+  # trench band from the DBR N end). [measured 2026-12-06 L-FIX: column profiles beside the core (x axis -+20 / -+40,
+  #  7 cols): pale rectangle (grey ~120, no trench band; row profiles y 4130 / 4180 show only the core dips) from the
+  #  cap-box bottom line to the lead via; cap-box bottom line LO2 4102 (x 16120 / 16200), LO1 4102-4104 (x 13114-13194),
+  #  TX2 5672-5673 (x 7880 / 7960); DBR N end o2 at 4230.4 (LO) / 5803.4 (TX) -> 128 / 128 / 130.5 px; TX1 under a wire
+  #  shadow (N/A)]
+  north_bare_px: 128
 
 variants:
   # net: NET_LABEL name per pad (metal check). HEATER is a resistor, so each heater end is its own net, named after its
@@ -95,7 +102,9 @@ variants:
       # [measured: 0.6x crop: east, diagonal, down x 8183 to PHA]; end x 8300 -> 8313 = the re-measured PHA opening
       #  edge (P 2026-12-05): the lead runs into the pad frame (frame from x 8296)
       - {from: phase.e2, width_px: 16, points_px: [[8133, 12090], [8183, 12160], [8183, 12760], [8313, 12760]]}
-      - {from: phase.e1, width_px: 40, points_px: [[7917, 12921], [7612, 12921]]}               # [measured: 0.6x crop gap bar y 12900-12943 to PHG]
+      # stub_width_px 16 (was the bar width 40 on the axis stub) [measured 2026-12-06 L-FIX: axis stub from the phase
+      #  via to the bar: TX1 3440-3453, TX2 7914-7931 (half-max, row 12885); bar y 12902-12945 at x 7860]
+      - {from: phase.e1, width_px: 40, stub_width_px: 16, points_px: [[7917, 12921], [7612, 12921]]}  # [measured: 0.6x crop gap bar y 12900-12943 to PHG]
       - {from: dbr_s.e2, width_px: 16, points_px: [[7917, 12921]]}                              # [measured: 1.5x crop: DBR S top via joins the gap bar on the axis]
       - {from: dbr_s.e1, width_px: 34, points_px: [[7618, 16100]]}                              # [measured: 0.8x crop bar y 16083-16117 to the MIRB strip]
     labels:                       # (text, centre px on the reference, cap height px, rotation: 90 = reads bottom-to-top)
@@ -137,17 +146,41 @@ variants:
       #   return strip (yellow 16041-16050); the layout pad frame (to 16042) already overlaps the return strip 16025-16042,
       #   this field only pins the port link]
       gain_w_link: {box_px: [16020, 7640, 16042, 10400], mate: gain.e_return}
-      east_top:    {box_px: [16490, 10520, 16770, 11100], net: field_east_top}  # [measured: 0.25x crop]
+      # east_top west edge 16498, was 16490 [measured 2026-12-06 L-FIX: 11-row profiles: dark separator line between the
+      #  PHASE lead strip and the field at x 16497-16498 (lo2 rows 10600 / 10700 / 10900 / 11000), lo1 12821 (rows 10700 /
+      #  10900) = 16493 mirrored; field plateau from 16502 (lo2) / 16497 (lo1 mirrored). 16490 overlapped the 28 px lead]
+      east_top:    {box_px: [16498, 10520, 16770, 11100], net: field_east_top}  # [measured: 0.25x crop; west edge see above]
       west_mid:    {box_px: [15550, 11160, 15870, 13320]}                      # [measured: 0.25x crop]
-      east_mid:    {box_px: [16470, 11680, 16770, 14660], net: field_east_mid}  # [measured: 0.25x crop]
-      west_low:    {box_px: [15550, 13900, 15870, 14660]}                      # [measured: 0.25x crop]
+      # east_mid / west_low bottom 14704, was 14660 [measured 2026-12-06 L-FIX: column profiles (11-col means) of the
+      #  yellowness (R+G)/2-B, half-drop from the gold plateau: lo2 x 15650 / 15750 (west_low) 14705 / 14705,
+      #  x 16550 / 16700 (east_mid) 14705 / 14705; lo1 mirrors x 13560 / 13660 14705 / 14705, x 12610 / 12760 ~14695
+      #  (wire shadow)]
+      east_mid:    {box_px: [16470, 11680, 16770, 14704], net: field_east_mid}  # [measured: 0.25x crop; bottom see above]
+      west_low:    {box_px: [15550, 13900, 15870, 14704]}                      # [measured: 0.25x crop; bottom see above]
+    # Lead widths re-measured 2026-12-06 L-FIX (half-max of 11-row / 7-col grey or yellowness profiles across each
+    #  segment, lo2 and lo1); all were 16. stub_width_px: the axis stub from the heater via to the bar stays narrow
+    #  (gap stub on the axis ~15-17 px wide on all four lasers: TX1 x 3440-3453, TX2 7914-7931 at y 12885).
     leads:
-      - {from: dbr_n.e2, width_px: 16, points_px: [[15990, 4230], [15842, 4400], [15842, 4990]]}   # [measured: 0.25x crop: west, diagonal, down x ~15840 into MIRA]
-      - {from: dbr_n.e1, width_px: 16, points_px: [[15920, 7550], [15842, 7470], [15842, 6840]]}   # [measured: 0.25x crop: west, diagonal up, x ~15840 into MIRAG]
-      - {from: phase.e2, width_px: 16, points_px: [[16475, 10524], [16475, 11170]]}                # [measured: 0.25x crop: east, down x ~16470 into PHASE]
-      - {from: phase.e1, width_px: 16, points_px: [[16160, 11344], [15842, 11344], [15842, 11070]]}  # [measured: 0.25x crop gap lead y ~11360 west, up into PHG]
-      - {from: dbr_s.e2, width_px: 16, points_px: [[16160, 11344]]}
-      - {from: dbr_s.e1, width_px: 16, points_px: [[15842, 14516], [15842, 13830]]}                # [measured: 0.25x crop: west, up into MIRB]
+      # dbr_n.e2 width 28 [measured: vertical x 15826-15854 (lo2 rows 4500 / 4700), lo1 13457-13486; was 16]
+      - {from: dbr_n.e2, width_px: 28, points_px: [[15990, 4230], [15842, 4400], [15842, 4990]]}   # [measured: 0.25x crop: west, diagonal, down x ~15840 into MIRA]
+      # dbr_n.e1: one long ~20 deg diagonal, was [[15920, 7550], [15842, 7470], [15842, 6840]] (240 px horizontal + 45 deg)
+      #  [measured 2026-12-06 L-FIX, lo2 yellowness column profiles: diagonal centre y 7497 / 7510 / 7525 / 7540 at
+      #  x 15880 / 15920 / 15960 / 16000 (slope 0.36 = 20 deg); horizontal 7544.5-7574 / 7546-7574 at x 16080 / 16120
+      #  (centre 7559) from x 16051 to the axis; vertical x 15825-15853 (rows 7100 / 7300 / 7400, centre 15839) meeting
+      #  the diagonal at y 7482. Width 28-30 (vertical 28, horizontal 28-30; lo1 30-32); was 16. lo1: overrides]
+      - {from: dbr_n.e1, width_px: 30, stub_width_px: 16, points_px: [[16160, 7559], [16051, 7559], [15839, 7482], [15839, 6840]]}
+      # phase.e2 width 28, x 16479 (was 16 / 16475) [measured: vertical strip lo2 16467-16495 (row 10650), lo1
+      #  12823-12851 (rows 10650 / 10800) = 16477 mirrored; horizontal lo1 10509-10537 (x 12930)]
+      - {from: phase.e2, width_px: 28, points_px: [[16479, 10524], [16479, 11170]]}                # [measured: 0.25x crop: east, down x ~16470 into PHASE]
+      # phase.e1 (gap bar) width 42, x 15836 (was 16 / 15842) [measured: bar lo2 11320.5-11364 (x 15900 / 16000 / 16100),
+      #  lo1 11319-11365 (x 13250); vertical strip from the PHG frame lo2 15814-15857 (rows 11180 / 11250, dark line
+      #  15812 on its west side), lo1 13463-13505 -> lo1 override]
+      - {from: phase.e1, width_px: 42, stub_width_px: 16, points_px: [[16160, 11344], [15836, 11344], [15836, 11070]]}  # [measured: 0.25x crop gap lead y ~11360 west, up into PHG]
+      - {from: dbr_s.e2, width_px: 16, points_px: [[16160, 11344]]}                                # [measured 2026-12-06: axis stub ~17 px (lo2 x 16153-16170)]
+      # dbr_s.e1 (south bar) width 42, bar y 14526, x 15837 (was 16 / 14516 / 15842) [measured: bar lo2 14508-14546 /
+      #  14506-14546 (x 15950 / 16050), lo1 14504-14546 / 14502-14547 (x 13300 / 13400); vertical lo2 15816-15859 (row
+      #  14000), lo1 13463-13507 -> lo1 override]
+      - {from: dbr_s.e1, width_px: 42, stub_width_px: 16, points_px: [[16160, 14526], [15837, 14526], [15837, 13830]]}  # [measured: 0.25x crop: west, up into MIRB]
     # Glyph size [measured 2026-12-05 G-TX, LO2 1.5x crops: PHG glyph cells pitch 53, width 43, outer extent across the
     #  text x 15490-15560 (70); MIRB y 13640-13847 (4 glyphs)]; was 72 / 50 / 60.
     # PHG / MIRB centres [measured 2026-12-05 G-TX: LO2 PHG x 15490-15560, y 10913-11060; MIRB x 15493-15563, y
@@ -155,12 +188,17 @@ variants:
     #  LO1 override]; were (15525, 10850) / (15525, 13815): 137 px high / 71 px low (audit 2A N5)
     labels:
       # [measured: 0.2x overlay, west of the pad]
-      - {text: MIRA,  center_px: [15525, 5250], height_px: 70, width_px: 44, pitch_px: 53, rotation: 90}
+      # MIRA y 5276, was 5250 [measured 2026-12-06 L-FIX: lo2 dark-row extent 5178-5377 (x 15495-15525, 10th
+      #  percentile), glyph gaps 5221 / 5275 / 5323; x extent 15488-15558]
+      - {text: MIRA,  center_px: [15525, 5276], height_px: 70, width_px: 44, pitch_px: 53, rotation: 90}
       # [measured: 0.2x overlay]
       - {text: MIRAG, center_px: [15525, 6290], height_px: 70, width_px: 44, pitch_px: 53, rotation: 90}
       - {text: PHG,   center_px: [15525, 10987], height_px: 70, width_px: 44, pitch_px: 53, rotation: 90}
       # [measured: 0.2x overlay]
-      - {text: PHASE, center_px: [16790, 11550], height_px: 70, width_px: 44, pitch_px: 53, rotation: 90}
+      # PHASE (16801, 11581), was (16790, 11550) [measured 2026-12-06 L-FIX: lo2 dark-row extent 11456-11708, glyph
+      #  gaps 11501 / 11555 / 11606 / 11659 (centre 11580.5); x extent 16765-16838. lo1 11462-11708, gaps centre 11578,
+      #  x 12487-12556 -> lo1 override]
+      - {text: PHASE, center_px: [16801, 11581], height_px: 70, width_px: 44, pitch_px: 53, rotation: 90}
       - {text: MIRB,  center_px: [15528, 13743.5], height_px: 70, width_px: 44, pitch_px: 53, rotation: 90}
     overrides:                    # per-instance pad-frame differences, in that instance's own absolute image px
       # lo1_north: rx_lo1 pads that differ from the mirrored lo2 frame (name kept from when it held the north pads
@@ -182,10 +220,21 @@ variants:
           mirb:  {open_px: [13462, 13385, 13687, 13849]}  # [measured: see above]
         leads:                    # index into the variant's leads list
           0: {points_px: [[13300, 4230], [13470, 4390], [13470, 4985]]}   # [measured: 0.2x overlay: east to 13300, diagonal, down x ~13465 into MIRA]
-          1: {points_px: [[13390, 7550], [13470, 7480], [13470, 7335]]}   # [measured: 0.2x overlay: MIRAG bottom 7350 down to ~7480, diagonal to the DBR N bottom via]
+          # 1: was [[13390, 7550], [13470, 7480], [13470, 7335]] (0.2x overlay) [measured 2026-12-06 L-FIX: lo1
+          #  yellowness column profiles: diagonal centre 7538.5 / 7525 / 7510 / 7496.5 at x 13310 / 13350 / 13390 / 13430
+          #  (slope 0.35 = 19 deg), horizontal 7539-7571 at x 13190 / 13230 / 13270 (centre 7555-7556) to x 13263,
+          #  vertical x 13457-13487 (row 7400, centre 13472) meeting the diagonal at y 7482]
+          1: {points_px: [[13154, 7556], [13263, 7556], [13472, 7482], [13472, 7335]]}
+          # 3: gap bar, lo1 vertical strip x 13463-13505 (rows 11180 / 11250, centre 13484), bar 11319-11365 (x 13250)
+          #  [measured 2026-12-06 L-FIX]; was the lo2 points mirrored (x 13472)
+          3: {points_px: [[13154, 11344], [13484, 11344], [13484, 11070]]}
+          # 5: south bar, lo1 vertical x 13463-13507 (row 14000, centre 13485), bar 14504-14546 / 14502-14547 (x 13300 /
+          #  13400, centre 14525) [measured 2026-12-06 L-FIX]; was the lo2 points mirrored (x 13472, y 14516)
+          5: {points_px: [[13154, 14525], [13485, 14525], [13485, 13830]]}
         labels:
           0: {center_px: [13790, 5640]}   # [measured: 0.2x overlay MIRA label y 5540-5740, x ~13790]
           1: {center_px: [13790, 6940]}   # [measured: 0.2x overlay MIRAG label y 6790-7090]
+          3: {center_px: [12521, 11581]}  # [measured 2026-12-06 L-FIX: PHASE x 12487-12556, y 11462-11708 (see lo.labels)]
 
 # Outer double-outline ring of the laser pads (P 2026-12-05): the ring the other pad families draw as an ISO_TRENCH
 # ring (config/cells_pads.yaml layer reading; pads.pad_rect ring_px = (inner, outer) offsets from the opening edge,
@@ -219,7 +268,13 @@ trench_frame:
                               #  +288 (y 14000), tx1 +285; lo1 -285 / +283, lo2 -284 / +283 (y 4600); fill-pass medians
                               #  -279 / +282 (config/fill.yaml); symmetric so the mirrored LO1 needs no override]
   ring_px: 23                 # [measured: W4-E, config/fill.yaml: lines at -280..-278 / -258..-254 and +256..+260 / +277..+285]
-  tx: {top_dy_px: -3591, bottom_dy_px: 7151}   # [measured: W4-E row profiles on tx2: top 5572, bottom 16314; origin y 9163]
+  tx: {top_dy_px: -3591, bottom_dy_px: 7151,  # [measured: W4-E row profiles on tx2: top 5572, bottom 16314; origin y 9163]
+       # cut_px: extra clip boxes [dx0, dy0, dx1, dy1] px from the origin (dy positive = south). East wall ends in the
+       # horizontal gain-field ring (dark lines y 9169 / 9196-9199 at x 8185) instead of running on to the comb ring
+       # top (drawn to 9253 before). [measured 2026-12-06 L-FIX: wall-line contrast (line vs +-18 px, 10-row means)
+       # ~25 grey down to 9160 on TX2 (x 8188) and ~14 to 9150 on TX1 (x 3716), 0 or negative below 9165-9170 on both]
+       # -> wall cut from 9195 (dy 32) to 9260 (dy 97), x +250..+300 (the wall is +260..+283). Was no cut.
+       cut_px: [[250, 32, 300, 97]]}
   lo: {top_dy_px: -3547, bottom_dy_px: 7087,   # [measured: W4-E: top 4043, bottom 14677; origin y 7590]
        # LO frames step in on the comb side near the top: above y ~4385 the east outer edge (LO2; west on the mirrored
        # LO1) sits at +236, below it at +283, joined by a horizontal ring segment [measured F-TX 2026-12-05: row

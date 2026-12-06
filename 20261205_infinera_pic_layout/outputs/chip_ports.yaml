@@ -3,7 +3,7 @@
 # Every exported port of every subsystem instance in `infinera_pic`. px = image px (x right, y down);
 # um = GDS um; orientation = GDS degrees (0 east, 90 north on screen, 270 south towards the facet).
 # date = date of the last content change.
-date: '2026-12-05'
+date: '2026-12-06'
 top_cell: infinera_pic
 n_ports: 172
 instances:
@@ -854,8 +854,8 @@ instances:
   rxsig_tm1:
     o_sig:
       port_type: optical
-      px: [14227.8, 6800.0]
-      um: [4126.062, 3828.0]
+      px: [14232.0, 6800.0]
+      um: [4127.28, 3828.0]
       orientation: 270.0
       layer: [1, 0]
       width_um: 0.5
@@ -904,8 +904,8 @@ instances:
   rxsig_te2:
     o_sig:
       port_type: optical
-      px: [15084.2, 6800.0]
-      um: [4374.418, 3828.0]
+      px: [15087.5, 6800.0]
+      um: [4375.375, 3828.0]
       orientation: 270.0
       layer: [1, 0]
       width_um: 0.5

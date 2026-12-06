@@ -4,7 +4,7 @@ Parameters: config/dbr_laser.yaml (image px, tagged [measured]/[estimate]/[assum
 
 Composition (all direct children of the ss_ cell):
     dbr_n   heater_contact_array('dbr')          north DBR mirror heater (rotation 90, o2 = north end)
-    link_*  straight (bare shared core)          core pieces between the sections
+    link_*  straight (bare shared core)          core pieces between the sections; link_top: bare core north of DBR N
     gain    gain_section_comb(comb_side)         gain coupon + comb electrode (rotation -90, o1 = north end)
     phase   heater_contact_array('laser_phase')  intra-cavity phase section (e2 lead side overridden, see config)
     dbr_s   heater_contact_array('dbr')          south DBR mirror heater
@@ -24,7 +24,7 @@ Signature:
                  phase_e1_side=None, phase_e2_side=None, mirrored_text=False, labels=True,
                  override=None) -> Component
 Ports (GDS orientation, 0 = east, 90 = north, for the unmirrored cell):
-    o_n        optical, north end of the north DBR core (orientation 90)
+    o_n        optical, north end of the bare core above the north DBR (core.north_bare_px; orientation 90)
     o_s        optical, south end of the south DBR core (orientation 270)
     e_mira, e_mirag, e_gain_ret, e_gain_comb, e_ph (PHA / PHASE pad), e_phg, e_mirb
                electrical (M3), one per laser pad, on the pad's outer edge (west pads face 180, east pads 0).
@@ -122,14 +122,24 @@ def metal_field(w_um: float, h_um: float, slant_um: tuple[float, float] | None =
 
 @gf.cell
 def lead(points_um: tuple[tuple[float, float], ...], width_um: float, via_um: float,
-         mate: tuple[float, float, float, float] | None = None) -> gf.Component:
+         mate: tuple[float, float, float, float] | None = None,
+         stub_width_um: float | None = None) -> gf.Component:
     """M3 lead along a polyline (klayout path, square ends), with a VIA2 + M3 patch (via_um square) at the first
     point, which sits on the heater's M2 via stack. Port 'e1' (mate) faces the heater's via-stack port; no port at
-    the pad end (it lies inside the pad metal)."""
+    the pad end (it lies inside the pad metal). stub_width_um: width of the first segment (via -> first corner) when
+    it is narrower than the rest (a thin stub on the laser axis feeding a wide bar); the wide part then starts flush
+    at the first corner (no square-end extension there)."""
     c = gf.Component()
     _mate_port(c, mate, "M2")
-    path = kdb.DPath([kdb.DPoint(*p) for p in points_um], width_um, width_um / 2, width_um / 2)
-    c.add_polygon(kdb.DPolygon(path.polygon()), layer=layer("M3"))
+    pts = [kdb.DPoint(*p) for p in points_um]
+    if stub_width_um is None or len(pts) < 3:
+        c.add_polygon(kdb.DPolygon(kdb.DPath(pts, width_um, width_um / 2, width_um / 2).polygon()), layer=layer("M3"))
+    else:
+        dbu = c.kcl.dbu
+        reg = kdb.Region(kdb.DPath(pts[:2], stub_width_um, stub_width_um / 2, stub_width_um / 2).polygon()
+                         .to_itype(dbu))
+        reg += kdb.Region(kdb.DPath(pts[1:], width_um, 0.0, width_um / 2).polygon().to_itype(dbu))
+        c.add_polygon(reg.merged(), layer=layer("M3"))
     x, y = points_um[0]
     h = via_um / 2
     box = [(x - h, y - h), (x + h, y - h), (x + h, y + h), (x - h, y + h)]
@@ -199,7 +209,13 @@ def ss_dbr_laser(variant: str = "tx", comb_side: str | None = None, dbr_n_rows: 
             raise ValueError(f"{name}: sections overlap ({length} um)")
         s = c.add_ref(gf.components.straight(length=length, cross_section=bare), name=name)
         s.connect("o1", pa)
-    c.add_port("o_n", port=dbr_n.ports["o2"])
+    o_n = dbr_n.ports["o2"]
+    if core.get("north_bare_px"):  # bare core north of the DBR N end, under the pale end rectangle (no trench)
+        nb = c.add_ref(gf.components.straight(length=_u(core["north_bare_px"]),
+                                              cross_section=trench_wg(trench=False)), name="link_top")
+        nb.connect("o1", o_n)
+        o_n = nb.ports["o2"]
+    c.add_port("o_n", port=o_n)
     c.add_port("o_s", port=dbr_s.ports["o1"])
 
     # pad frame
@@ -232,7 +248,9 @@ def ss_dbr_laser(variant: str = "tx", comb_side: str | None = None, dbr_n_rows: 
         start = (0.0, round(sections[sec].ports[ep].center[1], 3))
         pts = _snap_first(start, [_rel(p, org) for p in ld["points_px"]])
         pts = tuple((round(x, 3), round(y, 3)) for x, y in [start, *pts])
-        c.add_ref(lead(pts, _u(ld["width_px"]), via, _mate_of(sections[sec].ports[ep])), name=f"lead{i}_{sec}_{ep}")
+        stub = _u(ld["stub_width_px"]) if ld.get("stub_width_px") else None
+        c.add_ref(lead(pts, _u(ld["width_px"]), via, _mate_of(sections[sec].ports[ep]), stub),
+                  name=f"lead{i}_{sec}_{ep}")
 
     if labels:
         try:
@@ -286,6 +304,8 @@ def _trench_frame(c: gf.Component, variant: str, frame: dict) -> None:
         clip += kdb.Region(c.kdb_cell.begin_shapes_rec(c.kcl.layer(*layer(name))))
     k = KEEPOUT_WIDTH_UM / 2
     clip += kdb.Region(kdb.DBox(-k, y0 - 1.0, k, y1 + 1.0).to_itype(dbu))
+    for dx0, dy0, dx1, dy1 in v.get("cut_px", []):  # measured wall ends (px from the origin, dy positive = south)
+        clip += kdb.Region(kdb.DBox(_u(dx0), -_u(dy1), _u(dx1), -_u(dy0)).to_itype(dbu))
     clip.merge()
     rings = (_pad_rings(frame, dbu) - outer - clip).merged()
     d = round(_u(cfg()["pad_ring"]["min_remnant_px"]) / 2 / dbu)

@@ -11,6 +11,7 @@ Children (all direct):
   channel_top    trench_channel_s: wide DEEP_ETCH channel around the top output guide, wider above a raised-cosine
                  jog of its screen-west wall (lo2; screen east on the mirrored lo1)
   channel_bot    trench_channel: DEEP_ETCH rectangle around the bottom output guide
+  (polygons)     bottom channel side walls: ISO_TRENCH bands + FILL_EXCL over the walled area (config bottom_walls)
   (polygon)      ISO_TRENCH frame line across the block below the DBR end (config frame_line)
   (polygons)     lower frame: thin ISO_TRENCH ring around the MPD pad pair (per instance, clipped by the block's
                  shapes) + its FILL_EXCL keep-out ring (per-frame fill clearance); moved here from config/fill.yaml
@@ -25,6 +26,7 @@ Children (all direct):
   mpd_feed       route: east arm -> S back to the MPD axis
   mpd            active.mpd_waveguide (W2-C rxlo_l2_mpd dimensions; tab measured to reach the right MPD pad)
   mpd_term       passives.curl_terminator (hook)
+  (polygon)      DEEP_ETCH over the short MPD output guide between the output box and the curl
   mpd_pads       pads.jump_pad_array(misc_pad_rx_jumper_1 / _2) at the W2-D anchor of the copy
 Routes are polylines with a circular arc at every corner (rx_receiver._smooth_points) extruded with trench_wg.
 
@@ -270,6 +272,18 @@ def _frame_line(c: gf.Component) -> None:
     c.add_polygon([(xa, ya), (xb, ya), (xb, yb), (xa, yb)], layer=layer("ISO_TRENCH"))
 
 
+def _bottom_walls(c: gf.Component, instance: str) -> None:
+    """Side walls of the bottom channel (config bottom_walls, x per instance in own px): two ISO_TRENCH bands from the
+    laser frame bottom ring to the split, plus FILL_EXCL over the walled area (no fill between wall and band)."""
+    w = cfg()["bottom_walls"]
+    hw = _u(w["ring_px"]) / 2
+    ya, yb = (_loc((0, y))[1] for y in w["y_px"])
+    xs = sorted(_loc((own_x_to_ref(x, instance), 0))[0] for x in cfg()["instances"][instance]["bottom_wall_x_px"])
+    for x in xs:
+        c.add_polygon([(x - hw, yb), (x + hw, yb), (x + hw, ya), (x - hw, ya)], layer=layer("ISO_TRENCH"))
+    c.add_polygon([(xs[0] - hw, yb), (xs[1] + hw, yb), (xs[1] + hw, ya), (xs[0] - hw, ya)], layer=layer("FILL_EXCL"))
+
+
 FRAME_CLIP_LAYERS = ("WG", "FILL_EXCL", "DEEP_ETCH", "IIIV", "PD_ABS", "HEATER", "N", "P", "M1", "M2", "M3",
                      "PADOPEN", "ISO_TRENCH", "TEXT", "WINDOW")  # same clip set as the die-level trench pass
 
@@ -352,6 +366,7 @@ def ss_rx_lo_block(instance: str = "lo2") -> gf.Component:
     b = q["bottom"]
     yb0, yb1 = q["bottom_channel_y_px"]
     _channel(c, "channel_bot", yb0, yb1)
+    _bottom_walls(c, instance)
     _frame_line(c)
     o_s = laser.ports["o_s"]
     yjb = _loc((0, b["junction_y_px"]))[1]
@@ -394,6 +409,14 @@ def ss_rx_lo_block(instance: str = "lo2") -> gf.Component:
                                               turn=int(cu["turn"]), trench=True,
                                               trench_width_px=cu["trench_width_px"]), name="mpd_term")
     term.connect("o1", mpd.ports["o2"])
+    # trench band over the short bare output guide between the MPD output box and the curl (the micrograph trench
+    # runs on from the box into the hook; L-FIX 2026-12-06): curl trench width, from the box end (o2 - out_len) to o2
+    (ox, oy), tw, ol = mpd.ports["o2"].center, _u(cu["trench_width_px"]), _u(md["out_len_px"])
+    a = math.radians(mpd.ports["o2"].orientation)
+    ux, uy = -math.cos(a), -math.sin(a)  # from o2 back into the MPD (port orientation points out of the device)
+    nx, ny = -uy * tw / 2, ux * tw / 2
+    c.add_polygon([(ox + nx, oy + ny), (ox - nx, oy - ny), (ox - nx + ux * ol, oy - ny + uy * ol),
+                   (ox + nx + ux * ol, oy + ny + uy * ol)], layer=layer("DEEP_ETCH"))
 
     # MPD side pads at the W2-D anchor of this copy (placed unmirrored in absolute coordinates)
     jid = ins["jump_pads"]

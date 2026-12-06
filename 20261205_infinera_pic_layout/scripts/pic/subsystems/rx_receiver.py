@@ -282,7 +282,8 @@ def _frame_outer_um() -> tuple[tuple[float, float], ...]:
 
 def _feed_contacts(c: gf.Component, name: str, P: np.ndarray, pd_port) -> None:
     """Contacted PD feed (audit 1A M6): stripes along the route between the cap and the measured south end, the T
-    contacts near the PD and the outward gold foot at the south end (outer stripe of each pair only)."""
+    contacts near the PD and the gold foot at the south end (one stripe per feed, direction from config
+    pd_feed.bottom_contact.foot_dir: outer pair outward on the outer stripes, V pair inward on the inner stripes)."""
     f = cfg()["pd_feed"]
     off, w = _u(f["stripe_offset_px"]), _u(f["stripe_w_px"])
     y_n, y_s = f["y_px"]
@@ -305,7 +306,7 @@ def _feed_contacts(c: gf.Component, name: str, P: np.ndarray, pd_port) -> None:
     ym = (y0 + y1) / 2
     k = int(np.argmin(np.abs(P[:, 1] - ym)))
     xm = float(P[k][0])
-    sg = -1 if name in ("out_o1", "out_v1") else 1  # outer stripe of the pair: west for PD 1, east for PD 2
+    sg = int(bc["foot_dir"][name])  # screen direction of the foot (config): outer pair outward, V pair inward
     xs_, xr = xm + sg * off, xm + sg * _u(bc["reach_px"])
     c.add_polygon(kdb.DPolygon(kdb.DBox(min(xs_, xr), min(y0, y1), max(xs_, xr), max(y0, y1))), layer=layer("M3"))
 
@@ -330,9 +331,19 @@ def ss_rx_receiver(instance: str = "rxsig_te1", net_prefix: str | None = None, w
     yb = _loc((0, q["inputs"]["boundary_y_px"]))[1]
     for pname, nm in (("o1", "sig"), ("o2", "lo")):
         hp = hyb.ports[pname]
-        s = c.add_ref(gf.components.straight(length=round(hp.dcenter[1] - yb, 3), cross_section=trench_wg()),
-                      name=f"in_{nm}")
-        s.connect("o1", hp)
+        L = round(hp.dcenter[1] - yb, 3)
+        dx = 0.0
+        if nm == "sig" and inst.get("sig_x_px") is not None:  # measured guide x at the boundary: S-bend stub
+            dx = round(_abs_to_local((inst["sig_x_px"], q["inputs"]["boundary_y_px"]), inst)[0] - hp.dcenter[0], 3)
+        if abs(dx) < 0.001:
+            s = c.add_ref(gf.components.straight(length=L, cross_section=trench_wg()), name=f"in_{nm}")
+            s.connect("o1", hp)
+        else:  # bend_s offset is to the left of travel; the stub travels south (local -y), so left = local +x
+            s = c.add_ref(gf.components.bend_s(size=(L, dx), cross_section=trench_wg()), name=f"in_{nm}")
+            s.connect("o1", hp)
+            if abs(s.ports["o2"].dcenter[0] - (hp.dcenter[0] + dx)) > 0.002:
+                raise ValueError(f"in_{nm} S-bend lands at x {s.ports['o2'].dcenter[0]:.3f}, expected "
+                                 f"{hp.dcenter[0] + dx:.3f}")
         c.add_port(f"o_{nm}", port=s.ports["o2"])
 
     # PD pairs
@@ -345,6 +356,9 @@ def ss_rx_receiver(instance: str = "rxsig_te1", net_prefix: str | None = None, w
         px_, py_ = r.ports["o1"].dcenter
         r.dmove((tx - px_, ty - py_))
         bpd[k] = r
+        # ring dot on the central bar axis above the pair (config pd_dot; identity assumed = fill-dot construction)
+        dot = c.add_ref(die_features.fill_dot(), name=f"pd_dot_{k}")
+        dot.dmove(((r.ports["o1"].dcenter[0] + r.ports["o2"].dcenter[0]) / 2, _loc((0, q["pd_dot"]["y_px"]))[1]))
 
     # caps at the PD inputs and output routes
     targets = {"out_o1": bpd["o"].ports["o1"], "out_o2": bpd["o"].ports["o2"],

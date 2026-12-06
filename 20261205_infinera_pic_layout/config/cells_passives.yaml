@@ -37,7 +37,33 @@ mmi2x2_tapered_split:
   output_sep_px: 106          # [measured: output centre lines 7700 / 7806 at y 3800]
   output_sbend_length_px: 80  # [measured: arms reach full separation at y ~3800]
   teardrop: omitted           # [open] light-rimmed loop at (7752, 3880) inside the U notch; not resolvable as a device feature
-  dummy_run_px: 590           # [measured: dummy runs parallel to the feed from y 4290 (light tick at y ~4805 marks a transition) and starts to bend west at y ~4880, tx2_te_split1]
+  # dummy run: the J core (bright line) runs straight at x ~7745 to y ~4895, passes (7738.5, 4915) / (7730, 4931) and
+  # reaches its lowest point y 4940 [measured 2026-12-06: column 7720 bright core at y 4939.5 (TX2 TE), 4938 (TX1 TE),
+  # 4941 (TX2 TM), 4938 (TX1 TM); column 7730 at 4931 / 4929.5 / 4933 / 4929.5 (mirrored columns 15832 - x / 11360 - x)];
+  # straight = 4940 - first radius 40 - fan end 4285 = 615; was 590 (curl bottom 4915, 25 px high)
+  dummy_run_px: 615
+  # feed extension below the fan (o1 at y 4915, where the TE / TM feed routes attach): kept at its former value
+  # dummy_run + first curl radius = 590 + 40 [assumed: keeps o1 and the TE / TM feed routes at their measured place]
+  feed_ext_px: 630
+  # Trench band over the input run (DEEP_ETCH polygon, replaces the per-core bands there, which stepped from the
+  # dummy + feed union 7720-7784 to the feed band 7734-7784 at y ~4307). Rows [d, west, east]: offsets across the run
+  # from the V-tip centre line (reference x 7752; + = local +y = west on tx2_te) at distance d below the V tip (y 4135).
+  # [measured 2026-12-06, half-max between the band floor and the outer level, 5 px rows: east edge 7796.5 / 7794.5 /
+  # 7792.5 / 7791 at y 4180 / 4220 / 4260 / 4300, 7790.5 at 4340-4380 (TX2 TE; TX2 TM 7789.6-7790.8, TX1 TM 7788.8-7791.1),
+  # 7788.8-7790.4 at 4500-4800 (TX2 TE / TM); west edge 7727.5 / 7730.5 / 7731.6 / 7732 at 4180-4300 (TX2 TE; TX2 TM /
+  # TX1 TM 7731-7733.5 at 4300-4380), beside a pale strip (x 7700-7732) that ends at y ~4419 in a rounded corner
+  # (R ~20, 4x crop x 7600-7780 y 4330-4490); below it 7712-7715 for y 4420-4850 (half-max between the rim line at 7702
+  # and the floor, TX2 TE and TX2 TM; TX2 TM 7717 at 4420)]. Whether the pale strip lies over the band or the band
+  # widens there is not resolvable; the drawn edge follows the visible one (rounded, no square step). At the V tip the
+  # band starts at the body band edges (cell geometry); after the last row it narrows to the feed band at
+  # input_band_end_px (or at o1 if that is further).
+  # Rows 785 / 845 (y 4920 / 4980) [measured 2026-12-06, audit fix: the band does not end at the J; dark (L < 100) west
+  # edge 7717-7720 (TX2 TE frame) at y 4820-4980, east edge 7789, 10-row means on TX1 TE (unshadowed; y 5000-5100 is
+  # wire-shadowed on TX1 and TX2); was: narrowed to the feed band at o1 (y 4915), leaving the J bare].
+  input_band_px: [[45, 24.5, -44.5], [85, 21.5, -42.5], [125, 20.4, -40.5], [165, 20, -39], [264, 20, -38.5],
+                  [274, 22.7, -38.5], [281.3, 30, -38.5], [284, 40, -38.5], [745, 40, -38], [785, 34, -38],
+                  [845, 32, -38]]
+  input_band_end_px: 880      # [estimate: 860-1040; the edge is wire-shadowed below y 4990; ends before the feed routes start to bend (~y 5000 on TX1 TE)]
   reference:
     id: tx2_te_split1
     anchor_px: [7752, 4135]   # [measured] local origin = centre of the body's narrow end (V tip)
@@ -69,7 +95,9 @@ y_junction:
     through_angle_deg: 20     # [assumed: cell extent; the route continues on the same radius]
     branch_radius_px: 535     # [measured: 2-point arc fit of the branch from the split to (6007, 8093)]
     branch_angle_deg: 30      # [assumed: cell extent; the branch continues to ~45 deg, then reverses to the PD]
-    branch_trench: false      # [measured: the branch shows a grey keep-out envelope without the dark trench band]
+    branch_trench: true       # [measured 2026-12-06: the dark band leaves the split along the branch and merges with the through band in a V
+                              #  (1.6x crops TX2 TE tap_i x 6040-6260 y 7600-8000, tap_q x 6880-7100 y 7800-8200, tap_c x 6450-6670 y 9250-9650);
+                              #  the downstream branch routes already carry it; was false (keep-out only), which left a bare core and a square band start]
     reference: {id: tx2_te_tap_i, anchor_px: [6193, 7680], rotation: 270, mirror: true}
     check: {id: tx1_te_tap_i, anchor_px: [1721, 7680], rotation: 270, mirror: true}   # [estimate: tx2 - (4472, 0)]
 
@@ -87,10 +115,11 @@ curl_terminator:
     reference: {id: tx2_te_term_qm, anchor_px: [6951, 9697], rotation: 270, mirror: false}
     check: {id: tx1_te_term_qm, anchor_px: [2479, 9697], rotation: 270, mirror: false}   # [estimate: tx2 - (4472, 0)]
   long_curl:                  # TX first-splitter dummy (runs parallel to the feed, then curls west); RX hybrid dummies (curl at the far end)
-    straight_length_px: 590   # [measured: = mmi2x2_tapered_split.dummy_run_px]
+    straight_length_px: 615   # [measured: = mmi2x2_tapered_split.dummy_run_px (2026-12-06, was 590); TX passes it explicitly, RX passes 0]
     radii_px: [40, 12]        # [measured: J bends west with ~40 px radius between y 4880 and 4940, ends in a ~12 px bulb at (7705, 4940); RX dummies curl ~270 deg at R ~20 px: per-instance]
     angles_deg: [90, 120]     # [measured: J ~90 deg; bulb estimate]
-    trench: false             # [measured: inside the feed's band for TX (TX splitter dummy)]
+    trench: false             # [default only: TX passes trench=True (J curl band, 2026-12-06: dark ring around the bulb
+                              #  x 7687-7714 at y 4920-4940, TX1 TE / TX2 TE; was trench=False), RX passes trench=True]
     trench_width_px: 14       # [measured: F-RX 2026-12-05: RX hybrid dummy lines and curls carry a narrow dark band, FWHM
                               #  12556-12570 at rows 3530 / 3800 (dummy1 x 12562); rx_receiver passes trench=True]
     reference: {id: tx2_te_term_mmi1, note: verified as part of mmi2x2_tapered_split (dummy attached to o2)}
@@ -150,5 +179,46 @@ hybrid_90_two_section:
   out_finger_width_px: 8      # [estimate: 6-10]
   out_finger_length_px: 120   # [measured: fingers y 4390 -> ~4260 on the overlay, then the fan-out routes]
   finger_tip_width_um: 0.2    # [assumed] tip width of unused input fingers
+  # Trench envelope (2026-12-06, F-RX item 1): the hybrid sits in a wider deep-etch trench than add_trench's uniform
+  # grow of the bodies (which hugged the secondary at 12664-12753, y 4500). Drawn as one straight-sided DEEP_ETCH
+  # outline merged with the add_trench band, plus a FILL_EXCL box. Margins are px outside the drawn body edges
+  # ([west, east] as seen in the reference placement, rotation 90 unmirrored; west = local +y).
+  # [measured: rxsig_te1 / tm1 (te2 / tm2 mirrored, corrected for their 2-4 px section offset), 21-row mean row profiles
+  #  every 50 px, outer edge of the dark band at L < 70 (same threshold matches the drawn 50 px route DEEP_ETCH on
+  #  out_o1/o2 at y 3900 within 2 px; the half-depth edge lies 3-6 px further out on routes and here alike).
+  #  Secondary, y 4350-4600: W 12627.5-12636 (TE1 12632, TM1 12628), E 12772.5-12773.5. Main, y 5200-6550: W 12613.5-12618
+  #  (TE1 12617.7, TM1 12614.6, TE2 / TM2 corrected 12615-12616), E 12773.6-12776 (TE1 12774.4). Inside the dark bands a
+  #  lighter ~10-20 px strip and a thin dark line along the body edge remain (drawn as trench: not resolvable as layers)]
+  trench_envelope:
+    main_margin_px: [34, 36]  # [measured: W edge 12616 (TE1 / TM1 mean), E 12774 (one straight E edge for both sections)]
+    sec_margin_px: [58, 45]   # [measured: W 12630, E 12774 vs the drawn secondary 12688-12729]
+    main_north_ext_px: 155    # [measured: main-width W edge continues north of the step: TE2 (unshadowed) rows 5060-5120 W 12611.5
+                              #  (12616 corrected), visible as a line up to y ~4880 inside the step-finger route bands; drawn to
+                              #  y 4955, where out_o1's vertical band (12595-12645) covers the jog; was 60 (to y 5050), which left a
+                              #  notch between the jog and the out_o1 S-bend band]
+    step_taper_px: 40         # [assumed] the W edge goes from the main to the secondary width over this length north of
+                              #  main_north_ext (straight diagonal inside the step-finger route bands, no square step; wire-shadowed
+                              #  on TE1 / TM1, not resolvable on TE2)
+    # north end: rows [px north of the secondary north face (y 4390), W margin, E margin], straight sides up to the first row,
+    # then straight segments; the outline follows the out-finger band (margin 18.5 at the finger tips) to its square end
+    # (y 4245) and chamfers onto the out_v route bands (margin 9.3 at y 4225), so neither band end shows a square step
+    north_taper_px: [[45, 58, 45], [90, 41, 28], [115, 19, 19], [145, 19, 19], [165, 9, 9]]   # was [..., [115, 18, 18]]
+                              # [measured: 10-row profiles y 4210-4420 (TE1 / TM1): W 12632.5 / 12628.8 (y 4340), 12647.1 / 12645.6 (4300),
+                              #  12655 (4280); E 12771.0 (4340), 12756.7 (4300), 12748.8 (4280) = out-finger band edge; the last W point is
+                              #  set onto the finger band (12669) instead of the measured 12655, whose step to the fan-out band (12668 at
+                              #  4270) the drawn fan-out does not have; micrograph W / E at 4250 12663 / 12748, at 4230 12655 / 12750: the
+                              #  rows 145 / 165 stay inside these]
+    # south end: rows [px south of the main south face (y 6585), W margin, E margin]
+    south_taper_px: [[35, 34, 36], [65, 26, 26], [105, 27.5, 27.5], [125, 12, 12]]   # was [[35, 34, 36], [65, 26, 26]]
+                              # [measured: rows 6560-6700 (TE1 / TM1): straight to y 6620 (W 12618 / 12615, E 12774 / 12782), then
+                              #  W 12622.5 / E 12769.3 (6640), W 12625.3 / E 12764.5 (6650), joining the input-finger bands
+                              #  (drawn 12622.6-12765.4 at 6655). Rows 105 / 125 [assumed]: cover the square end of the input-finger band
+                              #  (margin 27.4 to y 6690) and chamfer onto the two input guide bands (12638 / 12750 = margin 12 at y 6710);
+                              #  the micrograph shows the fingers merging there without a step]
+    keepout_margin_px: [62, 62]   # [measured: outer edge line of the light box around the hybrid (dip minimum, the same feature that
+                                  #  matches the drawn FILL_EXCL edge on routes): W 12587.5-12589, E 12799-12800 (rows 4350-6300, TE1 / TM1)
+                                  #  = drawn main edges 12650 / 12738 -+ 62] -> FILL_EXCL box
+    keepout_y_px: [79, 101]       # [measured: box bottom / top edge dips at y 6664-6665 / 4288-4290 (columns x 12610 / 12790, TE1 and TM1);
+                                  #  79 px south of the south face, 101 px north of the north face]
   reference: {id: rxsig_te1_hyb, anchor_px: [12694, 6585], rotation: 90, mirror: false}
   check: {id: rxsig_te2_hyb, anchor_px: [15117, 6585], rotation: 90, mirror: true}

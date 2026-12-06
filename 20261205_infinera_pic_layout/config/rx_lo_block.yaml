@@ -91,6 +91,17 @@ bottom:
   approach_lower_y_px: 6830   # [measured: same rows: the jog to the o_lo x happens between y ~6820 and 6950]
   approach_r_px: 381          # [estimate: 250-400 (7-15 px jog over ~120 px); 381 = minimum, within 1.6 px of R 300]
 bottom_channel_y_px: [14730, 15300]   # [measured: lo2 channel walls y ~14730 (below the DBR end window) to ~15300 at the split (1:1 detail overlay); same on lo1 (0.38x crop)]
+# Side walls of the bottom channel (L-FIX 2026-12-06; were not drawn, fill reached ~60 px from the band): double-line
+# trench walls (two dark lines ~16 px apart, ~31 px half-max, the pattern of the laser trench-frame ring) running from
+# the laser frame bottom ring down to the split, light field without fill between wall and band. Drawn as ISO_TRENCH
+# bands of the laser frame ring width, centred on the measured wall centres (instances.<copy>.bottom_wall_x_px, own px),
+# with FILL_EXCL over the whole walled area (fill keeps its FILL_EXCL clearance outside the walls).
+bottom_walls:
+  ring_px: 23                 # [measured: = config/dbr_laser.yaml trench_frame.ring_px; wall half-max widths 31-32 px vs
+                              #  frame bottom ring 33 px (14649-14682, column x 16000 / 16320) by the same profile]
+  # [measured 2026-12-06 L-FIX: wall-line contrast (line vs +-9 px, 10-row means) starts at 14645-14685 (laser frame
+  #  bottom ring 14654-14677) and ends lo2 west 15315 / east 15335, lo1 west 15345 / east 15345]
+  y_px: [14654, 15335]
 
 # --- channel frame line below the DBR end (C-RX, 2026-12-05): ISO_TRENCH strip across the LO region ---------
 # Runs from the LO channel band east of the laser axis to the outer edge of the receiver route trench band
@@ -137,6 +148,9 @@ instances:
     rx_top: rxsig_te1
     rx_bot: rxsig_tm1
     bottom_leg_x_px: 14181    # [measured: rows 7100-15000: 14178 .. 14184 (image rotation ~0.05 deg), mean]
+    # [measured 2026-12-06 L-FIX: row profiles y 14780 / 14820 (31-row means): west wall half-max 13040-13071, east
+    #  13262-13293; minima at 13063 / 13285 on rows 14750-15270 (+-2)]
+    bottom_wall_x_px: [13055.5, 13277.5]
     top_device_x_px: 13162    # [measured: centre stripe lo1 13162 (row 2950) = ref 16152, 4 px from the lo2 value mirrored]
     top_channel_y_px: [2650, 4050]   # [measured: 0.5x crop of the lo1 top channel: channel edges from the split region y ~2650 to the DBR end window y ~4050]
     jump_pads: misc_pad_rx_jumper_1
@@ -153,6 +167,9 @@ instances:
     rx_top: rxsig_tm2
     rx_bot: rxsig_te2
     bottom_leg_x_px: 15138.5  # [measured: rows 7100-15000: 15135 .. 15141.5, mean]
+    # [measured 2026-12-06 L-FIX: row profile y 14780 (31-row mean): west wall half-max 16036-16067 (dark lines 16044 /
+    #  16060), east 16257-16288.5 (lines 16264 / 16281); minima at 16058 / 16281 on rows 14750-15270 (+-2)]
+    bottom_wall_x_px: [16051.5, 16272.7]
     top_device_x_px: 16148    # [measured: centre stripe lo2 16148 (row 2950)]
     top_channel_y_px: [2650, 4050]   # [measured: G-RX 2026-12-05 (audit 2A H1): 1.5x crop x 15980-16320, y 2450-2900:
     #  west wall line x ~16073 runs up to y ~2640 where it meets the arch trench, as on lo1; was 2800 (0.45x crop)]
@@ -160,7 +177,10 @@ instances:
     lower_frame:
       ring_px: 12             # [estimate: 10-16, thin single line (W4-E)]
       fill_clear_px: 55       # [measured: W4-E lower bound 62 (inside), rounded down]
-      # [measured: W4-E: left 15383 / 15429, right 17000, bottom 16482 / 16502, notch bottom 16707 / 16728; notch sides
-      #  = lo1 mirrored about x 14656 [estimate]]
-      points_px: [[17000, 15115], [16187, 15115], [16187, 15798], [15406, 15798], [15406, 16492], [16021, 16492],
-                  [16021, 16717], [16345, 16717], [16345, 16492], [17000, 16492]]
+      # [measured: W4-E: left 15383 / 15429, right 17000, bottom 16482 / 16502, notch bottom 16707 / 16728]
+      # notch sides 16038 / 16361, were 16021 / 16345 [estimate: lo1 mirrored about x 14656] [measured 2026-12-06
+      #  L-FIX: row profiles y 16570 / 16620 / 16660 (17-row means): west pair of dark lines 16030 / 16047.5 (ring
+      #  16021-16054), east pair 16352.5 / 16370.5 (16344-16377); centre of each pair, as the lo1 values (pairs
+      #  12958 / 12977 and 13281 / 13301 -> 12967 / 13291)]
+      points_px: [[17000, 15115], [16187, 15115], [16187, 15798], [15406, 15798], [15406, 16492], [16038, 16492],
+                  [16038, 16717], [16361, 16717], [16361, 16492], [17000, 16492]]

@@ -228,6 +228,21 @@ ground_plane_pad:
   frame_inset_px: 17                      # [measured: dark line 15 px outside at x 9940, 17 px inside the notch at x 10300, 18 px at y 2523]
   ring_in_px: 34                          # [measured: outer double line at x 9921 and 9902 (34 / 53 px outside the opening)]
   ring_out_px: 53                         # ring not drawn across the notch (notch side shows the fiducial frame instead, W2-E)
+                                          # ring_in_px / ring_out_px: west side (and the default of the other sides)
+  ring_east_px: [17, 30]                  # [measured 2026-12-06: 1:1 flattened row profiles y 2100 / 2630 / 3000 / 3230 /
+                                          #  3730 / 3950, x 11470-11650: opening half-step 11515.5, minima 11523-11524
+                                          #  (step, +8), 11532 (M3 edge, +17, stronger than on the west side), faint line
+                                          #  11544-11548 (+29..33; raw rows 3300-3700: 110 between 129 / 117); no line at
+                                          #  11549-11568. Ring = M3 edge to the faint line, as the bottom side (one band
+                                          #  at the M3 edge). Was ring_in_px / ring_out_px 34 / 53 (west value, x
+                                          #  11549-11568)]
+  ring_top_px: [17, 26]                   # [measured 2026-12-06: columns x 10060 / 10180 / 11250 / 11350 (y 1880-1990,
+                                          #  flattened) show one dark band, minimum 1955-1957, from the field edge (die
+                                          #  frame field.top_px 1940 [measured]) to the opening step; no line at
+                                          #  1913-1932 (the 34 / 53 offsets lie in the bare top margin above the field;
+                                          #  only the bar-group U bottoms at 1913-1924, x 11480 minimum 1926). Ring = M3
+                                          #  edge 1949 to the field edge 1940; the west double line runs up to it. Was
+                                          #  34 / 53 (y 1913-1932)]
   ring_bottom_px: [17, 22]                # [measured: F-DIE 2026-12-05 column profiles x 10300 / 10700 / 11100: opening
                                           #  half-step 4061-4062, one dark band 4064-4082 (minimum 4071-4072, lower
                                           #  half-step 4081-4082, ~2 px edge spread -> 4080); no separate double line

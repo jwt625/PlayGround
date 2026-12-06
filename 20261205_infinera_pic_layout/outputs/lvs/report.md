@@ -1,12 +1,12 @@
 # LVS manifest report: infinera_pic
 
-Generated 2026-12-05 by `scripts/export_lvs_manifest.py`. Schema `gdsjam.lvs/1` (gdsjam DevLog-008-00 contract C4); paths per contract C1.
+Generated 2026-12-06 by `scripts/export_lvs_manifest.py`. Schema `gdsjam.lvs/1` (gdsjam DevLog-008-00 contract C4); paths per contract C1.
 
 ## Validation
 
 | Check | Result |
 |---|---|
-| Manifest file size | 577692 bytes (564.2 KiB) |
+| Manifest file size | 578377 bytes (564.8 KiB) |
 | Schema shape (C4 keys, enums, ISO date, colors) | pass |
 | Component paths resolve in the GDS | 543 resolved |
 | Component ids unique | pass (489 ids) |
@@ -16,7 +16,7 @@ Generated 2026-12-05 by `scripts/export_lvs_manifest.py`. Schema `gdsjam.lvs/1` 
 | Schematic items (comps exist, no script/on*/href/url) | 451 items, 328 components drawn |
 | Schematic item kinds (optional) | device 181, frame 9, label 85, wire 176 |
 | Subsystem nodes with registry color / desc (optional) | 15 / 15 |
-| layoutOnly paths resolve | 406 of 406 |
+| layoutOnly paths resolve | 420 of 420 |
 | Net labels (NET_LABEL 90/0 text occurrences) | 289 labels in 257 nets |
 | Golden paths re-resolved (cell, level, bbox) | 60 |
 | C1 formatter/parser unit checks (`scripts/lvs/test_gds_tree.py`) | test_escape_roundtrip pass; test_format_parse pass; test_synthetic_gds pass |
@@ -142,16 +142,17 @@ Registry boxes are approximate (conf I = inferred). Low IoU here means the regis
 
 | Id | conf | Paths | IoU |
 |---|---|---|---|
-| tx1_te_comb_q | I | /tx1/mod_te/comb_q | 0.020 |
-| tx1_tm_spl_i | I | /tx1/mod_tm/spl_q | 0.049 |
+| tx1_te_comb_q | I | /tx1/mod_te/comb_q | 0.018 |
+| tx1_tm_spl_i | I | /tx1/mod_tm/spl_q | 0.047 |
 | tx1_tm_wg_mmi_i | I | /tx1/mod_tm/mmi_q | 0.000 |
 | tx1_tm_wg_mmi_q | I | /tx1/mod_tm/mmi_i | 0.000 |
-| tx1_tm_comb_i | I | /tx1/mod_tm/comb_q | 0.020 |
+| tx1_tm_comb_i | I | /tx1/mod_tm/comb_q | 0.018 |
+| tx1_te_term_im | I | /tx1/mod_te/hook_im | 0.025 |
 | tx2_te_amp_q2 | L | /tx2/mod_te/amp_Q2 | 0.047 |
 | tx2_te_comb_i | I | /tx2/mod_te/comb_i | 0.008 |
-| tx2_te_comb_q | I | /tx2/mod_te/comb_q | 0.018 |
-| tx2_tm_comb_i | I | /tx2/mod_tm/comb_q | 0.018 |
-| tx2_tm_comb_q | I | /tx2/mod_tm/comb_i | 0.008 |
+| tx2_te_comb_q | I | /tx2/mod_te/comb_q | 0.017 |
+| tx2_tm_comb_i | I | /tx2/mod_tm/comb_q | 0.017 |
+| tx2_tm_comb_q | I | /tx2/mod_tm/comb_i | 0.007 |
 
 ## Alias table entries not used
 
@@ -180,7 +181,7 @@ Registry boxes are approximate (conf I = inferred). Low IoU here means the regis
 
 ## Layout-only paths
 
-406 paths (unmapped children of every ancestor of a mapped path): fill 1, frame 100, label 101, other 40, routing 164.
+420 paths (unmapped children of every ancestor of a mapped path): fill 1, frame 102, label 101, other 48, routing 168.
 
 ## Schematic
 

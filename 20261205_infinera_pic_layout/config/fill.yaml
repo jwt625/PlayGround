@@ -70,6 +70,28 @@ fill:
                                         #  ~7668); y 7180-7500 under a wire shadow]
     - box: [7130, 6680, 7270, 7170]     # [measured: same for TX2 (crop 7022-7422 x 6500-7600): no dot from 6680 to
                                         #  7170; the column at x ~7165 resumes at y ~7190]
+    - box: [9878, 4950, 10013, 5950]    # [measured 2026-12-06: 1x crop 9780-10100 x 4950-5800 and 2x crop 9860-10120 x
+                                        #  5700-6120: bare field between the TX2 TM amplitude-tuner bus traces (gold,
+                                        #  x 9855-9875 / 9925-9945 / 9995-10010, turning east at y ~5770 / ~5445 /
+                                        #  ~5100) and the mid-stack ring (x 10014, die_frame pads.pad_rings); wire
+                                        #  shadow y ~5790-5935; nearest dots outside: column x 9805-9820 ((9809, 5711),
+                                        #  (9820, 5039)) and x ~9877 from y ~5972. The void map left this fill: its
+                                        #  sites here were classed unobservable (traces, shadows)]
+    - box: [9905, 5950, 10013, 6090]    # [measured 2026-12-06: same crops: south of the shadow no dot east of x ~9900
+                                        #  above y 6100; dots only in the column x ~9877 (good dots (9873, 6019),
+                                        #  (9869, 6065)) and from y 6102 at x >= 9988 ((10000, 6110), (10044, 6106));
+                                        #  the strip is crossed by the trench band leaving the ring corner to the
+                                        #  south-west (die_frame pads.pad_rings note)]
+    - box: [11545, 1945, 11690, 2400]   # [measured 2026-12-06: 1.5x crop 11500-11700 x 1950-2400 and 0.5x crop 11350-
+                                        #  11900 x 1880-3000: bare field between the top-centre ground pad's east ring
+                                        #  line (11545) and the wire shadow from x ~11700, no dot. The layout drew a
+                                        #  dot column at x 11565-11591, y 2003-2318 (2 dots before the east ring moved
+                                        #  inward from 11568 to 11545, cells_pads ground_plane_pad ring_east_px; 8
+                                        #  after)]
+    - box: [17540, 12440, 17690, 13060] # [measured 2026-12-06: 1.2x crop 17500-17800 x 12400-12950 and 0.8x crop 17450-
+                                        #  17800 x 12850-13700: bare channel west of the WLL combiner band, first dots
+                                        #  (two columns x ~17569 / 17614) at y ~13085; the layout drew dots from y 12495
+                                        #  (4 new after the combiner refit, audit 2026-12-06)]
   # Parameters of the void-map generator scripts/pic/routing/fill_voids.py (method in its docstring).
   void_map_params:
     template_half_px: 15      # [assumed] template 31 x 31 px (dot ring outer radius 14 + 1)

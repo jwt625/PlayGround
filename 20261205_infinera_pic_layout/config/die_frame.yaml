@@ -169,6 +169,8 @@ pads:
   # The top-margin bar groups at slots 5 and 6 end on the ground ring's top wall (U bottoms at y 1913-1924 over x
   # 9905-10025 and 11397-11528 drawn by both, 78.5 / 84.9 um2; die: the U bottom merges into the horizontal ring line,
   # 1.5x crop x 9860-10120, y 1760-1990, P 2026-12-05): the ring yields the parts the bar groups draw.
+  # 2026-12-06: the ring's top wall moved to y 1940-1949 (cells_pads ground_plane_pad ring_top_px, re-measured), below
+  # the U bottoms (1913-1924): nothing overlaps any more and this yield removes nothing; kept as a guard.
   ring_yield_top_bars: true
   ring_yield:
     misc_pad_top_center:
@@ -184,6 +186,32 @@ pads:
       # ring west of x 9906 stays below y 1991.
       - [9906, 1969, 9940, 2280]
       - [9890, 1969, 9940, 1991]
+  # ISO_TRENCH double-outline rings around placed pad groups that pads.placements() draws without a ring (2026-12-06).
+  # Ring = outer box minus the holes (absolute image px x0 y0 x1 y1); the band edges are the two dark lines of the
+  # double outline (as the ground pad ring, cells_pads ground_plane_pad, and relay_center ring_px below). Adjacent
+  # per-pad rings merge on the die: one band between neighbouring pads, one outline around the group. ISO_TRENCH is a
+  # fill keep-out (config/fill.yaml clearance_px.ISO_TRENCH).
+  pad_rings:
+    misc_pad_mid_stack4:
+      # [measured 2026-12-06: 1:1 flattened (sigma 40 px) intensity minima, 8-10 px bands. West outer / inner lines x
+      #  10014 / 10037 (rows 5300, 5600, 5680, 5900); east inner / outer 10302 / 10323 (rows 4800-5980, inner
+      #  10297-10304); top outer / inner y 4697 / 4713 (x 10150, 10200, 10260); bottom inner / outer 5992 / 6009 (x
+      #  10080, 10150, 10260). Between pads one band, edges y 5020 / 5044 (x 10100 / 10230, wire shadow: +-6), 5342 /
+      #  5366, 5666 / 5687. Pad openings (half-steps, x 10255): 4751-4994, 5067-5317, 5392-5632, 5723-5956, i.e. ring
+      #  29-38 / 49-54 px outside the openings. The lower-left outer corner is not chamfered: there the band leaves the
+      #  ring as a 45 deg band to the south-west (edges leave the ring at (10013, 5985) and (10035, 6010), 1x / 2x
+      #  crops) and runs on south along x 9908-9926 (rows 6300-7800) to the gold field at y ~8050; that band is not
+      #  drawn (outside this ring)]
+      outer_px: [10014, 4697, 10323, 6009]
+      holes_px: [[10037, 4713, 10302, 5020], [10037, 5044, 10302, 5342], [10037, 5366, 10302, 5666],
+                 [10037, 5687, 10302, 5992]]
+    misc_pad_mid_relay:
+      # [measured 2026-12-06: same method. West outer / inner x 10400 / 10425 (rows 4700, 5000, 5160, 5220: 10399-10403,
+      #  10424-10426); east inner / outer 10700 / 10721 (same rows); top outer 4433 (x 10480 / 10560 / 10640), inner
+      #  4448 (raw column x 10500-10640, shallow minimum 88 between 93 / 119); bottom inner / outer 5281 / 5301 (x 10480,
+      #  10560, 10640). Opening half-steps x 10449.7-10669.9, y 4485.5-5248.5: ring 25-37 / 48-53 px outside]
+      outer_px: [10400, 4433, 10721, 5301]
+      holes_px: [[10425, 4448, 10700, 5282]]
   left_to_others:
     - "tx1_te_pad_rf / tx1_tm_pad_rf / tx2_te_pad_rf / tx2_tm_pad_rf: W3-A (tx_iq_modulator devices.pad_rf)"
     - "amp tuner, phase, monitor, CPD, PICG, SOA, X1 pads (tx*_te/tm_pad_*): W3-A (tx_iq_modulator pads / amp_pad_*)"

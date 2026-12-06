@@ -387,7 +387,8 @@ def ground_plane_pad(frame_ring: bool = True) -> gf.Component:
     """Large plain gold pad with a rectangular notch open to its top edge (top-centre fiducial sits in the notch;
     fiducial = W2-E). Origin = opening bbox centre. M3 = opening grown by the frame inset (the notch shrinks by it);
     PADOPEN = notched opening with rounded corners; ISO_TRENCH ring on the outer rectangle, open across the notch,
-    offsets ring_in_px / ring_out_px from the opening (bottom side: ring_bottom_px).
+    offsets (inner, outer) from the opening: ring_in_px / ring_out_px (west, default), per side ring_top_px,
+    ring_east_px, ring_bottom_px (screen sides).
     Ports: e1 W, e2 N (centre of the left shoulder), e3 E, e4 S on the M3 edges."""
     p = cfg()["ground_plane_pad"]
     ax, ay = p["anchor_px"]
@@ -406,14 +407,17 @@ def ground_plane_pad(frame_ring: bool = True) -> gf.Component:
     _add(c, m3, "M3")
     _add(c, _rounded(box(ox0, oy0, ox1, oy1) - notch_open, _um(cr)), "PADOPEN")
     if frame_ring:
-        bi, bo = p.get("ring_bottom_px", (p["ring_in_px"], p["ring_out_px"]))  # bottom side (screen) offsets
+        dflt = (p["ring_in_px"], p["ring_out_px"])
+        # (inner, outer) offsets per screen side W, N, E, S; west = ring_in_px / ring_out_px
+        sides = [dflt] + [tuple(p.get(k, dflt)) for k in ("ring_top_px", "ring_east_px", "ring_bottom_px")]
 
-        def framed(g: float, gb: float) -> kdb.Region:  # opening grown by g (W, N, E) and gb (S, screen)
-            (a, d), (b, e) = _xy(ox0 - g - ax, oy0 - g - ay), _xy(ox1 + g - ax, oy1 + gb - ay)
+        def framed(k: int) -> kdb.Region:  # opening grown by the k-th (0 inner, 1 outer) offset of each side
+            gw, gn, ge, gs = (s[k] for s in sides)
+            (a, d), (b, e) = _xy(ox0 - gw - ax, oy0 - gn - ay), _xy(ox1 + ge - ax, oy1 + gs - ay)
             return kdb.Region(kdb.DBox(min(a, b), min(d, e), max(a, b), max(d, e)).to_itype(DBU))
 
-        ring = framed(p["ring_out_px"], bo) - framed(p["ring_in_px"], bi)
-        ring -= box(nx0 - p["ring_in_px"], oy0 - p["ring_out_px"] - 10, nx1 + p["ring_in_px"], ny1)
+        ring = framed(1) - framed(0)
+        ring -= box(nx0 - p["ring_in_px"], oy0 - max(s[1] for s in sides) - 10, nx1 + p["ring_in_px"], ny1)
         _add(c, ring, "ISO_TRENCH")
     b = m3.bbox().to_dtype(DBU)
     m = _L("M3")

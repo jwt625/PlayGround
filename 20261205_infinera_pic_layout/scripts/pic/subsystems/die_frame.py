@@ -20,6 +20,8 @@ Composition (all direct children of ss_die_frame; instance names = registry ids 
     label_facet_<name>         die_features.label (add_label)        port labels along the port axis
     <pad registry ids>         pads.placements() (selected groups)   pads not inside any subsystem
     misc_pad_top_center_ring   ground_pad_ring()                     ground-pad ISO ring minus pads.ring_yield boxes
+    <pad id>_ring              pad_ring_outline()                    measured ISO rings of pads.pad_rings (mid stack,
+                                                                     mid relay pad)
     misc_test_coupon_wg_device active.inp_coupon_section('test')     test coupon device + curl + M3 strap
 
 Signature:
@@ -296,7 +298,23 @@ def ground_pad_ring(yield_boxes_px: tuple[tuple[float, float, float, float], ...
     return c
 
 
+@gf.cell
+def pad_ring_outline(outer_px: tuple[float, float, float, float],
+                     holes_px: tuple[tuple[float, float, float, float], ...]) -> gf.Component:
+    """ISO_TRENCH pad-group ring (config pads.pad_rings): outer box minus the hole boxes, absolute image px, chip
+    frame. No ports."""
+    ring = _region_px(*outer_px)
+    for h in holes_px:
+        ring -= _region_px(*h)
+    c = gf.Component()
+    c.add_polygon(ring.merged(), layer=layer("ISO_TRENCH"))
+    return c
+
+
 def _pads(c: gf.Component) -> None:
+    for name, rg in (cfg()["pads"].get("pad_rings") or {}).items():
+        holes = tuple(tuple(float(v) for v in h) for h in rg["holes_px"])
+        _put(c, pad_ring_outline(tuple(float(v) for v in rg["outer_px"]), holes), (0.0, 0.0), f"{name}_ring")
     placed = cfg()["pads"]["placed"]
     ring_yield = cfg()["pads"].get("ring_yield") or {}
     ground_ref = pdc.cfg()["ground_plane_pad"]["ref"]
