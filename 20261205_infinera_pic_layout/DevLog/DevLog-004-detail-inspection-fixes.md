@@ -122,6 +122,22 @@ action:
 - TX trench-frame horizontal ring at y 9169-9199 (audit item 7).
 - WLL combiner: residual 10-13 px from the tangent-arc merge model (micrograph arms meet at a sharper angle).
 
+## Hugging Face update for the gdsjam example (2026-12-06)
+- gdsjam `main` ships the `infinera-pic` example (`src/lib/examples/examples.ts`) loading
+  `infinera_pic_layout_20261205.{gds,lvs.json,lyp}` from dataset `jwt625/gdsii`. At Wentao's request the GDS and the
+  LVS manifest were overwritten under the same names, so the deployed example picks up the fixes without a gdsjam
+  release (the manifest's `design.gdsFile` still names `infinera_pic_layout_20261205.gds`). The `.lyp` is unchanged
+  (sha256 `865d9795...` = the HF copy), not re-uploaded.
+- Dataset commit `fa12a255e0224c6199c434de70a76436ed5a6986`. Resolve URLs re-downloaded: GDS HTTP 200, 2,153,242 B,
+  sha256 `9c64c75ca85ae40b0e26996542d86ffe757ce7c01bf031da78eb79a45ba6eab0`; manifest HTTP 200, 578,377 B, sha256
+  `2c94516927ad43e20331134f9cb0c5ed3e52e63bde142d00a47ee26de7513075` (both = local outputs);
+  `access-control-allow-origin: *` for Origin gdsjam.com. Previous GDS sha256 `3a6f54f5...` (dataset history).
+- gdsjam side: the committed golden fixture `tests/fixtures/devlog-008/infinera_golden_paths.ts.json` pins the GDS
+  sha256 and bboxes (opt-in tests, not in CI); regenerated from the new GDS with
+  `scripts/devlog-008/geometry-golden-paths.mjs`; example `fileSizeMB` 2.04 -> 2.15. The shared local test cache
+  `artifacts/devlog-008/cache/infinera_pic_layout.gds` now holds the new GDS; the old one is kept beside it as
+  `infinera_pic_layout.prev_20261205_3a6f54f5.gds`.
+
 ## Progress log
 - 2026-12-06 Uncovered-WG map: 114 bare stretches, all but the tap branches are documented bare cores (InP
   coupons, TW lanes, heaters, PD leads, MMI dummy curl). Junction crops of all Y / MMI / hybrid types reviewed.
