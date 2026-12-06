@@ -363,6 +363,37 @@ TX_UNITS = {  # GDS grouping /tx1, /tx2 (ss_tx_unit) holds laser + TE + TM; the 
 }
 
 
+def add_hierarchy_layout(hierarchy: list[dict], comps: list[dict], table: dict, tree: Tree) -> None:
+    """Optional C4 extension: `layout` {paths, match, note} on hierarchy nodes listed in the alias table `hierarchy:`
+    section. Note = how many mapped paths of the node's member components (all descendants) lie inside the block."""
+    kids: dict[str, list[str]] = defaultdict(list)
+    for h in hierarchy:
+        if h["parent"] is not None:
+            kids[h["parent"]].append(h["id"])
+    paths_of = {c["id"]: c["layout"]["paths"] for c in comps}
+
+    def members(nid):
+        out = list(paths_of.get(nid, []))
+        for k in kids.get(nid, []):
+            out += members(k)
+        return out
+
+    ids = {h["id"] for h in hierarchy}
+    for nid in table:
+        if nid not in ids:
+            raise KeyError(f"lvs_aliases.yaml hierarchy: unknown node {nid}")
+    for h in hierarchy:
+        if h["id"] not in table:
+            continue
+        blocks = list(table[h["id"]])
+        for b in blocks:
+            tree.resolve(b)
+        mp = members(h["id"])
+        inside = sum(1 for p in mp if any(b == "/" or p == b or is_ancestor(b, p) for b in blocks))
+        h["layout"] = {"paths": blocks, "match": "alias",
+                       "note": f"layout block from the alias table; {inside} of {len(mp)} mapped member paths inside"}
+
+
 def build_hierarchy(raw: dict) -> list[dict]:
     subs = raw["subsystems"]
     clash = set(subs) | {c["id"] for c in raw["components"]}
@@ -559,6 +590,7 @@ def export() -> dict:
     unused += sorted(f"extend:{k}" for k in mapper.extend if ("extend", k) not in mapper.used_alias_keys)
 
     hierarchy = build_hierarchy(raw)
+    add_hierarchy_layout(hierarchy, comps, aliases.get("hierarchy") or {}, tree)
     sch = schematic_section(run_schematic(), reg, hierarchy)
     mapped = {p for c in comps for p in c["layout"]["paths"]}
     lonly = layout_only(idx, mapped)
@@ -652,7 +684,17 @@ def check(extra: dict | None = None) -> bool:
             errors.append(f"categories.{k}.color")
     hid = [h["id"] for h in m["hierarchy"]]
     for h in m["hierarchy"]:
-        keys(h, "hierarchy", f"hierarchy.{h.get('id')}")
+        hk = {k: v for k, v in h.items() if k != "layout"}  # optional additive `layout`, same shape as component.layout
+        keys(hk, "hierarchy", f"hierarchy.{h.get('id')}")
+        if "layout" in h:
+            keys(h["layout"], "layout", f"hierarchy.{h['id']}.layout")
+            if list(h.keys())[-1] != "layout" or h["layout"]["match"] not in ("exact", "alias", "geometry"):
+                errors.append(f"hierarchy.{h['id']}.layout")
+            for p in h["layout"]["paths"]:
+                try:
+                    tree.resolve(p)
+                except KeyError as e:
+                    errors.append(f"hierarchy.{h['id']}: {e}")
         if h["kind"] not in ("die", "subsystem", "component", "part"):
             errors.append(f"hierarchy.{h['id']}.kind {h['kind']}")
         if h["parent"] is not None and h["parent"] not in hid:
@@ -770,6 +812,7 @@ def write_report(m, size, counts, errors, extra, st):
              f"| Schema shape (C4 keys, enums, ISO date, colors) | {'pass' if not any('keys' in e or 'kind' in e or 'match' in e for e in errors) else 'FAIL'} |",
              f"| Component paths resolve in the GDS | {st['resolved_component_paths']} resolved |",
              f"| Component ids unique | {'pass' if not any('duplicate component' in e for e in errors) else 'FAIL'} ({len(comps)} ids) |",
+             f"| Hierarchy nodes with optional `layout` block (paths resolve) | {sum(1 for h in m['hierarchy'] if 'layout' in h)} |",
              f"| Hierarchy ids unique, parents exist | {'pass' if not any(e.startswith('hierarchy') or 'duplicate hierarchy' in e for e in errors) else 'FAIL'} ({len(m['hierarchy'])} nodes) |",
              f"| Connection endpoints exist | {'pass' if not any(e.startswith('connections') for e in errors) else 'FAIL'} ({len(m['connections'])} connections) |",
              f"| Schematic items (comps exist, no script/on*/href/url) | {st['schematic_items']} items, {st['schematic_comps']} components drawn |",
@@ -818,6 +861,10 @@ def write_report(m, size, counts, errors, extra, st):
         lines += [f"- {u}" for u in extra["unused_aliases"]] or ["- none"]
     else:
         lines += ["- not computed in --check mode (run the export to list them)"]
+    lines += ["", "## Hierarchy layout blocks (optional C4 extension)", "", "| Node | Kind | Paths | Note |", "|---|---|---|---|"]
+    for h in m["hierarchy"]:
+        if "layout" in h:
+            lines.append(f"| {h['id']} | {h['kind']} | {'<br>'.join(h['layout']['paths'])} | {h['layout']['note']} |")
     lo = Counter(x["kind"] for x in m["layoutOnly"])
     lines += ["", "## Layout-only paths", "",
               f"{len(m['layoutOnly'])} paths (unmapped children of every ancestor of a mapped path): "

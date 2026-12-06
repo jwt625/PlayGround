@@ -6,10 +6,11 @@ Generated 2026-12-05 by `scripts/export_lvs_manifest.py`. Schema `gdsjam.lvs/1` 
 
 | Check | Result |
 |---|---|
-| Manifest file size | 566238 bytes (553.0 KiB) |
+| Manifest file size | 568289 bytes (555.0 KiB) |
 | Schema shape (C4 keys, enums, ISO date, colors) | pass |
 | Component paths resolve in the GDS | 543 resolved |
 | Component ids unique | pass (489 ids) |
+| Hierarchy nodes with optional `layout` block (paths resolve) | 16 |
 | Hierarchy ids unique, parents exist | pass (507 nodes) |
 | Connection endpoints exist | pass (329 connections) |
 | Schematic items (comps exist, no script/on*/href/url) | 451 items, 328 components drawn |
@@ -151,6 +152,27 @@ Registry boxes are approximate (conf I = inferred). Low IoU here means the regis
 ## Alias table entries not used
 
 - none
+
+## Hierarchy layout blocks (optional C4 extension)
+
+| Node | Kind | Paths | Note |
+|---|---|---|---|
+| infinera_pic | die | / | layout block from the alias table; 543 of 543 mapped member paths inside |
+| tx_unit_1 | subsystem | /tx1 | layout block from the alias table; 143 of 147 mapped member paths inside |
+| tx_unit_2 | subsystem | /tx2 | layout block from the alias table; 145 of 149 mapped member paths inside |
+| tx1_laser | subsystem | /tx1/laser | layout block from the alias table; 18 of 18 mapped member paths inside |
+| tx1_te | subsystem | /tx1/mod_te | layout block from the alias table; 61 of 64 mapped member paths inside |
+| tx1_tm | subsystem | /tx1/mod_tm | layout block from the alias table; 62 of 65 mapped member paths inside |
+| tx2_laser | subsystem | /tx2/laser | layout block from the alias table; 11 of 13 mapped member paths inside |
+| tx2_te | subsystem | /tx2/mod_te | layout block from the alias table; 66 of 68 mapped member paths inside |
+| tx2_tm | subsystem | /tx2/mod_tm | layout block from the alias table; 66 of 68 mapped member paths inside |
+| rx_te1 | subsystem | /rxsig_te1 | layout block from the alias table; 28 of 30 mapped member paths inside |
+| rx_tm1 | subsystem | /rxsig_tm1 | layout block from the alias table; 28 of 30 mapped member paths inside |
+| rx_te2 | subsystem | /rxsig_te2 | layout block from the alias table; 28 of 30 mapped member paths inside |
+| rx_tm2 | subsystem | /rxsig_tm2 | layout block from the alias table; 28 of 30 mapped member paths inside |
+| rx_lo1 | subsystem | /lo1 | layout block from the alias table; 26 of 28 mapped member paths inside |
+| rx_lo2 | subsystem | /lo2 | layout block from the alias table; 26 of 28 mapped member paths inside |
+| rx_wll | subsystem | /wll | layout block from the alias table; 11 of 12 mapped member paths inside |
 
 ## Layout-only paths
 

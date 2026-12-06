@@ -355,3 +355,25 @@ extend:
   rxsig_tm2_dummy1: [/rxsig_tm2/curl1]
   rxsig_tm2_dummy2: [/rxsig_tm2/curl2]
   rxsig_tm2_dummy3: [/rxsig_tm2/curl3]
+
+# Hierarchy node -> layout block (optional C4 `layout` on hierarchy nodes, accepted by the gdsjam orchestrator
+# 2026-12-05). Only where one GDS instance is the block of that node. Omitted: `die` and `test` (both live inside
+# /die_frame, which also holds the facet ports of the TX/RX subsystems, so neither owns it alone).
+# The exporter reports in the note how many mapped member paths lie inside the block.
+hierarchy:
+  infinera_pic: [/]
+  tx_unit_1: [/tx1]
+  tx_unit_2: [/tx2]
+  tx1_laser: [/tx1/laser]
+  tx1_te: [/tx1/mod_te]
+  tx1_tm: [/tx1/mod_tm]
+  tx2_laser: [/tx2/laser]
+  tx2_te: [/tx2/mod_te]
+  tx2_tm: [/tx2/mod_tm]
+  rx_te1: [/rxsig_te1]
+  rx_tm1: [/rxsig_tm1]
+  rx_te2: [/rxsig_te2]
+  rx_tm2: [/rxsig_tm2]
+  rx_lo1: [/lo1]
+  rx_lo2: [/lo2]
+  rx_wll: [/wll]
