@@ -1,0 +1,112 @@
+# Score + patches for the code reconstruction. All musical assumptions live here.
+# Values marked (measured) come from outputs/analysis (scripts/analyze.py, probe_*.py).
+# Values marked (guess) are timbre/mix choices tuned by ear-proxy (spectrum compare), not measured.
+
+meta:
+  name: sonofflynn_recon
+  reference: SonOfFlynn_loop1x.mp3
+
+tempo_bpm: 105.98        # (measured) 16th grid fit to intro onsets, 2.5 ms mean error
+beats_per_bar: 4
+transpose: 0             # semitones, applied to every note
+lock_grid: true           # renders must keep tempo, meter, start offset, tail and total bars of this file (render.py --unlock-grid overrides)
+start_offset_s: -0.019   # (measured) grid phase, aligned by onset-envelope cross-correlation vs reference
+tail_s: 0.0              # extra render time after last bar (0 = same length as reference, 81.5 s)
+seed: 1
+# Envelopes: a = linear attack (s); d = time to -40 dB toward sustain s; r = release time to -40 dB.
+
+master:
+  target_lufs: null      # null -> match reference integrated loudness
+  hp_hz: 25
+  drive: 0.4             # soft-clip amount on the master bus
+  reverb: {decay_s: 3.2, predelay_s: 0.025, damp_hz: 3000}
+
+# Chord segments (2 bars). Measured per segment from the reference:
+#   bass  = pYIN f0 (analysis.json bass_note_per_beat)
+#   chord = arpeggio source: pitch classes of the pulsing (16th-modulated) notes that are NOT partials of the bass
+#   hold  = sustained notes that are not bass partials, or bass partials >= 5 dB above the median bass profile
+#   (scripts/note_mod.py + scripts/bass_harmonics.py; DevLog-001)
+progression:
+  - {section: intro, bars: 2, chord: [G3, Bb3, D4]}                         # Gm
+  - {section: intro, bars: 2, chord: [F3, A3, D4]}                          # Dm/F
+  - {section: intro, bars: 2, chord: [Eb3, G3, C4]}                         # Cm/Eb
+  - {section: intro, bars: 2, chord: [C3, Eb3, G3]}                         # Cm (no bass: G1 in bar 7 is -42 dB re bar 8)
+  - {section: main, bars: 2, chord: [G3, Bb3, D4], bass: G1, hold: [Bb3]}            # Gm
+  - {section: main, bars: 2, chord: [D3, F3, A3], bass: F1, hold: [D3, E4]}          # Dm/F, held E4
+  - {section: main, bars: 2, chord: [C3, Eb3, G3], bass: Eb1, hold: [C4]}            # Cm/Eb
+  - {section: main, bars: 2, chord: [C3, Eb3, G3], bass: C1, hold: [Eb3, Eb4]}       # Cm
+  - {section: main, bars: 2, chord: [G3, Bb3, D4], bass: Bb0, hold: [G3, G4]}        # Gm/Bb
+  - {section: main, bars: 2, chord: [D3, G3, A3], bass: D1, hold: [G3]}              # Dsus4
+  - {section: main, bars: 2, chord: [D3, F#3, A3], bass: D1}                         # D
+  - {section: main, bars: 2, chord: [D3, F#3, A3], bass: F#1, hold: [A3, A4]}        # D/F#
+  - {section: main, bars: 2, chord: [Bb3, D4, F4], bass: Bb1, hold: [F4]}            # Bb
+  - {section: main, bars: 2, chord: [C3, E3, G3, Bb3], bass: E1, hold: [G3, Bb3, E4]} # C7/E
+  - {section: main, bars: 2, chord: [C3, Eb3, G3], bass: Eb1, hold: [G4]}            # Cm/Eb, held G4
+  - {section: main, bars: 2, chord: [D3, G3, Bb3], bass: D1, hold: [G4]}             # Gm/D, held G4
+  - {section: main, bars: 2, chord: [A3, C#4, E4], bass: C#1, hold: [E3, E4, A4]}    # A/C#
+  - {section: main, bars: 2, chord: [D3, F#3, A3], bass: D1, hold: [G4]}             # D with held G4
+
+tracks:
+  arp:
+    sections: [intro, main]
+    pattern:
+      type: arp
+      step_beats: 0.25           # (measured) 16ths, 7.1 onsets/s throughout
+      groups: [6, 6, 4]          # (measured + fit) low note repeats every 6,6,4 steps (3-3-2 feel); beats down/up-down/4x4/8x2/straight-16
+      span: 6                    # chord tones per run (2 octaves of a triad)
+      floor: C3                  # intro runs start on the voicing's first note (measured lows G3, F3, Eb3, C3)
+      floor_by_section: {main: F#3}  # main: arp sits higher (pulsing notes reach D6); run starts at lowest chord tone >= F#3
+      gate: 0.35                 # (fit) best of 0.35/0.5/0.8, outputs/analysis/fit_arp.json
+      accent: 0.25               # extra velocity on first step of each group
+      humanize_vel: 0.06
+      layers:                    # (fit) scripts/fit_tone.py per-note profile error 4.39 dB vs 6.15 before; fit_arp.json for order/gate
+        - {octave: 0, level: 1.0}
+        - {octave: 1, level: 1.3}
+        - {octave: 2, level: 0.25}
+    level: 0.87
+    pan: 0.0
+    patch:
+      osc:                       # (fit) triangle-dominant: flatter note-level profile like the reference
+        - {wave: tri, level: 1.0, voices: 2, detune_cents: 7, spread: 0.7}
+        - {wave: saw, level: 0.3, voices: 2, detune_cents: 7, spread: 0.7}
+      filter: {cutoff: 950, q: 1.4, poles: 4, env_oct: 2.0, keytrack: 0.5, env: {a: 0.001, d: 0.74, s: 0.1, r: 0.15}}
+      amp: {a: 0.002, d: 1.0, s: 0.25, r: 0.18}
+    fx:
+      delay: {time_beats: 0.75, feedback: 0.38, damp_hz: 2500, mix: 0.5}
+      reverb_send: 0.45
+    eq: {hp_hz: 140, lp_hz: 4000}
+    width: 1.25                 # (fit) side/mid -4.6 dB vs ref -5.1
+
+  bass:
+    sections: [main]
+    pattern: {type: hold, source: bass, gate: 0.98}
+    level: 0.9
+    pan: 0.0
+    patch:                       # (measured) partial profile: even partials strong, odd weak -> sine + saw one octave up
+      # (fit) partials within ~2 dB of the reference median except h10 (held notes inflate the ref there); outputs/analysis/bass_harmonics_*.json
+      osc:
+        - {wave: sine, level: 1.0}
+        - {wave: saw, level: 1.0, octave: 1, voices: 2, detune_cents: 2}  # ref beats slower/less than 5 cents gave
+        - {wave: saw, level: 0.45, octave: 2}
+        - {wave: saw, level: 0.35, octave: 3}
+      filter: {cutoff: 1000, q: 0.7, keytrack: 0.0}  # keeps partials 1-16 (<800 Hz), removes the >1 kHz fizz the ref does not have
+      amp: {a: 0.12, d: 4.6, s: 0.9, r: 0.35}
+      drive: 0.6
+    amp_lfo: {period_beats: 0.25, depth_db: 9, peak_phase: 0.75}  # (measured) 16th pulse: rate 7.066 Hz, phase 0.75, raw depth 9-13 dB
+    fx: {reverb_send: 0.05}
+
+  held:                          # (measured) sustained non-bass notes per segment ("hold" lists); no triad pad in the reference
+    sections: [main]
+    pattern: {type: hold, source: hold, gate: 0.97}
+    level: 0.3
+    pan: 0.0
+    patch:
+      osc:
+        - {wave: saw, level: 1.0, voices: 5, detune_cents: 10, spread: 0.8}
+      filter: {cutoff: 1600, q: 0.8, poles: 4, env_oct: 0.4, keytrack: 0.4, env: {a: 0.6, d: 9.2, s: 0.7, r: 0.6}}
+      amp: {a: 0.5, d: 9.2, s: 0.9, r: 0.8}
+      vibrato: {rate_hz: 5.3, depth_cents: 10, delay_s: 0.5, fade_s: 1.0}
+    fx:
+      chorus: {depth_ms: 2.5, rate_hz: 0.4, mix: 0.45}
+      reverb_send: 0.55
+    width: 1.4

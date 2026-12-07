@@ -1,0 +1,73 @@
+# Grid Run: club version on the reference grid (105.98 BPM). Intro rises out of a closed low-pass (master sweep) over a
+# once-a-bar heartbeat kick and soft hats; main section: four-on-the-floor, offbeat open hats,
+# claps on 2 and 4, offbeat octave bass, sidechained sub and supersaw holds, resonant saw arp.
+master:
+  drive: 0.8
+  sweep: [[0, 300], [6, 1800], [8, 20000], [40, 20000]]
+  sweep_q: 1.6
+tracks:
+  arp:
+    level: 0.7
+    pattern:
+      gate: 0.5
+      layers:
+        - {octave: 0, level: 1.0}
+        - {octave: 1, level: 0.6}
+    patch:
+      osc:
+        - {wave: saw, level: 1.0, voices: 3, detune_cents: 9, spread: 0.8}
+        - {wave: square, level: 0.35, octave: -1, pw: 0.3}
+      filter: {cutoff: 700, q: 3.5, env_oct: 3.2, poles: 2}
+    eq: {hp_hz: 150, lp_hz: 9000}
+    amp_lfo: {period_beats: 1, shape: duck, depth_db: 7, release: 0.3}
+    fx:
+      delay: {time_beats: 0.75, feedback: 0.35, damp_hz: 3000, mix: 0.3}
+  bass:                       # offbeat 8ths an octave up
+    level: 0.55
+    amp_lfo: null
+    pattern: {type: pulse, source: bass, step_beats: 0.5, hits: [0, 1], gate: 0.4, octave: 1}
+    patch:
+      amp: {a: 0.003, d: 0.6, s: 0.6, r: 0.06}
+  sub:                        # sustained sine sub, ducked by the kick
+    sections: [main]
+    level: 0.8
+    pattern: {type: hold, source: bass, gate: 0.98}
+    patch:
+      osc: [{wave: sine, level: 1.0}]
+      amp: {a: 0.01, d: 4.6, s: 1.0, r: 0.2}
+    amp_lfo: {period_beats: 1, shape: duck, depth_db: 18, release: 0.35}
+  held:
+    level: 0.45
+    patch:
+      osc:
+        - {wave: saw, level: 1.0, voices: 7, detune_cents: 18, spread: 1.0}
+      filter: {cutoff: 2600}
+    amp_lfo: {period_beats: 1, shape: duck, depth_db: 9, release: 0.3}
+  drums:
+    sections: [main]
+    level: 0.75
+    pattern:
+      type: drums
+      step_beats: 0.25
+      kick:  [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0]
+      snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0.4]
+      hat:   [0.5,0.25,0,0.25, 0.5,0.25,0,0.25, 0.5,0.25,0,0.25, 0.5,0.25,0,0.5]
+      kick_level: 1.0
+      snare_level: 0.55
+      hat_level: 0.22
+    fx: {reverb_send: 0.06}
+  open_hat:
+    sections: [main]
+    level: 0.75
+    pattern: {type: drums, step_beats: 0.25, hat: [0,0,1,0], hat_level: 0.2, hat_decay: 0.11}
+    fx: {reverb_send: 0.05}
+  intro_beat:
+    sections: [intro]
+    level: 0.7
+    pattern:
+      type: drums
+      step_beats: 0.25
+      kick: [1,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0]
+      hat:  [0.3,0.15,0.5,0.15]
+      kick_level: 0.8
+      hat_level: 0.2

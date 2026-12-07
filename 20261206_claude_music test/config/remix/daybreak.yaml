@@ -1,0 +1,69 @@
+# Daybreak: the G minor loop reharmonized into G major, on the reference grid (105.98 BPM). Bass line kept where it fits,
+# two borrowed minor-key chords kept for color (Bb and Cm/Eb). Arp in 3+3+3+3+4 groups
+# (triplet-feel accents across the 4/4 bar), half-time drums, high bell counter-line on the held notes.
+progression:
+  - {section: intro, bars: 2, chord: [G3, B3, D4]}                           # G
+  - {section: intro, bars: 2, chord: [F#3, A3, D4]}                          # D/F#
+  - {section: intro, bars: 2, chord: [E3, G3, C4]}                           # C/E
+  - {section: intro, bars: 2, chord: [C3, E3, G3, B3]}                       # Cmaj7
+  - {section: main, bars: 2, chord: [G3, B3, D4], bass: G1, hold: [B3]}              # G
+  - {section: main, bars: 2, chord: [F#3, A3, D4], bass: F#1, hold: [A3, E4]}        # D/F# add9
+  - {section: main, bars: 2, chord: [C3, E3, G3], bass: E1, hold: [C4]}              # C/E
+  - {section: main, bars: 2, chord: [C3, E3, G3, B3], bass: C1, hold: [E3, E4]}      # Cmaj7
+  - {section: main, bars: 2, chord: [G3, B3, D4], bass: B0, hold: [G3, G4]}          # G/B
+  - {section: main, bars: 2, chord: [D3, G3, A3], bass: D1, hold: [G3]}              # Dsus4
+  - {section: main, bars: 2, chord: [D3, F#3, A3], bass: D1}                         # D
+  - {section: main, bars: 2, chord: [D3, F#3, A3], bass: F#1, hold: [A3, A4]}        # D/F#
+  - {section: main, bars: 2, chord: [Bb3, D4, F4], bass: Bb1, hold: [F4]}            # Bb (borrowed bIII)
+  - {section: main, bars: 2, chord: [C3, E3, G3], bass: E1, hold: [G3, C4, E4]}      # C/E
+  - {section: main, bars: 2, chord: [C3, Eb3, G3], bass: Eb1, hold: [G4]}            # Cm/Eb (borrowed iv)
+  - {section: main, bars: 2, chord: [D3, G3, B3], bass: D1, hold: [G4]}              # G/D
+  - {section: main, bars: 2, chord: [A3, C#4, E4], bass: C#1, hold: [E3, E4, A4]}    # A/C# (V of V)
+  - {section: main, bars: 2, chord: [D3, F#3, A3], bass: D1, hold: [F#4]}            # D
+tracks:
+  arp:
+    level: 0.8
+    pattern:
+      groups: [3, 3, 3, 3, 4]
+      accent: 0.35
+      gate: 0.45
+      layers:
+        - {octave: 0, level: 1.0}
+        - {octave: 1, level: 0.7}
+    patch:
+      osc:
+        - {wave: square, level: 0.8, pw: 0.25, voices: 2, detune_cents: 6, spread: 0.7}
+        - {wave: saw, level: 0.4, voices: 2, detune_cents: 6, spread: 0.7}
+      filter: {cutoff: 1400, q: 1.2, env_oct: 2.5, poles: 2}
+  bass:
+    amp_lfo: null
+  held:
+    level: 0.4
+    patch:
+      filter: {cutoff: 2200}
+  bells:                     # dotted-quarter bell line on the held notes, two octaves up
+    sections: [main]
+    level: 0.18
+    pan: 0.3
+    pattern: {type: pulse, source: hold, step_beats: 1.5, gate: 0.2, octave: 2}
+    patch:
+      osc:
+        - {wave: sine, level: 1.0}
+        - {wave: sine, level: 0.3, octave: 2}
+      amp: {a: 0.002, d: 2.0, s: 0.0, r: 1.0}
+    fx:
+      delay: {time_beats: 0.75, feedback: 0.4, damp_hz: 4000, mix: 0.45}
+      reverb_send: 0.6
+  drums:
+    sections: [main]
+    level: 0.6
+    pattern:
+      type: drums
+      step_beats: 0.25
+      kick:  [1,0,0,0, 0,0,1,0, 0,0,0,0, 0,0,0,0]
+      snare: [0,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0]
+      hat:   [0.6,0,0.3,0, 0.5,0,0.3,0, 0.6,0,0.3,0, 0.5,0,0.3,0.25]
+      kick_level: 1.0
+      snare_level: 0.6
+      hat_level: 0.2
+    fx: {reverb_send: 0.12}

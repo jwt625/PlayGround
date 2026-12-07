@@ -1,0 +1,13 @@
+[project]
+name = "claude-music-test"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "librosa>=1.0.1",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "pyloudnorm>=0.2.0",
+    "pyyaml>=6.0.4",
+    "scipy>=1.18.1",
+    "soundfile>=0.14.0",
+]

@@ -1,0 +1,48 @@
+# Glass Nocturne: reference grid (105.98 BPM). The arpeggio becomes a descending music box (sine + high tine, long ring),
+# the bass is a soft sub without the 16th pulse, held voices turn into a slow string bed, long hall.
+master:
+  drive: 0.2
+  reverb: {decay_s: 6.0, predelay_s: 0.04, damp_hz: 3500}
+tracks:
+  arp:
+    level: 0.75
+    width: 1.4
+    pattern:
+      direction: down
+      gate: 0.9
+      accent: 0.15
+      humanize_vel: 0.1
+      layers:
+        - {octave: 1, level: 1.0}
+        - {octave: 2, level: 0.3}
+    patch:
+      osc:
+        - {wave: sine, level: 1.0}
+        - {wave: sine, level: 0.18, octave: 2}
+        - {wave: tri, level: 0.12, octave: 1}
+      filter: {cutoff: 9000, env_oct: 0.0, poles: 2}
+      amp: {a: 0.002, d: 2.5, s: 0.0, r: 1.2}
+    eq: {hp_hz: 200, lp_hz: 9000}
+    fx:
+      delay: {time_beats: 0.75, feedback: 0.45, damp_hz: 2500, mix: 0.4}
+      reverb_send: 0.75
+  bass:
+    level: 0.55
+    amp_lfo: null
+    patch:
+      osc:
+        - {wave: sine, level: 1.0}
+        - {wave: tri, level: 0.2, octave: 1}
+      amp: {a: 1.2, d: 4.6, s: 0.9, r: 1.5}
+      drive: 0.0
+  held:
+    level: 0.5
+    patch:
+      osc:
+        - {wave: saw, level: 1.0, voices: 7, detune_cents: 12, spread: 0.9}
+      filter: {cutoff: 1100}
+      amp: {a: 1.8, d: 9.2, s: 0.9, r: 2.5}
+      vibrato: {rate_hz: 4.8, depth_cents: 7, delay_s: 0.8, fade_s: 1.5}
+    fx:
+      chorus: {depth_ms: 3.5, rate_hz: 0.25, mix: 0.6}
+      reverb_send: 0.8

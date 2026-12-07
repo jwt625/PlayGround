@@ -1,0 +1,4 @@
+.venv/
+outputs/render/*.wav
+outputs/render/resolved/_*.yaml
+outputs/analysis/tracks.npz

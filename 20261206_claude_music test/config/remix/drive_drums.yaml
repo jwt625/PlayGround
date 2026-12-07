@@ -1,0 +1,26 @@
+# Remix: adds a four-on-the-floor drum track and an 8th-note pulsing bass under the main section.
+# Shows: new track types (drums, pulse) via overlay only, no code change.
+tracks:
+  drums:
+    sections: [main]
+    pattern:
+      type: drums
+      step_beats: 0.25
+      kick:  [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0]
+      snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0]
+      hat:   [0,0,1,0, 0,0,1,0, 0,0,1,0, 0,0,1,1]
+      kick_level: 1.0
+      snare_level: 0.5
+      hat_level: 0.25
+    level: 0.5
+    fx: {reverb_send: 0.08}
+  bass_pulse:
+    sections: [main]
+    pattern: {type: pulse, source: bass, step_beats: 0.5, gate: 0.45, octave: 1}
+    level: 0.35
+    patch:
+      osc:
+        - {wave: saw, level: 1.0, voices: 2, detune_cents: 5}
+      filter: {cutoff: 300, q: 2.0, poles: 4, env_oct: 2.0, env: {a: 0.001, d: 0.55, s: 0.0, r: 0.1}}
+      amp: {a: 0.002, d: 0.92, s: 0.4, r: 0.08}
+    fx: {reverb_send: 0.05}

@@ -1,0 +1,12 @@
+# Remix: up a minor third, brighter and wetter arp, softer held voices (reference grid).
+# Shows: global key + per-track patch tweaks.
+transpose: 3
+tracks:
+  arp:
+    patch:
+      filter: {cutoff: 1600, env_oct: 2.6}
+    eq: {lp_hz: 9000}
+    fx:
+      delay: {feedback: 0.5, mix: 0.6}
+  held:
+    level: 0.2
