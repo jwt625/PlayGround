@@ -1,0 +1,12 @@
+node_modules/
+.venv/
+!package.json
+!package-lock.json
+!index.html
+review.html
+archive/
+atom-probe.html
+!fonts/*.txt
+atom-probe-remix.html
+music/mix.m4a
+music/picture.mp4

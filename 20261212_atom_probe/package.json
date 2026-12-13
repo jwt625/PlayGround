@@ -1,0 +1,22 @@
+{
+  "name": "20261212_atom_probe",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "render": ".venv/bin/python mix.py && node render.mjs && .venv/bin/python mix.py --mux",
+    "start": "python3 -m http.server 8056 --bind 127.0.0.1",
+    "bundle": ".venv/bin/python mix.py && node bundle.mjs",
+    "verify": "node verify.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "playwright-core": "^1.66.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
