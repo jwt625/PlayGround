@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as P from '../web/x/cherenkov-1934.physics.js';
+const near = (a, b, e) => assert.ok(Math.abs(a - b) <= e, `${a} is not within ${e} of ${b}`);
+const FOUR = ['water', 'cyclohexane', 'benzene', 'cinnamate'];
+test('angles for 0.847 c: 28.0, 34.7, 38.7, 41.7 degrees', () => [28, 34.7, 38.7, 41.7].forEach((a, i) => near(P.angle(P.LIQUIDS[FOUR[i]].n), a, 0.06)));
+test('angles for 0.869 c: 30.6, 36.8, 40.5, 43.3 degrees', () => [30.6, 36.8, 40.5, 43.3].forEach((a, i) => near(P.angle(P.LIQUIDS[FOUR[i]].n, 0.869), a, 0.06)));
+test('threshold in water 0.259 MeV; 0.29, 0.2 and 0.078 for n = 1.3, 1.5, 2', () => { near(P.threshold(1.3371), 0.259, 0.001); near(P.threshold(1.3), 0.29, 0.005); near(P.threshold(1.5), 0.2, 0.03); near(P.threshold(2), 0.078, 0.002); });
+test('no light below the threshold; 41.6 degrees at most in water', () => { assert.ok(Number.isNaN(P.angle(1.3371, 0.74))); near(P.angle(1.3371, 1), 41.6, 0.05); });
+test('127 photons per cm between 400 and 700 nm', () => near(P.photonsPerCm(1.3371, 0.869, 400, 700), 127, 1));
+test('a dye gives an even ring, a clean liquid two patches', () => { near(P.round(0, 'dye'), P.round(180, 'dye'), 1e-12); const t = P.angle(1.3371); assert.ok(P.round(t, 'water') > 5 * P.round(180, 'water')); near(P.round(t, 'water'), P.round(-t, 'water'), 1e-12); });
+test('the published angles give 0.847 c within 0.005', () => near(P.speed(FOUR.map((l) => [P.LIQUIDS[l].n, P.MEASURED[l]])).beta, 0.847, 0.005));
+test('settings good to a degree give the speed within 0.012', () => { const off = [1, -1, 0.7, -0.6]; near(P.speed(FOUR.map((l, i) => [P.LIQUIDS[l].n, P.angle(P.LIQUIDS[l].n) + off[i]])).beta, P.BETA, 0.012); });

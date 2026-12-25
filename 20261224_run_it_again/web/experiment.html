@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run It Again</title>
+<meta name="description" content="Operate a landmark experiment with light, take the data, compare with what was published.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header><strong><a href="index.html">Run It Again</a></strong><nav id="pager"></nav><span class="grow"></span><button id="hide" type="button" aria-pressed="false">Hide panel</button></header>
+<div id="work">
+  <div id="left">
+    <h1 id="title"></h1><p class="by" id="by"></p><p class="q" id="q"></p>
+    <div id="stage"></div>
+    <section id="result"><h2>Result</h2><div id="cmp"></div></section>
+    <section id="record"></section>
+  </div>
+  <div id="split" role="separator" aria-orientation="vertical" aria-label="Panel width" tabindex="0"></div>
+  <div id="panel"></div>
+</div>
+<script type="module" src="js/experiment.js"></script>
+</body>
+</html>

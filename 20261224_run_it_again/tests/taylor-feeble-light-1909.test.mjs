@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as P from '../web/x/taylor-feeble-light-1909.physics.js';
+const near = (a, b, e) => assert.ok(Math.abs(a - b) <= e, `${a} is not within ${e} of ${b}`);
+test('Fresnel integrals at 1 and far out', () => { near(P.fresnel(1)[0], 0.779893, 1e-5); near(P.fresnel(1)[1], 0.438259, 1e-5); near(P.fresnel(15)[0], 0.5, 0.025); near(P.fresnel(-1)[0], -0.779893, 1e-5); });
+test('far from the shadow the light is undisturbed; the shadow is symmetrical with light on its axis', () => { near(P.shadow(9, 450), 1, 0.15); near(P.pattern(1.8), P.pattern(-1.8), 1e-9); assert.ok(P.pattern(0) > 3 * P.pattern(0.22)); });
+test('four glasses stretch 10 seconds to 2000 hours', () => near(P.needed(4) / 3600, 2000, 1e-6));
+test('energy density 1.6e-16 erg per cubic centimetre; 1.43 million yellow quanta a second', () => { near(P.FEEBLE / 2.998e10 * 1e16, 1.67, 0.01); near(P.perSecond(4, 1, 570) / 1e6, 1.43, 0.01); assert.ok(P.between(4, 0.15) < 0.001); });
+test('blackness and light are inverse', () => near(P.light(P.black(0.8)), 0.8, 1e-9));
+test('same contrast in weak and direct light once the plate is read as light', () => { const c = [0, 4].map((g) => { const e = P.effect(g, P.needed(g)); return P.contrast(P.light(P.black(e * P.pattern(1.8))), P.light(P.black(e * P.pattern(2.25)))); }); near(c[0], c[1], 1e-6); near(c[0], 0.27, 0.01); });

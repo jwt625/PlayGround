@@ -1,0 +1,8 @@
+!*.html
+!*.json
+!*.png
+!*.txt
+node_modules/
+tmp/
+logs/
+.DS_Store

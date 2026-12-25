@@ -1,0 +1,28 @@
+{
+ "slug": "michelson-morley-1887", "year": 1887, "who": "Albert A. Michelson and Edward W. Morley", "title": "Looking for the ether wind",
+ "question": "Light was thought to be a wave in an ether that fills space. If the Earth moves through it, light should need a different time along the motion than across it. Does it?",
+ "quantity": "Largest fringe shift allowed", "unit": "fringe", "digits": 2,
+ "steps": [
+  "Turn the mirror screw until coloured fringes appear, and bring the darkest one near the middle. Then start the turn.",
+  "At each of the 17 stops, drag the wire onto the middle of the darkest fringe and let go. The reading is noted and the stone moves on.",
+  "Let a helper read five more turns. The points show the shift that repeats every half turn.",
+  "Lower your curve as far as the points permit. That is the largest shift you still allow."
+ ],
+ "published": {"text": "less than 0.02 fringe", "note": "They expected 0.4 fringe and wrote that the observed shift was \"certainly less than the twentieth part of this, and probably less than the fortieth part\": less than 0.02, probably less than 0.01 fringe."},
+ "modern": {"text": "none found; below 1 part in 10¹⁷ of the speed of light", "label": "Rotating resonators, 2009", "note": "Herrmann and others compared two optical resonators at right angles on a turntable. The figure is the limit on how much the speed of light depends on direction."},
+ "story": [
+  "The optics lay on a block of stone, 1.5 m square, that floated on mercury so that it could be turned without strain. Four mirrors at each corner folded each arm to about 11 m. The stone turned slowly and without stopping, once in six minutes, while an observer walked round with it and read the fringes at sixteen marks. They read six turns at noon and six at about 6 pm, on three days each.",
+  "The fringes did move, but mostly with a steady drift over the turn. What repeated every half turn, as an ether wind would, was far smaller than the 0.4 fringe expected from the Earth's motion round the Sun. They concluded that the speed of the Earth relative to the ether is probably less than one sixth of its orbital speed, and certainly less than one fourth. They did not conclude that there is no ether, but that Fresnel's explanation of the aberration of starlight failed."
+ ],
+ "simplified": [
+  "The real stone never stopped, because stopping it strained it for half a minute. Here it waits at each mark.",
+  "The scatter of a single reading is taken from the scatter of the printed means, assuming that it was independent from turn to turn. The steady drift of each turn is chosen at random and is about as large as theirs.",
+  "You have six turns, they had thirty-six. With so few, the scatter usually leaves room for 0.03 to 0.04 fringe, more than their limit.",
+  "In our world the model shifts no fringe at any angle, as special relativity has it. In the expected world there is an ether wind of 29.78 km/s in the plane of the stone. The real wind direction would change with the hour and the season.",
+  "The wooden cover, the beam splitter's twin plate and the pin that centres the float are not drawn. The mirrors are drawn larger than they were, and only some of the reflections are shown. The places of the lamp and the telescope, the pier, the height of the stone and the direction of the arrow are assumed, and the direction of the wind is taken as known."
+ ],
+ "sources": [
+  {"text": "A. A. Michelson, E. W. Morley, On the Relative Motion of the Earth and the Luminiferous Ether, American Journal of Science 34, 333 (1887)", "url": "https://history.aip.org/exhibits/gap/PDF/michelson.pdf", "for": "apparatus, procedure, readings and conclusion"},
+  {"text": "S. Herrmann and others, Rotating optical cavity experiment testing Lorentz invariance at the 10⁻¹⁷ level, Physical Review D 80, 105011 (2009)", "url": "https://arxiv.org/abs/1002.1284", "for": "modern limit"}
+ ]
+}

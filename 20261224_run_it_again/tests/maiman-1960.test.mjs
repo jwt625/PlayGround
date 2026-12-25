@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as P from '../web/x/maiman-1960.physics.js';
+const near = (a, b, e) => assert.ok(Math.abs(a - b) <= e, `${a} is not within ${e} of ${b}`);
+const peak = (s) => P.GRID[s.indexOf(Math.max(...s))];
+test('the two lines are 29.1 cm^-1 apart', () => near(P.splitting, 29.1, 0.05));
+test('unpumped crystal absorbs 0.395 per cm, two-line overlap aside', () => { const i = P.GRID.findIndex((l) => Math.abs(l - P.R1) < 1e-6); assert.ok(i > 0); near(-P.gain(i, 0), 0.395, 0.012); });
+test('more than half the ions must be excited, and gain at threshold pays the mirror loss', () => { assert.ok(P.threshold > 0.5 && P.threshold < 0.7); const i = P.GRID.findIndex((l) => Math.abs(l - P.R1) < 1e-6); near(P.gain(i, P.threshold * P.N), P.mirrorLoss, 1e-9); });
+test('weak flash: two lines near two to one, decay with the lifetime of the level', () => { const f = P.flash(0.2); near(P.ratio(f.spectrum), 2, 0.15); near(P.fall(f.time), 3, 0.1); });
+test('excited share after a weak flash follows the closed form', () => { const p = 0.02, f = P.flash(p); near(f.top, 1 - Math.exp(-p * P.PUMP * P.FLASH * 2 / Math.PI), 0.008); });
+test('strong flash: one line about 50 to 1, faster fall, no more ions than threshold', () => { const f = P.flash(1); near(P.ratio(f.spectrum), 50, 5); assert.ok(P.fall(f.time) < 1); near(f.top, P.threshold, 1e-3); near(peak(f.spectrum), 694.3, 0.03); });
+test('result does not hang on the time step', () => near(P.ratio(P.flash(0.8, { dt: 5e-6 }).spectrum) / P.ratio(P.flash(0.8).spectrum), 1, 0.02));
+test('three strong flashes read by eye give 694.3 nm within the error', () => { const v = [[0.98, 0.05], [1.02, -0.06], [1, 0.02]].map(([p, slip]) => peak(P.flash(p).spectrum) + slip), m = P.mean(v); near(m.m, 694.3, 3 * Math.max(m.err, 0.03)); });

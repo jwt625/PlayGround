@@ -1,0 +1,1236 @@
+[
+ {
+  "slug": "ptolemy-refraction",
+  "year": 150,
+  "yearText": "about 150",
+  "who": "Claudius Ptolemy",
+  "title": "A table of bent sight",
+  "quantity": "Ratio of the sines, air to water",
+  "unit": "",
+  "digits": 3,
+  "published": {
+   "value": 1.31,
+   "text": "1.31, fitted here to his table",
+   "digits": 3,
+   "note": "Computed here by the same fit to his eight angles for water. He gave a table and no ratio, said about for the values, and did not have the sine law. Row by row his table gives ratios from 1.25 to 1.34."
+  },
+  "modern": {
+   "value": 1.333,
+   "digits": 4,
+   "label": "Index of water"
+  }
+ },
+ {
+  "slug": "descartes-rainbow-1637",
+  "year": 1637,
+  "who": "René Descartes",
+  "title": "The rainbow in a flask",
+  "quantity": "Angle of the red edge",
+  "unit": "degrees",
+  "digits": 3,
+  "published": {
+   "value": 42,
+   "digits": 2,
+   "note": "With the flask he saw the bright red spot at about 42 degrees and a weaker one at about 52. From his table of rays: at most 41 degrees 30 minutes for the first bow, at least 51 degrees 54 minutes for the second, before allowing 17 minutes for the Sun's half width. He stated no uncertainty."
+  },
+  "modern": {
+   "value": 42.4,
+   "digits": 3,
+   "label": "Red light in water",
+   "note": "Largest angle for an index of 1.331. The second bow starts at 50.4 degrees in red."
+  }
+ },
+ {
+  "slug": "newton-prism-1672",
+  "year": 1672,
+  "who": "Isaac Newton",
+  "title": "One colour through a second prism",
+  "quantity": "Refractive index, violet minus red",
+  "unit": "",
+  "digits": 2,
+  "published": {
+   "value": 0.02,
+   "digits": 1,
+   "note": "From Opticks: ratios of sines 50 to 77 for the outermost red and 50 to 78 for the outermost violet, so 1.54 and 1.56. The letter of 1672 gives 20 to 31, or 1.55, for the middle rays. No error was stated."
+  }
+ },
+ {
+  "slug": "romer-1676",
+  "year": 1676,
+  "who": "Ole Rømer",
+  "title": "Timing the eclipses of Io",
+  "quantity": "Time for light to cross the Earth's orbit",
+  "unit": "minutes",
+  "digits": 3,
+  "published": {
+   "value": 22,
+   "digits": 2,
+   "note": "22 minutes for twice the distance from the Earth to the Sun, found from many revolutions of Io taken together. The report prints 22 without a unit; minutes are understood. No error was stated. Journal des Sçavans, 7 December 1676."
+  },
+  "modern": {
+   "value": 16.63,
+   "digits": 4,
+   "label": "From today's distance and speed",
+   "note": "2 astronomical units divided by the speed of light."
+  }
+ },
+ {
+  "slug": "huygens-spar-1690",
+  "year": 1690,
+  "who": "Christiaan Huygens, after Rasmus Bartholin",
+  "title": "Two images in Iceland spar",
+  "quantity": "Angle between the two rays",
+  "unit": "degrees",
+  "digits": 3,
+  "published": {
+   "value": 6.667,
+   "digits": 3,
+   "note": "Printed as an angle of about 6 degrees 40 minutes, for light that meets the face squarely. No uncertainty was given."
+  },
+  "modern": {
+   "value": 6.24,
+   "digits": 3,
+   "label": "Calculated from modern indices, yellow light"
+  }
+ },
+ {
+  "slug": "newton-rings-1704",
+  "year": 1704,
+  "who": "Isaac Newton",
+  "title": "Rings between two glasses",
+  "quantity": "Air at the first dark ring",
+  "unit": "nm",
+  "digits": 3,
+  "published": {
+   "value": 285.4,
+   "digits": 4,
+   "note": "1/89000 inch, converted. Newton found 1/88952 and 1/89063 inch with two lenses, for light going straight down. He stated no error. Opticks, Book II, Part I, Observation 6."
+  },
+  "modern": {
+   "value": 277.5,
+   "digits": 4,
+   "label": "Half a wave, brightest daylight",
+   "note": "Half of 555 nm, where the eye is most sensitive. Daylight has no single wavelength. Newton tied his figure to the bright yellow, and 570.8 nm would match it."
+  }
+ },
+ {
+  "slug": "bradley-1728",
+  "year": 1728,
+  "who": "James Bradley",
+  "title": "A star that wanders with the seasons",
+  "quantity": "Time light takes from the Sun to the Earth",
+  "unit": "s",
+  "digits": 3,
+  "published": {
+   "value": 493,
+   "err": 10,
+   "digits": 3,
+   "note": "Stated as 8 minutes 13 seconds, which he thought good to 5 or 10 seconds. It comes from a full yearly range of 40 1/2 arcseconds for a star at the pole of the Earth's orbit, adopted from eight stars. From this star alone he had 8 minutes 12 seconds, with light 10 210 times as fast as the Earth."
+  },
+  "modern": {
+   "value": 499,
+   "digits": 4,
+   "label": "Modern value",
+   "note": "From the modern constant of aberration, 20.49 arcseconds."
+  }
+ },
+ {
+  "slug": "herschel-infrared-1800",
+  "year": 1800,
+  "who": "William Herschel",
+  "title": "A thermometer in the spectrum",
+  "quantity": "Place of the greatest heat, from the end of the visible red",
+  "unit": "inch",
+  "digits": 2,
+  "published": {
+   "text": "probably not less than half an inch",
+   "note": "His words for the distance of the maximum beyond the last visible rays. In March he had found rises of 6 7/8 degrees in the red, 3 1/4 in the green and 2 in the violet. In April, with the half-inch ball his rises were 7 degrees in full red, 8 at the edge, 9 a quarter of an inch beyond, 8 3/4 at half an inch in a stronger Sun, 5 1/4 at one inch and 3 1/8 at one and a half. He stated no uncertainty."
+  },
+  "modern": {
+   "value": 0.22,
+   "digits": 2,
+   "label": "Calculated for this prism",
+   "note": "A crown glass prism of 60 degrees and a half-inch ball. The place depends on the glass, and his is not known."
+  }
+ },
+ {
+  "slug": "young-1804",
+  "year": 1804,
+  "who": "Thomas Young",
+  "title": "A slip of card in a sunbeam",
+  "quantity": "Wavelength of daylight",
+  "unit": "nm",
+  "digits": 3,
+  "published": {
+   "value": 645,
+   "digits": 3,
+   "note": "Young gave intervals of half a wave, in inches. The mean of his three least disturbed values was 0.0000127 inch, converted here to a full wavelength. From Newton's thin plates he had 0.0000112 inch, or 569 nm. He stated no error. With today's theory of an edge, his own three pairs of lines for the wire give 567, 560 and 570 nm (calculated for this page)."
+  },
+  "modern": {
+   "value": 555,
+   "digits": 3,
+   "label": "Brightest daylight to the eye",
+   "note": "White light has no single wavelength. The dark lines are judged where the eye sees most light, near 555 nm."
+  }
+ },
+ {
+  "slug": "malus-1809",
+  "year": 1809,
+  "who": "Étienne-Louis Malus",
+  "title": "Light reflected by two glass plates",
+  "quantity": "Power of the cosine in the brightness law",
+  "unit": "",
+  "digits": 3,
+  "published": {
+   "value": 2,
+   "digits": 1,
+   "note": "He stated that the brightness goes as the square of the cosine of the angle between two lines, one along each plate, both at right angles to the beam. No table of readings and no error were found. His setting for glass was 54° 35' from the upright. The glass here is darkest near 56.3°, because its index is assumed to be 1.50."
+  },
+  "modern": {
+   "value": 2,
+   "digits": 1,
+   "label": "For ideal polarisers",
+   "note": "Follows from Fresnel's reflection laws when one direction of vibration is not reflected at all."
+  }
+ },
+ {
+  "slug": "fraunhofer-1814",
+  "year": 1814,
+  "who": "Joseph Fraunhofer",
+  "title": "A telescope on the spectrum of the Sun",
+  "quantity": "Lamp light minus place D in sunlight",
+  "unit": "seconds of arc",
+  "digits": 2,
+  "published": {
+   "text": "the same place",
+   "note": "He found the bright double line of the lamp exactly where D stands in sunlight. He gave no figure for the difference. He counted about 574 lines between B and H."
+  },
+  "modern": {
+   "value": 0,
+   "digits": 1,
+   "label": "Same element, sodium",
+   "note": "Both come from sodium, at 588.995 and 589.592 nm: dark where the Sun's gas takes the light out, bright where the flame gives it off."
+  }
+ },
+ {
+  "slug": "brewster-1815",
+  "year": 1815,
+  "who": "David Brewster",
+  "title": "The setting that puts out a reflection",
+  "quantity": "Angle between reflected and refracted ray at the darkest setting",
+  "unit": "degrees",
+  "digits": 3,
+  "published": {
+   "value": 90,
+   "digits": 3,
+   "note": "He stated that the two rays are at right angles, and that the index of refraction is the tangent of the angle. His own observed angles for these six bodies give 90.1 degrees on average, calculated here."
+  },
+  "modern": {
+   "value": 90,
+   "digits": 3,
+   "label": "From Fresnel's laws of reflection"
+  }
+ },
+ {
+  "slug": "fresnel-arago-spot-1819",
+  "year": 1819,
+  "who": "Augustin Fresnel and François Arago",
+  "title": "The middle of a round shadow",
+  "quantity": "Wavelength of red light",
+  "unit": "nm",
+  "digits": 3,
+  "published": {
+   "value": 638,
+   "digits": 3,
+   "note": "Wavelength passed by Fresnel's red glass, 0.000638 mm, the mean of his own measurements, which agreed within one percent. Arago's test of the disc was a yes or no: the report says that experiment perfectly confirmed the calculation of a centre as bright as with no screen. For the round opening Fresnel calculated the first black centre at 987 mm, and found it very deep black there, like an ink spot."
+  }
+ },
+ {
+  "slug": "fraunhofer-grating-1821",
+  "year": 1821,
+  "who": "Joseph Fraunhofer",
+  "title": "Sunlight through a frame of wires",
+  "quantity": "Length that belongs to line D",
+  "unit": "nm",
+  "digits": 4,
+  "published": {
+   "value": 588.8,
+   "digits": 4,
+   "note": "Printed as 0.00002175 Paris inch, the mean over ten gratings, for wire spacing times the sine of the angle. Converted here with 27.070 mm to the inch. No uncertainty was stated; his gratings ran from 0.00002173 to 0.00002178."
+  },
+  "modern": {
+   "value": 589.3,
+   "digits": 4,
+   "label": "Middle of the two D lines"
+  }
+ },
+ {
+  "slug": "talbot-1836",
+  "year": 1836,
+  "who": "Henry Fox Talbot",
+  "title": "Looking just behind a grating",
+  "quantity": "Distance over line spacing squared per wavelength",
+  "unit": "p²/λ",
+  "digits": 4,
+  "published": {
+   "text": "No number given",
+   "note": "Talbot gave no distance and no rule; the number you find is a later one. He reported regular bands of red and green, then of blue and yellow, then red and green again, repeated an indefinite number of times as the lens was drawn back."
+  },
+  "modern": {
+   "value": 2,
+   "digits": 1,
+   "label": "Later theory, not Talbot's",
+   "note": "For lines much wider apart than a wavelength the pattern returns after twice the line spacing squared divided by the wavelength. Rayleigh gave the distance in 1881, according to a secondary source."
+  }
+ },
+ {
+  "slug": "faraday-1845",
+  "year": 1845,
+  "who": "Michael Faraday",
+  "title": "Light between the poles of a magnet",
+  "quantity": "Turning in heavy glass against water, equal lengths",
+  "unit": "times",
+  "digits": 2,
+  "published": {
+   "value": 6,
+   "digits": 2,
+   "note": "From his table for equal lengths, water as 1: rock salt 2.2, flint glass 2.8, heavy glass 6.0. He gave it \"without any pretence of offering correct numbers\" and stated no uncertainty."
+  }
+ },
+ {
+  "slug": "fizeau-1849",
+  "year": 1849,
+  "who": "Hippolyte Fizeau",
+  "title": "A toothed wheel times light",
+  "quantity": "Speed of light",
+  "unit": "km/s",
+  "digits": 4,
+  "published": {
+   "value": 315324,
+   "digits": 6,
+   "note": "Stated as 70 948 leagues of 25 to the degree, the mean of 28 observations, with no error given. One such league is 4.444 km. The often quoted 313 000 km/s was worked out later from his rounded wheel speed of 12.6 turns per second."
+  },
+  "modern": {
+   "value": 299792.458,
+   "label": "Defined value, in vacuum",
+   "digits": 6,
+   "note": "With this value the first darkness falls near 12.06 turns per second. Fizeau gave about 12.6."
+  }
+ },
+ {
+  "slug": "fizeau-water-1851",
+  "year": 1851,
+  "who": "Hippolyte Fizeau",
+  "title": "Does flowing water carry light along?",
+  "quantity": "Share of the water's speed",
+  "unit": "of the water's speed",
+  "digits": 2,
+  "published": {
+   "value": 0.5,
+   "digits": 2,
+   "note": "Computed from his numbers: a mean shift of 0.230 fringes from rest in 19 readings, against 0.4597 if the light were fully carried. He took the excess over the expected 0.44 as a sign that the water on the axis runs faster than the average."
+  },
+  "modern": {
+   "value": 0.44,
+   "digits": 2,
+   "label": "From the addition of speeds in relativity",
+   "note": "1 - 1/n² with n = 1.337. Including the change of the index with colour it is slightly larger, about 0.46."
+  }
+ },
+ {
+  "slug": "kirchhoff-bunsen-1860",
+  "year": 1860,
+  "who": "Gustav Kirchhoff and Robert Bunsen",
+  "title": "A metal nobody had seen",
+  "quantity": "Wavelength of the new blue line",
+  "unit": "nm",
+  "digits": 4,
+  "published": {
+   "text": "Two blue lines of a fourth alkali metal",
+   "note": "They announced the metal by its lines. Their paper gives scale divisions and no wavelengths."
+  },
+  "modern": {
+   "value": 455.53,
+   "digits": 5,
+   "label": "Caesium, brighter line",
+   "note": "The weaker line lies at 459.32 nm."
+  }
+ },
+ {
+  "slug": "maxwell-colour-photo-1861",
+  "year": 1861,
+  "who": "James Clerk Maxwell",
+  "title": "Colour from three grey pictures",
+  "quantity": "Exposure through red against blue, for a neutral white",
+  "unit": "times",
+  "digits": 2,
+  "published": {
+   "text": "not as fully photographed as the blue",
+   "note": "No number was given. The lecture says the result, \"if the red and green images had been as fully photographed as the blue, would have been a truly-coloured image of the ribbon\". Exposure times found in popular accounts were not traced to a source."
+  }
+ },
+ {
+  "slug": "tyndall-1861",
+  "year": 1861,
+  "who": "John Tyndall",
+  "title": "Heat through a tube of gas",
+  "quantity": "Heat cut off by a full tube of olefiant gas",
+  "unit": "%",
+  "digits": 3,
+  "published": {
+   "value": 81,
+   "digits": 2,
+   "note": "Stated as about 81 per cent, from 290 of 360 units (70.3 and 75 degrees), measured on 21 November 1860. No uncertainty was quoted, and the pressure is not stated; a full tube is assumed here. Your percentage rests on a whole heat of 308 units; with the 360 of that day the tables would give about 69. For dry air he gave about 0.33 per cent."
+  },
+  "modern": {
+   "text": "No single value",
+   "note": "It depends on the length of the tube, the pressure and the temperature of the source. No modern repeat of this tube was looked up."
+  }
+ },
+ {
+  "slug": "foucault-1862",
+  "year": 1862,
+  "who": "Léon Foucault",
+  "title": "A turning mirror and seven lines",
+  "quantity": "Speed of light",
+  "unit": "km/s",
+  "digits": 4,
+  "published": {
+   "value": 298000,
+   "err": 500,
+   "digits": 4,
+   "note": "Stated as 298 000 km per second of mean time. He thought corrections should not exceed 500 km/s."
+  },
+  "modern": {
+   "value": 299792.458,
+   "label": "Defined value, in vacuum",
+   "digits": 6
+  }
+ },
+ {
+  "slug": "rayleigh-sky-1871",
+  "year": 1871,
+  "who": "John William Strutt, later Lord Rayleigh",
+  "title": "The sky against the sun, colour by colour",
+  "quantity": "Power of the wavelength",
+  "unit": "",
+  "digits": 3,
+  "published": {
+   "value": -4.27,
+   "text": "−4.27, fitted here to his values",
+   "digits": 3,
+   "note": "He printed no fitted power. This one is fitted here to his four observed values, 25 at C, 41 at D, 71 at b and 90 at F, scaled to agree with theory at C. His theory gave 25, 40, 63 and 80. No uncertainty was quoted."
+  },
+  "modern": {
+   "value": -4,
+   "digits": 1,
+   "label": "Inverse fourth power",
+   "note": "His theoretical law, for particles much smaller than a wavelength. It still holds for air, with small corrections."
+  }
+ },
+ {
+  "slug": "abbe-1873",
+  "year": 1873,
+  "who": "Ernst Abbe",
+  "title": "How a microscope makes an image",
+  "quantity": "Finest detail with the widest possible lens",
+  "unit": "wavelengths",
+  "digits": 2,
+  "published": {
+   "text": "half a wavelength",
+   "note": "Stated in words: for the most oblique light the limit is half the wavelength divided by the sine of half the opening angle, and no microscope will go noticeably past half a wavelength of blue light. The formula often printed with his name is not in the paper."
+  },
+  "modern": {
+   "value": 0.5,
+   "digits": 1,
+   "label": "Theory",
+   "note": "Wavelength divided by twice the sine of half the opening angle, for the widest opening in air. Immersion in a liquid shortens the wavelength itself. With the tilt possible here the best reading is 0.51."
+  }
+ },
+ {
+  "slug": "kerr-1875",
+  "year": 1875,
+  "who": "John Kerr",
+  "title": "High voltage across glass",
+  "quantity": "Power of the voltage",
+  "unit": "",
+  "digits": 2,
+  "published": {
+   "text": "No number in 1875",
+   "note": "Light came back at 45° and none at 0° or 90°. Glass acted as if squeezed along the lines of force, carbon disulphide as if stretched. That the effect follows the square of the voltage came later, in Kerr's papers of 1879 and 1880, according to a review of 1932."
+  },
+  "modern": {
+   "value": 2,
+   "digits": 2,
+   "label": "Square law, 1879 to 1880"
+  }
+ },
+ {
+  "slug": "balmer-1885",
+  "year": 1885,
+  "who": "Johann Jakob Balmer",
+  "title": "The lines of hydrogen",
+  "quantity": "Common length behind the lines",
+  "unit": "x 10⁻⁷ mm",
+  "digits": 5,
+  "published": {
+   "value": 3645.6,
+   "digits": 5,
+   "note": "Balmer called it the fundamental number of hydrogen. He gave no uncertainty, but found the formula within 1/40000 of the wavelength for the four lines."
+  },
+  "modern": {
+   "value": 3646.01,
+   "digits": 5,
+   "label": "From the Rydberg constant, in air",
+   "note": "Four divided by the Rydberg constant for hydrogen, brought from vacuum into air. The wavelengths measured before 1885 used here come out about one part in 9000 lower."
+  }
+ },
+ {
+  "slug": "michelson-morley-1887",
+  "year": 1887,
+  "who": "Albert A. Michelson and Edward W. Morley",
+  "title": "Looking for the ether wind",
+  "quantity": "Largest fringe shift allowed",
+  "unit": "fringe",
+  "digits": 2,
+  "published": {
+   "text": "less than 0.02 fringe",
+   "note": "They expected 0.4 fringe and wrote that the observed shift was \"certainly less than the twentieth part of this, and probably less than the fortieth part\": less than 0.02, probably less than 0.01 fringe."
+  },
+  "modern": {
+   "text": "none found; below 1 part in 10¹⁷ of the speed of light",
+   "label": "Rotating resonators, 2009",
+   "note": "Herrmann and others compared two optical resonators at right angles on a turntable. The figure is the limit on how much the speed of light depends on direction."
+  }
+ },
+ {
+  "slug": "hertz-1888",
+  "year": 1888,
+  "who": "Heinrich Hertz",
+  "title": "Electric waves in a dark room",
+  "quantity": "Wavelength",
+  "unit": "m",
+  "digits": 3,
+  "published": {
+   "value": 9.6,
+   "digits": 2,
+   "note": "From equal places at 1.72 and 4.12 m from the wall. Hertz gave 4.8 m, in his words the half wavelength. Full wavelengths are used here. No formal error was stated; he fixed positions to within a few centimetres."
+  },
+  "modern": {
+   "value": 8.39,
+   "digits": 3,
+   "label": "Expected",
+   "note": "The speed of light times the period that Hertz calculated from the size of his sender, twice 1.4 x 10⁻⁸ s. He later accepted that the room had distorted his results with long waves."
+  }
+ },
+ {
+  "slug": "lippmann-1891",
+  "year": 1891,
+  "who": "Gabriel Lippmann",
+  "title": "Colour without dye",
+  "quantity": "Half a wavelength in air, average over the plate",
+  "unit": "nm",
+  "digits": 3,
+  "published": {
+   "value": 250,
+   "digits": 2,
+   "note": "About one four-thousandth of a millimetre on average, as given in 1891 by A. Berget in his book on the method. This is half a wavelength in air. Inside the layer the planes lie closer by the refractive index. No error was stated."
+  },
+  "modern": {
+   "value": 275,
+   "digits": 3,
+   "label": "Half of 550 nm, mid-spectrum",
+   "note": "Your value depends on which colours you measured: from 200 nm for violet at 400 nm to 350 nm for red at 700 nm."
+  }
+ },
+ {
+  "slug": "zeeman-1896",
+  "year": 1896,
+  "who": "Pieter Zeeman",
+  "title": "A salt flame in a strong magnet",
+  "quantity": "Charge over mass",
+  "unit": "x 10⁷ emu/g",
+  "digits": 3,
+  "published": {
+   "text": "of the order of 10⁷ emu/g",
+   "note": "He called it a first approximation and gave no error. His widening, 1 part in 40 of the distance between the lines at about 10 000 gauss, gives 1.6 x 10⁷ when put into the formula. The sign, after his correction: negative."
+  },
+  "modern": {
+   "value": 1.7588,
+   "digits": 5,
+   "label": "Electron, modern value",
+   "note": "The same as 1.7588 x 10¹¹ coulomb per kilogram. emu stands for the electromagnetic unit of charge, 10 coulomb."
+  }
+ },
+ {
+  "slug": "fabry-perot-1899",
+  "year": 1899,
+  "who": "Alfred Perot and Charles Fabry",
+  "title": "Light caught between two mirrors",
+  "quantity": "Fringes from one coincidence to the next",
+  "unit": "fringes",
+  "digits": 3,
+  "published": {
+   "value": 1000,
+   "digits": 1,
+   "note": "The two sets of rings coincide again after about 1000 fringes. No error was given. Astrophysical Journal 9, 87 (1899)."
+  },
+  "modern": {
+   "value": 987,
+   "digits": 3,
+   "label": "From today's wavelengths",
+   "note": "588.995 nm and 589.592 nm in air: the rings meet every 0.2908 mm of gap."
+  }
+ },
+ {
+  "slug": "rubens-planck-1900",
+  "year": 1900,
+  "who": "Heinrich Rubens and Ferdinand Kurlbaum",
+  "title": "Heat rays of very long wavelength",
+  "quantity": "The constant hc/k in the law of heat radiation",
+  "unit": "µm K",
+  "digits": 3,
+  "published": {
+   "value": 13000,
+   "err": 800,
+   "digits": 3,
+   "note": "Not stated by them. Computed here by fitting Planck's formula to the 16 readings in their table, both crystals together. Their own verdict was that Planck's formula fits within the errors and Wien's cannot."
+  },
+  "modern": {
+   "value": 14387.8,
+   "digits": 5,
+   "note": "hc/k from the defined constants."
+  }
+ },
+ {
+  "slug": "nichols-hull-1901",
+  "year": 1901,
+  "who": "E. F. Nichols and G. F. Hull",
+  "title": "The push of light",
+  "quantity": "Measured force / expected force",
+  "unit": "",
+  "digits": 3,
+  "published": {
+   "value": 0.78,
+   "digits": 2,
+   "note": "1901: 0.000105 dyne measured, 0.000134 dyne computed. In 1903 the authors found the fault in the power meter, not in the balance: put right, the difference for 1901 would be about 3 per cent. For a beam through air, their measurements of 1903 gave 7.01 measured to 7.05 computed."
+  },
+  "modern": {
+   "value": 1,
+   "digits": 2,
+   "label": "Exact relation",
+   "note": "Force = (1 + reflected share) x power / speed of light."
+  }
+ },
+ {
+  "slug": "taylor-feeble-light-1909",
+  "year": 1909,
+  "who": "Geoffrey Ingram Taylor",
+  "title": "Three months of almost no light",
+  "quantity": "Sharpness of the fringes, weakest light against direct light",
+  "unit": "",
+  "digits": 3,
+  "published": {
+   "text": "No loss of sharpness in any case",
+   "note": "\"In no case was there any diminution in the sharpness of the pattern\", judged by eye on five plates. No number and no uncertainty were given."
+  },
+  "modern": {
+   "value": 1,
+   "digits": 3,
+   "label": "Quantum theory"
+  }
+ },
+ {
+  "slug": "leavitt-1912",
+  "year": 1912,
+  "who": "Henrietta Leavitt and Edward Pickering",
+  "title": "Changing stars in one small cloud",
+  "quantity": "Logarithm of the period, for one magnitude",
+  "unit": "",
+  "digits": 2,
+  "published": {
+   "value": 0.48,
+   "digits": 2,
+   "note": "\"The logarithm of the period increases by about 0.48 for each increase of one magnitude in brightness.\" From 25 stars, at maximum and at minimum. No uncertainty was given."
+  },
+  "modern": {
+   "value": 0.463,
+   "digits": 3,
+   "label": "Least squares through the 25 printed maxima",
+   "note": "Calculated here from the table of 1912, with the logarithm of the period fitted against the magnitude. It is not a modern measurement. The eight stars offered here, taken with their printed values, give 0.43 ± 0.03, a little less than all 25."
+  }
+ },
+ {
+  "slug": "bragg-1913",
+  "year": 1913,
+  "who": "William Henry and William Lawrence Bragg",
+  "title": "X-rays mirrored by rock salt",
+  "quantity": "Wavelength of the strong palladium rays",
+  "unit": "angstrom",
+  "digits": 3,
+  "published": {
+   "value": 0.576,
+   "digits": 3,
+   "note": "From their book of 1915: palladium rays on the cube face, peaks at 5.9°, 11.85° and 18.15°. No error is given in the pages read. The first paper of April 1913 used a platinum target."
+  },
+  "modern": {
+   "value": 0.5869,
+   "digits": 4,
+   "label": "Modern value",
+   "note": "Mean of two close lines at 0.5855 and 0.5898 angstrom, weighted 2 to 1. This instrument does not separate them."
+  }
+ },
+ {
+  "slug": "sagnac-1913",
+  "year": 1913,
+  "who": "Georges Sagnac",
+  "title": "Light in a spinning loop",
+  "quantity": "Fringe offset per turn per second",
+  "unit": "fringes per turn/s",
+  "digits": 3,
+  "published": {
+   "value": 0.0337,
+   "digits": 3,
+   "note": "Computed here from his four runs, central fringe: 0.026, 0.070, 0.072 and 0.077 fringes at 0.86, 1.88, 2.2 and 2.35 turns per second, by a line through zero. He stated no uncertainty."
+  },
+  "modern": {
+   "value": 0.0333,
+   "digits": 3,
+   "label": "From relativity",
+   "note": "16 pi S / (wavelength x c) with S = 866 cm² and 436 nm."
+  }
+ },
+ {
+  "slug": "millikan-photoelectric-1916",
+  "year": 1916,
+  "who": "Robert A. Millikan",
+  "title": "A machine shop in a vacuum",
+  "quantity": "Planck's constant",
+  "unit": "x 10⁻³⁴ J s",
+  "digits": 4,
+  "published": {
+   "value": 6.57,
+   "err": 0.033,
+   "digits": 3,
+   "note": "Printed as 6.57 x 10⁻²⁷ erg s, with a precision of about 0.5 per cent, from sodium and lithium. The slope he adopted for sodium, 4.128 x 10⁻¹⁵ V s, is only 0.2 per cent low; most of the difference in h comes from his value of the electron's charge."
+  },
+  "modern": {
+   "value": 6.62607015,
+   "label": "Defined value",
+   "digits": 6
+  }
+ },
+ {
+  "slug": "eddington-eclipse-1919",
+  "year": 1919,
+  "who": "Frank Dyson, Arthur Eddington and Charles Davidson",
+  "title": "Seven stars beside a dark Sun",
+  "quantity": "Bending at the Sun's edge",
+  "unit": "arcsec",
+  "digits": 3,
+  "published": {
+   "value": 1.98,
+   "digits": 3,
+   "note": "Sobral, 4-inch lens, seven plates, with a probable error of about 0.12: an even chance that the error is smaller than this, which is about 0.18 as a standard deviation. Principe gave 1.61, probable error about 0.30. The Sobral astrographic plates gave 0.93 and were given little weight. A new measurement of the Sobral plates in 1979 gave 1.90 ± 0.11 for the 4-inch lens and 1.55 ± 0.34 for the astrographic one. Phil. Trans. R. Soc. A 220, 291 (1920)."
+  },
+  "modern": {
+   "value": 1.751,
+   "digits": 4,
+   "label": "General relativity",
+   "note": "4GM/(c²R). Radio signals to the Cassini spacecraft agree with the theory to about 0.002 percent."
+  }
+ },
+ {
+  "slug": "michelson-betelgeuse-1920",
+  "year": 1920,
+  "who": "Albert Michelson and Francis Pease",
+  "title": "Measuring a star that looks like a point",
+  "quantity": "Angular diameter of Betelgeuse",
+  "unit": "arcsec",
+  "digits": 3,
+  "published": {
+   "value": 0.047,
+   "err": 0.0047,
+   "digits": 2,
+   "note": "Fringes gone at 121 inches (3.07 m), for 575 nm and an evenly bright disk. The authors put the uncertainty at about 10 percent. Astrophysical Journal 53, 249 (1921)."
+  },
+  "modern": {
+   "value": 0.04205,
+   "digits": 4,
+   "label": "Near infrared, 2011",
+   "note": "Evenly bright disk, 0.04205 ± 0.00005 arcsec (Ohnaka et al.). Published diameters run from 0.042 to 0.056 arcsec, depending on the wavelength."
+  }
+ },
+ {
+  "slug": "compton-1923",
+  "year": 1923,
+  "who": "Arthur H. Compton",
+  "title": "X-rays scattered by graphite",
+  "quantity": "Wavelength shift at 90 degrees",
+  "unit": "Å",
+  "digits": 3,
+  "published": {
+   "value": 0.022,
+   "digits": 2,
+   "note": "From his molybdenum line: 0.708 Å before and 0.730 Å after scattering at 90 degrees. He stated no error. His theory gave 0.024 Å."
+  },
+  "modern": {
+   "value": 0.0242631,
+   "label": "Planck's constant / (electron mass x speed of light)",
+   "digits": 5
+  }
+ },
+ {
+  "slug": "raman-1928",
+  "year": 1928,
+  "who": "C. V. Raman and K. S. Krishnan",
+  "title": "Light scattered by a clear liquid",
+  "quantity": "Shift of benzene's strongest new line",
+  "unit": "cm⁻¹",
+  "digits": 3,
+  "published": {
+   "text": "no number in the Nobel lecture",
+   "note": "Raman's Nobel lecture describes the new lines and their agreement with infrared frequencies of the molecules, but its text prints no value for this shift. The first papers of 1928 were not opened."
+  },
+  "modern": {
+   "value": 992,
+   "digits": 3,
+   "label": "Benzene, NIST",
+   "note": "The ring of carbon atoms breathing in and out. Per centimetre: the number of waves in one centimetre."
+  }
+ },
+ {
+  "slug": "hubble-1929",
+  "year": 1929,
+  "who": "Edwin Hubble",
+  "title": "Distance and velocity of the nebulae",
+  "quantity": "Velocity per million parsecs",
+  "unit": "km/s per Mpc",
+  "digits": 3,
+  "published": {
+   "value": 500,
+   "digits": 3,
+   "note": "His round number, between two solutions: 465 ± 50 from 24 single nebulae and 513 ± 60 from 9 groups. Both also solve for the motion of the Sun, which this page does not: with his printed values alone, a line through zero then gives 424 and a free line 454."
+  },
+  "modern": {
+   "value": 70,
+   "digits": 2,
+   "label": "Rounded; two methods give 67.4 and 73.0"
+  }
+ },
+ {
+  "slug": "cherenkov-1934",
+  "year": 1934,
+  "yearText": "1934 to 1937",
+  "who": "Pavel Cherenkov",
+  "title": "The blue glow of clean liquids",
+  "quantity": "Speed of the electrons",
+  "unit": "of the speed of light",
+  "digits": 3,
+  "published": {
+   "value": 0.847,
+   "digits": 3,
+   "note": "Not a measurement of the speed. It is the effective speed that Cherenkov's Nobel lecture of 1958 uses for electrons from radium. What was measured are the angles, which there are 28.0° in water, 34.5° in cyclohexane, 38.5° in benzene and 41.0° in ethyl cinnamate; no errors were found. With a second source the angle in water was 33.5°, about 3° more than the speed given for it predicts."
+  }
+ },
+ {
+  "slug": "zernike-phase-contrast-1934",
+  "year": 1934,
+  "who": "Frits Zernike",
+  "title": "Seeing what is perfectly clear",
+  "quantity": "Gain in contrast from a strip that lets 25 % through",
+  "unit": "times",
+  "digits": 3,
+  "published": {
+   "value": 2,
+   "digits": 2,
+   "note": "By his Nobel lecture of 1953, letting 25 percent through doubles the contrast, and 4 percent gives five times. It is a stated rule, not a measurement with an error. The first paper of 1934 showed a method and is not quoted here for a number."
+  },
+  "modern": {
+   "value": 2,
+   "digits": 2,
+   "label": "Rule for very small delays",
+   "note": "One divided by the square root of the light let through. For larger delays the exact value is a little higher where the detail is bright and lower where it is dark."
+  }
+ },
+ {
+  "slug": "ives-stilwell-1938",
+  "year": 1938,
+  "who": "Herbert Ives and G. R. Stilwell",
+  "title": "A moving atom as a clock",
+  "quantity": "Share of the slowing that relativity predicts",
+  "unit": "",
+  "digits": 3,
+  "published": {
+   "value": 0.97,
+   "err": 0.013,
+   "digits": 2,
+   "note": "Computed here from their eight published pairs of lines, on seven plates, by a line through zero; the error is the scatter only. They gave no formal error, and a later analysis judged the real uncertainty larger than the apparent 2 to 3 percent."
+  },
+  "modern": {
+   "value": 1,
+   "digits": 3,
+   "label": "Relativity"
+  }
+ },
+ {
+  "slug": "gabor-hologram-1948",
+  "year": 1948,
+  "who": "Dennis Gabor",
+  "title": "A picture without a lens",
+  "quantity": "Distance of the speck from the plate",
+  "unit": "mm",
+  "digits": 3,
+  "published": {
+   "text": "no number, an image",
+   "note": "The result was the image itself. In his Nobel lecture Gabor called it far from perfect, disturbed by streaks in the glass and by the second image."
+  },
+  "modern": {
+   "value": 6.8,
+   "digits": 2,
+   "label": "Where the speck was put",
+   "note": "Set in this model. Bring the focus there and see."
+  }
+ },
+ {
+  "slug": "hanbury-brown-twiss-1956",
+  "year": 1956,
+  "who": "Robert Hanbury Brown and Richard Twiss",
+  "title": "Two searchlight mirrors size up Sirius",
+  "quantity": "Angular diameter of Sirius",
+  "unit": "milliarcseconds",
+  "digits": 2,
+  "published": {
+   "value": 6.8,
+   "err": 0.5,
+   "digits": 2,
+   "note": "Stated as 0.0068 ± 0.0005 seconds of arc. The error is a probable error (even odds); as a standard error it would be about 0.74 milliarcseconds."
+  },
+  "modern": {
+   "value": 5.936,
+   "err": 0.016,
+   "label": "Infrared interferometry, 2003",
+   "digits": 4,
+   "note": "Uniform disc, the same simple model as here. Allowing for the darker edge of the star gives 6.039 ± 0.019."
+  }
+ },
+ {
+  "slug": "maiman-1960",
+  "year": 1960,
+  "who": "Theodore Maiman",
+  "title": "A flash around a ruby",
+  "quantity": "Wavelength of the red light under a strong flash",
+  "unit": "nm",
+  "digits": 5,
+  "published": {
+   "value": 694.3,
+   "digits": 4,
+   "note": "Given as 6943 angstrom, for the stimulated light. No uncertainty was quoted. Read in a French translation of the letter."
+  },
+  "modern": {
+   "value": 694.3,
+   "digits": 4,
+   "label": "Ruby laser, usual value"
+  }
+ },
+ {
+  "slug": "pound-rebka-1960",
+  "year": 1960,
+  "who": "Robert Pound and Glen Rebka",
+  "title": "Weighing light in a tower",
+  "quantity": "Shift, up minus down",
+  "unit": "parts in 10¹⁵",
+  "digits": 3,
+  "published": {
+   "value": 5.13,
+   "err": 0.51,
+   "digits": 3,
+   "note": "From about ten days of data, stated as -(5.13 ± 0.51) x 10⁻¹⁵, the sign meaning that rising rays lose energy. The paper gives the ratio to the prediction as 1.05 ± 0.10."
+  },
+  "modern": {
+   "value": 4.92,
+   "digits": 3,
+   "label": "Predicted, 2 g h / c²",
+   "note": "For twice the height of 74 feet. The prediction itself has since been confirmed far more closely: with two Galileo satellites in 2018 to a few parts in 100 000."
+  }
+ },
+ {
+  "slug": "franken-1961",
+  "year": 1961,
+  "who": "Peter Franken, Alan Hill, Wilbur Peters and Gabriel Weinreich",
+  "title": "A laser pulse through quartz",
+  "quantity": "Wavelength of the new light",
+  "unit": "nm",
+  "digits": 4,
+  "published": {
+   "value": 347.2,
+   "digits": 4,
+   "note": "Given as 3472 angstrom, from red light of 6943 angstrom. No uncertainty was quoted."
+  },
+  "modern": {
+   "value": 347.15,
+   "digits": 5,
+   "label": "Exactly half of 694.3 nm"
+  }
+ },
+ {
+  "slug": "penzias-wilson-1965",
+  "year": 1965,
+  "who": "Arno Penzias and Robert Wilson",
+  "title": "A horn antenna against liquid helium",
+  "quantity": "Horn noise less air, losses and ground",
+  "unit": "K",
+  "digits": 2,
+  "published": {
+   "value": 3.5,
+   "err": 1,
+   "digits": 2,
+   "note": "Stated as 3.5 ± 1.0 K at 4080 Mc/s, unaccounted for: 6.7 K in all, less 2.3 K for the air and 0.9 K for losses and ground. Wilson's later table gives 3.4 ± 1 K. This page uses the printed total, so it returns the published value and does not test the modern one."
+  },
+  "modern": {
+   "value": 2.725,
+   "label": "Cosmic microwave background",
+   "digits": 4
+  }
+ },
+ {
+  "slug": "lunar-ranging-1969",
+  "year": 1969,
+  "who": "James Faller, Joseph Wampler and others",
+  "title": "A laser pulse to the Moon and back",
+  "quantity": "Echo later than predicted",
+  "unit": "µs",
+  "digits": 3,
+  "published": {
+   "value": 1.75,
+   "err": 0.25,
+   "digits": 3,
+   "note": "Printed log, run 18, 12:03 universal time: 19 counts in channel 6, open from 1.5 to 2.0 µs after the predicted time. The middle and half width are taken here. Two other runs fell in two channels at once, which gave 0.1 µs, or about 15 m."
+  }
+ },
+ {
+  "slug": "aspect-1982",
+  "year": 1982,
+  "who": "Alain Aspect, Philippe Grangier and Gérard Roger",
+  "title": "Two photons, four angles",
+  "quantity": "S",
+  "unit": "",
+  "digits": 4,
+  "published": {
+   "value": 2.697,
+   "err": 0.015,
+   "digits": 4,
+   "note": "One standard deviation. The authors expected 2.70 ± 0.05 from quantum theory for their polarimeters and lenses. Phys. Rev. Lett. 49, 91 (1982)."
+  },
+  "modern": {
+   "value": 2.8284,
+   "digits": 4,
+   "label": "Quantum theory, perfect apparatus",
+   "note": "2√2. No pair of photons can give more in quantum theory. Experiments since 2015 that closed the main loopholes also passed 2; their setups differ, so no single modern value belongs here."
+  }
+ },
+ {
+  "slug": "optical-molasses-1985",
+  "year": 1985,
+  "who": "Steven Chu and co-workers",
+  "title": "Atoms in thick light",
+  "quantity": "Temperature of the sodium atoms",
+  "unit": "µK",
+  "digits": 3,
+  "published": {
+   "text": "240 (+200, -60) µK",
+   "note": "Stated for a colour of the light that was, in the words of a later paper, not well known."
+  },
+  "modern": {
+   "value": 240,
+   "digits": 3,
+   "label": "Lowest by Doppler cooling theory",
+   "note": "It follows from the width of the line alone, 10 MHz here, and is reached half a width below the line. In 1988 another group measured 43 ± 20 µK, far below this."
+  }
+ },
+ {
+  "slug": "strickland-mourou-1985",
+  "year": 1985,
+  "who": "Donna Strickland and Gérard Mourou",
+  "title": "Stretch, amplify, squeeze",
+  "quantity": "Highest peak power",
+  "unit": "GW",
+  "digits": 2,
+  "published": {
+   "value": 1,
+   "digits": 1,
+   "note": "About 1 GW: 2 mJ in 2 ps, the limit of the camera, ten times a second. No uncertainty was given. The camera here blurs every pulse by its 2 ps limit, so the shortest one, 1.5 ps, reads about 2.5 ps. With 2 mJ your value then comes out near 0.8 GW, below the published one."
+  },
+  "modern": {
+   "text": "Petawatts, by the same scheme",
+   "note": "A petawatt is a million gigawatts."
+  }
+ },
+ {
+  "slug": "ashkin-tweezers-1986",
+  "year": 1986,
+  "who": "Arthur Ashkin, J. M. Dziedzic, J. E. Bjorkholm and Steven Chu",
+  "title": "Held by a single beam",
+  "quantity": "Smallest bead held",
+  "unit": "nm",
+  "digits": 2,
+  "published": {
+   "value": 25,
+   "digits": 2,
+   "note": "Dielectric particles from 10 µm down to about 25 nm were trapped in water. The smallest were silica. No error was given. Optics Letters 11, 288 (1986), abstract; silica from Ashkin's later account."
+  },
+  "modern": {
+   "text": "Depends on power",
+   "label": "Limit in theory",
+   "note": "The well becomes shallower with the cube of the diameter: half the size needs eight times the power for the same hold. There is no smallest size as such."
+  }
+ },
+ {
+  "slug": "grangier-1986",
+  "year": 1986,
+  "who": "Philippe Grangier, Gérard Roger and Alain Aspect",
+  "title": "Very weak light at a beam splitter",
+  "quantity": "Coincidences compared with chance",
+  "unit": "",
+  "digits": 2,
+  "published": {
+   "value": 0.18,
+   "err": 0.06,
+   "digits": 2,
+   "note": "At 8 800 gates a second, 9 ns gates and 5 hours: 9 coincidences where about 50 were expected by chance. The error is one standard deviation."
+  },
+  "modern": {
+   "value": 0.205,
+   "digits": 3,
+   "label": "Quantum formula of the paper for this rate and a 9 ns gate"
+  }
+ },
+ {
+  "slug": "hong-ou-mandel-1987",
+  "year": 1987,
+  "who": "C. K. Hong, Z. Y. Ou and Leonard Mandel",
+  "title": "Two photons at a beam splitter",
+  "quantity": "Length of a photon in time",
+  "unit": "fs",
+  "digits": 3,
+  "published": {
+   "text": "about 100 fs",
+   "note": "From the abstract. The text gives a dip about 16 µm wide at half height, about 50 fs, 'which should really be doubled to allow for the greater movement of the mirror image'. No uncertainty was quoted for the width."
+  },
+  "modern": {
+   "text": "111 fs from their filter bandwidth",
+   "label": "Expected",
+   "note": "Calculated here from the paper's own formula with the bandwidth it states, 3 x 10¹³ rad/s. It is a property of the filters, not a constant of nature."
+  }
+ },
+ {
+  "slug": "mayor-queloz-1995",
+  "year": 1995,
+  "who": "Michel Mayor and Didier Queloz",
+  "title": "The velocity of a star, night by night",
+  "quantity": "Least mass of the companion",
+  "unit": "Jupiter masses",
+  "digits": 3,
+  "published": {
+   "value": 0.47,
+   "err": 0.02,
+   "digits": 2,
+   "note": "Stated as the mass times the sine of the unknown tilt of the orbit, from a period of 4.2293 ± 0.0011 days, a swing of 59 ± 3 m/s and 35 measurements."
+  },
+  "modern": {
+   "value": 0.464,
+   "digits": 3,
+   "label": "Rosenthal and others, 2021, ± 0.014"
+  }
+ },
+ {
+  "slug": "frequency-comb-1999",
+  "year": 1999,
+  "base": 335115000,
+  "who": "Thomas Udem, Jörg Reichert, Ronald Holzwarth and Theodor Hänsch",
+  "title": "Counting the waves of light",
+  "quantity": "Middle of the two caesium lines, above 335 115 000 MHz",
+  "unit": "MHz",
+  "digits": 6,
+  "published": {
+   "value": 966.522,
+   "err": 0.041,
+   "digits": 6,
+   "note": "Half of the published sum of two components, 670 231 933 044 kHz with an uncertainty of 81 kHz, as quoted in 2006."
+  },
+  "modern": {
+   "value": 966.445,
+   "digits": 6,
+   "label": "2006 value",
+   "note": "Half of 670 231 932 889.9 kHz, uncertainty 4.8 kHz."
+  }
+ },
+ {
+  "slug": "hau-slow-light-1999",
+  "year": 1999,
+  "who": "Lene Hau, Stephen Harris, Zachary Dutton and Cyrus Behroozi",
+  "title": "Light slowed to a crawl",
+  "quantity": "Slowest speed of the pulse",
+  "unit": "m/s",
+  "digits": 3,
+  "published": {
+   "value": 17,
+   "digits": 2,
+   "note": "At 50 billionths of a degree with 12 mW/cm², in a nearly pure condensate; no error is given for it. The pulse shown in the paper went at 32.5 ± 0.5 m/s, at 450 billionths of a degree. The paper calls the slowest pulse twenty million times slower than light in empty space. The model on this page is set by these two speeds, so agreement with them is no test."
+  }
+ },
+ {
+  "slug": "attosecond-2001",
+  "year": 2001,
+  "who": "P. M. Paul, H. G. Muller, Pierre Agostini and others",
+  "title": "Pulses built from locked colours",
+  "quantity": "Length of one burst, full width at half height",
+  "unit": "as",
+  "digits": 3,
+  "published": {
+   "value": 250,
+   "digits": 3,
+   "note": "Stated in the abstract as a train of 250 attosecond pulses. An uncertainty was not found in the sources opened."
+  },
+  "modern": {
+   "value": 241,
+   "digits": 3,
+   "label": "Five equal waves exactly in step"
+  }
+ },
+ {
+  "slug": "ligo-2015",
+  "year": 2015,
+  "who": "LIGO and Virgo Collaborations",
+  "title": "Two black holes in the noise",
+  "quantity": "Chirp mass",
+  "unit": "solar masses",
+  "digits": 3,
+  "published": {
+   "value": 30,
+   "digits": 2,
+   "note": "Read off by the authors from frequency and its rate of change: about 30 solar masses, as seen from Earth. A second paper by the collaboration uses the zero crossings, as you do here, and gets about 37. The hand method treats the orbit as if it were always wide, which is no longer true in the last turns. The delay between the sites was 6.9 ms (+0.5, -0.4)."
+  },
+  "modern": {
+   "value": 30.6,
+   "digits": 3,
+   "label": "From the masses in the same paper",
+   "note": "Computed from the fitted masses of 36 and 29 solar masses and the redshift of 0.09."
+  }
+ },
+ {
+  "slug": "event-horizon-2019",
+  "year": 2019,
+  "who": "Event Horizon Telescope Collaboration",
+  "title": "A telescope as wide as the Earth",
+  "quantity": "Diameter of the ring",
+  "unit": "µas",
+  "digits": 3,
+  "published": {
+   "value": 42,
+   "err": 3,
+   "digits": 2,
+   "note": "Diameter of the ring, from images and models of data taken on four days in April 2017. With a distance of 16.8 ± 0.8 million parsecs this gave a mass of 6.5 ± 0.7 billion suns."
+  }
+ }
+]

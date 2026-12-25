@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as P from '../web/x/ives-stilwell-1938.physics.js';
+const near = (a, b, e) => assert.ok(Math.abs(a - b) <= e, `${a} is not within ${e} of ${b}`);
+test('speeds at 6788 V from three atoms and 13560 V from two', () => { near(P.beta(6788, 3), 0.002196, 1e-6); near(P.beta(13560, 2), 0.003801, 1e-6); });
+test('shifts at 18350 V: 21.49 and 0.0475 angstrom', () => { const b = P.beta(18350, 2); near(P.LAMBDA * b, 21.49, 0.005); near(P.LAMBDA * (P.gamma(b) - 1), 0.0475, 5e-5); });
+test('the two lines give back both shifts', () => { const b = P.beta(13560, 2), l = P.lines(b); near(P.drift(l.front, P.LAMBDA, l.back), 0.0351, 1e-4); near(P.share([[P.half(l.front, l.back), P.drift(l.front, P.LAMBDA, l.back)]]).k, 1, 1e-4); });
+test('without slowing the middle stays at rest', () => { const l = P.lines(0.004, 0); near(P.drift(l.front, P.LAMBDA, l.back), 0, 1e-9); });
+test('published plates give 0.97 of the slowing', () => { const f = P.share(P.PLATES.map((p) => [p[2], p[3]]), 1); near(f.k, 0.968, 0.001); });
+test('settings good to 0.002 angstrom give one within 0.12', () => { const e = [0.002, -0.002, 0.001, -0.001], n = [8, 11, 14, 19].map((v, i) => { const l = P.lines(P.beta(v * 1000, 2)); return [P.half(l.front, l.back), P.drift(l.front + e[i], P.LAMBDA - e[3 - i], l.back + e[i])]; }); near(P.share(n).k, 1, 0.12); });

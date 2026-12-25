@@ -1,0 +1,29 @@
+{
+ "slug": "compton-1923", "year": 1923, "who": "Arthur H. Compton", "title": "X-rays scattered by graphite",
+ "question": "X-rays bounce off the electrons in graphite. A wave would keep its wavelength. Does it change, and how much?",
+ "quantity": "Wavelength shift at 90 degrees", "unit": "Å", "digits": 3,
+ "steps": [
+  "With the direct beam, sweep the crystal. In the spectrum, drag the mark onto the tall line and note it.",
+  "Turn the arm to 90 degrees and sweep two or three times. Drag the mark until the curve follows the points, and note the line.",
+  "Do the same at 45 and 135 degrees. The line through the shifts gives the result for 90 degrees."
+ ],
+ "published": {"value": 0.022, "digits": 2, "note": "From his molybdenum line: 0.708 Å before and 0.730 Å after scattering at 90 degrees. He stated no error. His theory gave 0.024 Å."},
+ "modern": {"value": 0.0242631, "label": "Planck's constant / (electron mass x speed of light)", "digits": 5},
+ "story": [
+  "In wave theory the electrons in graphite swing in time with the X-rays and send out the same wavelength. Compton treated the ray instead as a particle that strikes a single electron and gives it part of its energy and momentum. The wavelength then grows by an amount that depends only on the angle. In May 1923 he published that theory with one crystal spectrum of molybdenum rays scattered at 90 degrees, and with values for gamma rays estimated from their absorption in lead.",
+  "A second paper in November reported the spectra at 45, 90 and 135 degrees, with each line split into one that keeps its wavelength and one that is shifted. The instrument here follows that later set of angles."
+ ],
+ "simplified": [
+  "The arm is our choice. In the drawing in his November paper the slits and the crystal stand in one line through the wall of a lead box, and the graphite sits about 2 cm from the target of the tube, inside the box. The pages we saw do not say how he changed the angle.",
+  "The slits here let through about twice the range of angles of his, which were 0.1 mm wide and 18 cm apart. The counting rate and the background are assumed. He read an ionization chamber; here its reading fluctuates like a count.",
+  "The share of the line that keeps its wavelength is assumed: 35, 30 and 25 per cent at 45, 90 and 135 degrees.",
+  "The shifted line is broader because the electrons in graphite move and the slits accept a range of angles. Both amounts are assumed.",
+  "The model uses the modern wavelengths of the molybdenum lines, centred at 0.711 Å, and a calcite spacing of 3.029 Å. Compton gave 0.708 Å. The shift does not depend on this.",
+  "The curve drawn through your points has the right line widths built in. Only its position is yours to choose; the heights are fitted.",
+  "Each spectrum is drawn to its own scale. The scattered beam was far weaker than the direct one."
+ ],
+ "sources": [
+  {"text": "A. H. Compton, A Quantum Theory of the Scattering of X-rays by Light Elements, Physical Review 21, 483 (1923)", "url": "https://history.aip.org/exhibits/gap/PDF/compton.pdf", "for": "theory, molybdenum spectrum at 90 degrees, gamma-ray values"},
+  {"text": "A. H. Compton, The Spectrum of Scattered X-Rays, Physical Review 22, 409 (1923)", "url": "https://doi.org/10.1103/PhysRev.22.409", "for": "apparatus, the three angles and the split line; only the abstract and pages 410 and 411 were seen"}
+ ]
+}

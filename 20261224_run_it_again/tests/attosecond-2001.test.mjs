@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as P from '../web/x/attosecond-2001.physics.js';
+import { readFileSync } from 'node:fs';
+const near = (a, b, e) => assert.ok(Math.abs(a - b) <= e, `${a} is not within ${e} of ${b}`);
+test('period 2.669 fs, half of it between bursts', () => { near(P.PERIOD, 2.669, 0.001); const p = P.chain([0, 0, 0, 0], [0, 0, 0, 0]); near(P.burst(0, p), P.burst(P.PERIOD / 2, p), 1e-9); assert.ok(P.burst(P.PERIOD / 4, p) < 0.1); });
+test('harmonics 17.05 to 29.45 eV, electrons 1.29 to 13.69 eV', () => { near(11 * P.QUANTUM, 17.05, 0.01); near(19 * P.QUANTUM, 29.45, 0.01); near(P.electron(11), 1.29, 0.01); near(P.electron(19), 13.69, 0.01); });
+test('five equal harmonics in step: 241 as', () => near(P.pulse([0, 0, 0, 0, 0], [1, 1, 1, 1, 1]).width, 241, 2));
+test('equal phase steps only shift the pulse', () => { const a = P.pulse([0, 0, 0, 0, 0]), b = P.pulse([0, 0.7, 1.4, 2.1, 2.8]); near(a.width, b.width, 2); near(a.top, b.top, 1e-3); assert.ok(Math.abs(a.at - b.at) > 0.05); });
+test('most scrambled phases give a much lower burst', () => { let n = 0, seed = 7; const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 60; i++) if (P.pulse([0, 0, 0, 0, 0].map(() => 2 * Math.PI * r())).top < 0.8) n++; assert.ok(n > 45, String(n)); });
+test('sidebands beat every 1.334 fs and the cosine fit gives the phase back', () => { near(P.side(1, 0.3), P.side(1, 0.3 + P.PERIOD / 2), 1e-9); const r = Array.from({ length: 41 }, (_, i) => [i * 0.13, P.side(2, i * 0.13)]); near(P.cosine(r).phase, P.STEP[2] + P.ATOM[2], 0.01); });
+test('whole run, phases set with errors up to 0.25 rad: width stays near', () => { const t = P.pulse(P.chain(P.STEP.map((v, k) => v + P.ATOM[k]))).width; for (const e of [[0.25, -0.2, 0.15, -0.1], [-0.2, 0.1, 0.25, -0.2], [0.1, 0.2, -0.25, 0.15]]) near(P.pulse(P.chain(P.STEP.map((v, k) => v + P.ATOM[k] + e[k]))).width, t, 30); near(t, 255, 15); });
+test('page says that strengths and phases are assumed', () => assert.match(readFileSync(new URL('../web/x/attosecond-2001.json', import.meta.url), 'utf8'), /assumed/));

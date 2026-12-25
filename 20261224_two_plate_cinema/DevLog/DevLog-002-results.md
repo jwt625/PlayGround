@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Started | 2026-12-24 21:05 PST |
-| Status | finished 2026-12-24 22:46 PST |
+| Status | finished 2026-12-24 22:44 PST |
 
 ## Decisions
 - [x] Core idea has prior art (references/prior_art.md). No claim of "first". The project is presented as an open build and a measured study.
@@ -63,5 +63,5 @@ Feature freeze 23:15. Done 23:50 at the latest.
 - 22:27 design and copy review: 13 findings, all applied.
 - 22:29 neglected physics done (DevLog-004) and summarised on the study page. Main point: without a lens the picture blurs on a wall at 2 m.
 - 22:36 second audit (DevLog-011): items A1, A3 to A6 and the page parts of B patched; paper items passed to the report's author agent.
-- 22:46 capacity study finished (512 pixels up to 512 pictures), study page rebuilt and viewed; explainer page viewed in real time; report finished at 8 pages; zip and GIF limits tested with a false-size zip and an oversized GIF (both refused), own zip still opens; 12 physics tests pass. All 288 files scanned for private strings and emoji.
+- 22:44 capacity study finished (512 pixels up to 512 pictures), study page rebuilt and viewed; explainer page viewed in real time; report finished at 8 pages; zip and GIF limits tested with a false-size zip and an oversized GIF (both refused), own zip still opens; 12 physics tests pass. All 288 files scanned for private strings and emoji.
 - Not tested: real phones, sound of the film (levels only). Left as is: the clock's version stamp cannot be recomputed from the rounded angles in its reel file. Nothing has been fabricated.

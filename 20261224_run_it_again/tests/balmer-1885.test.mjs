@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as P from '../web/x/balmer-1885.physics.js';
+const near = (a, b, e) => assert.ok(Math.abs(a - b) <= e, `${a} is not within ${e} of ${b}`);
+test('fractions of the paper', () => [9 / 5, 4 / 3, 25 / 21, 9 / 8].forEach((f, i) => near(P.factor(3 + i, 2), f, 1e-12)));
+test('wavelengths calculated in the paper from 3645.6', () => { [6562.08, 4860.8, 4340, 4101.3, 3969.65].forEach((l, i) => near(3645.6 * P.factor(3 + i, 2), l, 0.06)); near(3645.6 * P.factor(17, 2), 3696.76, 0.01); });
+test('mean length from the four printed lines, 3645.589 in the paper', () => near(P.mean(P.lengths(P.VISIBLE, 3, 2)).m, 3645.589, 0.01));
+test('the plate lines give 3644.27; the paper prints 3644.379', () => near(P.mean(P.lengths(P.PLATE, 7, 2)).m, 3644.27, 0.01));
+test('only one pair of whole numbers makes the length common', () => { const ok = []; for (let n = 1; n <= 4; n++) for (let m = n + 1; m <= 12; m++) if (P.spread(P.lengths(P.VISIBLE, m, n)) < P.COMMON) ok.push([m, n]); assert.deepEqual(ok, [[3, 2]]); });
+test('present value in air', () => near(P.modern(), 3646.01, 0.01));
+test('settings with scatter and a miss of 0.3 give the length within 0.5', () => { const miss = [0.3, -0.2, 0.25, -0.3, 0.1, 0.2, -0.15, 0.05], r = P.VISIBLE.flatMap((l, i) => [l + miss[i], l + miss[i + 4]]), g = P.group(r); assert.equal(g.length, 4); near(P.mean(P.lengths(g, 3, 2)).m, 3645.6, 0.5); });

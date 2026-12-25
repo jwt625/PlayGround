@@ -1,0 +1,28 @@
+{
+ "slug": "millikan-photoelectric-1916", "year": 1916, "who": "Robert A. Millikan", "title": "A machine shop in a vacuum",
+ "question": "Light throws electrons out of a metal. Does their greatest energy rise in a straight line with the frequency of the light, and what is the slope?",
+ "quantity": "Planck's constant", "unit": "x 10⁻³⁴ J s", "digits": 4,
+ "steps": [
+  "Shave the sodium. Choose a line of the mercury lamp.",
+  "Set the voltage so that 30 s give about half the scale. Raise it in steps until the deflection falls below 3 mm.",
+  "In the left plot, drag the foot of the curve until the curve lies on your points. Note that stopping voltage.",
+  "Do this for at least three lines, better all six. The slope of the straight line gives Planck's constant."
+ ],
+ "published": {"value": 6.57, "err": 0.033, "digits": 3, "note": "Printed as 6.57 x 10⁻²⁷ erg s, with a precision of about 0.5 per cent, from sodium and lithium. The slope he adopted for sodium, 4.128 x 10⁻¹⁵ V s, is only 0.2 per cent low; most of the difference in h comes from his value of the electron's charge."},
+ "modern": {"value": 6.62607015, "label": "Defined value", "digits": 6},
+ "story": [
+  "Einstein's equation of 1905 said that the greatest energy of the electrons grows with frequency, with a slope equal to Planck's constant over the electron's charge. Testing it needed a clean metal surface that responds to visible light. Millikan cast cylinders of sodium, potassium and lithium on a wheel inside an evacuated tube. A rotary knife, turned from outside by magnets, shaved a fresh surface in the vacuum.",
+  "The equation fitted every test, over six mercury lines from green to ultraviolet. Millikan still did not accept the light quantum behind it: in the same paper he called that hypothesis \"bold, not to say ... reckless\"."
+ ],
+ "simplified": [
+  "The current near the stopping voltage follows a square law. That is a choice of this model; it resembles the curves in the paper, and the strength of each line is taken from the printed table.",
+  "The metal and the collector are different metals, so there is a voltage between them before any is applied. It stays at the 2.51 V he measured. In the tube it could change quickly after shaving. It moves the straight line but not its slope.",
+  "Stray light adds 1 mm to every reading, and the lamp varies by 2 per cent from one reading to the next: assumed values. Stray light pulls h up a little; the fading of the surface during a long set of readings pulls it down by about one per cent.",
+  "The current falls to between a third and a quarter in half an hour, as it did for him in high vacuum. Each reading takes half a minute. Here the light stays on between readings; he let it in for 30 s each time.",
+  "The drawing is not to scale. The electrons are drawn few, slow and moving along the beam only. Smearing by the metal's temperature is left out."
+ ],
+ "sources": [
+  {"text": "R. A. Millikan, A Direct Photoelectric Determination of Planck's \"h\", Physical Review 7, 355 (1916)", "url": "https://doi.org/10.1103/PhysRev.7.355", "for": "tube, table of readings, errors and result"},
+  {"text": "Bureau International des Poids et Mesures, The International System of Units", "url": "https://www.bipm.org/en/publications/si-brochure", "for": "defined values of h and e"}
+ ]
+}

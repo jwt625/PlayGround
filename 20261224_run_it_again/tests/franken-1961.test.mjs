@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as P from '../web/x/franken-1961.physics.js';
+const near = (a, b, e) => assert.ok(Math.abs(a - b) <= e, `${a} is not within ${e} of ${b}`);
+test('quartz index at both colours', () => { near(P.index(694.3), 1.54076, 2e-5); near(P.index(347.15), 1.56609, 2e-5); });
+test('red and ultraviolet stay in step for 6.85 micrometres', () => near(P.coherence(), 6.85, 0.01));
+test('3 joules hold 1.05e19 red photons', () => near(P.photons(3) / 1e19, 1.05, 0.005));
+test('plate scale and its inverse agree, blue to the left', () => { for (const l of [260, 347.15, 500, 694.3, 740]) near(P.wavelengthAt(P.place(l)), l, 1e-6); assert.ok(P.place(347) < P.place(694)); });
+test('half the energy, a quarter of the light; none from glass or nothing', () => { near(P.harmonic(1.5, 'quartz') / P.harmonic(3, 'quartz'), 0.25, 1e-12); assert.equal(P.harmonic(3, 'glass'), 0); assert.equal(P.harmonic(3, 'none'), 0); assert.equal(P.black(0), 0); });
+test('marks read to 0.03 mm give half the red wavelength within 0.6 nm, and power two', () => { const v = [0.03, -0.03, 0.01].map((e) => P.wavelengthAt(P.place(347.15) + e)); near(P.mean(v).m, 347.15, 0.6); near(P.power([[1, 1.02 / 9], [2, 0.97 * 4 / 9], [3, 1]]), 2, 0.1); });

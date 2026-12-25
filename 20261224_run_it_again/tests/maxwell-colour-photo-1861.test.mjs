@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as P from '../web/x/maxwell-colour-photo-1861.physics.js';
+const near = (a, b, e) => assert.ok(Math.abs(a - b) <= e, `${a} is not within ${e} of ${b}`);
+const band = (a, b) => (l) => (l >= a && l < b ? 1 : 0);
+test('three full slides give white', () => { const w = P.screen(1, 1, 1); near(w[0], 1, 1e-9); near(w[1], 1, 1e-9); near(w[2], 1, 1e-9); });
+test('even plate, separate filters: a patch of 0.8, 0.2, 0.1 is recorded as 8 : 2 : 1', () => { const dye = (l) => (l >= 600 ? 0.8 : l >= 500 ? 0.2 : 0.1), f = [[600, 700], [500, 600], [400, 500]].map(([a, b]) => P.record(dye, band(a, b), P.PLATE.all)); near(f[0] / f[2], 8, 1e-9); near(f[1] / f[2], 2, 1e-9); });
+test('plate with 1, 0.01, 0.001 needs exposures 1 : 100 : 1000', () => { const plate = (l) => (l >= 600 ? 0.001 : l >= 500 ? 0.01 : 1), f = [[600, 700], [500, 600], [400, 500]].map(([a, b]) => P.record(() => 1, band(a, b), plate)); near(f[2] / f[0], 1000, 1e-6); near(f[2] / f[1], 100, 1e-6); });
+test('red and green light give yellow, red and blue purple', () => { const y = P.screen(1, 1, 0), p = P.screen(1, 0, 1); assert.ok(y[0] > 0.9 && y[1] > 0.8 && y[2] < 0.2); assert.ok(p[0] > 0.8 && p[2] > 0.8 && p[1] < 0.25); });
+test('equal exposures on the old plate: red and green pictures nearly empty', () => { assert.ok(P.strength('white', 'red', 'old', false, 1) < 0.25 && P.strength('white', 'green', 'old', false, 1) < 0.1); near(P.strength('white', 'blue', 'old', false, 1), P.slide(1), 1e-12); });
+test('the old red picture is made by ultraviolet; blocked, it needs far longer', () => { assert.ok(P.need('red', 'old', true) > 10 * P.need('red', 'old')); const r = P.need('red', 'old'); assert.ok(P.strength('red', 'red', 'old', false, r) > 3 * P.strength('yellow', 'red', 'old', false, r)); const u = P.need('red', 'old', true); assert.ok(P.strength('yellow', 'red', 'old', true, u) > 0.7); });
+test('plate for all colours needs nearly equal exposures', () => { for (const k of ['red', 'green']) { const n = P.need(k, 'all'); assert.ok(n > 0.4 && n < 2.5, String(n)); } });
+test('matching white by eye to 3 percent of slide strength finds the exposure within a quarter', () => { const n = P.need('red', 'old'), t = P.slide(1); for (const e of [-0.03, 0.03]) { let x = n; while ((P.strength('white', 'red', 'old', false, x) - t) * Math.sign(e) < Math.abs(e)) x *= 1 + 0.002 * Math.sign(e); assert.ok(Math.abs(x / n - 1) < 0.45, String(x / n)); } });
