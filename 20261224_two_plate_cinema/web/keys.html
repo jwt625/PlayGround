@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glass Cinema: two keys</title>
+<meta name="description" content="Split a short message over two plates of random-looking glass. Each one alone tells nothing; together, turned to the right angle, they project the words.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/study.css">
+<link rel="stylesheet" href="css/keys.css">
+</head>
+<body>
+<header><strong>Glass Cinema</strong><nav><a href="index.html">Bench</a><a href="how.html">How it works</a><a href="clockwork.html">Clockwork</a><a href="studio.html">Studio</a><a class="on" href="keys.html" aria-current="page">Two keys</a><a href="study.html">Study</a></nav></header>
+<main id="keys">
+<div class="top">
+  <h1>Two keys</h1>
+  <div class="seg" role="tablist"><button role="tab" id="tabMake" aria-controls="make">Make</button><button role="tab" id="tabOpen" aria-controls="open">Open</button></div>
+</div>
+
+<section id="make" role="tabpanel" aria-labelledby="tabMake" hidden>
+  <p>Split a short message over two plates and send them to two people. Only both plates together, at the right angle, show it.</p>
+  <div class="row">
+    <div class="seg" id="kind"><button data-k="words">Words</button><button data-k="draw">Drawing</button></div>
+    <button class="i" aria-label="About the message" data-tip="Up to 8 words of up to 12 characters, or up to 8 drawings. Each one gets its own angle, evenly spaced around the turn. Fewer pictures come out clearer, because each gets more of the plate.">i</button>
+    <span class="dim" id="count"></span>
+  </div>
+  <textarea id="words" rows="2" maxlength="120" spellcheck="false" aria-label="Words, separated by spaces">MEET AT THE OLD CLOCK TOWER AT MIDNIGHT</textarea>
+  <div id="draw" hidden>
+    <canvas id="pad" width="576" height="288" aria-label="Drawing area"></canvas>
+    <div class="row"><div class="seg" id="tool"><button data-t="pen">Pen</button><button data-t="rub">Eraser</button></div><button id="wipe">Clear</button><button id="add">Add a picture</button><button id="drop1">Remove</button></div>
+  </div>
+  <div id="strip" aria-label="Pictures"></div>
+  <div class="row"><button id="go" class="primary">Make two keys</button><span id="state" class="dim" role="status"></span></div>
+  <div id="bar" hidden><i></i></div>
+  <div id="made" hidden>
+    <div class="cards">
+      <div class="card"><canvas id="imgA" width="160" height="160"></canvas><div><b>Key A</b><span class="dim">for the first person</span><a id="saveA" class="button" download>Download</a></div></div>
+      <div class="card"><canvas id="imgB" width="160" height="160"></canvas><div><b>Key B</b><span class="dim">for the second person</span><a id="saveB" class="button" download>Download</a></div></div>
+    </div>
+    <div class="row"><button id="try">Try them here</button><span class="dim">Send as files, not photos, by two different routes.</span><button class="i" aria-label="About sending" data-tip="Chat apps recompress photos, and that destroys the pattern. Send the key as a file or document, by email, or in a zip archive. If both keys travel by the same route, whoever watches that route has the message. The page keeps nothing: once you close it, the files are all there is.">i</button></div>
+  </div>
+</section>
+
+<section id="open" role="tabpanel" aria-labelledby="tabOpen">
+  <div id="note" role="status" hidden></div>
+  <div class="grid2">
+    <div>
+      <div id="wallBox"><canvas id="wall" width="960" height="480" tabindex="0" aria-label="Wall. Drag sideways to turn Key B"></canvas><div id="hint">Drop both keys here</div></div>
+      <div class="row meter"><span>Contrast</span><div id="meter"><i></i></div><button class="i" aria-label="About the contrast meter" data-tip="Compares patches of the wall with each other. Speckle is evenly bright once averaged over a patch, a picture is not. The meter does not know what the picture should be.">i</button><output id="deg">0.00&deg;</output></div>
+      <div class="row ctl"><label for="coarse">Turn</label><input id="coarse" type="range" min="0" max="360" step="0.05" value="0"></div>
+      <div class="row ctl"><label for="fine">Fine</label><input id="fine" type="range" min="-1" max="1" step="0.005" value="0"></div>
+      <div class="row"><button id="prev">Previous mark</button><button id="next">Next mark</button><button id="auto">Auto-step</button><button id="tune">Fine-tune</button><button class="i" aria-label="About turning" data-tip="Drag the wall sideways or turn Key B itself; hold Shift for fine steps. Arrow keys: 0.05 degrees, with Shift 0.01. Turning slows down near the marks around Key B, as in a mount with click stops. A picture holds within about a tenth of a degree. Fine-tune searches half a degree to both sides for the most contrast.">i</button></div>
+    </div>
+    <div class="slots">
+      <div class="slot" id="slotA"><div class="disc"><canvas width="220" height="220"></canvas></div><div><b>Key A</b><span class="dim">stands still</span><button class="pick">Choose file</button><button class="out" hidden>Take out</button></div></div>
+      <div class="slot" id="slotB"><div class="disc"><canvas width="220" height="220"></canvas><svg viewBox="-60 -60 120 120" aria-hidden="true"></svg></div><div><b>Key B</b><span class="dim">turns</span><button class="pick">Choose file</button><button class="out" hidden>Take out</button></div></div>
+      <input id="file" type="file" accept="image/*,.png" multiple hidden>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>What is and is not guaranteed</h2>
+  <p><b>This is a toy, not encryption.</b> Do not use it for anything that matters.</p>
+  <dl class="facts">
+    <dt>One key alone</dt><dd>Says nothing about the pictures, whatever is tried on it, as long as your browser's random numbers are <span class="nb">good. <button class="i" aria-label="Why" data-tip="Key A is pure chance and is never adjusted. Every pixel of Key B that has a partner is a level of the picture side minus one pixel of Key A, modulo 256, and no pixel of Key A is used twice. That is a one-time pad: for every Key B and every other message of the same number of pictures there is an equally likely Key A that shows that message instead.">i</button></span></dd>
+    <dt>It does show</dt><dd>That it is half of a pair, the pair number, and how many pictures there are.</dd>
+    <dt>Both keys</dt><dd>Anyone who has both can read the message. There is no password.</dd>
+    <dt>Not covered</dt><dd>Changed or forged keys, copies left in your downloads or mailbox, and mistakes in this page. Nobody has reviewed it.</dd>
+    <dt>Privacy</dt><dd>Everything is computed in this browser. Nothing is uploaded.</dd>
+  </dl>
+</section>
+<section>
+  <h2>Why not the sharper plates of the other pages?</h2>
+  <p>Optimised plates use every pixel at every angle. That gives cleaner pictures, but it leaves traces of the message in each plate. In a test, one plate was enough to pick the true message out of six. <button class="i" aria-label="About the test" data-tip="Simulated plates of 256 x 256 pixels with 8 words. The attacker has one plate, knows every rule of the design, and holds six candidate messages: the true one, three other random picks from the same word list, two with the same words in another order. For each candidate the missing plate is optimised anew, and the best fit wins. Pure guessing is right one time in six. Match is the correlation between the light on the wall and the wanted picture, 1 being perfect.">i</button></p>
+  <div class="wide" id="tests"><table>
+    <tr><th>Design</th><th>Match, both plates</th><th>Picked from Key A</th><th>Picked from Key B</th></tr>
+    <tr><td>Both plates optimised</td><td>0.97</td><td>4 of 4</td><td>4 of 4</td></tr>
+    <tr><td>Key A random, Key B optimised</td><td>0.93</td><td>0 of 4</td><td>4 of 4</td></tr>
+    <tr><td>One-time pad, used here</td><td>0.36</td><td>2 of 16</td><td>1 of 16</td></tr>
+  </table></div>
+  <p class="after">The pad pays with grain. This page makes up for part of it with plates of 1024 x 1024 pixels: match 0.78 with 8 words.</p>
+</section>
+<section>
+  <h2>Earlier work</h2>
+  <ul class="refs">
+    <li>Georgi et al., <a href="https://doi.org/10.1126/sciadv.abf9718">Sci. Adv. 7, eabf9718 (2021)</a>. Optical secret sharing with two stacked metasurface holograms, built and measured. This page borrows the idea.</li>
+    <li>Naor and Shamir, <a href="https://doi.org/10.1007/BFb0053419">Visual cryptography, EUROCRYPT '94</a>. A picture split over two printed transparencies, each one random alone.</li>
+    <li>Shannon, <a href="https://doi.org/10.1002/j.1538-7305.1949.tb00928.x">Bell Syst. Tech. J. 28, 656 (1949)</a>. Why a random pad used once gives nothing away.</li>
+  </ul>
+</section>
+</main>
+<div id="tip" role="tooltip" hidden></div>
+<script type="module" src="js/keys.js"></script>
+</body>
+</html>

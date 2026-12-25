@@ -1,0 +1,69 @@
+{
+ "generated": "2026-12-24 22:26",
+ "runtime_s": 177.6,
+ "peak_memory_gb": 1.91,
+ "reel": "clock",
+ "frames": [
+  37,
+  302,
+  567
+ ],
+ "point_sampled": {
+  "corr": 0.9862,
+  "corr_min": 0.9855,
+  "psnr_db": 23.62,
+  "light": 0.03663,
+  "contrast": 205.9
+ },
+ "reference_area_averaged": {
+  "corr": 0.9865,
+  "corr_min": 0.9858,
+  "psnr_db": 23.76,
+  "light": 0.03598,
+  "contrast": 214.6
+ },
+ "builds": [
+  {
+   "label": "careful build",
+   "beam_w_over_radius": 1.5,
+   "overlay_um": 0.25,
+   "depth_rms": 0.02,
+   "sigma_shift_um_per_axis": 1.0,
+   "sigma_angle_mrad": 0.3,
+   "sigma_gap_um": 5,
+   "flat_faces_coated": true,
+   "reflection_factor": 0.8851,
+   "draws": 2,
+   "corr": 0.952,
+   "corr_min": 0.9429,
+   "psnr_db": 17.87,
+   "light": 0.0143,
+   "contrast": 81.9,
+   "corr_each_draw": [
+    0.9596,
+    0.9443
+   ]
+  },
+  {
+   "label": "plain build",
+   "beam_w_over_radius": 1.0,
+   "overlay_um": 0.5,
+   "depth_rms": 0.03,
+   "sigma_shift_um_per_axis": 2.0,
+   "sigma_angle_mrad": 0.5,
+   "sigma_gap_um": 10,
+   "flat_faces_coated": false,
+   "reflection_factor": 0.8073,
+   "draws": 2,
+   "corr": 0.8328,
+   "corr_min": 0.7808,
+   "psnr_db": 12.525,
+   "light": 0.0127,
+   "contrast": 27.8,
+   "corr_each_draw": [
+    0.8707,
+    0.7949
+   ]
+  }
+ ]
+}

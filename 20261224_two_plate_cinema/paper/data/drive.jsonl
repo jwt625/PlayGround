@@ -1,0 +1,8 @@
+{"pixels": 64, "hours": 4, "minutes": 12, "pictures": "shared halves", "drive": "jump", "seed": 0, "corr": 0.93435, "corr_specific": 0.84546, "psnr_db": 17.69867, "light": 0.03395}
+{"pixels": 64, "hours": 4, "minutes": 12, "pictures": "shared halves", "drive": "steady", "seed": 0, "corr": 0.86721, "corr_specific": 0.6775, "psnr_db": 14.73867, "light": 0.03766}
+{"pixels": 64, "hours": 4, "minutes": 12, "pictures": "shuffled", "drive": "jump", "seed": 0, "corr": 0.84061, "corr_specific": 0.59221, "psnr_db": 14.10745, "light": 0.03046}
+{"pixels": 64, "hours": 4, "minutes": 12, "pictures": "shuffled", "drive": "steady", "seed": 0, "corr": 0.80578, "corr_specific": 0.51356, "psnr_db": 13.29953, "light": 0.03478}
+{"pixels": 64, "hours": 4, "minutes": 12, "pictures": "shared halves", "drive": "jump", "seed": 1, "corr": 0.9374, "corr_specific": 0.85064, "psnr_db": 17.81311, "light": 0.03448}
+{"pixels": 64, "hours": 4, "minutes": 12, "pictures": "shared halves", "drive": "steady", "seed": 1, "corr": 0.86715, "corr_specific": 0.67884, "psnr_db": 14.76685, "light": 0.03789}
+{"pixels": 64, "hours": 4, "minutes": 12, "pictures": "shuffled", "drive": "jump", "seed": 1, "corr": 0.83797, "corr_specific": 0.58289, "psnr_db": 14.06648, "light": 0.03006}
+{"pixels": 64, "hours": 4, "minutes": 12, "pictures": "shuffled", "drive": "steady", "seed": 1, "corr": 0.81322, "corr_specific": 0.53003, "psnr_db": 13.48098, "light": 0.0353}

@@ -1,0 +1,719 @@
+{
+ "as_designed": {
+  "psnr_db": 10.595,
+  "corr": 0.758,
+  "corr_min": 0.75,
+  "light_percent": 1.247,
+  "contrast": 13.26,
+  "read_right": 1.0
+ },
+ "shift_um": [
+  [
+   0,
+   {
+    "corr": 0.758,
+    "contrast": 13.26,
+    "light_percent": 1.247,
+    "read_right": 1.0
+   },
+   {
+    "corr": 0.891,
+    "contrast": 17.28,
+    "light_percent": 1.509,
+    "read_right": 1.0
+   }
+  ],
+  [
+   10,
+   {
+    "corr": 0.759,
+    "contrast": 13.331,
+    "light_percent": 1.247,
+    "read_right": 1.0
+   },
+   {
+    "corr": 0.692,
+    "contrast": 6.456,
+    "light_percent": 1.366,
+    "read_right": 0.875
+   }
+  ],
+  [
+   25,
+   {
+    "corr": 0.759,
+    "contrast": 13.378,
+    "light_percent": 1.247,
+    "read_right": 1.0
+   },
+   {
+    "corr": 0.464,
+    "contrast": 3.298,
+    "light_percent": 1.279,
+    "read_right": 0.292
+   }
+  ],
+  [
+   50,
+   {
+    "corr": 0.75,
+    "contrast": 12.576,
+    "light_percent": 1.244,
+    "read_right": 1.0
+   },
+   {
+    "corr": 0.472,
+    "contrast": 3.259,
+    "light_percent": 1.288,
+    "read_right": 0.333
+   }
+  ],
+  [
+   75,
+   {
+    "corr": 0.739,
+    "contrast": 11.823,
+    "light_percent": 1.235,
+    "read_right": 1.0
+   },
+   {
+    "corr": 0.513,
+    "contrast": 3.612,
+    "light_percent": 1.313,
+    "read_right": 0.542
+   }
+  ],
+  [
+   100,
+   {
+    "corr": 0.721,
+    "contrast": 10.932,
+    "light_percent": 1.227,
+    "read_right": 1.0
+   },
+   {
+    "corr": 0.496,
+    "contrast": 3.397,
+    "light_percent": 1.288,
+    "read_right": 0.292
+   }
+  ],
+  [
+   150,
+   {
+    "corr": 0.677,
+    "contrast": 8.726,
+    "light_percent": 1.218,
+    "read_right": 1.0
+   },
+   {
+    "corr": 0.502,
+    "contrast": 3.418,
+    "light_percent": 1.304,
+    "read_right": 0.417
+   }
+  ],
+  [
+   200,
+   {
+    "corr": 0.619,
+    "contrast": 6.85,
+    "light_percent": 1.202,
+    "read_right": 0.958
+   },
+   {
+    "corr": 0.471,
+    "contrast": 3.132,
+    "light_percent": 1.279,
+    "read_right": 0.333
+   }
+  ],
+  [
+   300,
+   {
+    "corr": 0.502,
+    "contrast": 4.653,
+    "light_percent": 1.194,
+    "read_right": 0.708
+   },
+   {
+    "corr": 0.438,
+    "contrast": 2.882,
+    "light_percent": 1.246,
+    "read_right": 0.292
+   }
+  ]
+ ],
+ "turn_deg": [
+  [
+   0,
+   {
+    "corr": 0.758,
+    "contrast": 13.26,
+    "light_percent": 1.247,
+    "read_right": 1.0
+   },
+   {
+    "corr": 0.891,
+    "contrast": 17.28,
+    "light_percent": 1.509,
+    "read_right": 1.0
+   }
+  ],
+  [
+   0.2,
+   {
+    "corr": 0.758,
+    "contrast": 13.287,
+    "light_percent": 1.247,
+    "read_right": 1.0
+   },
+   {
+    "corr": 0.878,
+    "contrast": 15.462,
+    "light_percent": 1.495,
+    "read_right": 1.0
+   }
+  ],
+  [
+   0.5,
+   {
+    "corr": 0.759,
+    "contrast": 13.391,
+    "light_percent": 1.243,
+    "read_right": 1.0
+   },
+   {
+    "corr": 0.808,
+    "contrast": 9.757,
+    "light_percent": 1.443,
+    "read_right": 1.0
+   }
+  ],
+  [
+   1,
+   {
+    "corr": 0.757,
+    "contrast": 13.21,
+    "light_percent": 1.244,
+    "read_right": 1.0
+   },
+   {
+    "corr": 0.637,
+    "contrast": 4.992,
+    "light_percent": 1.359,
+    "read_right": 1.0
+   }
+  ],
+  [
+   2,
+   {
+    "corr": 0.753,
+    "contrast": 12.912,
+    "light_percent": 1.25,
+    "read_right": 1.0
+   },
+   {
+    "corr": 0.454,
+    "contrast": 3.021,
+    "light_percent": 1.273,
+    "read_right": 0.333
+   }
+  ],
+  [
+   3,
+   {
+    "corr": 0.748,
+    "contrast": 12.371,
+    "light_percent": 1.25,
+    "read_right": 1.0
+   },
+   {
+    "corr": 0.492,
+    "contrast": 3.345,
+    "light_percent": 1.287,
+    "read_right": 0.5
+   }
+  ],
+  [
+   5,
+   {
+    "corr": 0.727,
+    "contrast": 11.207,
+    "light_percent": 1.241,
+    "read_right": 1.0
+   },
+   {
+    "corr": 0.435,
+    "contrast": 2.878,
+    "light_percent": 1.326,
+    "read_right": 0.417
+   }
+  ],
+  [
+   8,
+   {
+    "corr": 0.687,
+    "contrast": 9.163,
+    "light_percent": 1.238,
+    "read_right": 1.0
+   },
+   {
+    "corr": 0.441,
+    "contrast": 2.816,
+    "light_percent": 1.305,
+    "read_right": 0.417
+   }
+  ]
+ ],
+ "blur_um": [
+  [
+   0,
+   {
+    "corr": 0.758,
+    "contrast": 13.295,
+    "light_percent": 1.229,
+    "read_right": 1.0
+   }
+  ],
+  [
+   1,
+   {
+    "corr": 0.758,
+    "contrast": 13.377,
+    "light_percent": 1.193,
+    "read_right": 1.0
+   }
+  ],
+  [
+   2,
+   {
+    "corr": 0.755,
+    "contrast": 13.658,
+    "light_percent": 1.099,
+    "read_right": 1.0
+   }
+  ],
+  [
+   3,
+   {
+    "corr": 0.747,
+    "contrast": 14.008,
+    "light_percent": 0.963,
+    "read_right": 1.0
+   }
+  ],
+  [
+   4,
+   {
+    "corr": 0.729,
+    "contrast": 14.283,
+    "light_percent": 0.81,
+    "read_right": 1.0
+   }
+  ]
+ ],
+ "growth_um": [
+  [
+   -3,
+   {
+    "corr": 0.686,
+    "contrast": 8.836,
+    "light_percent": 1.69,
+    "read_right": 1.0
+   }
+  ],
+  [
+   -2,
+   {
+    "corr": 0.735,
+    "contrast": 11.456,
+    "light_percent": 1.587,
+    "read_right": 1.0
+   }
+  ],
+  [
+   -1,
+   {
+    "corr": 0.746,
+    "contrast": 12.346,
+    "light_percent": 1.456,
+    "read_right": 1.0
+   }
+  ],
+  [
+   1,
+   {
+    "corr": 0.755,
+    "contrast": 13.72,
+    "light_percent": 0.975,
+    "read_right": 1.0
+   }
+  ],
+  [
+   2,
+   {
+    "corr": 0.748,
+    "contrast": 13.051,
+    "light_percent": 0.864,
+    "read_right": 1.0
+   }
+  ],
+  [
+   3,
+   {
+    "corr": 0.724,
+    "contrast": 11.403,
+    "light_percent": 0.592,
+    "read_right": 1.0
+   }
+  ]
+ ],
+ "single_squares_lost": {
+  "corr": 0.74,
+  "contrast": 11.514,
+  "light_percent": 1.238,
+  "read_right": 1.0
+ },
+ "density": [
+  [
+   1,
+   {
+    "corr": 0.715,
+    "contrast": 8.436,
+    "light_percent": 0.785,
+    "read_right": 1.0
+   }
+  ],
+  [
+   1.5,
+   {
+    "corr": 0.746,
+    "contrast": 10.973,
+    "light_percent": 0.968,
+    "read_right": 1.0
+   }
+  ],
+  [
+   2,
+   {
+    "corr": 0.756,
+    "contrast": 12.344,
+    "light_percent": 1.079,
+    "read_right": 1.0
+   }
+  ],
+  [
+   3,
+   {
+    "corr": 0.759,
+    "contrast": 13.125,
+    "light_percent": 1.19,
+    "read_right": 1.0
+   }
+  ],
+  [
+   4.5,
+   {
+    "corr": 0.758,
+    "contrast": 13.248,
+    "light_percent": 1.237,
+    "read_right": 1.0
+   }
+  ]
+ ],
+ "wavefront_rms_waves": [
+  [
+   0,
+   {
+    "corr": 0.758,
+    "contrast": 13.26,
+    "light_percent": 1.247,
+    "read_right": 1.0
+   }
+  ],
+  [
+   0.1,
+   {
+    "corr": 0.718,
+    "contrast": 12.186,
+    "light_percent": 1.247,
+    "read_right": 1.0
+   }
+  ],
+  [
+   0.25,
+   {
+    "corr": 0.633,
+    "contrast": 8.872,
+    "light_percent": 1.248,
+    "read_right": 1.0
+   }
+  ],
+  [
+   0.5,
+   {
+    "corr": 0.473,
+    "contrast": 4.855,
+    "light_percent": 1.252,
+    "read_right": 1.0
+   }
+  ],
+  [
+   1.0,
+   {
+    "corr": 0.179,
+    "contrast": 1.861,
+    "light_percent": 1.254,
+    "read_right": 0.333
+   }
+  ]
+ ],
+ "gap_um": [
+  [
+   0,
+   {
+    "corr": 0.756,
+    "contrast": 12.808,
+    "light_percent": 1.258,
+    "read_right": 1.0
+   }
+  ],
+  [
+   10,
+   {
+    "corr": 0.756,
+    "contrast": 12.818,
+    "light_percent": 1.258,
+    "read_right": 1.0
+   }
+  ],
+  [
+   100,
+   {
+    "corr": 0.758,
+    "contrast": 13.26,
+    "light_percent": 1.247,
+    "read_right": 1.0
+   }
+  ],
+  [
+   200,
+   {
+    "corr": 0.758,
+    "contrast": 13.194,
+    "light_percent": 1.249,
+    "read_right": 1.0
+   }
+  ],
+  [
+   400,
+   {
+    "corr": 0.76,
+    "contrast": 13.423,
+    "light_percent": 1.243,
+    "read_right": 1.0
+   }
+  ],
+  [
+   1000,
+   {
+    "corr": 0.761,
+    "contrast": 13.372,
+    "light_percent": 1.244,
+    "read_right": 1.0
+   }
+  ]
+ ],
+ "beam_diameter_mm": [
+  [
+   1,
+   {
+    "corr": 0.479,
+    "contrast": 10.787,
+    "light_percent": 1.456,
+    "read_right": 0.833
+   }
+  ],
+  [
+   1.5,
+   {
+    "corr": 0.611,
+    "contrast": 11.578,
+    "light_percent": 1.447,
+    "read_right": 1.0
+   }
+  ],
+  [
+   2,
+   {
+    "corr": 0.708,
+    "contrast": 12.218,
+    "light_percent": 1.384,
+    "read_right": 1.0
+   }
+  ],
+  [
+   2.5,
+   {
+    "corr": 0.747,
+    "contrast": 12.705,
+    "light_percent": 1.313,
+    "read_right": 1.0
+   }
+  ],
+  [
+   3,
+   {
+    "corr": 0.757,
+    "contrast": 13.016,
+    "light_percent": 1.257,
+    "read_right": 1.0
+   }
+  ],
+  [
+   6,
+   {
+    "corr": 0.733,
+    "contrast": 13.517,
+    "light_percent": 1.141,
+    "read_right": 1.0
+   }
+  ]
+ ],
+ "beam_off_centre_mm": [
+  [
+   0,
+   {
+    "corr": 0.758,
+    "contrast": 13.26,
+    "light_percent": 1.247,
+    "read_right": 1.0
+   }
+  ],
+  [
+   0.25,
+   {
+    "corr": 0.746,
+    "contrast": 13.131,
+    "light_percent": 1.196,
+    "read_right": 1.0
+   }
+  ],
+  [
+   0.5,
+   {
+    "corr": 0.72,
+    "contrast": 13.065,
+    "light_percent": 1.129,
+    "read_right": 1.0
+   }
+  ],
+  [
+   1,
+   {
+    "corr": 0.646,
+    "contrast": 13.1,
+    "light_percent": 0.98,
+    "read_right": 1.0
+   }
+  ]
+ ],
+ "defocus_dioptre": [
+  [
+   0,
+   {
+    "corr": 0.758,
+    "contrast": 13.26,
+    "light_percent": 1.247,
+    "read_right": 1.0
+   }
+  ],
+  [
+   0.1,
+   {
+    "corr": 0.75,
+    "contrast": 13.199,
+    "light_percent": 1.247,
+    "read_right": 1.0
+   }
+  ],
+  [
+   0.2,
+   {
+    "corr": 0.732,
+    "contrast": 12.675,
+    "light_percent": 1.248,
+    "read_right": 1.0
+   }
+  ],
+  [
+   0.33,
+   {
+    "corr": 0.705,
+    "contrast": 11.532,
+    "light_percent": 1.248,
+    "read_right": 1.0
+   }
+  ],
+  [
+   0.5,
+   {
+    "corr": 0.666,
+    "contrast": 9.775,
+    "light_percent": 1.249,
+    "read_right": 1.0
+   }
+  ],
+  [
+   1.0,
+   {
+    "corr": 0.524,
+    "contrast": 5.695,
+    "light_percent": 1.251,
+    "read_right": 1.0
+   }
+  ]
+ ],
+ "all_together": {
+  "shift_um": 60.0,
+  "turn_deg": 0.8,
+  "blur_um": 2.0,
+  "growth_um": 1.0,
+  "density": 4.5,
+  "wave": 0.1,
+  "beam_mm": 2.5,
+  "beam_clip_mm": 3.0,
+  "beam_off_mm": 0.3,
+  "psnr_db": 9.41,
+  "corr": 0.682,
+  "corr_min": 0.609,
+  "light_percent": 0.836,
+  "contrast": 10.972,
+  "read_right": 1.0
+ },
+ "wall_percent": {
+  "central_spot": 2.354,
+  "picture_window": 1.247,
+  "twin_window": 1.248,
+  "shown_area": 8.153
+ },
+ "alone_corr_with_each_digit": [
+  [
+   0.342,
+   0.47,
+   0.584,
+   0.359,
+   0.567,
+   0.6
+  ],
+  [
+   0.174,
+   0.004,
+   -0.11,
+   0.29,
+   -0.11,
+   -0.095
+  ]
+ ]
+}

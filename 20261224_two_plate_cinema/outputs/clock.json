@@ -1,0 +1,45 @@
+{
+ "optics": {
+  "wavelength_um": 0.532,
+  "pitch_um": 4.0,
+  "pixels": 1024,
+  "gaps": [
+   [
+    [
+     50.0,
+     "air"
+    ]
+   ],
+   [
+    [
+     500.0,
+     "silica"
+    ],
+    [
+     50.0,
+     "air"
+    ]
+   ]
+  ],
+  "colors_um": [],
+  "waves": 1.0,
+  "sub": 2,
+  "win_w": 144,
+  "win_h": 48,
+  "win_cy": 56,
+  "over": 2
+ },
+ "design": {
+  "iters": 1300,
+  "eff": 0.04,
+  "per_step": 24,
+  "batch": 3
+ },
+ "metrics": {
+  "psnr_db": 23.768325805664062,
+  "corr": 0.9858508706092834,
+  "corr_min": 0.9747320413589478,
+  "efficiency": 0.038441043347120285,
+  "seconds": 1151.3381850719452
+ }
+}

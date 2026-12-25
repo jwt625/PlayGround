@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Glass Cinema</title>
+<meta name="description" content="Two or three etched glass plates in a laser beam. Turning them against each other steps the light on the wall through a film.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230c0e10'/%3E%3Ccircle cx='6' cy='8' r='4' fill='none' stroke='%23cfd5db'/%3E%3Ccircle cx='10' cy='8' r='4' fill='none' stroke='%2360e080'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/controls/OrbitControls.js":"./vendor/three/OrbitControls.js"}}</script>
+</head>
+<body>
+<header>
+  <h1>Glass Cinema</h1>
+  <button class="i" aria-label="About" data-tip="Etched glass plates sit in one laser beam. No plate shows the picture on its own. Together they bend the light into one, and turning a plate by one step gives the next picture. Everything on the wall is computed from the plate reliefs with wave optics while you watch.">i</button>
+  <nav id="site" aria-label="Pages">
+    <a href="index.html" aria-current="page">Bench</a><a href="how.html">How it works</a><a href="clockwork.html">Clockwork</a><a href="studio.html">Studio</a><a href="keys.html">Two keys</a><a href="study.html">Study</a>
+  </nav>
+  <span class="grow"></span>
+  <div id="views" role="tablist" aria-label="View">
+    <button role="tab" aria-controls="stage" data-view="bench">3D</button><button role="tab" aria-controls="stage" data-view="wall">Wall</button><button role="tab" aria-controls="stage" data-view="plates">Plates</button>
+  </div>
+  <button id="toggle" aria-label="Hide or show controls" title="Hide or show controls"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor"><path d="M1.5 2.5h13v11h-13zM10.5 2.5v11"/></svg></button>
+</header>
+<main>
+  <section id="stage" aria-label="Main view">
+    <canvas id="bench" role="img" aria-label="Optical bench with laser, plates and the projected picture"></canvas>
+    <canvas id="wall" role="img" aria-label="Projected picture, flat" hidden></canvas>
+    <div id="marks" hidden><div id="frameMark"></div><div id="zeroMark"><span>Undiffracted beam</span></div></div>
+    <div id="plates" hidden></div>
+    <div id="inset"><div class="bar"><span>Plates, enlarged</span><button class="i" aria-label="About the enlarged plates" data-tip="The working area is 4 mm across and the plates sit a fraction of a millimetre apart, so they are drawn large and pulled apart here. The texture is the real etched relief: brighter is deeper. Drag a plate to turn it; hold Shift for fine steps.">i</button><span class="grow"></span><button id="insetSize" aria-label="Enlarge or shrink" title="Enlarge or shrink"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor"><path d="M9.5 2.5h4v4M13.5 2.5l-5 5M6.5 13.5h-4v-4M2.5 13.5l5-5"/></svg></button></div></div>
+    <div id="home"><button class="i" aria-label="About the bench" data-tip="From left to right: laser (three for a colour film, joined by two dichroic mirrors), 20x beam expander, the plates on their gears, the same expander turned around as a projector, and a white screen one metre away in front of black cloth. Drag to look around, scroll to move closer, drag a gear to turn its plate. In the air, only the light that forms the picture is drawn, faintly.">i</button><button title="Reset the camera">Reset view</button></div>
+    <div id="loupe" aria-hidden="true" hidden><canvas width="176" height="176"></canvas></div>
+    <div id="msg" role="status">Loading plates</div>
+  </section>
+  <div id="split" role="separator" aria-orientation="vertical" aria-label="Resize controls" tabindex="0"></div>
+  <aside id="panel" aria-label="Controls">
+    <button id="grip" aria-label="Expand or collapse controls"><span></span></button>
+    <p id="lede">Simulated: etched glass plates turn a laser beam into this picture. Drag a gear or press Play.</p>
+    <div id="reels" class="seg"></div>
+    <div class="transport">
+      <button id="play" aria-label="Play or pause" title="Space"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9.5-5.5z"/></svg></button>
+      <button id="prev" aria-label="Previous frame" title="Left arrow"><svg viewBox="0 0 16 16"><path d="M11 3v10L4 8z"/></svg></button>
+      <button id="next" aria-label="Next frame" title="Right arrow"><svg viewBox="0 0 16 16"><path d="M5 3v10l7-5z"/></svg></button>
+      <output id="label"></output>
+      <span class="grow"></span>
+      <button id="now" hidden>Now</button>
+      <button id="reset">Reset</button>
+    </div>
+    <input id="scrub" type="range" min="0" max="1" step="1" value="0" aria-label="Frame">
+    <div class="scroll">
+      <section id="own" hidden>
+        <h2>Your own words<button class="i" aria-label="About making your own" data-tip="Up to 12 short words, one per frame. Your graphics chip computes both plates from scratch, right here: it starts from random relief, looks at the light on the wall, and corrects the relief step by step. Match is the correlation between the light on the wall and your words, on the grid used for the design, so it is a little flattering. Nothing leaves this page.">i</button></h2>
+        <textarea id="words" rows="4" spellcheck="false" maxlength="140" aria-label="Words, separated by spaces or new lines">LIGHT GLASS TURNS INTO WORDS</textarea>
+        <div class="row"><button id="make" class="primary">Compute plates</button><span id="makeState" class="dim"></span></div>
+        <div id="makeBar" hidden><i></i></div>
+      </section>
+      <section>
+        <h2>Motion</h2>
+        <div class="row"><div class="seg" id="motion"><button data-m="step">Stepped</button><button data-m="cont">Continuous</button></div>
+        <button class="i" aria-label="About motion" data-tip="Stepped: the plates jump from one frame position to the next, like a railway station clock. Continuous: they turn steadily, and you see what lies between the frames. A frame only holds within a small angle; everything between is speckle.">i</button></div>
+        <label class="ctl" data-key="speed"><span>Speed</span></label>
+      </section>
+      <section>
+        <h2>Plates<button class="i" id="platesInfo" aria-label="About the plates" data-tip="Drag a dial to turn a plate, or type an angle. Hold Shift for fine steps, or use the wheel. The box swaps the etched plate for plain glass.">i</button></h2>
+        <div id="plateRows"></div>
+      </section>
+      <section>
+        <h2>Misalignment</h2>
+        <div class="row" id="shiftRow"><span class="dim">Shift plate</span><div class="seg" id="shiftSel"></div></div>
+        <label class="ctl" data-key="dx"><span>Sideways</span></label>
+        <label class="ctl" data-key="dy"><span>Up</span></label>
+        <label class="ctl" data-key="gap"><span>Extra gap</span></label>
+        <label class="ctl" data-key="etch"><span>Etch depth</span></label>
+        <label class="ctl" data-key="wl"><span>Wavelength</span></label>
+      </section>
+      <section>
+        <h2>Wall</h2>
+        <label class="ctl" data-key="exposure"><span>Exposure</span></label>
+        <label class="ctl" data-key="zoom"><span>Zoom out</span></label>
+        <label class="check"><input type="checkbox" id="white">White wall<button class="i" id="whiteInfo" aria-label="About the wall">i</button></label>
+      </section>
+      <section id="read">
+        <h2>Readings</h2>
+        <dl></dl>
+      </section>
+      <footer><span id="credit"></span><button class="i" id="creditInfo" aria-label="Credits">i</button><span class="grow"></span><a href="https://github.com/jwt625/PlayGround/tree/main/20261224_two_plate_cinema" rel="noopener">Source</a></footer>
+    </div>
+  </aside>
+</main>
+<div id="tip" role="tooltip" hidden></div>
+<noscript><p class="old">This page computes everything in the browser and needs JavaScript.</p></noscript>
+<script>
+if (!(window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('importmap'))) document.getElementById('msg').textContent = 'This browser is too old for this page. A version from 2023 or later works.';
+</script>
+<script type="module" src="js/app.js" onerror="document.getElementById('msg').textContent = 'The page could not be loaded completely. Reload to try again.'"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glass Cinema: study</title>
+<meta name="description" content="How many pictures fit in a stack of etched glass plates, and how precisely it must be built.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/study.css">
+</head>
+<body>
+<header><strong>Glass Cinema</strong><nav><a href="index.html">Bench</a><a href="how.html">How it works</a><a href="clockwork.html">Clockwork</a><a href="studio.html">Studio</a><a href="keys.html">Two keys</a><a class="on" href="study.html" aria-current="page">Study</a></nav></header>
+<main>
+<section>
+<h1>How much film fits in glass?</h1>
+<p>Each plate is a disc of etched steps that only delays light. No plate shows the film by itself; the Earth's fixed plate alone gives a faint disc. Together, at one angle, they bend a laser beam into one picture on the wall; a small turn brings up the next one. All results here are simulated. Nothing has been fabricated.</p>
+<div id="reels" class="wide"></div>
+</section>
+<section>
+<h2>Capacity</h2>
+<p>Test pictures of two characters, no pair repeated, 48 x 48 samples each, every picture given the same design effort. The score counts only what is specific to each picture: the average of all pictures is subtracted first, because it alone already resembles every one of them.</p>
+<div class="bar" role="group" aria-label="Horizontal axis"><button data-x="frames" class="on">Pictures stored</button><button data-x="load">Picture samples per plate pixel</button></div>
+<div id="cap" class="chart"></div>
+<details><summary>Table</summary><div id="captable" class="wide"></div></details>
+</section>
+<section>
+<h2>Why the hour jumps</h2>
+<p>An hour plate that stands still and jumps 30 degrees on the hour stores the same 720 pictures better than one with steady 12 to 1 gearing. The gain is the same at all minutes, not only around the hour. A likely reason: a jumping plate shows one face for a whole hour and can carry the hour digit once. Test plates of 512 x 512 pixels, same effort, one run each.</p>
+<div id="drive" class="wide"></div>
+</section>
+<section>
+<h2>Tolerance</h2>
+<p>One error at a time, scored on six pictures. Shift and rotation move the turning plates; in the clock the two moving plates are off in opposite directions. Etch depth and wavelength affect all plates. The Earth, with three lasers, is left out of the wavelength test.</p>
+<div id="tol" class="grid"></div>
+<details><summary>Table</summary><div id="toltable" class="wide"></div></details>
+</section>
+<section>
+<h2>Second opinion</h2>
+<p>The plates were simulated again by separately written code, from the published plate files. Only the target pictures are shared with the design code. Both score at four samples per plate pixel; the plates were designed at two. Scores differ slightly from the first table because this check samples the wall twice as finely and, for the clock, covers all 720 pictures instead of 48.</p>
+<div id="ver" class="wide"></div>
+</section>
+<section>
+<h2>Does one plate keep the secret?</h2>
+<p>To the eye, yes: one plate alone shows no message. To an attacker with the design code, no. Given one plate and six candidate messages, designing the missing partner for each candidate picked the true message in 4 of 4 trials. The <a href="keys.html">Two keys</a> page therefore builds its plates differently, as a one-time pad: one plate then holds nothing to find, which can be proven. The same attack was right in 3 of 32 trials, where guessing gives about 5, and the pictures are grainier.</p>
+</section>
+<section>
+<h2>Method</h2>
+<dl>
+<dt>Model</dt><dd>Scalar diffraction at 532 nm (red 638, green 532, blue 450 nm for the Earth). 1024 x 1024 square pixels, 4 µm pitch, 4.1 mm beam. Plates 50 µm apart; in the clock the light also crosses 0.5 mm of fused silica, the body of the middle plate.</dd>
+<dt>Design</dt><dd>Gradient descent on the relief of all plates at once. The wall is sampled twice as finely as the beam can resolve, so grain between samples counts as error. The first 40 percent of steps aim for a smooth wave on the wall, which prevents most speckle.</dd>
+<dt>Relief</dt><dd>16 levels for single-laser films, 256 levels and four waves deep for the Earth.</dd>
+<dt>Left out</dt><dd>The study above assumes perfect parts in an evenly lit beam, and a lens that brings the far picture to the wall.</dd>
+</dl>
+</section>
+<section>
+<h2>What a real one would face</h2>
+<p>Each effect simulated on its own. Error sizes are assumptions, not measurements. Correlation starts near 0.99 for the horse and 0.98 for the clock.</p>
+<div class="wide"><table><thead><tr><th>Effect</th><th>Horse</th><th>Clock</th><th>What it means</th></tr></thead><tbody>
+<tr><td>No lens, wall at 2 m</td><td>0.72</td><td>0.36</td><td>Blurred; a lens is needed</td></tr>
+<tr><td>Loose mechanics: 5 µm runout, 1 mrad</td><td>0.54</td><td>0.61</td><td>Plates must run true to about 2 µm</td></tr>
+<tr><td>Gaussian beam as wide as the plate</td><td>0.965</td><td>0.934</td><td>An even beam is better</td></tr>
+<tr><td>Laser grain on a still screen, seen from 3 m</td><td>0.78</td><td>0.76</td><td>A moving screen brings back 0.99</td></tr>
+<tr><td>Glass uneven by half a wave</td><td>0.93</td><td>0.88</td><td>Flat to about a tenth of a wave</td></tr>
+<tr><td>Etch masks 1 µm off</td><td>0.979</td><td>0.978</td><td>Costs 44 and 58 % of the light</td></tr>
+<tr><td>Reflections of bare glass</td><td>no change</td><td>no change</td><td>Costs 13 and 19 % of the light</td></tr>
+</tbody></table></div>
+<p>With a lens and all remaining errors together, except grain and uneven glass, a careful build reaches 0.976 for the horse and 0.952 for the clock, a plain one 0.906 and 0.833.</p>
+
+</section>
+<section>
+<h2>Earlier work</h2>
+<p>Turning one diffractive layer against another to select pictures, and playing video that way, has been published before. This project is an open build of that principle, with a jumping-hour clock as the drive.</p>
+<ul class="refs">
+<li>Bernet and Ritsch-Marte, <a href="https://doi.org/10.1364/AO.47.003722">Applied Optics 47, 3722 (2008)</a>. A pair of plates whose lens power changes as one turns.</li>
+<li>Peng, Dun, Sun and Heidrich, <a href="https://doi.org/10.1145/3130800.3130839">ACM Trans. Graph. 36, 191 (2017)</a>. A measured 26-frame animation from two plates, by sliding.</li>
+<li>Wei et al., <a href="https://doi.org/10.1002/adom.202102166">Adv. Opt. Mater. 10, 2102166 (2022)</a>. Pictures selected by rotating one of two metasurfaces.</li>
+<li>Fan et al., <a href="https://doi.org/10.1038/s41467-024-53749-6">Nat. Commun. 15, 9416 (2024)</a>. Video from a rotating pair; up to about 100 pictures in simulation, simpler ones measured.</li>
+<li>Feng et al., <a href="https://doi.org/10.1038/s41467-026-68310-w">Nat. Commun. 17, 1605 (2026)</a>. Three plates, 144 measured holograms by reordering, spacing and turning.</li>
+<li>Ma et al., <a href="https://doi.org/10.1002/nap2.70117">Nanophotonics 15, e70117 (2026)</a>. 24 angles, with more pictures by colour and polarisation, in simulation.</li>
+</ul>
+</section>
+</main>
+<div id="tip" hidden></div>
+<script type="module" src="js/study.js"></script>
+</body>
+</html>

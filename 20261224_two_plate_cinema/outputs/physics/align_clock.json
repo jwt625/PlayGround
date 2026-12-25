@@ -1,0 +1,672 @@
+{
+ "generated": "2026-12-24 22:08",
+ "runtime_s": 627.7,
+ "peak_memory_gb": 1.48,
+ "reel": "clock",
+ "frames": [
+  37,
+  302,
+  567
+ ],
+ "baseline": {
+  "corr": 0.9862,
+  "corr_min": 0.9855,
+  "psnr_db": 23.62,
+  "light": 0.03663,
+  "contrast": 205.9
+ },
+ "shift_um plate 2": {
+  "error_for_drop_of_0.02": 2.36,
+  "error_for_drop_of_0.10": null,
+  "rows": [
+   [
+    0.5,
+    {
+     "corr": 0.986,
+     "corr_min": 0.9855,
+     "psnr_db": 23.59,
+     "light": 0.03656,
+     "contrast": 201.3
+    }
+   ],
+   [
+    1,
+    {
+     "corr": 0.9822,
+     "corr_min": 0.9797,
+     "psnr_db": 22.51,
+     "light": 0.0353,
+     "contrast": 144.6
+    }
+   ],
+   [
+    1.5,
+    {
+     "corr": 0.9769,
+     "corr_min": 0.9724,
+     "psnr_db": 21.39,
+     "light": 0.03356,
+     "contrast": 108.3
+    }
+   ],
+   [
+    2,
+    {
+     "corr": 0.9754,
+     "corr_min": 0.9724,
+     "psnr_db": 21.19,
+     "light": 0.03293,
+     "contrast": 98.9
+    }
+   ],
+   [
+    3,
+    {
+     "corr": 0.95,
+     "corr_min": 0.9351,
+     "psnr_db": 18.16,
+     "light": 0.02812,
+     "contrast": 50.3
+    }
+   ],
+   [
+    4,
+    {
+     "corr": 0.897,
+     "corr_min": 0.8541,
+     "psnr_db": 15.01,
+     "light": 0.02168,
+     "contrast": 23.2
+    }
+   ]
+  ]
+ },
+ "angle_mrad plate 2": {
+  "error_for_drop_of_0.02": 1.64,
+  "error_for_drop_of_0.10": null,
+  "rows": [
+   [
+    0.25,
+    {
+     "corr": 0.9862,
+     "corr_min": 0.9855,
+     "psnr_db": 23.64,
+     "light": 0.03654,
+     "contrast": 204.4
+    }
+   ],
+   [
+    0.5,
+    {
+     "corr": 0.9849,
+     "corr_min": 0.9835,
+     "psnr_db": 23.27,
+     "light": 0.03614,
+     "contrast": 178.7
+    }
+   ],
+   [
+    1,
+    {
+     "corr": 0.9808,
+     "corr_min": 0.9771,
+     "psnr_db": 22.2,
+     "light": 0.03409,
+     "contrast": 135.6
+    }
+   ],
+   [
+    1.5,
+    {
+     "corr": 0.9713,
+     "corr_min": 0.9649,
+     "psnr_db": 20.51,
+     "light": 0.03217,
+     "contrast": 90.6
+    }
+   ],
+   [
+    2,
+    {
+     "corr": 0.9526,
+     "corr_min": 0.9372,
+     "psnr_db": 18.36,
+     "light": 0.02959,
+     "contrast": 62.5
+    }
+   ],
+   [
+    3,
+    {
+     "corr": 0.9019,
+     "corr_min": 0.875,
+     "psnr_db": 15.31,
+     "light": 0.02533,
+     "contrast": 34.2
+    }
+   ]
+  ]
+ },
+ "shift_um plate 3": {
+  "error_for_drop_of_0.02": 2.68,
+  "error_for_drop_of_0.10": null,
+  "rows": [
+   [
+    0.5,
+    {
+     "corr": 0.9858,
+     "corr_min": 0.9853,
+     "psnr_db": 23.52,
+     "light": 0.03607,
+     "contrast": 193.5
+    }
+   ],
+   [
+    1,
+    {
+     "corr": 0.9843,
+     "corr_min": 0.9837,
+     "psnr_db": 23.08,
+     "light": 0.03484,
+     "contrast": 164.8
+    }
+   ],
+   [
+    1.5,
+    {
+     "corr": 0.9817,
+     "corr_min": 0.9815,
+     "psnr_db": 22.42,
+     "light": 0.03307,
+     "contrast": 131.3
+    }
+   ],
+   [
+    2,
+    {
+     "corr": 0.9772,
+     "corr_min": 0.977,
+     "psnr_db": 21.49,
+     "light": 0.03086,
+     "contrast": 99.5
+    }
+   ],
+   [
+    3,
+    {
+     "corr": 0.9611,
+     "corr_min": 0.9604,
+     "psnr_db": 19.22,
+     "light": 0.02593,
+     "contrast": 55.0
+    }
+   ],
+   [
+    4,
+    {
+     "corr": 0.9341,
+     "corr_min": 0.9332,
+     "psnr_db": 17.01,
+     "light": 0.02115,
+     "contrast": 30.9
+    }
+   ]
+  ]
+ },
+ "angle_mrad plate 3": {
+  "error_for_drop_of_0.02": 1.82,
+  "error_for_drop_of_0.10": null,
+  "rows": [
+   [
+    0.25,
+    {
+     "corr": 0.9861,
+     "corr_min": 0.9854,
+     "psnr_db": 23.59,
+     "light": 0.03662,
+     "contrast": 200.7
+    }
+   ],
+   [
+    0.5,
+    {
+     "corr": 0.9855,
+     "corr_min": 0.9846,
+     "psnr_db": 23.41,
+     "light": 0.03636,
+     "contrast": 186.4
+    }
+   ],
+   [
+    1,
+    {
+     "corr": 0.9823,
+     "corr_min": 0.9815,
+     "psnr_db": 22.57,
+     "light": 0.03517,
+     "contrast": 144.0
+    }
+   ],
+   [
+    1.5,
+    {
+     "corr": 0.9748,
+     "corr_min": 0.9735,
+     "psnr_db": 21.05,
+     "light": 0.03337,
+     "contrast": 101.9
+    }
+   ],
+   [
+    2,
+    {
+     "corr": 0.9613,
+     "corr_min": 0.9593,
+     "psnr_db": 19.23,
+     "light": 0.0313,
+     "contrast": 71.2
+    }
+   ],
+   [
+    3,
+    {
+     "corr": 0.9174,
+     "corr_min": 0.9125,
+     "psnr_db": 16.03,
+     "light": 0.0269,
+     "contrast": 38.6
+    }
+   ]
+  ]
+ },
+ "gap_um + between plate 1 and plate 2": {
+  "error_for_drop_of_0.02": null,
+  "error_for_drop_of_0.10": null,
+  "rows": [
+   [
+    2,
+    {
+     "corr": 0.9862,
+     "corr_min": 0.9854,
+     "psnr_db": 23.6,
+     "light": 0.03652,
+     "contrast": 205.7
+    }
+   ],
+   [
+    5,
+    {
+     "corr": 0.9863,
+     "corr_min": 0.9856,
+     "psnr_db": 23.62,
+     "light": 0.03652,
+     "contrast": 205.3
+    }
+   ],
+   [
+    10,
+    {
+     "corr": 0.9864,
+     "corr_min": 0.9859,
+     "psnr_db": 23.7,
+     "light": 0.03677,
+     "contrast": 200.1
+    }
+   ],
+   [
+    20,
+    {
+     "corr": 0.9848,
+     "corr_min": 0.9839,
+     "psnr_db": 23.26,
+     "light": 0.03692,
+     "contrast": 163.7
+    }
+   ],
+   [
+    40,
+    {
+     "corr": 0.9789,
+     "corr_min": 0.9775,
+     "psnr_db": 21.86,
+     "light": 0.03566,
+     "contrast": 106.8
+    }
+   ]
+  ]
+ },
+ "gap_um - between plate 1 and plate 2": {
+  "error_for_drop_of_0.02": null,
+  "error_for_drop_of_0.10": null,
+  "rows": [
+   [
+    2,
+    {
+     "corr": 0.9862,
+     "corr_min": 0.9856,
+     "psnr_db": 23.67,
+     "light": 0.03681,
+     "contrast": 205.9
+    }
+   ],
+   [
+    5,
+    {
+     "corr": 0.9863,
+     "corr_min": 0.986,
+     "psnr_db": 23.72,
+     "light": 0.03719,
+     "contrast": 205.4
+    }
+   ],
+   [
+    10,
+    {
+     "corr": 0.9858,
+     "corr_min": 0.9857,
+     "psnr_db": 23.55,
+     "light": 0.03773,
+     "contrast": 197.9
+    }
+   ],
+   [
+    20,
+    {
+     "corr": 0.9816,
+     "corr_min": 0.9805,
+     "psnr_db": 22.46,
+     "light": 0.03643,
+     "contrast": 148.9
+    }
+   ],
+   [
+    40,
+    {
+     "corr": 0.9725,
+     "corr_min": 0.9708,
+     "psnr_db": 20.64,
+     "light": 0.03502,
+     "contrast": 95.4
+    }
+   ]
+  ]
+ },
+ "gap_um + between plate 2 and plate 3": {
+  "error_for_drop_of_0.02": null,
+  "error_for_drop_of_0.10": null,
+  "rows": [
+   [
+    2,
+    {
+     "corr": 0.9862,
+     "corr_min": 0.9854,
+     "psnr_db": 23.62,
+     "light": 0.03665,
+     "contrast": 205.5
+    }
+   ],
+   [
+    5,
+    {
+     "corr": 0.9861,
+     "corr_min": 0.9853,
+     "psnr_db": 23.6,
+     "light": 0.03666,
+     "contrast": 203.7
+    }
+   ],
+   [
+    10,
+    {
+     "corr": 0.9859,
+     "corr_min": 0.9851,
+     "psnr_db": 23.54,
+     "light": 0.03664,
+     "contrast": 197.7
+    }
+   ],
+   [
+    20,
+    {
+     "corr": 0.985,
+     "corr_min": 0.9841,
+     "psnr_db": 23.28,
+     "light": 0.03647,
+     "contrast": 177.9
+    }
+   ],
+   [
+    40,
+    {
+     "corr": 0.9817,
+     "corr_min": 0.9807,
+     "psnr_db": 22.44,
+     "light": 0.03567,
+     "contrast": 132.8
+    }
+   ]
+  ]
+ },
+ "gap_um - between plate 2 and plate 3": {
+  "error_for_drop_of_0.02": null,
+  "error_for_drop_of_0.10": null,
+  "rows": [
+   [
+    2,
+    {
+     "corr": 0.9861,
+     "corr_min": 0.9854,
+     "psnr_db": 23.61,
+     "light": 0.03661,
+     "contrast": 205.4
+    }
+   ],
+   [
+    5,
+    {
+     "corr": 0.986,
+     "corr_min": 0.9854,
+     "psnr_db": 23.58,
+     "light": 0.03656,
+     "contrast": 203.2
+    }
+   ],
+   [
+    10,
+    {
+     "corr": 0.9857,
+     "corr_min": 0.985,
+     "psnr_db": 23.48,
+     "light": 0.03646,
+     "contrast": 196.6
+    }
+   ],
+   [
+    20,
+    {
+     "corr": 0.9846,
+     "corr_min": 0.9839,
+     "psnr_db": 23.16,
+     "light": 0.03609,
+     "contrast": 176.1
+    }
+   ],
+   [
+    40,
+    {
+     "corr": 0.981,
+     "corr_min": 0.9802,
+     "psnr_db": 22.26,
+     "light": 0.03497,
+     "contrast": 130.9
+    }
+   ]
+  ]
+ },
+ "tilt_mrad plate 2": {
+  "error_for_drop_of_0.02": null,
+  "error_for_drop_of_0.10": null,
+  "gap_change_at_edge_um_per_mrad": 2.05,
+  "touches_at_mrad": 24.4,
+  "rows": [
+   [
+    0.1,
+    {
+     "corr": 0.9862,
+     "corr_min": 0.9854,
+     "psnr_db": 23.62,
+     "light": 0.03664,
+     "contrast": 206.0
+    }
+   ],
+   [
+    0.3,
+    {
+     "corr": 0.9861,
+     "corr_min": 0.9854,
+     "psnr_db": 23.61,
+     "light": 0.03665,
+     "contrast": 206.3
+    }
+   ],
+   [
+    1,
+    {
+     "corr": 0.9861,
+     "corr_min": 0.9853,
+     "psnr_db": 23.6,
+     "light": 0.03661,
+     "contrast": 205.1
+    }
+   ],
+   [
+    3,
+    {
+     "corr": 0.9858,
+     "corr_min": 0.9848,
+     "psnr_db": 23.49,
+     "light": 0.03641,
+     "contrast": 195.8
+    }
+   ],
+   [
+    10,
+    {
+     "corr": 0.9807,
+     "corr_min": 0.9801,
+     "psnr_db": 22.26,
+     "light": 0.03374,
+     "contrast": 124.9
+    }
+   ]
+  ]
+ },
+ "tilt_mrad plate 3": {
+  "error_for_drop_of_0.02": null,
+  "error_for_drop_of_0.10": null,
+  "gap_change_at_edge_um_per_mrad": 2.05,
+  "touches_at_mrad": 24.4,
+  "rows": [
+   [
+    0.1,
+    {
+     "corr": 0.9862,
+     "corr_min": 0.9855,
+     "psnr_db": 23.62,
+     "light": 0.03663,
+     "contrast": 205.9
+    }
+   ],
+   [
+    0.3,
+    {
+     "corr": 0.9862,
+     "corr_min": 0.9855,
+     "psnr_db": 23.62,
+     "light": 0.03663,
+     "contrast": 205.9
+    }
+   ],
+   [
+    1,
+    {
+     "corr": 0.9862,
+     "corr_min": 0.9855,
+     "psnr_db": 23.61,
+     "light": 0.03663,
+     "contrast": 205.8
+    }
+   ],
+   [
+    3,
+    {
+     "corr": 0.9861,
+     "corr_min": 0.9854,
+     "psnr_db": 23.59,
+     "light": 0.03663,
+     "contrast": 204.8
+    }
+   ],
+   [
+    10,
+    {
+     "corr": 0.9856,
+     "corr_min": 0.9848,
+     "psnr_db": 23.41,
+     "light": 0.03658,
+     "contrast": 195.0
+    }
+   ]
+  ]
+ },
+ "combined": [
+  {
+   "label": "precision stage",
+   "sigma_shift_um_per_axis": 0.3,
+   "sigma_angle_mrad": 0.1,
+   "sigma_gap_um": 2,
+   "sigma_tilt_mrad": 0.2,
+   "draws": 5,
+   "mean": {
+    "corr": 0.9858,
+    "corr_min": 0.985,
+    "psnr_db": 23.52,
+    "light": 0.0365,
+    "contrast": 194.1
+   },
+   "worst_corr": 0.9853
+  },
+  {
+   "label": "good bearing",
+   "sigma_shift_um_per_axis": 1.0,
+   "sigma_angle_mrad": 0.3,
+   "sigma_gap_um": 5,
+   "sigma_tilt_mrad": 1.0,
+   "draws": 5,
+   "mean": {
+    "corr": 0.9776,
+    "corr_min": 0.9714,
+    "psnr_db": 21.138,
+    "light": 0.0328,
+    "contrast": 110.5
+   },
+   "worst_corr": 0.975
+  },
+  {
+   "label": "hobby bearing",
+   "sigma_shift_um_per_axis": 5.0,
+   "sigma_angle_mrad": 1.0,
+   "sigma_gap_um": 10,
+   "sigma_tilt_mrad": 3.0,
+   "draws": 5,
+   "mean": {
+    "corr": 0.6052,
+    "corr_min": 0.3228,
+    "psnr_db": 10.24,
+    "light": 0.0119,
+    "contrast": 7.6
+   },
+   "worst_corr": 0.5084
+  }
+ ]
+}

@@ -1,0 +1,530 @@
+{
+ "generated": "2026-12-24 21:39",
+ "runtime_s": 188.8,
+ "peak_memory_gb": 1.4,
+ "reel": "horse",
+ "frames": [
+  0,
+  3,
+  6,
+  9,
+  12
+ ],
+ "baseline_uniform": {
+  "corr": 0.9931,
+  "corr_min": 0.9923,
+  "psnr_db": 28.4,
+  "light": 0.04797,
+  "contrast": 335.0
+ },
+ "gaussian": [
+  {
+   "w_over_aperture_radius": 0.35,
+   "through_aperture": 1.0,
+   "corr": 0.6359,
+   "corr_min": 0.5707,
+   "psnr_db": 11.62,
+   "light": 0.20719,
+   "contrast": 219.7
+  },
+  {
+   "w_over_aperture_radius": 0.5,
+   "through_aperture": 0.9997,
+   "corr": 0.7889,
+   "corr_min": 0.7439,
+   "psnr_db": 13.78,
+   "light": 0.16076,
+   "contrast": 319.8
+  },
+  {
+   "w_over_aperture_radius": 0.7,
+   "through_aperture": 0.9831,
+   "corr": 0.9028,
+   "corr_min": 0.8798,
+   "psnr_db": 17.03,
+   "light": 0.11434,
+   "contrast": 423.2
+  },
+  {
+   "w_over_aperture_radius": 1.0,
+   "through_aperture": 0.8647,
+   "corr": 0.9648,
+   "corr_min": 0.9565,
+   "psnr_db": 21.38,
+   "light": 0.07109,
+   "contrast": 451.2
+  },
+  {
+   "w_over_aperture_radius": 1.5,
+   "through_aperture": 0.5889,
+   "corr": 0.9874,
+   "corr_min": 0.9853,
+   "psnr_db": 25.84,
+   "light": 0.03691,
+   "contrast": 408.1
+  },
+  {
+   "w_over_aperture_radius": 2.0,
+   "through_aperture": 0.3935,
+   "corr": 0.9916,
+   "corr_min": 0.9905,
+   "psnr_db": 27.6,
+   "light": 0.02206,
+   "contrast": 379.6
+  },
+  {
+   "w_over_aperture_radius": 100.0,
+   "through_aperture": null,
+   "limit_check_corr": 0.9931,
+   "limit_check_psnr_db": 28.4
+  }
+ ],
+ "off_centre": [
+  {
+   "w_over_aperture_radius": 0.7,
+   "offset_um": 100,
+   "corr": 0.8957,
+   "corr_min": 0.8752,
+   "psnr_db": 16.71,
+   "light": 0.11261,
+   "contrast": 419.1
+  },
+  {
+   "w_over_aperture_radius": 0.7,
+   "offset_um": 250,
+   "corr": 0.8773,
+   "corr_min": 0.86,
+   "psnr_db": 16.0,
+   "light": 0.10803,
+   "contrast": 408.8
+  },
+  {
+   "w_over_aperture_radius": 0.7,
+   "offset_um": 500,
+   "corr": 0.8303,
+   "corr_min": 0.8111,
+   "psnr_db": 14.61,
+   "light": 0.09586,
+   "contrast": 381.8
+  },
+  {
+   "w_over_aperture_radius": 1.0,
+   "offset_um": 250,
+   "corr": 0.9535,
+   "corr_min": 0.9463,
+   "psnr_db": 20.14,
+   "light": 0.06845,
+   "contrast": 440.5
+  },
+  {
+   "w_over_aperture_radius": 1.0,
+   "offset_um": 500,
+   "corr": 0.9297,
+   "corr_min": 0.9203,
+   "psnr_db": 18.34,
+   "light": 0.06322,
+   "contrast": 421.3
+  },
+  {
+   "w_over_aperture_radius": 1.0,
+   "offset_um": 1000,
+   "corr": 0.8552,
+   "corr_min": 0.8368,
+   "psnr_db": 15.24,
+   "light": 0.04758,
+   "contrast": 364.0
+  }
+ ],
+ "curvature": [
+  {
+   "radius_m": 100.0,
+   "sag_waves": 0.039,
+   "as_built": {
+    "corr": 0.992,
+    "corr_min": 0.9912,
+    "psnr_db": 27.77,
+    "light": 0.04797,
+    "contrast": 338.1
+   },
+   "refocused": {
+    "corr": 0.9931,
+    "corr_min": 0.9923,
+    "psnr_db": 28.4,
+    "light": 0.04797,
+    "contrast": 335.0
+   }
+  },
+  {
+   "radius_m": 30.0,
+   "sag_waves": 0.131,
+   "as_built": {
+    "corr": 0.9827,
+    "corr_min": 0.9804,
+    "psnr_db": 24.47,
+    "light": 0.04797,
+    "contrast": 316.7
+   },
+   "refocused": {
+    "corr": 0.9931,
+    "corr_min": 0.9923,
+    "psnr_db": 28.4,
+    "light": 0.04797,
+    "contrast": 335.0
+   }
+  },
+  {
+   "radius_m": 10.0,
+   "sag_waves": 0.394,
+   "as_built": {
+    "corr": 0.9257,
+    "corr_min": 0.9142,
+    "psnr_db": 18.27,
+    "light": 0.04799,
+    "contrast": 185.4
+   },
+   "refocused": {
+    "corr": 0.9931,
+    "corr_min": 0.9923,
+    "psnr_db": 28.4,
+    "light": 0.04797,
+    "contrast": 335.0
+   }
+  },
+  {
+   "radius_m": 5.0,
+   "sag_waves": 0.788,
+   "as_built": {
+    "corr": 0.8488,
+    "corr_min": 0.8306,
+    "psnr_db": 15.32,
+    "light": 0.04806,
+    "contrast": 86.4
+   },
+   "refocused": {
+    "corr": 0.9931,
+    "corr_min": 0.9923,
+    "psnr_db": 28.4,
+    "light": 0.04797,
+    "contrast": 335.0
+   }
+  },
+  {
+   "radius_m": 2.0,
+   "sag_waves": 1.971,
+   "as_built": {
+    "corr": 0.7196,
+    "corr_min": 0.6877,
+    "psnr_db": 12.86,
+    "light": 0.04835,
+    "contrast": 33.2
+   },
+   "refocused": {
+    "corr": 0.9931,
+    "corr_min": 0.9923,
+    "psnr_db": 28.4,
+    "light": 0.04796,
+    "contrast": 335.0
+   }
+  },
+  {
+   "radius_m": 1.0,
+   "sag_waves": 3.942,
+   "as_built": {
+    "corr": 0.5728,
+    "corr_min": 0.5406,
+    "psnr_db": 11.29,
+    "light": 0.04885,
+    "contrast": 18.0
+   },
+   "refocused": {
+    "corr": 0.9931,
+    "corr_min": 0.9923,
+    "psnr_db": 28.4,
+    "light": 0.04796,
+    "contrast": 334.7
+   }
+  }
+ ],
+ "no_lens": {
+  "far_field_distance_m_D2_over_wl": 31.5,
+  "note": "a wall at distance z without a lens adds the same quadratic as curvature radius z",
+  "wall_at_2_m_corr": 0.7196
+ },
+ "wedge": {
+  "unit_mrad": 0.1299,
+  "rows": [
+   {
+    "wedge_arcsec": 5,
+    "picture_walk_radius_lambda_over_D": 0.086,
+    "corr": 0.9925,
+    "corr_min": 0.9917,
+    "psnr_db": 28.04,
+    "light": 0.04797,
+    "contrast": 331.5
+   },
+   {
+    "wedge_arcsec": 10,
+    "picture_walk_radius_lambda_over_D": 0.172,
+    "corr": 0.9907,
+    "corr_min": 0.9897,
+    "psnr_db": 27.12,
+    "light": 0.04797,
+    "contrast": 321.8
+   },
+   {
+    "wedge_arcsec": 20,
+    "picture_walk_radius_lambda_over_D": 0.344,
+    "corr": 0.9836,
+    "corr_min": 0.9805,
+    "psnr_db": 24.72,
+    "light": 0.04797,
+    "contrast": 286.8
+   },
+   {
+    "wedge_arcsec": 60,
+    "picture_walk_radius_lambda_over_D": 1.032,
+    "corr": 0.9266,
+    "corr_min": 0.9098,
+    "psnr_db": 18.38,
+    "light": 0.048,
+    "contrast": 117.8
+   }
+  ]
+ },
+ "wavelength_offset_nm": [
+  [
+   -17.0,
+   {
+    "corr": 0.7093,
+    "corr_min": 0.6441,
+    "psnr_db": 12.77,
+    "light": 0.04567,
+    "contrast": 21.3
+   }
+  ],
+  [
+   -12.0,
+   {
+    "corr": 0.7945,
+    "corr_min": 0.75,
+    "psnr_db": 14.12,
+    "light": 0.04632,
+    "contrast": 35.8
+   }
+  ],
+  [
+   -6.0,
+   {
+    "corr": 0.9052,
+    "corr_min": 0.8899,
+    "psnr_db": 17.27,
+    "light": 0.04709,
+    "contrast": 101.8
+   }
+  ],
+  [
+   -5.0,
+   {
+    "corr": 0.9249,
+    "corr_min": 0.9143,
+    "psnr_db": 18.25,
+    "light": 0.04722,
+    "contrast": 130.7
+   }
+  ],
+  [
+   -4.0,
+   {
+    "corr": 0.9446,
+    "corr_min": 0.938,
+    "psnr_db": 19.54,
+    "light": 0.04736,
+    "contrast": 170.3
+   }
+  ],
+  [
+   -3.0,
+   {
+    "corr": 0.9632,
+    "corr_min": 0.9596,
+    "psnr_db": 21.27,
+    "light": 0.0475,
+    "contrast": 220.9
+   }
+  ],
+  [
+   -2.0,
+   {
+    "corr": 0.9787,
+    "corr_min": 0.9773,
+    "psnr_db": 23.61,
+    "light": 0.04764,
+    "contrast": 275.6
+   }
+  ],
+  [
+   -1.0,
+   {
+    "corr": 0.9893,
+    "corr_min": 0.9884,
+    "psnr_db": 26.54,
+    "light": 0.0478,
+    "contrast": 319.4
+   }
+  ],
+  [
+   0.0,
+   {
+    "corr": 0.9931,
+    "corr_min": 0.9923,
+    "psnr_db": 28.4,
+    "light": 0.04797,
+    "contrast": 335.0
+   }
+  ],
+  [
+   1.0,
+   {
+    "corr": 0.9895,
+    "corr_min": 0.9884,
+    "psnr_db": 26.63,
+    "light": 0.04814,
+    "contrast": 311.5
+   }
+  ],
+  [
+   2.0,
+   {
+    "corr": 0.9792,
+    "corr_min": 0.9776,
+    "psnr_db": 23.71,
+    "light": 0.04831,
+    "contrast": 255.6
+   }
+  ],
+  [
+   3.0,
+   {
+    "corr": 0.964,
+    "corr_min": 0.9602,
+    "psnr_db": 21.36,
+    "light": 0.04848,
+    "contrast": 191.3
+   }
+  ],
+  [
+   4.0,
+   {
+    "corr": 0.9458,
+    "corr_min": 0.939,
+    "psnr_db": 19.63,
+    "light": 0.04864,
+    "contrast": 138.6
+   }
+  ],
+  [
+   5.0,
+   {
+    "corr": 0.9266,
+    "corr_min": 0.9159,
+    "psnr_db": 18.35,
+    "light": 0.04881,
+    "contrast": 101.9
+   }
+  ],
+  [
+   6.0,
+   {
+    "corr": 0.9073,
+    "corr_min": 0.8923,
+    "psnr_db": 17.38,
+    "light": 0.04898,
+    "contrast": 77.5
+   }
+  ]
+ ],
+ "linewidth_fwhm_nm": [
+  [
+   0.01,
+   {
+    "corr": 0.9931,
+    "corr_min": 0.9923,
+    "psnr_db": 28.4,
+    "light": 0.04797,
+    "contrast": 335.0
+   }
+  ],
+  [
+   0.1,
+   {
+    "corr": 0.9931,
+    "corr_min": 0.9923,
+    "psnr_db": 28.4,
+    "light": 0.04797,
+    "contrast": 335.0
+   }
+  ],
+  [
+   0.5,
+   {
+    "corr": 0.9931,
+    "corr_min": 0.9923,
+    "psnr_db": 28.41,
+    "light": 0.04797,
+    "contrast": 334.4
+   }
+  ],
+  [
+   1.0,
+   {
+    "corr": 0.9932,
+    "corr_min": 0.9923,
+    "psnr_db": 28.46,
+    "light": 0.04797,
+    "contrast": 331.3
+   }
+  ],
+  [
+   2.0,
+   {
+    "corr": 0.9934,
+    "corr_min": 0.9924,
+    "psnr_db": 28.56,
+    "light": 0.04797,
+    "contrast": 320.4
+   }
+  ],
+  [
+   3.0,
+   {
+    "corr": 0.9934,
+    "corr_min": 0.9923,
+    "psnr_db": 28.6,
+    "light": 0.04797,
+    "contrast": 302.8
+   }
+  ],
+  [
+   4.0,
+   {
+    "corr": 0.9932,
+    "corr_min": 0.9919,
+    "psnr_db": 28.48,
+    "light": 0.04797,
+    "contrast": 280.4
+   }
+  ]
+ ],
+ "coherence": {
+  "round_trip_in_one_500_um_plate_mm": 1.461,
+  "coherence_length_mm_at_fwhm_nm": {
+   "0.01": 28.302,
+   "0.1": 2.83,
+   "1.0": 0.283,
+   "2.0": 0.142
+  },
+  "wavelength_step_for_one_ghost_fringe_nm": 0.194,
+  "path_difference_across_beam_at_picture_top_um": 80.9,
+  "path_difference_across_beam_at_picture_corner_um": 95.5
+ }
+}

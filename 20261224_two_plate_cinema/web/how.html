@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glass Cinema: how it works</title>
+<meta name="description" content="How two etched glass plates store a film: six steps, each with one thing to touch.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/how.css">
+</head>
+<body>
+<header><strong>Glass Cinema</strong><nav><a href="index.html">Bench</a><a class="on" href="how.html" aria-current="page">How it works</a><a href="clockwork.html">Clockwork</a><a href="studio.html">Studio</a><a href="keys.html">Two keys</a><a href="study.html">Study</a></nav></header>
+<main>
+<section class="intro">
+<h1>A film in two pieces of glass</h1>
+<p>Shine a laser through two etched plates and a horse appears on the wall. Turn one plate and the horse gallops. Here is why, in six steps.<button class="i" aria-label="About these figures" data-tip="The figures are computed from the physics of light waves, most of them on your device as you touch them. Nothing has been fabricated: this is a simulation.">i</button></p>
+</section>
+
+<section id="s1">
+<h2><span>1</span>Glass delays light</h2>
+<p>Light travels slower in glass, so the half that crosses more glass falls behind.<button class="i" aria-label="About this figure" data-tip="Green laser light, 532 nm, moving to the right out of fused silica, whose refractive index is 1.461. Inside the glass the waves are slower and closer together. An etch 1.15 µm deep makes a difference of exactly one wave, and the two halves line up again. To the right of the glass the wave is computed with scalar diffraction. Reflections, and spreading inside the etched notch, are left out.">i</button></p>
+<figure><canvas id="wave" aria-label="Waves of light leaving a piece of glass with one step in it"></canvas></figure>
+<label class="ctl"><span>Drag the step</span><input id="depth" type="range" min="0" max="1500" step="5" value="575" aria-label="Etch depth"></label>
+<output id="o1"></output>
+</section>
+
+<section id="s2">
+<h2><span>2</span>A tilted staircase bends light</h2>
+<p>Each staircase sends its light to its own spot. Many small ones make many spots.<button class="i" aria-label="About this figure" data-tip="A strip of 48 steps, each 4 µm wide. The height is the delay, from none to almost one wave. A whole wave of delay changes nothing, so a staircase can start again from the bottom each time it reaches the top. The wall below shows the squared Fourier transform of the strip, which is what a distant wall receives, up to 3.8 degrees to either side. Brightness is scaled to the brightest spot.">i</button></p>
+<figure><canvas id="relief" aria-label="Glass steps you can draw, and the light they send to the wall"></canvas></figure>
+<div class="row"><span class="hint">Draw on the glass, or start from</span><div class="seg" id="presets"><button data-p="flat">Flat</button><button data-p="one">One staircase</button><button data-p="four">Four</button><button data-p="noise">Random</button></div></div>
+<output id="o2"></output>
+</section>
+
+<section id="s3">
+<h2><span>3</span>One plate holds one picture</h2>
+<p>Turn it, and the whole pattern turns with it. Nothing in it changes.<button class="i" aria-label="About this figure" data-tip="A plate of 256 x 256 square pixels, 4 µm each, every pixel etched to one of 16 depths. Your device worked out the depths a moment ago, starting from the picture and going back and forth between plate and wall 60 times. The picture turns around the middle of the wall, where the beam would land without a plate. The grain around the picture is light left free so that the picture itself comes out clean. Dark patches in the corners belong to a weaker copy, which square pixels always make.">i</button></p>
+<figure class="two"><div><canvas id="disc3" aria-hidden="true"></canvas><figcaption>Plate</figcaption></div><div><canvas id="wall3" role="img" aria-label="The picture on the wall, turning with the plate"></canvas><figcaption>Wall</figcaption></div></figure>
+<label class="ctl"><span>Turn the plate</span><input id="turn" type="range" min="-180" max="180" step="0.5" value="0" aria-label="Plate angle"></label>
+<output id="o3"></output>
+</section>
+
+<section id="s4">
+<h2><span>4</span>It takes both plates</h2>
+<p>Each plate alone makes only grain. The second adds its delays to the first, and the horse appears.<button class="i" aria-label="About this figure" data-tip="These are the plates of the galloping horse film: 1024 x 1024 pixels each, 4.1 mm across, 50 µm apart. Adding delays multiplies the two light fields, which is why neither plate holds a part of the picture that you could recognise. Match is the correlation with the picture both plates make together: 1 is identical, 0 is unrelated.">i</button></p>
+<figure class="pair"><div class="plates"><button id="pa" aria-pressed="true"><canvas></canvas><b>Plate A</b><i></i></button><button id="pb" aria-pressed="false"><canvas></canvas><b>Plate B</b><i></i></button></div><div><canvas id="wall4" role="img" aria-label="Light on the wall"></canvas><figcaption>Wall</figcaption></div></figure>
+<output id="o4"></output>
+<p class="hint">Tap a plate to put it in the beam or take it out.</p>
+</section>
+
+<section id="s5">
+<h2><span>5</span>A small turn makes a new pair</h2>
+<p>A tenth of a degree moves the rim by about one pixel. At half a degree almost every pixel faces a new partner and a third of the picture's brightness is left; by two degrees it is gone.<button class="i" aria-label="About this figure" data-tip="Shift = distance from the centre x angle. The rim is 2.05 mm out and a pixel is 4 µm, so 0.11 degrees is one pixel there, and nothing moves at the exact centre. Grey shows the delays of both plates added up, on the real plates. The white square is one pixel of plate A; the green square is the pixel of plate B that started on top of it. The centre moves least, so it holds on longest and leaves a blurred horse for a while. The curve is the brightness of picture 1 (left half) or picture 2 (right half) that is left above the grain, computed on your device. The scale is stretched near both pictures. Picture 2 appears at 24 degrees because the plates were designed so that the pairs at that angle form it.">i</button></p>
+<figure class="three"><div><canvas id="rim" role="img" aria-label="Pixels of both plates at the rim"></canvas><figcaption>At the rim</figcaption></div><div><canvas id="mid" role="img" aria-label="Pixels of both plates at the centre"></canvas><figcaption>At the centre</figcaption></div><div><canvas id="wall5" role="img" aria-label="The picture on the wall at this angle"></canvas><figcaption>Wall</figcaption></div></figure>
+<div class="key"><span><b class="w"></b>pixel of plate A</span><span><b class="g"></b>its first partner on plate B</span></div>
+<output id="o5"></output>
+<canvas id="curve5" class="curve" role="img" aria-label="Picture brightness left against angle"></canvas>
+<input id="small" type="range" min="0" max="1" step="0.0005" value="0" aria-label="Turn plate B from picture 1 to picture 2">
+<div class="ends"><span>Picture 1</span><span>Turn plate B</span><span>Picture 2, at 24°</span></div>
+</section>
+
+<section id="s6">
+<h2><span>6</span>Why it runs out</h2>
+<p>All pictures share the same pixels. Add more, and each one gets grainier.<button class="i" id="i6" aria-label="About this figure" data-tip="Two plates of 256 x 256 pixels. Each picture has 96 x 64 samples: one is the horse, the others are pairs of random letters. Every case was designed from scratch with the same method and the same 300 steps, before this page was made, and checked at 4 samples per pixel. The dashed line is where picture samples and plate pixels are equal in number, at 16.8 pictures. It is not a cliff: quality slides down through it. With 64 pictures, a blur of the others shows behind the horse.">i</button></p>
+<figure class="two last"><div><canvas id="pic6a" role="img" aria-label="The horse when it is the only picture"></canvas><figcaption>Horse stored alone</figcaption></div><div><canvas id="pic6" role="img" aria-label="The horse when other pictures are stored too"></canvas><figcaption id="cap6"></figcaption></div></figure>
+<output id="o6"></output>
+<canvas id="curve6" class="curve" role="img" aria-label="Likeness of the horse to the wanted picture against number of pictures"></canvas>
+<input id="count" type="range" min="0" max="9" step="1" value="6" aria-label="Number of pictures stored">
+<div class="ends"><span>1 picture</span><span>Pictures stored</span><span>64 pictures</span></div>
+</section>
+
+<section class="go">
+<h2>Now turn it yourself</h2>
+<p><a href="index.html">Open the bench</a><a href="study.html">Read the study</a></p>
+<p class="hint">Horse: Eadweard Muybridge, Animal Locomotion, plate 626, 1887.</p>
+</section>
+</main>
+<div id="tip" role="tooltip" hidden></div>
+<script type="module" src="js/how.js"></script>
+</body>
+</html>

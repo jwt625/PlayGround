@@ -1,0 +1,79 @@
+{
+ "places_mm": {
+  "pair at 18 um, film A": [
+   73.0,
+   23.0
+  ],
+  "pair at 18 um, film B": [
+   119.0,
+   23.0
+  ],
+  "bearing pair, film A": [
+   176.0,
+   16.0
+  ],
+  "bearing pair, film B": [
+   169.0,
+   -37.0
+  ],
+  "test strip, lower left corner": [
+   50.0,
+   -46.0
+  ]
+ },
+ "extra_pieces.gbr": {
+  "windows_checked": 8,
+  "wrong_um2": 0,
+  "extent_mm": [
+   50.0,
+   -59.751,
+   206.0,
+   46.0
+  ],
+  "square_inches_with_half_inch_border": 36.9,
+  "bytes": 2337712
+ },
+ "sheet_with_extras.gbr": {
+  "windows_checked": 8,
+  "wrong_um2": 0,
+  "extent_mm": [
+   -46.0,
+   -59.751,
+   206.0,
+   46.0
+  ],
+  "square_inches_with_half_inch_border": 56.4,
+  "bytes": 2938109
+ },
+ "original_sheet_cells_changed": 0,
+ "pair_18_um": {
+  "3 mm round beam": {
+   "corr": 0.73,
+   "reads": "123456"
+  },
+  "1.6 x 5.1 mm beam": {
+   "corr": 0.643,
+   "reads": "123456"
+  },
+  "1.07 x 3.4 mm beam": {
+   "corr": 0.53,
+   "reads": "123455"
+  },
+  "5.1 x 1.6 mm beam": {
+   "corr": 0.592,
+   "reads": "123456"
+  }
+ },
+ "test F, 12 um squares": {
+  "contrast": 33.6,
+  "light_percent": 13.88
+ },
+ "test F, 24 um squares": {
+  "contrast": 26.1,
+  "light_percent": 13.04
+ },
+ "test F, 48 um squares": {
+  "contrast": 21.3,
+  "light_percent": 9.08
+ }
+}

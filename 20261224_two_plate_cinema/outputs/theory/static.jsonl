@@ -1,0 +1,8 @@
+{"target": "glyphs", "frames": 4, "corr": 0.800763, "loss": 0.242873}
+{"target": "glyphs", "frames": 16, "corr": 0.733861, "loss": 0.319696}
+{"target": "glyphs", "frames": 64, "corr": 0.712011, "loss": 0.343422}
+{"target": "glyphs", "frames": 256, "corr": 0.708834, "loss": 0.348402}
+{"target": "blobs", "frames": 4, "corr": 0.491561, "loss": 0.46163}
+{"target": "blobs", "frames": 16, "corr": 0.255711, "loss": 0.571842}
+{"target": "blobs", "frames": 64, "corr": 0.124319, "loss": 0.60158}
+{"target": "blobs", "frames": 256, "corr": 0.070896, "loss": 0.607878}

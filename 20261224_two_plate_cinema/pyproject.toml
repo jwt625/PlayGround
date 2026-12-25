@@ -1,0 +1,19 @@
+[project]
+name = "two-plate-cinema"
+version = "0.1.0"
+description = "A film stored in two passive phase plates, played by rotation"
+requires-python = ">=3.12"
+dependencies = [
+    "torch",
+    "numpy",
+    "pillow",
+    "matplotlib",
+    "scipy",
+    "gdstk>=1.0.3",
+    "pytest>=9.2.0",
+]
+
+[tool.ruff]
+line-length = 120
+[tool.ruff.lint]
+select = ["B", "E", "F", "I", "UP"]

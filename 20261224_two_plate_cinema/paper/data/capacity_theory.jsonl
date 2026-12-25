@@ -1,0 +1,9 @@
+{"pixels": 128, "plates": 2, "frames": 4, "q": 1.25674, "corr": 0.98697, "loss": 0.01467, "eta_got": 0.08429}
+{"pixels": 128, "plates": 2, "frames": 8, "q": 1.25674, "corr": 0.9663, "loss": 0.04804, "eta_got": 0.07434}
+{"pixels": 128, "plates": 2, "frames": 16, "q": 1.25674, "corr": 0.89411, "loss": 0.18634, "eta_got": 0.06546}
+{"pixels": 256, "plates": 2, "frames": 16, "q": 0.36096, "corr": 0.96039, "loss": 0.06771, "eta_got": 0.06584}
+{"pixels": 256, "plates": 2, "frames": 32, "q": 0.36096, "corr": 0.91358, "loss": 0.1792, "eta_got": 0.04877}
+{"pixels": 256, "plates": 2, "frames": 64, "q": 0.36096, "corr": 0.84324, "loss": 0.31063, "eta_got": 0.03913}
+{"pixels": 512, "plates": 2, "frames": 64, "q": 0.09195, "corr": 0.9131, "loss": 0.30729, "eta_got": 0.02573}
+{"pixels": 512, "plates": 2, "frames": 128, "q": 0.09195, "corr": 0.85452, "loss": 0.43016, "eta_got": 0.01845}
+{"pixels": 512, "plates": 2, "frames": 256, "q": 0.09195, "corr": 0.77303, "loss": 0.53214, "eta_got": 0.01434}

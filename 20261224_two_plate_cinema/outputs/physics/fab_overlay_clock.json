@@ -1,0 +1,68 @@
+{
+ "generated": "2026-12-24 22:16",
+ "runtime_s": 146.7,
+ "peak_memory_gb": 1.45,
+ "reel": "clock",
+ "frames": [
+  37,
+  302,
+  567
+ ],
+ "point_sampled": {
+  "corr": 0.9862,
+  "corr_min": 0.9855,
+  "psnr_db": 23.62,
+  "light": 0.03663,
+  "contrast": 205.9
+ },
+ "reference_area_averaged": {
+  "corr": 0.9865,
+  "corr_min": 0.9858,
+  "psnr_db": 23.76,
+  "light": 0.03598,
+  "contrast": 214.6
+ },
+ "check_four_masks_without_error": {
+  "corr": 0.9865,
+  "corr_min": 0.9858,
+  "psnr_db": 23.76,
+  "light": 0.03598,
+  "contrast": 214.6
+ },
+ "overlay": [
+  {
+   "length_um": 0.25,
+   "draws": [
+    {
+     "corr": 0.9862,
+     "corr_min": 0.9853,
+     "psnr_db": 23.63,
+     "light": 0.02899,
+     "contrast": 199.2
+    }
+   ],
+   "corr": 0.9862,
+   "corr_min": 0.9853,
+   "psnr_db": 23.63,
+   "light": 0.029,
+   "contrast": 199.2
+  },
+  {
+   "length_um": 1.0,
+   "draws": [
+    {
+     "corr": 0.9779,
+     "corr_min": 0.976,
+     "psnr_db": 21.55,
+     "light": 0.01521,
+     "contrast": 89.7
+    }
+   ],
+   "corr": 0.9779,
+   "corr_min": 0.976,
+   "psnr_db": 21.55,
+   "light": 0.0152,
+   "contrast": 89.7
+  }
+ ]
+}

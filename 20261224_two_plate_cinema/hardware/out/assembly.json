@@ -1,0 +1,430 @@
+{
+ "hour gear unit": [
+  {
+   "step": [
+    "Hour elevator",
+    "Hour lift pin"
+   ],
+   "side": "above",
+   "blocked_by_mm3": {}
+  },
+  {
+   "step": [
+    "Hour bearing inner",
+    "Hour bearing outer",
+    "Hour bearing balls"
+   ],
+   "side": "above",
+   "blocked_by_mm3": {}
+  },
+  {
+   "step": [
+    "Hour carrier",
+    "Hour drive pin"
+   ],
+   "side": "above",
+   "blocked_by_mm3": {}
+  },
+  {
+   "step": [
+    "Hour carrier nut"
+   ],
+   "side": "below",
+   "blocked_by_mm3": {}
+  }
+ ],
+ "minute gear unit": [
+  {
+   "step": [
+    "Minute elevator",
+    "Minute lift pin"
+   ],
+   "side": "above",
+   "blocked_by_mm3": {}
+  },
+  {
+   "step": [
+    "Minute bearing inner",
+    "Minute bearing outer",
+    "Minute bearing balls"
+   ],
+   "side": "above",
+   "blocked_by_mm3": {}
+  },
+  {
+   "step": [
+    "Minute carrier"
+   ],
+   "side": "below",
+   "blocked_by_mm3": {}
+  },
+  {
+   "step": [
+    "Minute carrier nut"
+   ],
+   "side": "above",
+   "blocked_by_mm3": {}
+  },
+  {
+   "step": [
+    "Minute cell",
+    "Minute seat ball",
+    "Minute magnet",
+    "Minute plate"
+   ],
+   "side": "below",
+   "blocked_by_mm3": {}
+  },
+  {
+   "step": [
+    "Minute lift screw"
+   ],
+   "side": "below",
+   "blocked_by_mm3": {}
+  }
+ ],
+ "lid unit": [
+  {
+   "step": [
+    "Lid"
+   ],
+   "side": "above",
+   "blocked_by_mm3": {}
+  },
+  {
+   "step": [
+    "Exit window"
+   ],
+   "side": "above",
+   "blocked_by_mm3": {}
+  },
+  {
+   "step": [
+    "Minute motor",
+    "Minute motor shaft"
+   ],
+   "side": "above",
+   "blocked_by_mm3": {}
+  },
+  {
+   "step": [
+    "Minute pinion"
+   ],
+   "side": "below",
+   "blocked_by_mm3": {}
+  }
+ ],
+ "cam unit": [
+  {
+   "step": [
+    "Bottom plate"
+   ],
+   "side": "above",
+   "blocked_by_mm3": {}
+  },
+  {
+   "step": [
+    "Entry window"
+   ],
+   "side": "below",
+   "blocked_by_mm3": {}
+  },
+  {
+   "step": [
+    "Lift motor",
+    "Lift motor shaft"
+   ],
+   "side": "below",
+   "blocked_by_mm3": {}
+  },
+  {
+   "step": [
+    "Lift motor screw"
+   ],
+   "side": "above",
+   "blocked_by_mm3": {}
+  },
+  {
+   "step": [
+    "Lift pinion"
+   ],
+   "side": "above",
+   "blocked_by_mm3": {}
+  },
+  {
+   "step": [
+    "Thrust washer"
+   ],
+   "side": "above",
+   "blocked_by_mm3": {}
+  },
+  {
+   "step": [
+    "Thrust ball cage"
+   ],
+   "side": "above",
+   "blocked_by_mm3": {}
+  },
+  {
+   "step": [
+    "Thrust balls"
+   ],
+   "side": "above",
+   "blocked_by_mm3": {}
+  },
+  {
+   "step": [
+    "Cam housing"
+   ],
+   "side": "above",
+   "blocked_by_mm3": {}
+  },
+  {
+   "step": [
+    "Cam guide ring"
+   ],
+   "side": "above",
+   "blocked_by_mm3": {}
+  },
+  {
+   "step": [
+    "Lift cam"
+   ],
+   "side": "above",
+   "blocked_by_mm3": {}
+  }
+ ],
+ "final assembly": [
+  {
+   "step": [
+    "Base plate"
+   ],
+   "side": "above",
+   "blocked_by_mm3": {}
+  },
+  {
+   "step": [
+    "Hour guide bush",
+    "Minute guide bush"
+   ],
+   "side": "above",
+   "blocked_by_mm3": {}
+  },
+  {
+   "step": [
+    "Fixed plate hub",
+    "Fixed plate"
+   ],
+   "side": "above",
+   "blocked_by_mm3": {}
+  },
+  {
+   "step": [
+    "Hub screw"
+   ],
+   "side": "below",
+   "blocked_by_mm3": {}
+  },
+  {
+   "step": [
+    "Hour groove ring"
+   ],
+   "side": "above",
+   "blocked_by_mm3": {}
+  },
+  {
+   "step": [
+    "Hour ring screw"
+   ],
+   "side": "below",
+   "blocked_by_mm3": {}
+  },
+  {
+   "step": [
+    "Hour motor",
+    "Hour motor shaft"
+   ],
+   "side": "below",
+   "blocked_by_mm3": {}
+  },
+  {
+   "step": [
+    "Lower post"
+   ],
+   "side": "above",
+   "blocked_by_mm3": {}
+  },
+  {
+   "step": [
+    "Post screw"
+   ],
+   "side": "below",
+   "blocked_by_mm3": {}
+  },
+  {
+   "step": [
+    "Hour elevator",
+    "Hour lift pin",
+    "Hour bearing inner",
+    "Hour bearing outer",
+    "Hour bearing balls",
+    "Hour carrier",
+    "Hour drive pin",
+    "Hour carrier nut"
+   ],
+   "side": "above",
+   "blocked_by_mm3": {}
+  },
+  {
+   "step": [
+    "Hour pinion"
+   ],
+   "side": "above",
+   "blocked_by_mm3": {}
+  },
+  {
+   "step": [
+    "Hour cell",
+    "Hour seat ball",
+    "Hour magnet",
+    "Hour plate"
+   ],
+   "side": "above",
+   "blocked_by_mm3": {}
+  },
+  {
+   "step": [
+    "Hour spring"
+   ],
+   "side": "above",
+   "blocked_by_mm3": {}
+  },
+  {
+   "step": [
+    "Bridge plate",
+    "Minute groove ring",
+    "Minute ring screw"
+   ],
+   "side": "above",
+   "blocked_by_mm3": {}
+  },
+  {
+   "step": [
+    "Upper post"
+   ],
+   "side": "above",
+   "blocked_by_mm3": {}
+  },
+  {
+   "step": [
+    "Minute elevator",
+    "Minute lift pin",
+    "Minute bearing inner",
+    "Minute bearing outer",
+    "Minute bearing balls",
+    "Minute carrier",
+    "Minute carrier nut",
+    "Minute cell",
+    "Minute seat ball",
+    "Minute magnet",
+    "Minute plate",
+    "Minute lift screw"
+   ],
+   "side": "above",
+   "blocked_by_mm3": {}
+  },
+  {
+   "step": [
+    "Minute spring"
+   ],
+   "side": "above",
+   "blocked_by_mm3": {}
+  },
+  {
+   "step": [
+    "Dust cover"
+   ],
+   "side": "above",
+   "blocked_by_mm3": {}
+  },
+  {
+   "step": [
+    "Lid",
+    "Exit window",
+    "Minute motor",
+    "Minute motor shaft",
+    "Minute pinion"
+   ],
+   "side": "above",
+   "blocked_by_mm3": {}
+  },
+  {
+   "step": [
+    "Lid screw"
+   ],
+   "side": "above",
+   "blocked_by_mm3": {}
+  },
+  {
+   "step": [
+    "Bottom plate",
+    "Entry window",
+    "Lift motor",
+    "Lift motor shaft",
+    "Lift motor screw",
+    "Lift pinion",
+    "Thrust washer",
+    "Thrust ball cage",
+    "Thrust balls",
+    "Lift cam",
+    "Cam guide ring",
+    "Cam housing"
+   ],
+   "side": "below",
+   "blocked_by_mm3": {}
+  },
+  {
+   "step": [
+    "Leg"
+   ],
+   "side": "below",
+   "blocked_by_mm3": {}
+  }
+ ],
+ "control, must be blocked": [
+  {
+   "step": [
+    "Base plate",
+    "Hour groove ring"
+   ],
+   "side": "above",
+   "blocked_by_mm3": {}
+  },
+  {
+   "step": [
+    "Hour cell",
+    "Hour seat ball",
+    "Hour magnet",
+    "Hour plate"
+   ],
+   "side": "below",
+   "blocked_by_mm3": {
+    "Hour seat ball 1 / Hour groove ring": 0.5236,
+    "Hour seat ball 2 / Hour groove ring": 0.5236,
+    "Hour seat ball 3 / Hour groove ring": 0.5236,
+    "Hour cell / Hour groove ring": 261.0663,
+    "Hour magnet 1 / Hour groove ring": 3.1416,
+    "Hour magnet 2 / Hour groove ring": 3.1416,
+    "Hour magnet 3 / Hour groove ring": 3.1416,
+    "Hour plate / Base plate": 82.4466,
+    "Hour cell / Base plate": 1002.8498,
+    "Hour seat ball 1 / Base plate": 0.5236,
+    "Hour seat ball 2 / Base plate": 0.5236,
+    "Hour seat ball 3 / Base plate": 0.5236,
+    "Hour magnet 1 / Base plate": 3.1416,
+    "Hour magnet 2 / Base plate": 3.1416,
+    "Hour magnet 3 / Base plate": 3.1416
+   }
+  }
+ ]
+}

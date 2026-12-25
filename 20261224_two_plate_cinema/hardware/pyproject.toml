@@ -1,0 +1,8 @@
+[project]
+name = "glass-clock-drive"
+version = "0.1.0"
+description = "Parametric CAD of a lift, turn and drop drive for three coaxial etched plates"
+requires-python = ">=3.12,<3.13"
+dependencies = ["build123d", "numpy", "trimesh"]
+[tool.uv]
+package = false

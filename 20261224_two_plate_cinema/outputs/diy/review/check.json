@@ -1,0 +1,623 @@
+{
+ "clear_fraction": [
+  0.292,
+  0.336
+ ],
+ "cases": {
+  "as instructed: B counterclockwise": [
+   {
+    "above": [
+     "1",
+     "upright",
+     0.88
+    ],
+    "below": [
+     "1",
+     "upside down",
+     0.88
+    ]
+   },
+   {
+    "above": [
+     "2",
+     "upright",
+     0.89
+    ],
+    "below": [
+     "2",
+     "upside down",
+     0.89
+    ]
+   },
+   {
+    "above": [
+     "3",
+     "upright",
+     0.89
+    ],
+    "below": [
+     "3",
+     "upside down",
+     0.89
+    ]
+   },
+   {
+    "above": [
+     "4",
+     "upright",
+     0.87
+    ],
+    "below": [
+     "4",
+     "upside down",
+     0.87
+    ]
+   },
+   {
+    "above": [
+     "5",
+     "upright",
+     0.87
+    ],
+    "below": [
+     "5",
+     "upside down",
+     0.87
+    ]
+   },
+   {
+    "above": [
+     "6",
+     "upright",
+     0.88
+    ],
+    "below": [
+     "9",
+     "upright",
+     0.88
+    ]
+   }
+  ],
+  "B turned clockwise": [
+   {
+    "above": [
+     "1",
+     "upright",
+     0.88
+    ],
+    "below": [
+     "1",
+     "upside down",
+     0.88
+    ]
+   },
+   {
+    "above": [
+     "6",
+     "upright",
+     0.88
+    ],
+    "below": [
+     "9",
+     "upright",
+     0.88
+    ]
+   },
+   {
+    "above": [
+     "5",
+     "upright",
+     0.87
+    ],
+    "below": [
+     "5",
+     "upside down",
+     0.87
+    ]
+   },
+   {
+    "above": [
+     "4",
+     "upright",
+     0.87
+    ],
+    "below": [
+     "4",
+     "upside down",
+     0.87
+    ]
+   },
+   {
+    "above": [
+     "3",
+     "upright",
+     0.89
+    ],
+    "below": [
+     "3",
+     "upside down",
+     0.89
+    ]
+   },
+   {
+    "above": [
+     "2",
+     "upright",
+     0.89
+    ],
+    "below": [
+     "2",
+     "upside down",
+     0.89
+    ]
+   }
+  ],
+  "B face flipped about its arrow axis": [
+   {
+    "above": [
+     "1",
+     "upright",
+     0.65
+    ],
+    "below": [
+     "1",
+     "upside down",
+     0.65
+    ]
+   },
+   {
+    "above": [
+     "3",
+     "upright",
+     0.71
+    ],
+    "below": [
+     "3",
+     "upside down",
+     0.71
+    ]
+   },
+   {
+    "above": [
+     "3",
+     "upright",
+     0.74
+    ],
+    "below": [
+     "3",
+     "upside down",
+     0.74
+    ]
+   },
+   {
+    "above": [
+     "4",
+     "upright",
+     0.6
+    ],
+    "below": [
+     "4",
+     "upside down",
+     0.6
+    ]
+   },
+   {
+    "above": [
+     "6",
+     "upright",
+     0.72
+    ],
+    "below": [
+     "9",
+     "upright",
+     0.72
+    ]
+   },
+   {
+    "above": [
+     "6",
+     "upright",
+     0.74
+    ],
+    "below": [
+     "9",
+     "upright",
+     0.75
+    ]
+   }
+  ],
+  "A face flipped": [
+   {
+    "above": [
+     "1",
+     "mirrored",
+     0.65
+    ],
+    "below": [
+     "1",
+     "upright",
+     0.57
+    ]
+   },
+   {
+    "above": [
+     "6",
+     "mirrored",
+     0.74
+    ],
+    "below": [
+     "9",
+     "mirrored",
+     0.75
+    ]
+   },
+   {
+    "above": [
+     "6",
+     "mirrored",
+     0.72
+    ],
+    "below": [
+     "9",
+     "mirrored",
+     0.72
+    ]
+   },
+   {
+    "above": [
+     "4",
+     "mirrored",
+     0.6
+    ],
+    "below": [
+     "8",
+     "upside down",
+     0.48
+    ]
+   },
+   {
+    "above": [
+     "3",
+     "mirrored",
+     0.74
+    ],
+    "below": [
+     "3",
+     "upright",
+     0.69
+    ]
+   },
+   {
+    "above": [
+     "3",
+     "mirrored",
+     0.71
+    ],
+    "below": [
+     "3",
+     "upright",
+     0.66
+    ]
+   }
+  ],
+  "whole stack back to front": [
+   {
+    "above": [
+     "1",
+     "mirrored",
+     0.88
+    ],
+    "below": [
+     "1",
+     "upright",
+     0.64
+    ]
+   },
+   {
+    "above": [
+     "2",
+     "mirrored",
+     0.89
+    ],
+    "below": [
+     "3",
+     "upright",
+     0.65
+    ]
+   },
+   {
+    "above": [
+     "3",
+     "mirrored",
+     0.89
+    ],
+    "below": [
+     "3",
+     "upright",
+     0.82
+    ]
+   },
+   {
+    "above": [
+     "4",
+     "mirrored",
+     0.87
+    ],
+    "below": [
+     "4",
+     "upright",
+     0.56
+    ]
+   },
+   {
+    "above": [
+     "5",
+     "mirrored",
+     0.87
+    ],
+    "below": [
+     "9",
+     "mirrored",
+     0.78
+    ]
+   },
+   {
+    "above": [
+     "6",
+     "mirrored",
+     0.88
+    ],
+    "below": [
+     "9",
+     "mirrored",
+     0.88
+    ]
+   }
+  ],
+  "whole stack upside down": [
+   {
+    "above": [
+     "1",
+     "upright",
+     0.88
+    ],
+    "below": [
+     "1",
+     "upside down",
+     0.88
+    ]
+   },
+   {
+    "above": [
+     "2",
+     "upright",
+     0.89
+    ],
+    "below": [
+     "2",
+     "upside down",
+     0.89
+    ]
+   },
+   {
+    "above": [
+     "3",
+     "upright",
+     0.89
+    ],
+    "below": [
+     "3",
+     "upside down",
+     0.89
+    ]
+   },
+   {
+    "above": [
+     "4",
+     "upright",
+     0.87
+    ],
+    "below": [
+     "4",
+     "upside down",
+     0.87
+    ]
+   },
+   {
+    "above": [
+     "5",
+     "upright",
+     0.87
+    ],
+    "below": [
+     "5",
+     "upside down",
+     0.87
+    ]
+   },
+   {
+    "above": [
+     "6",
+     "upright",
+     0.88
+    ],
+    "below": [
+     "9",
+     "upright",
+     0.88
+    ]
+   }
+  ],
+  "B starts upside down (arrow at 4)": [
+   {
+    "above": [
+     "4",
+     "upright",
+     0.87
+    ],
+    "below": [
+     "4",
+     "upside down",
+     0.87
+    ]
+   },
+   {
+    "above": [
+     "5",
+     "upright",
+     0.87
+    ],
+    "below": [
+     "5",
+     "upside down",
+     0.87
+    ]
+   },
+   {
+    "above": [
+     "6",
+     "upright",
+     0.88
+    ],
+    "below": [
+     "9",
+     "upright",
+     0.88
+    ]
+   },
+   {
+    "above": [
+     "1",
+     "upright",
+     0.88
+    ],
+    "below": [
+     "1",
+     "upside down",
+     0.88
+    ]
+   },
+   {
+    "above": [
+     "2",
+     "upright",
+     0.89
+    ],
+    "below": [
+     "2",
+     "upside down",
+     0.89
+    ]
+   },
+   {
+    "above": [
+     "3",
+     "upright",
+     0.89
+    ],
+    "below": [
+     "3",
+     "upside down",
+     0.89
+    ]
+   }
+  ],
+  "both films plotted as negatives": [
+   {
+    "above": [
+     "6",
+     "upright",
+     0.69
+    ],
+    "below": [
+     "9",
+     "upright",
+     0.69
+    ]
+   },
+   {
+    "above": [
+     "5",
+     "upright",
+     0.72
+    ],
+    "below": [
+     "5",
+     "upside down",
+     0.72
+    ]
+   },
+   {
+    "above": [
+     "6",
+     "upright",
+     0.61
+    ],
+    "below": [
+     "9",
+     "upright",
+     0.61
+    ]
+   },
+   {
+    "above": [
+     "2",
+     "upright",
+     0.65
+    ],
+    "below": [
+     "2",
+     "upside down",
+     0.65
+    ]
+   },
+   {
+    "above": [
+     "2",
+     "upright",
+     0.65
+    ],
+    "below": [
+     "2",
+     "upside down",
+     0.65
+    ]
+   },
+   {
+    "above": [
+     "3",
+     "upright",
+     0.56
+    ],
+    "below": [
+     "3",
+     "upside down",
+     0.56
+    ]
+   }
+  ]
+ },
+ "light_through_negative_vs_right": 4.2,
+ "spot_peak_negative_vs_right": 20.5,
+ "A_alone_reads": [
+  "6",
+  "upright",
+  0.77
+ ],
+ "A_alone_corr": {
+  "1": 0.46,
+  "2": 0.61,
+  "3": 0.75,
+  "4": 0.48,
+  "5": 0.72,
+  "6": 0.77
+ },
+ "mrad_per_unit": 0.2116,
+ "mm_at_3m": {
+  "centre_above_spot": 48.2,
+  "frame": [
+   40.6,
+   55.9
+  ]
+ }
+}

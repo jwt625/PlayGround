@@ -1,0 +1,129 @@
+{
+ "generated": "2026-12-24 22:21",
+ "runtime_s": 26.4,
+ "peak_memory_gb": 1.73,
+ "reel": "clock",
+ "frames": [
+  37,
+  302,
+  567
+ ],
+ "baseline": {
+  "corr": 0.9862,
+  "corr_min": 0.9855,
+  "psnr_db": 23.62,
+  "light": 0.03663,
+  "contrast": 205.9
+ },
+ "white": 2.5883772045017637e-05,
+ "wall": [
+  {
+   "case": "as designed",
+   "light_in_picture": 0.0366,
+   "light_within_512": 0.4675,
+   "zero_order_light": 2e-05,
+   "zero_order_peak_over_white": 0.2,
+   "mean_brightness_around_picture_over_white": 0.026,
+   "mean_brightness_mirror_window_over_white": 0.03
+  },
+  {
+   "case": "etch 2 percent deep",
+   "light_in_picture": 0.0365,
+   "light_within_512": 0.4674,
+   "zero_order_light": 2e-05,
+   "zero_order_peak_over_white": 0.2,
+   "mean_brightness_around_picture_over_white": 0.026,
+   "mean_brightness_mirror_window_over_white": 0.03
+  },
+  {
+   "case": "etch 5 percent deep",
+   "light_in_picture": 0.0359,
+   "light_within_512": 0.467,
+   "zero_order_light": 2e-05,
+   "zero_order_peak_over_white": 0.2,
+   "mean_brightness_around_picture_over_white": 0.026,
+   "mean_brightness_mirror_window_over_white": 0.03
+  },
+  {
+   "case": "blank glass (check: all light in the zero order)",
+   "light_in_picture": 0.0011,
+   "light_within_512": 0.9981,
+   "zero_order_light": 0.93318,
+   "zero_order_peak_over_white": 30227.4,
+   "mean_brightness_around_picture_over_white": 0.194,
+   "mean_brightness_mirror_window_over_white": 0.006
+  }
+ ],
+ "dust": [
+  {
+   "covered": 0.0008,
+   "speck_um": 20,
+   "corr": 0.9861,
+   "corr_min": 0.9853,
+   "psnr_db": 23.6,
+   "light": 0.03658,
+   "contrast": 204.6
+  },
+  {
+   "covered": 0.0101,
+   "speck_um": 20,
+   "corr": 0.9854,
+   "corr_min": 0.9845,
+   "psnr_db": 23.41,
+   "light": 0.03595,
+   "contrast": 190.1
+  },
+  {
+   "covered": 0.0505,
+   "speck_um": 20,
+   "corr": 0.9833,
+   "corr_min": 0.9826,
+   "psnr_db": 22.81,
+   "light": 0.03328,
+   "contrast": 141.4
+  },
+  {
+   "covered": 0.0119,
+   "speck_um": 100,
+   "corr": 0.9836,
+   "corr_min": 0.9829,
+   "psnr_db": 22.88,
+   "light": 0.036,
+   "contrast": 152.8
+  }
+ ],
+ "flatness": [
+  {
+   "wavefront_error_peak_to_valley_waves": 0.1,
+   "corr": 0.9806,
+   "corr_min": 0.9799,
+   "psnr_db": 22.18,
+   "light": 0.03663,
+   "contrast": 184.3
+  },
+  {
+   "wavefront_error_peak_to_valley_waves": 0.25,
+   "corr": 0.9536,
+   "corr_min": 0.9522,
+   "psnr_db": 18.45,
+   "light": 0.03663,
+   "contrast": 122.9
+  },
+  {
+   "wavefront_error_peak_to_valley_waves": 0.5,
+   "corr": 0.8802,
+   "corr_min": 0.8768,
+   "psnr_db": 14.45,
+   "light": 0.03665,
+   "contrast": 58.2
+  },
+  {
+   "wavefront_error_peak_to_valley_waves": 1.0,
+   "corr": 0.7301,
+   "corr_min": 0.7233,
+   "psnr_db": 11.17,
+   "light": 0.03668,
+   "contrast": 20.8
+  }
+ ]
+}

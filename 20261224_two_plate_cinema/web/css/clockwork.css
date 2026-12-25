@@ -1,0 +1,27 @@
+/* Additions to style.css for the clockwork page */
+#view { cursor: grab; }
+#view:active { cursor: grabbing; }
+#picture { position: absolute; left: 10px; top: 10px; width: min(300px, 34%); border: 1px solid #333a41; background: #050607; }
+#picture .bar { display: flex; align-items: center; gap: 6px; padding: 4px 6px; height: 24px; color: var(--dim); background: #0b0d0f; }
+#picture canvas { display: block; width: 100%; aspect-ratio: 2.8; }
+#name { position: absolute; pointer-events: none; padding: 3px 7px; background: #20252a; border: 1px solid #3a4148; white-space: nowrap; z-index: 3; }
+#corner { position: absolute; right: 10px; bottom: 10px; display: flex; align-items: center; gap: 10px; }
+#panel .transport { padding-top: 10px; }
+#play { width: 28px; padding: 0; display: grid; place-items: center; }
+#label { margin-left: auto; font-size: 17px; }
+#phase { padding: 6px 10px 8px; min-height: 31px; color: var(--dim); }
+.scroll table { width: 100%; border-collapse: collapse; }
+.scroll th { font-weight: 400; color: var(--dim); text-align: right; padding: 1px 0; width: 25%; }
+.scroll th:first-child { width: auto; }
+.scroll td { text-align: right; padding: 2px 0; white-space: nowrap; }
+.scroll td:first-child { text-align: left; color: var(--dim); white-space: normal; }
+.scroll p { margin: 8px 0 0; }
+.scroll h2 + p { margin-top: 0; }
+.scroll p .i { margin-left: 6px; vertical-align: 1px; }
+.scroll #mode { margin-top: 6px; }
+@media (max-width: 720px) {
+  #picture { width: 46%; }
+  #corner span { display: none; }
+  #site { overflow-x: auto; scrollbar-width: none; margin-left: -5px; flex: 1 0 100%; }
+  .scroll table { font-size: 13px; }
+}

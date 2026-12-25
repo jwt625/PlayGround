@@ -1,0 +1,478 @@
+[
+ {
+  "effect": "No lens",
+  "assumed": "bare wall at 2 m",
+  "source": "beam_<reel>.json",
+  "horse": {
+   "corr_from": 0.993,
+   "corr_to": 0.72,
+   "change": -0.273,
+   "light_percent": 0.8
+  },
+  "clock": {
+   "corr_from": 0.984,
+   "corr_to": 0.363,
+   "change": -0.62,
+   "light_percent": 1.2
+  }
+ },
+ {
+  "effect": "Everything loose",
+  "assumed": "runout 5 um, angle 1 mrad, gap 10 um, tilt 3 mrad (sigma)",
+  "source": "align_<reel>.json",
+  "horse": {
+   "corr_from": 0.993,
+   "corr_to": 0.541,
+   "change": -0.452,
+   "light_percent": -45.6
+  },
+  "clock": {
+   "corr_from": 0.986,
+   "corr_to": 0.605,
+   "change": -0.381,
+   "light_percent": -67.5
+  }
+ },
+ {
+  "effect": "Gaussian beam, narrow",
+  "assumed": "1/e2 radius 0.5 of the aperture radius",
+  "source": "beam_<reel>.json",
+  "horse": {
+   "corr_from": 0.993,
+   "corr_to": 0.789,
+   "change": -0.204,
+   "light_percent": 235.1
+  },
+  "clock": {
+   "corr_from": 0.984,
+   "corr_to": 0.675,
+   "change": -0.309,
+   "light_percent": 86.6
+  }
+ },
+ {
+  "effect": "Laser grain on a still rough screen",
+  "assumed": "eye at 3 m, screen that scrambles polarisation (2 patterns)",
+  "source": "speckle_<reel>.json",
+  "horse": {
+   "corr_from": 0.999,
+   "corr_to": 0.775,
+   "change": -0.223,
+   "light_percent": 0.0
+  },
+  "clock": {
+   "corr_from": 0.997,
+   "corr_to": 0.76,
+   "change": -0.237,
+   "light_percent": 0.0
+  }
+ },
+ {
+  "effect": "520 nm diode, wall not resized",
+  "assumed": "-12 nm",
+  "source": "beam_<reel>.json",
+  "horse": {
+   "corr_from": 0.993,
+   "corr_to": 0.794,
+   "change": -0.199,
+   "light_percent": -3.4
+  },
+  "clock": {
+   "corr_from": 0.984,
+   "corr_to": 0.817,
+   "change": -0.167,
+   "light_percent": -4.7
+  }
+ },
+ {
+  "effect": "Beam not flat-phased",
+  "assumed": "10 m wavefront radius, wall not refocused",
+  "source": "beam_<reel>.json",
+  "horse": {
+   "corr_from": 0.993,
+   "corr_to": 0.926,
+   "change": -0.067,
+   "light_percent": 0.0
+  },
+  "clock": {
+   "corr_from": 0.984,
+   "corr_to": 0.849,
+   "change": -0.135,
+   "light_percent": 0.1
+  }
+ },
+ {
+  "effect": "Matched beam off centre",
+  "assumed": "0.5 mm",
+  "source": "beam_<reel>.json",
+  "horse": {
+   "corr_from": 0.993,
+   "corr_to": 0.93,
+   "change": -0.063,
+   "light_percent": 31.8
+  },
+  "clock": {
+   "corr_from": 0.984,
+   "corr_to": 0.873,
+   "change": -0.111,
+   "light_percent": 3.2
+  }
+ },
+ {
+  "effect": "Glass not flat",
+  "assumed": "0.5 wave peak to valley",
+  "source": "surround_<reel>.json",
+  "horse": {
+   "corr_from": 0.993,
+   "corr_to": 0.93,
+   "change": -0.063,
+   "light_percent": 0.1
+  },
+  "clock": {
+   "corr_from": 0.986,
+   "corr_to": 0.88,
+   "change": -0.106,
+   "light_percent": 0.1
+  }
+ },
+ {
+  "effect": "Wedge in the last plate",
+  "assumed": "60 arcsec",
+  "source": "beam_<reel>.json",
+  "horse": {
+   "corr_from": 0.993,
+   "corr_to": 0.927,
+   "change": -0.067,
+   "light_percent": 0.1
+  },
+  "clock": {
+   "corr_from": 0.984,
+   "corr_to": 0.887,
+   "change": -0.096,
+   "light_percent": 0.1
+  }
+ },
+ {
+  "effect": "Gaussian beam, matched",
+  "assumed": "1/e2 radius equal to the aperture radius",
+  "source": "beam_<reel>.json",
+  "horse": {
+   "corr_from": 0.993,
+   "corr_to": 0.965,
+   "change": -0.028,
+   "light_percent": 48.2
+  },
+  "clock": {
+   "corr_from": 0.984,
+   "corr_to": 0.934,
+   "change": -0.049,
+   "light_percent": 17.7
+  }
+ },
+ {
+  "effect": "Sloped walls",
+  "assumed": "blur sigma 0.5 um",
+  "source": "fab_rest_<reel>.json",
+  "horse": {
+   "corr_from": 0.994,
+   "corr_to": 0.967,
+   "change": -0.027,
+   "light_percent": -11.1
+  },
+  "clock": {
+   "corr_from": 0.987,
+   "corr_to": 0.975,
+   "change": -0.011,
+   "light_percent": -23.0
+  }
+ },
+ {
+  "effect": "Wedge in the last plate",
+  "assumed": "20 arcsec",
+  "source": "beam_<reel>.json",
+  "horse": {
+   "corr_from": 0.993,
+   "corr_to": 0.984,
+   "change": -0.009,
+   "light_percent": 0.0
+  },
+  "clock": {
+   "corr_from": 0.984,
+   "corr_to": 0.969,
+   "change": -0.014,
+   "light_percent": 0.0
+  }
+ },
+ {
+  "effect": "Etch masks misplaced",
+  "assumed": "1 um",
+  "source": "fab_overlay_<reel>.json",
+  "horse": {
+   "corr_from": 0.994,
+   "corr_to": 0.979,
+   "change": -0.014,
+   "light_percent": -44.2
+  },
+  "clock": {
+   "corr_from": 0.987,
+   "corr_to": 0.978,
+   "change": -0.009,
+   "light_percent": -57.8
+  }
+ },
+ {
+  "effect": "Laser grain, 64 patterns averaged",
+  "assumed": "moving screen",
+  "source": "speckle_<reel>.json",
+  "horse": {
+   "corr_from": 0.999,
+   "corr_to": 0.988,
+   "change": -0.01,
+   "light_percent": 0.0
+  },
+  "clock": {
+   "corr_from": 0.997,
+   "corr_to": 0.986,
+   "change": -0.011,
+   "light_percent": 0.0
+  }
+ },
+ {
+  "effect": "Good bearing",
+  "assumed": "runout 1 um, angle 0.3 mrad, gap 5 um, tilt 1 mrad (sigma)",
+  "source": "align_<reel>.json",
+  "horse": {
+   "corr_from": 0.993,
+   "corr_to": 0.985,
+   "change": -0.008,
+   "light_percent": -7.4
+  },
+  "clock": {
+   "corr_from": 0.986,
+   "corr_to": 0.978,
+   "change": -0.009,
+   "light_percent": -10.5
+  }
+ },
+ {
+  "effect": "Tilt",
+  "assumed": "10 mrad, worst plate",
+  "source": "align_<reel>.json",
+  "horse": {
+   "corr_from": 0.993,
+   "corr_to": 0.992,
+   "change": -0.001,
+   "light_percent": 0.5
+  },
+  "clock": {
+   "corr_from": 0.986,
+   "corr_to": 0.981,
+   "change": -0.005,
+   "light_percent": -7.9
+  }
+ },
+ {
+  "effect": "Etch depth",
+  "assumed": "all steps 5 percent deep",
+  "source": "fab_rest_<reel>.json",
+  "horse": {
+   "corr_from": 0.994,
+   "corr_to": 0.991,
+   "change": -0.003,
+   "light_percent": -0.6
+  },
+  "clock": {
+   "corr_from": 0.987,
+   "corr_to": 0.985,
+   "change": -0.002,
+   "light_percent": -2.0
+  }
+ },
+ {
+  "effect": "Gaussian beam, wide",
+  "assumed": "1/e2 radius twice the aperture radius",
+  "source": "beam_<reel>.json",
+  "horse": {
+   "corr_from": 0.993,
+   "corr_to": 0.992,
+   "change": -0.001,
+   "light_percent": -54.0
+  },
+  "clock": {
+   "corr_from": 0.984,
+   "corr_to": 0.982,
+   "change": -0.002,
+   "light_percent": -56.9
+  }
+ },
+ {
+  "effect": "Sloped walls",
+  "assumed": "blur sigma 0.25 um",
+  "source": "fab_rest_<reel>.json",
+  "horse": {
+   "corr_from": 0.994,
+   "corr_to": 0.991,
+   "change": -0.002,
+   "light_percent": -2.8
+  },
+  "clock": {
+   "corr_from": 0.987,
+   "corr_to": 0.986,
+   "change": -0.001,
+   "light_percent": -4.7
+  }
+ },
+ {
+  "effect": "Openings too wide",
+  "assumed": "about 0.25 um per edge",
+  "source": "fab_rest_<reel>.json",
+  "horse": {
+   "corr_from": 0.994,
+   "corr_to": 0.992,
+   "change": -0.002,
+   "light_percent": -7.9
+  },
+  "clock": {
+   "corr_from": 0.987,
+   "corr_to": 0.985,
+   "change": -0.001,
+   "light_percent": -12.3
+  }
+ },
+ {
+  "effect": "520 nm diode, picture resized",
+  "assumed": "-12 nm",
+  "source": "speckle_<reel>.json",
+  "horse": {
+   "corr_from": 0.993,
+   "corr_to": 0.993,
+   "change": -0.001,
+   "light_percent": 0.1
+  },
+  "clock": {
+   "corr_from": 0.986,
+   "corr_to": 0.985,
+   "change": -0.001,
+   "light_percent": -0.7
+  }
+ },
+ {
+  "effect": "Dust",
+  "assumed": "1 percent of the area, 20 um specks",
+  "source": "surround_<reel>.json",
+  "horse": {
+   "corr_from": 0.993,
+   "corr_to": 0.992,
+   "change": -0.001,
+   "light_percent": -1.5
+  },
+  "clock": {
+   "corr_from": 0.986,
+   "corr_to": 0.985,
+   "change": -0.001,
+   "light_percent": -1.9
+  }
+ },
+ {
+  "effect": "Etch masks misplaced",
+  "assumed": "0.25 um",
+  "source": "fab_overlay_<reel>.json",
+  "horse": {
+   "corr_from": 0.994,
+   "corr_to": 0.993,
+   "change": -0.001,
+   "light_percent": -14.2
+  },
+  "clock": {
+   "corr_from": 0.987,
+   "corr_to": 0.986,
+   "change": -0.0,
+   "light_percent": -19.4
+  }
+ },
+ {
+  "effect": "Same, refocused",
+  "assumed": "10 m wavefront radius",
+  "source": "beam_<reel>.json",
+  "horse": {
+   "corr_from": 0.993,
+   "corr_to": 0.993,
+   "change": 0.0,
+   "light_percent": 0.0
+  },
+  "clock": {
+   "corr_from": 0.984,
+   "corr_to": 0.984,
+   "change": -0.0,
+   "light_percent": -0.0
+  }
+ },
+ {
+  "effect": "Laser linewidth",
+  "assumed": "2 nm full width",
+  "source": "beam_<reel>.json",
+  "horse": {
+   "corr_from": 0.993,
+   "corr_to": 0.993,
+   "change": 0.0,
+   "light_percent": 0.0
+  },
+  "clock": {
+   "corr_from": 0.984,
+   "corr_to": 0.984,
+   "change": 0.0,
+   "light_percent": 0.0
+  }
+ },
+ {
+  "effect": "Reflections, bare glass",
+  "assumed": "3.5 percent per face, long coherence",
+  "source": "reflections_<reel>.json",
+  "horse": {
+   "corr_from": 0.993,
+   "corr_to": 0.993,
+   "change": -0.0,
+   "light_percent": -13.3
+  },
+  "clock": {
+   "corr_from": 0.986,
+   "corr_to": 0.986,
+   "change": -0.0,
+   "light_percent": -19.3
+  }
+ },
+ {
+  "effect": "Reflections, flat faces coated",
+  "assumed": "0.5 percent on flat faces",
+  "source": "reflections_<reel>.json",
+  "horse": {
+   "corr_from": 0.993,
+   "corr_to": 0.993,
+   "change": -0.0,
+   "light_percent": -7.8
+  },
+  "clock": {
+   "corr_from": 0.986,
+   "corr_to": 0.986,
+   "change": -0.0,
+   "light_percent": -11.4
+  }
+ },
+ {
+  "effect": "Thin-relief approximation",
+  "assumed": "rigorous 1D error, both directions",
+  "source": "rcwa_inject_<reel>.json",
+  "horse": {
+   "corr_from": 0.993,
+   "corr_to": 0.993,
+   "change": -0.0,
+   "light_percent": 0.1
+  },
+  "clock": {
+   "corr_from": 0.984,
+   "corr_to": 0.983,
+   "change": -0.0,
+   "light_percent": 0.1
+  }
+ }
+]

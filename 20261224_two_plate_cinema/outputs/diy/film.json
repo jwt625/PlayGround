@@ -1,0 +1,39 @@
+{
+ "pitch_um": 12.0,
+ "pixels": 256,
+ "aperture_mm": 3.072,
+ "pictures": 6,
+ "design_shift_um": 60.0,
+ "design_turn_deg": 0.8,
+ "eff_target": 0.02,
+ "seconds": 9.8,
+ "picture_mm_at_2m": 37.2,
+ "beam_mm": [
+  2.0,
+  4.0,
+  0.3,
+  3.0
+ ],
+ "clear": [
+  0.338,
+  0.33
+ ],
+ "exact": {
+  "psnr_db": 10.595,
+  "corr": 0.758,
+  "corr_min": 0.75,
+  "light_percent": 1.24,
+  "contrast": 13.308,
+  "read_right": 1.0
+ },
+ "placed": {
+  "psnr_db": 10.313,
+  "corr": 0.739,
+  "corr_min": 0.692,
+  "light_percent": 1.228,
+  "contrast": 11.816,
+  "read_right": 1.0
+ },
+ "test_shift_um": 60.0,
+ "test_turn_deg": 0.8
+}

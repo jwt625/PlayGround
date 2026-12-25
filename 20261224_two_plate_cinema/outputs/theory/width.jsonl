@@ -1,0 +1,9 @@
+{"plates": 1, "pixels": 1000, "pictures": 32, "e_mean": 0.891783, "e_max": 0.903456}
+{"plates": 2, "pixels": 1000, "pictures": 32, "e_mean": 1.69052, "e_max": 1.697536}
+{"plates": 3, "pixels": 1000, "pictures": 32, "e_mean": 2.20123, "e_max": 2.212027}
+{"plates": 1, "pixels": 1000, "pictures": 128, "e_mean": 0.880591, "e_max": 0.888757}
+{"plates": 2, "pixels": 1000, "pictures": 128, "e_mean": 1.715737, "e_max": 1.724514}
+{"plates": 3, "pixels": 1000, "pictures": 128, "e_mean": 2.272871, "e_max": 2.279005}
+{"plates": 1, "pixels": 4000, "pictures": 32, "e_mean": 0.88888, "e_max": 0.903845}
+{"plates": 2, "pixels": 4000, "pictures": 32, "e_mean": 1.698414, "e_max": 1.702009}
+{"plates": 3, "pixels": 4000, "pictures": 32, "e_mean": 2.21041, "e_max": 2.216122}

@@ -1,0 +1,211 @@
+{
+ "generated": "2026-12-24 21:47",
+ "runtime_s": 106.7,
+ "peak_memory_gb": 1.41,
+ "reel": "horse",
+ "frames": [
+  0,
+  6,
+  12
+ ],
+ "wall_m": 2.0,
+ "one_lambda_over_D_mm": 0.2598,
+ "picture_mm": [
+  49.9,
+  33.2
+ ],
+ "check_uniform_patch_contrast_one_look": 0.993,
+ "rows": [
+  {
+   "viewer": "eye 3 mm pupil at 1 m",
+   "grain_mm": 0.177,
+   "grain_in_lambda_over_D": 0.68,
+   "looks": {
+    "no grain": {
+     "corr_with_equally_blurred_target": 0.9968,
+     "grain_contrast": 0.0
+    },
+    "1": {
+     "corr_with_equally_blurred_target": 0.6656,
+     "grain_contrast": 0.998
+    },
+    "2": {
+     "corr_with_equally_blurred_target": 0.7823,
+     "grain_contrast": 0.704
+    },
+    "16": {
+     "corr_with_equally_blurred_target": 0.9606,
+     "grain_contrast": 0.247
+    },
+    "64": {
+     "corr_with_equally_blurred_target": 0.9872,
+     "grain_contrast": 0.124
+    }
+   }
+  },
+  {
+   "viewer": "eye 3 mm pupil at 3 m",
+   "grain_mm": 0.532,
+   "grain_in_lambda_over_D": 2.05,
+   "looks": {
+    "no grain": {
+     "corr_with_equally_blurred_target": 0.9987,
+     "grain_contrast": 0.0
+    },
+    "1": {
+     "corr_with_equally_blurred_target": 0.659,
+     "grain_contrast": 0.995
+    },
+    "2": {
+     "corr_with_equally_blurred_target": 0.7755,
+     "grain_contrast": 0.714
+    },
+    "16": {
+     "corr_with_equally_blurred_target": 0.9605,
+     "grain_contrast": 0.251
+    },
+    "64": {
+     "corr_with_equally_blurred_target": 0.9884,
+     "grain_contrast": 0.127
+    }
+   }
+  },
+  {
+   "viewer": "camera 25 mm aperture at 2 m",
+   "grain_mm": 0.043,
+   "grain_in_lambda_over_D": 0.16,
+   "looks": {
+    "no grain": {
+     "corr_with_equally_blurred_target": 0.9947,
+     "grain_contrast": 0.0
+    },
+    "1": {
+     "corr_with_equally_blurred_target": 0.7146,
+     "grain_contrast": 0.869
+    },
+    "2": {
+     "corr_with_equally_blurred_target": 0.8206,
+     "grain_contrast": 0.615
+    },
+    "16": {
+     "corr_with_equally_blurred_target": 0.9667,
+     "grain_contrast": 0.217
+    },
+    "64": {
+     "corr_with_equally_blurred_target": 0.9875,
+     "grain_contrast": 0.109
+    }
+   }
+  }
+ ],
+ "wavelength_resized": [
+  {
+   "offset_nm": -12,
+   "size_change_percent": -2.26,
+   "resized": {
+    "corr": 0.9925,
+    "corr_min": 0.9916,
+    "psnr_db": 28.0,
+    "light": 0.04767,
+    "contrast": 297.8
+   },
+   "fixed_wall": {
+    "corr": 0.8056,
+    "corr_min": 0.7903,
+    "psnr_db": 14.28,
+    "light": 0.04602,
+    "contrast": 38.4
+   }
+  },
+  {
+   "offset_nm": -5,
+   "size_change_percent": -0.94,
+   "resized": {
+    "corr": 0.993,
+    "corr_min": 0.9921,
+    "psnr_db": 28.3,
+    "light": 0.04765,
+    "contrast": 333.5
+   },
+   "fixed_wall": {
+    "corr": 0.9279,
+    "corr_min": 0.9232,
+    "psnr_db": 18.36,
+    "light": 0.04688,
+    "contrast": 135.2
+   }
+  },
+  {
+   "offset_nm": -2,
+   "size_change_percent": -0.38,
+   "resized": {
+    "corr": 0.9931,
+    "corr_min": 0.9922,
+    "psnr_db": 28.35,
+    "light": 0.04762,
+    "contrast": 340.7
+   },
+   "fixed_wall": {
+    "corr": 0.9793,
+    "corr_min": 0.9774,
+    "psnr_db": 23.66,
+    "light": 0.04729,
+    "contrast": 281.8
+   }
+  },
+  {
+   "offset_nm": 0,
+   "size_change_percent": 0.0,
+   "resized": {
+    "corr": 0.9931,
+    "corr_min": 0.9923,
+    "psnr_db": 28.36,
+    "light": 0.0476,
+    "contrast": 342.2
+   },
+   "fixed_wall": {
+    "corr": 0.9931,
+    "corr_min": 0.9923,
+    "psnr_db": 28.36,
+    "light": 0.0476,
+    "contrast": 342.2
+   }
+  },
+  {
+   "offset_nm": 2,
+   "size_change_percent": 0.38,
+   "resized": {
+    "corr": 0.9931,
+    "corr_min": 0.9923,
+    "psnr_db": 28.36,
+    "light": 0.04758,
+    "contrast": 341.0
+   },
+   "fixed_wall": {
+    "corr": 0.9797,
+    "corr_min": 0.9777,
+    "psnr_db": 23.75,
+    "light": 0.04793,
+    "contrast": 261.5
+   }
+  },
+  {
+   "offset_nm": 5,
+   "size_change_percent": 0.94,
+   "resized": {
+    "corr": 0.9931,
+    "corr_min": 0.9922,
+    "psnr_db": 28.31,
+    "light": 0.04754,
+    "contrast": 334.5
+   },
+   "fixed_wall": {
+    "corr": 0.9296,
+    "corr_min": 0.9256,
+    "psnr_db": 18.46,
+    "light": 0.04842,
+    "contrast": 105.8
+   }
+  }
+ ]
+}

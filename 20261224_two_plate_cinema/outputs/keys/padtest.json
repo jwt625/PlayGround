@@ -1,0 +1,13 @@
+{
+ "pixelsUsed": 823591,
+ "usedTwice": 0,
+ "keys": 200,
+ "chi2_KeyB_mean_expected_255": 254.2,
+ "chi2_message_side": 277,
+ "matched_filter_true_message_expected_1": 0.897,
+ "matched_filter_other_message_expected_1": 0.856,
+ "standard_error": 0.071,
+ "corr_true_pair": 0.779,
+ "corr_other_KeyA_same_KeyB_other_message": 0.772,
+ "corr_other_KeyA_with_true_message": 0.215
+}

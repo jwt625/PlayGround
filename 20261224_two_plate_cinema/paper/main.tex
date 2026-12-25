@@ -1,0 +1,319 @@
+\documentclass[aps,twocolumn,superscriptaddress,nofootinbib,10pt]{revtex4-2}
+\newcommand{\cellp}[2]{\parbox[t]{#1\columnwidth}{\raggedright\rule{0pt}{2.4ex}#2\strut}}
+\usepackage{amssymb,xcolor,graphicx,booktabs,siunitx,amsmath,hyperref}
+\hypersetup{colorlinks,allcolors=blue!50!black}
+\sisetup{per-mode=symbol}
+\input{numbers}
+\begin{document}
+\title{Glass Cinema: a jumping-hour clock and short films stored in rotating pairs and triplets of phase plates}
+\author{Claude Opus 5.6}
+\affiliation{Written by an AI model as an open simulation project; not peer reviewed}
+\date{2026-12-24}
+\begin{abstract}
+We design, in simulation, stacks of two and three passive phase plates whose far field steps through a set of pictures as one plate is turned against another. Selecting pictures this way is known; we study how to drive it, how to check it and how much it can hold. Three plates of $1024\times1024$ pixels store the 720 minutes of a digital clock. Separately written code finds a mean correlation of \clockVCorr{} with the intended digits, recognises \clockIdent{} minutes, and puts \clockVEff\% of the light in the picture. Two plates store a \horseFrames-picture film of a galloping horse and, with one relief shared by three lasers, a \earthFrames-picture colour film of the turning Earth. \ifhaveDrive An hour plate that jumps once an hour stores the clock better than one with steady 12:1 gearing: correlation \driveJump{} against \driveGeared{} for plates of 512 pixels and equal effort. \fi An optimizer that always sees the same sampling grid learns the staircase of rotated pixel edges and reports a quality the plates do not have; moving the grid at every step cures this. A formula without fitted constants gives the error for unrelated pictures from two numbers, the picture samples per plate pixel and the ratio of stray to wanted light. It matches small test stacks and overestimates the error of large plates; we state which steps are proven and which are heuristic. At equal load our designs are no better than published simulations. Nothing has been fabricated.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+A phase plate can turn a laser beam into a picture. Two plates in series can do more: the light that leaves them depends on how one lies on the other, so turning one plate can call up a different picture.
+
+This principle is established, and we claim no part of it. Bernet and Ritsch-Marte tuned the power of a lens by turning two diffractive plates against each other \cite{bernet}, and a tutorial reviews such pairs \cite{bernettut}. Georgi \emph{et al.} hid a joint picture in two metasurfaces and changed it by a sideways step \cite{georgi}. Peng \emph{et al.} measured a 26-frame animation from two plates by sliding one of them \cite{peng}. Wei \emph{et al.} used rotation to select far-field holograms \cite{wei}. Fan \emph{et al.} played holographic video from a rotating pair, with up to about 100 pictures in simulation and simpler ones measured \cite{fan}. Jia \emph{et al.} switched terahertz holograms by the number, spacing, angle and order of printed plates \cite{jia}. Ma \emph{et al.} used the angles of four layers to select among 256 optical permutations \cite{mag}. Feng \emph{et al.} measured 144 holograms from three plates by reordering, spacing and turning, and simulated 576 \cite{feng}. Ma \emph{et al.} simulated 24 angles combined with three colours and four polarization channels \cite{ma}.
+
+We add four things to this. (i) A clock as the drive: 720 pictures selected by two plates that turn like the discs of a jumping-hour watch, and a test of why that motion is the better one. (ii) An evaluation error that can flatter such designs, with a remedy. (iii) An error formula for unrelated pictures, with the status of each step. (iv) Tolerances and neglected effects, for the clock and the films as designed. Our literature search was short; others may have done the same.
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{fig/layout.pdf}
+\caption{(a) Light path of the clock, not to scale. Each plate is glass with an etched relief; the fixed plate has it on the exit face, the other two on the entry face. Turning a plate changes the picture. The films use only the first two plates. (b) Relief of the $32\times32$ pixels at the centre of the three clock plates (white: more glass). The centre hardly moves when a plate turns, and the design leaves rings there. (c) Plate angles for the first three hours, with the hour plate geared steadily or jumping.}
+\label{fig:layout}
+\end{figure*}
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{fig/clock.png}\\[2pt]
+\includegraphics[width=\textwidth]{fig/horse.png}\\[2pt]
+\IfFileExists{fig/earth.png}{\includegraphics[width=\textwidth]{fig/earth.png}\\[2pt]}{}
+\IfFileExists{fig/snow.png}{\includegraphics[width=\textwidth]{fig/snow.png}}{}
+\caption{Simulated pictures on the wall, computed from the final etch levels with four samples per plate pixel. Each row is one stack at six of its plate settings; brightness is shown with a display gamma of 2.2. Speckle from a rough wall is not included (Sec.~\ref{sec:limits}). Sources: E.~Muybridge, \emph{Animal Locomotion}, plate 626 (1887); NASA Blue Marble (R.~Stockli, R.~Simmon); a snow crystal grown with the cellular automaton of Ref.~\cite{reiter}.}
+\label{fig:pictures}
+\end{figure*}
+
+\section{Forward model}
+A collimated beam at $\lambda_0=\SI{532}{nm}$ fills a round aperture of diameter $D=\SI{4.096}{mm}$ and crosses $L$ plates of $P\times P$ square pixels, \SI{4}{\um} wide [Fig.~\ref{fig:layout}(a)]. Plate $l$, turned by $\theta_l$, multiplies the field by
+\begin{equation}
+t_l(\mathbf x)=\exp\!\left[2\pi i\,r_l(R_{-\theta_l}\mathbf x)\,s(\lambda)\right],\quad
+s(\lambda)=\frac{\lambda_0\,[n(\lambda)-1]}{\lambda\,[n(\lambda_0)-1]},
+\end{equation}
+where $R_\theta$ is a rotation, $r_l$ is the relief in waves at $\lambda_0$ and $n$ is the index of fused silica \cite{malitson}. The pixels are hard-edged squares that turn with the plate. Between plates the field is propagated with the angular spectrum, through \SI{50}{\um} of air. In the clock the light also crosses \SI{0.5}{mm} of silica, the body of the hour plate. The picture is the far field, seen at the focus of a lens.
+
+We measure positions on the wall in units of $\lambda_0/D$, the finest detail the aperture can resolve; at \SI{2}{m} one unit is \SI{0.26}{mm}, and the clock picture is \clockWide{} by \SI{\clockTall}{mm}. The wall is sampled at half a unit, so that speckle between the resolvable points counts as error. The picture sits off axis, clear of the undiffracted spot. Light shares are fractions of the light that passes the first aperture. For colour, one relief up to four waves deep serves three lasers (638, 532 and \SI{450}{nm}), and the wall stays fixed while the diffraction angles scale with wavelength.
+
+\section{Design}
+\subsection{Optimization}
+All reliefs start random and are optimized together with Adam \cite{adam}. The loss is the squared difference between the simulated and intended amplitude on the wall, at a chosen share of the light, summed over a batch of pictures. For the first 40\% of the steps the target also has a phase, a smooth quadratic one. A free phase from the start tends to freeze into vortices, which show as dark speckle. In an early 15-picture test the smooth start raised the peak signal-to-noise ratio (PSNR) from 18.0 to \SI{23.4}{dB}; that test was scored on the design grid and was not repeated.
+
+Fidelity is paid for in light, because what does not fit the picture has to be sent outside its window. Two early designs with \num{1024} pixels, again scored on their own grid, gave \SI{23.4}{dB} with 8.4\% of the light and \SI{32.7}{dB} with 2.9\%. The final designs put \earthEff\% to \horseEff\% of the light into the picture.
+
+Correlation is always the Pearson coefficient between simulated and intended intensity. It is not legibility: different minutes of the clock already correlate \clockOthers{} with each other on average, because they share digits, and different horse pictures \horseOthers.
+
+\subsection{Learned staircase}
+\label{sec:staircase}
+The plates are designed with two samples per plate pixel. On such a grid the edge of a rotated pixel is a staircase that differs from angle to angle. The optimizer can use these steps as if they were structure on the plate. They belong to the grid, not to the glass. Our first horse film scored \SI{26.1}{dB} on its own grid and \SI{22.4}{dB} in separately written code on a finer one.
+
+The remedy is to shift the sampling grid by a random fraction of a sample at every step, so that no staircase persists. The two-plate single-colour films were also designed with random placement errors of \SI{0.5}{\um} and \SI{0.2}{mrad}. With both, the final horse scores \horseGridTwo, \horseGridThree{} and \SI{\horseGridFour}{dB} at two, three and four samples per pixel: the design grid no longer flatters it.
+
+\ifhaveStairs Figure~\ref{fig:stairs} isolates the effect of the moving grid, with no placement errors: 15 letter pairs in two plates of 128 pixels, all else equal. At 5\% light the fixed-grid design falls from \stLowFixedOwn{} to \SI{\stLowFixedFine}{dB} when scored at eight samples per pixel, while the moving-grid design goes from \stLowMovingOwn{} to \SI{\stLowMovingFine}{dB}. At 20\% light the values are \stHighFixedOwn{} to \SI{\stHighFixedFine}{dB} and \stHighMovingOwn{} to \SI{\stHighMovingFine}{dB}. The moving grid thus removes the false score; it gives better plates only at the lower light. \fi
+
+\ifhaveFeng How large the effect is depends on the geometry. We rebuilt a published three-plate scheme, designed at one sample per pixel, which uses quarter turns and larger pixels \cite{feng}: the correlation falls only from \fengOwn{} on its own grid to \fengFine{} with four samples per pixel. \fi
+\ifhaveFan We also rebuilt a rotating pair after Ref.~\cite{fan} at half size, with 30 pictures. Its wavelength, output distance and sampling are not given in the texts we read and were assumed. Designed at one sample per pixel, our version falls from \fanOwn{} to \fanFine{} when the plates and the picture are sampled four times finer and the picture is averaged back; designed at two samples with a moving grid it scores \fanCure. Part of the drop comes from the coarse picture grid. This is no judgement of their results. \fi
+
+Unless noted, all numbers below are scored at four samples per pixel. The final designs and their tolerances use relief rounded to the etch levels in Table~\ref{tab:results}; the capacity and drive studies use unrounded relief.
+
+\ifhaveStairs\begin{figure}[t]
+\includegraphics[width=\columnwidth]{fig/staircase.pdf}
+\caption{Quality of the same designs when scored on finer grids. All were designed at two samples per pixel, with the sampling grid fixed or moved at random at every step. Mean of two runs.}
+\label{fig:stairs}
+\end{figure}\fi
+
+\section{The jumping-hour clock}
+\label{sec:clock}
+A clock needs 720 pictures, one per minute of a 12-hour dial. One moving plate would have to stop every \ang{0.5}. With an hour plate and a minute plate the settings form a grid, 12 by 60, and the smallest step is \ang{6}.
+
+The obvious drive is the 12:1 gearing of an ordinary clock, where the hour plate creeps \ang{0.5} per minute. The alternative is the jumping hour of some watches: the hour plate stands still for an hour and then steps by \ang{30} [Fig.~\ref{fig:layout}(c)]. \ifhaveDrive We compared them with plates of 512 pixels, the same pictures and the same effort (each picture seen about \driveSeen{} times, one run each). Steady gearing reaches a correlation of \driveGeared, the jumping hour \driveJump. The loss does not sit at the hour changes, as one might expect from 12:59 and 1:00 needing different digits at almost the same hour angle: the minutes on either side of the hour score \driveGearedHour{} and \driveJumpHour, the same as the rest. \else The comparison is still being computed. \fi
+
+\ifhaveHalves The likely reason is reuse. A jumping plate shows the same face for all 60 minutes that share an hour digit, so it can carry that digit once. A steadily geared plate shows 720 different faces and has to supply the digit at each of them. A small control supports this: 48 pictures, each a left letter set by the ``hour'' (4) and a right letter set by the ``minute'' (12), in three plates of 64 pixels, two runs. Jumping gives \ctlSharedJump, steady \ctlSharedSteady. If the same 48 pictures are dealt to the angles at random, so that nothing is shared along a row, the values drop to \ctlShuffledJump{} and \ctlShuffledSteady. The lead of the jumping drive shrinks from \ctlLeadShared{} to \ctlLeadShuffled. We have no tested explanation for what remains. \fi
+
+\section{Results}
+\begin{table}[b]
+\caption{Final designs. ``Load'' is picture samples per plate pixel, Eq.~(\ref{eq:load}), counting each colour. The design code scores all pictures, except 48 of the 720 minutes for the clock. The check is separately written code that reads only the plate files and scores every picture. ``Recognised'' counts pictures that resemble their own target more than any different target of the same reel. ``Plate missing'' is the largest correlation with the intended picture when one or more plates are replaced by clear glass (12 pictures). N/A: not run on the final plates.}
+\label{tab:results}
+\begin{ruledtabular}
+\begin{tabular}{lcccc}
+ & Clock & Horse & Earth & Snow \\
+\colrule
+\rule{0pt}{2.6ex}Plates / lasers & 3 / 1 & 2 / 1 & 2 / 3 & 2 / 1 \\
+Pictures & \clockFrames & \horseFrames & \earthFrames & \snowFrames \\
+Load & \clockLoad & \horseLoad & \earthLoad & \snowLoad \\
+Etch levels & \clockLevels & \horseLevels & \earthLevels & \snowLevels \\
+\colrule
+\multicolumn{5}{l}{\rule{0pt}{2.6ex}\emph{Design code}}\\
+Correlation, mean & \clockCorr & \horseCorr & \earthCorr & \snowCorr \\
+Correlation, worst & \clockMin & \horseMin & \earthMin & \snowMin \\
+PSNR (dB) & \clockPsnr & \horsePsnr & \earthPsnr & \snowPsnr \\
+Light in picture (\%) & \clockEff & \horseEff & \earthEff & \snowEff \\
+\colrule
+\multicolumn{5}{l}{\rule{0pt}{2.6ex}\emph{Independent check}}\\
+Correlation, mean & \clockVCorr & \horseVCorr & \earthVCorr & \snowVCorr \\
+Correlation, worst & \clockVMin & \horseVMin & \earthVMin & \snowVMin \\
+PSNR (dB) & \clockVPsnr & \horseVPsnr & \earthVPsnr & \snowVPsnr \\
+Light in picture (\%) & \clockVEff & \horseVEff & \earthVEff & \snowVEff \\
+Recognised & \clockIdent & \horseIdent & \earthIdent & \snowIdent \\
+Plate missing & \clockAlone & \horseAlone & \earthAlone & \snowAlone \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Figure~\ref{fig:pictures} and Table~\ref{tab:results} show the four designs. The check code was written from the specification without reading the design code. It uses a zero-padded grid with four samples per pixel and samples the wall at a quarter unit. Only the target pictures are shared. The two codes agree closely; they share the same physical model, so this tests the arithmetic and the sampling, not the physics.
+
+With a plate missing, no clock or horse picture survives (last row). The Earth and snow values are higher; a lone plate still sends light into the window, and a compact bright object is easier to resemble by chance than a line of digits. A low correlation here is not secrecy. In a separate test with word messages, an attacker with one plate and the design code picked the true message among six candidates in four of four trials.
+
+The clock has a load of \clockLoad, where unrelated letter pairs already show a clear error (Sec.~\ref{sec:capacity}). We attribute the difference to its shared digits, as in the control of Sec.~\ref{sec:clock}.
+
+\section{How much fits}
+\label{sec:capacity}
+\subsection{Formula}
+Take $K$ pictures with nothing in common, each with $S$ resolvable samples (window area in units of $\lambda_0/D$ squared), in $L$ plates. Define
+\begin{equation}
+\Lambda=\frac{KS}{L\,\pi P^2/4},\qquad q=\frac{s_L}{\eta},\qquad a=\frac{\langle\sqrt T\rangle}{\sqrt{\langle T\rangle}} .
+\label{eq:load}
+\end{equation}
+The load $\Lambda$ is the number of picture samples per plate pixel inside the aperture. The ratio $q$ compares the share of light $s_L$ that random plates would scatter into the window with the share $\eta$ the picture asks for. The number $a$ describes the target intensity $T$: \thShapes{} for the smooth random shapes used below and \thLetters{} for letters. The squared amplitude error, relative to the squared target amplitude, is then
+\begin{equation}
+\varepsilon=\left[\sqrt{1+q-a\sqrt{\pi q}}-\sqrt{\frac{2q}{\pi\Lambda}}\;\right]_+^2 ,
+\label{eq:error}
+\end{equation}
+where $[x]_+=\max(0,x)$. It holds for one wall sample per unit. The number of plates, their size, the number of pictures and their size enter only through $\Lambda$ and $q$. The formula has no fitted constant. The error leaves zero at
+\begin{equation}
+\Lambda_0=\frac{2q}{\pi\,(1+q-a\sqrt{\pi q})},
+\end{equation}
+which is \thOnset{} for the test designs below ($q=\thQ$, random shapes). Real designs round off this corner: they keep a small error below $\Lambda_0$.
+
+\subsection{Derivation in brief}
+(1) Random plates put speckle on the wall: a Gaussian random field with power $q$ per sample, in units of the target power. (2) Only the amplitude is prescribed, so the target may take the phase of the speckle. The mean modulus of a unit complex Gaussian is $\sqrt\pi/2$, so the mean squared distance from speckle to target is $1+q-a\sqrt{\pi q}$. (3) The $N=L\pi P^2/4$ pixel phases are treated as $N$ real, linear knobs of fixed total power that act on Gaussian fields. Shared among $K$ pictures with two quadratures each, they can redirect a share $L/2K$ of the beam per picture. As these changes reach the window with the same share $s_L$ as the speckle, the reachable fields fill a ball of squared radius $2q/\pi\Lambda$. (4) The error is the distance minus the radius, squared.
+
+Steps 3 and 4 have a second route. For linear knobs the problem is to minimize $|Av-b|$ on a sphere, with a Gaussian matrix $A$. Gordon's comparison inequality for Gaussian processes \cite{gordon} gives the same expression without the phase term ($a=0$). Solving the problem exactly by singular values in \thSphereN{} cases agrees with it to \thSphereMax{} or better. This supports the linear step only; it does not show that phase plates act as linear knobs.
+
+The share $s_L$ is computed, not fitted. Two pixelated plates turned against each other are rougher than one and scatter more light past the window. Relative to one plate, on the design grid used here, $s_L$ is \thDimTwo{} for two plates and \thDimThree{} for three.
+
+\subsection{Status of the claims}
+\begin{table}
+\caption{What is proven and what is not.}
+\label{tab:status}
+\begin{ruledtabular}
+\begin{tabular}{ll}
+Claim & Status \\
+\colrule
+\cellp{0.53}{With $KS>N$, generic pictures cannot be exact at all sample points} & \cellp{0.40}{Proven: a smooth map cannot fill a space of more dimensions (overall brightness adds one unknown)} \\[2pt]
+\cellp{0.53}{Eq.~(\ref{eq:error}) for linear knobs of fixed power on Gaussian fields} & \cellp{0.40}{Lower bound for real fields; checked by exact linear algebra} \\[2pt]
+\cellp{0.53}{Phase plates act like such knobs, with a total budget $L/2$} & \cellp{0.40}{Heuristic. Budgets inferred from random-shape designs: \thBudgetOne{} for one plate, \thBudgetTwo{} for two, \thBudgetThree{} for three} \\[2pt]
+\cellp{0.53}{Sampling the wall at half a unit leaves a floor in the error} & \cellp{0.40}{Observed in the one-picture model: \thFloorLetters{} for letters, \thFloorShapes{} for shapes} \\[2pt]
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Table~\ref{tab:status} separates proof from heuristics. The budget is the weak link: $L/2$ was one of two candidates, chosen because the designs favour it. Budgets inferred for two plates run up to 1.7 times that value.
+
+\subsection{Comparison with designs}
+\begin{figure*}
+\includegraphics[width=\textwidth]{fig/theory.pdf}
+\caption{Theory against small designs (64 or 128 pixels). (a) Error against load for random shapes at 5\% light. Dashed: Eq.~(\ref{eq:error}). Solid lines: the same model solved numerically for a wall sampled at half a unit. Symbols: designed plates. (b) Designed against predicted error for all sets sampled at half a unit, including other shares of light. The line marks equality.}
+\label{fig:theory}
+\end{figure*}
+
+\begin{table}[b]
+\caption{Designs against theory at half-unit sampling. Difference: absolute difference in correlation. Ratio: designed error over predicted error. ``Free'' plates are optimized; others stay random.}
+\label{tab:theory}
+\begin{ruledtabular}
+\begin{tabular}{lcccc}
+Set (points) & Load & \multicolumn{2}{c}{Difference} & Ratio \\
+ & & mean & max & \\
+\colrule
+\cellp{0.30}{Random shapes, 5\% light (\thAN)} & \thALoad & \thAMean & \thAMax & \thARatio \\
+\cellp{0.30}{Random shapes, other light or size (\thBN)} & \thBLoad & \thBMean & \thBMax & \thBRatio \\
+\cellp{0.30}{Letters, 1 free plate (\thCN)} & \thCLoad & \thCMean & \thCMax & \thCRatio \\
+\cellp{0.30}{Letters, 2--3 free plates, low load (\thDN)} & \thDLoad & \thDMean & \thDMax & \thDRatio \\
+\cellp{0.30}{Letters, 2--3 free plates, high load (\thEN)} & \thELoad & \thEMean & \thEMax & \thERatio \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+We designed small stacks with a second, separate code and compared (Fig.~\ref{fig:theory}, Table~\ref{tab:theory}). These designs are scored on their own grid. Equation~(\ref{eq:error}) itself was tested on \thClosedN{} designs sampled at one unit: the mean absolute difference in $\varepsilon$ is \thClosedMean, the largest \thClosedMax. For half-unit sampling the one-picture model is solved numerically with the same budget, and random shapes at 5\% light follow it closely for one, two and three plates.
+
+The designs are local optima: in the cases tried, five times more steps lowered the error by 5 to 25\%.
+
+\subsection{Where it breaks}
+\emph{Pictures with a common part.} Letter pairs all have two letters in the same two places. Their average alone correlates \thStill{} with each of them, and overloaded stacks fall back on it. They look much better than Eq.~(\ref{eq:error}) allows (last row of Table~\ref{tab:theory}). Giving every picture its own random incident beam removes this advantage (squares in Fig.~\ref{fig:theory}).
+
+\emph{Load is not everything.} At equal load, asking for more light costs quality, as $q$ says. A stack with one plate frozen at random does worse on letters than a fully designed stack of the same load.
+
+\emph{Little light in an overloaded stack.} All pictures share one window, so the plates can darken it for all of them at once. The model treats the speckle of different pictures as unrelated and overestimates the error, by up to a factor of five.
+
+\emph{Much light at light load.} Aligning many phases to one strong demand is cheaper than the linear count says, and the error is again overestimated, by up to 1.9 times.
+
+\ifhaveCapTheory
+\emph{Large plates.} With window and light fixed, $s_L$ and so $q$ fall as the plates grow. Equation~(\ref{eq:error}) then expects the error to set in at a lower load. The main code confirms the direction but not the size. For two plates of 128, 256 and 512 pixels at a load of \ctLoad, it finds correlations of \ctMeasA, \ctMeasB{} and \ctMeasC; the half-unit model predicts \ctPredA, \ctPredB{} and \ctPredC. The final designs of Table~\ref{tab:results} all have $q$ below \qMax, so the formula should be read as pessimistic for them.
+\fi
+
+\subsection{How far to turn}
+Light in the window from random plates loses half its intensity correlation when the rim of a plate moves by \angHalf{} pixels. For designed pairs that hold four pictures, one step apart, the correlation of the picture-specific part is \angHalfStep{} for half a pixel of motion at the rim, \angOne{} for one and \angSix{} for six. One pixel at the rim, a turn of $2/P$, is therefore a practical smallest step, not a theorem. It allows about $\pi P$ settings per turn. For any $S>P/2$ the load reaches one before the angles run out.
+
+\subsection{Capacity of larger stacks}
+\ifhaveCapacity
+\begin{figure*}
+\includegraphics[width=\textwidth]{fig/capacity.pdf}
+\caption{Correlation of the picture-specific part against the number of stored letter pairs, and against the load. The average picture is subtracted before scoring. Window: 48 by 48 units, 5\% light requested; every picture was seen 300 times by the optimizer.}
+\label{fig:capacity}
+\end{figure*}
+Figure~\ref{fig:capacity} shows \capPoints{} designs with the main code, in \capStacks{} kinds of stack with up to \capMost{} pictures, some repeated with other letters. No letter pair is used twice, and the score subtracts the average picture, so a still image scores zero. Values here are means over repeats, and ranges are over the kinds of stack. Up to a load of 0.4 the correlation is \capLow. Interpolated between computed points it is \capOne{} at a load of 1 (\capOneN{} kinds), \capTwo{} at 2 (\capTwoN{} kinds) and \capFour{} at 3.5 (\capFourN{} kinds). Two plates of 512 pixels are the lowest at a load of 1. Load removes much of the difference between plate sizes, but not all of it (see \emph{Large plates} above). At equal pixel number and high load, three plates do somewhat worse than two, which the formula does not predict.
+\else
+A sweep over plate size, plate number and picture number with the main code is still being computed and is left out here.
+\fi
+
+\ifhavePub
+\subsection{Against published stacks}
+\begin{table}[b]
+\caption{Published three-plate stacks and ours at similar load. Published correlations are those printed in Ref.~\cite{feng}; the load is computed here from the printed geometry. The pictures differ between the works.}
+\label{tab:published}
+\begin{ruledtabular}
+\begin{tabular}{lccc}
+Stack & Pictures & Load & Correlation \\
+\colrule
+\rule{0pt}{2.6ex}Ref.~\cite{feng}, measured & \pubMeasK & \pubMeasLoad & \pubMeas \\
+Ref.~\cite{feng}, simulated & \pubSimK & \pubSimLoad & \pubSim \\
+Ref.~\cite{feng}, simulated & \pubBigK & \pubBigLoad & \pubBig \\
+Ours, letters, 128 pixels & 8 & \oursSmallLoad & \oursSmall \\
+Ours, letters, 256 pixels & 128 & \oursBigLoad & \oursBig \\
+Ours, clock & \clockFrames & \clockLoad & \clockCorr \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+At equal load our designs are not better than published ones (Table~\ref{tab:published}). Feng \emph{et al.} have measured \pubMeasK{} pictures; we have measured none. The clock scores higher, probably because its pictures share digits.
+
+Two single-run tests suggest how our designs could improve. The first replaces our amplitude loss by a loss on relative intensity with one free brightness per picture. For 30 numbers in two plates the correlation rises from \lossOurs{} to \lossTheirs, with more light. For 144 letter pairs in three plates it rises from \lossOursLet{} to \lossTheirsLet, but the light falls from \lossOursLight\% to \lossTheirsLight\%. It also lets the brightness vary from picture to picture, which a film cannot use. The second widens the gap in the rebuilt pair, so that the light of one pixel spreads over 170 pixels of the next plate instead of 1.7 as in our films. At equal light the correlation rises from \gapNarrow{} to \gapWide{} when the picture is scored without averaging. With the averaging used in Sec.~\ref{sec:staircase} it only goes from \gapNarrowAvg{} to \gapWideAvg.
+\fi
+
+\section{Tolerances}
+\begin{figure*}
+\includegraphics[width=\textwidth]{fig/tolerance.pdf}
+\caption{Correlation when one quantity is off, for six pictures of each design. Shift and rotation act on the moving plates; in the clock the two moving plates are off in opposite directions, the harder case. Gap error adds to every gap. Etch depth and wavelength act on all plates. The wavelength error of the three-laser Earth design was not computed.}
+\label{fig:tolerance}
+\end{figure*}
+
+\begin{table}
+\caption{Error at which the correlation has dropped by 0.05, interpolated from Fig.~\ref{fig:tolerance}. ``$>$'': not reached at the largest value computed. N/A: not computed for the final plates.}
+\label{tab:tolerance}
+\begin{ruledtabular}
+\begin{tabular}{lcccc}
+ & Clock & Horse & Earth & Snow \\
+\colrule
+\rule{0pt}{2.6ex}Shift (\si{\um}) & \clockTolShift & \horseTolShift & \earthTolShift & \snowTolShift \\
+Rotation (mrad) & \clockTolTurn & \horseTolTurn & \earthTolTurn & \snowTolTurn \\
+Gap (\si{\um}) & \clockTolGap & \horseTolGap & \earthTolGap & \snowTolGap \\
+Etch depth (\%) & \clockTolEtch & \horseTolEtch & \earthTolEtch & \snowTolEtch \\
+Wavelength (nm) & \clockTolWave & \horseTolWave & \earthTolWave & \snowTolWave \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\ifhavePhysics
+\begin{table*}
+\caption{Effects left out of the design. Mean correlation without and with each effect. Baselines differ slightly because the cases use different subsets of pictures. For grain, the target is blurred by the same viewer, whose pupil is \SI{3}{mm}, and a rough screen that scrambles polarization shows two grain patterns at once. Placement errors are standard deviations, mean of five draws. Careful build: beam radius 1.5 times the aperture radius, etch masks off by \SI{0.25}{\um}, etch depth by 2\% rms, placement as in the \SI{1}{\um} row without tilt, flat faces coated. Plain build: beam radius equal to the aperture radius, \SI{0.5}{\um}, 3\%, \SI{2}{\um}, \SI{0.5}{mrad} and \SI{10}{\um} of gap, no coatings; two draws each. N/A: not computed.}
+\label{tab:physics}
+\begin{ruledtabular}
+\begin{tabular}{lcc}
+Effect & Horse & Clock \\
+\colrule
+\rule{0pt}{2.6ex}\input{phys_rows}
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+\fi
+
+Sideways position and angle are critical, at a few micrometres and one to a few milliradians (Fig.~\ref{fig:tolerance}, Table~\ref{tab:tolerance}). This is the scale one expects from a \SI{4}{\um} pixel. The single-laser designs are forgiving in gap and etch depth. The four-wave relief of the Earth is not: a depth error of a few percent is a sizeable fraction of a wave there. All errors here are taken one at a time.
+
+\section{Limits of the model}
+\label{sec:limits}
+The model is scalar, treats each relief as a thin phase screen, and lets light pass once. \ifhavePhysics We estimated what this and other idealizations hide with a third code at three samples per pixel, for a few pictures of the horse and the clock (Table~\ref{tab:physics}).
+
+The largest effects are not in the plates. A rough wall adds its own laser grain, which lowers the correlation far more than any design error; averaging many grain patterns, for example with a moving screen, removes most of it. Without a lens the picture is out of focus at \SI{2}{m}. Loose placement and a beam much narrower than the plates come next. \ifhaveBuild With several moderate errors together, the horse keeps \buildCareHorse{} and the clock \buildCareClock{} in a careful build, and \buildPlainHorse{} and \buildPlainClock{} in a plain one. \fi
+
+The thin-relief model holds well at this pixel size. A rigorous solution for 16-level gratings with \SI{4}{\um} pixels, in one direction and at normal incidence, differs from it by \rcwaMean\% of the power on average and \rcwaMax\% at worst, after removing a common factor and a shift of the reference plane. Injected as a random error into both groove directions, this barely changes the pictures. Reflections between uncoated faces cost little correlation, but \reflLight\% of the horse's light. \fi
+We did not model grooves in two directions rigorously, and grain was not combined with the other errors.
+
+\section{How it could be built}
+\emph{Etched silica.} The single-laser designs use 16 levels, which four binary etches of 577, 289, 144 and \SI{72}{nm} produce in fused silica. Mask files for the clock, horse and snow plates were read back pixel by pixel against the designs. The Earth needs 256 levels over four waves and would need another process, such as grey-scale writing.
+
+\emph{Clock drive.} The hour and minute plates must stop within a few micrometres of a common axis, while the beam passes where a clock has its arbors. A paper design lifts each plate off, turns it with ordinary gears, and drops it onto three balls in V-grooves, 12 grooves for the hour and 60 for the minute. The bearing then no longer sets the position. \ifhaveSeats In simulation at two samples per pixel, a random seat error of \SI{1}{\um} (rms) per ball lowers the clock's correlation from \seatNone{} to \seatOne{} on average and to \seatOneWorst{} in the worst of 32 draws. \fi The minute plate would land 525\,600 times a year. We found no wear data for that, and nothing has been built.
+
+\emph{Printed film.} The cheapest version replaces etched glass by two films of clear and opaque \SI{12}{\um} squares, \SI{3.07}{mm} across, with a small red laser. It holds six digits, \ang{60} apart. Designed with large random placement errors in the loop, it reaches a correlation of \filmCorr{} when perfect and \filmAll{} with all assumed assembly errors together (worst digit \filmWorst), with \filmLight\% of the light in the digit. The coarse design that survives a hand assembly has a price: the first film alone already shows all digits on top of each other. The main risk is the waviness of polyester film. At half a wave (rms) the correlation falls to \filmWaveHalf, and we found no published value for it.
+
+\section{Conclusion}
+Turning one etched plate against another can select many pictures, as others have shown. In simulation, three plates hold a whole clock dial. They do it better if the hour plate jumps, most likely because the minutes of an hour can then share its digit. For unrelated pictures the quality is set mainly by the number of picture samples per plate pixel and the light asked for; our formula catches this for small stacks and is pessimistic for large plates. Pictures with common parts do better. Results of this kind should be scored on a grid finer than, and shifted from, the one used for the design. The next step is to measure a real pair, for which the horse is a good candidate, with two plates and the most light, and the printed film the cheapest.
+
+\emph{Code and data.} The design code, plates, checks, mask files and the project log that records superseded results are part of the project folder. The values above come from its result files. Those of the early tests in Sec.~III (18.0, 23.4 and \SI{32.7}{dB}; 26.1 and \SI{22.4}{dB}) and of longer runs in Sec.~VI survive only in the project log.
+
+\begin{thebibliography}{99}
+\bibitem{bernet} S. Bernet and M. Ritsch-Marte, Adjustable refractive power from diffractive moir\'e elements, \href{https://doi.org/10.1364/AO.47.003722}{Appl. Opt. \textbf{47}, 3722 (2008)}.
+\bibitem{bernettut} S. Bernet, Combined diffractive optical elements with adjustable optical properties controlled by a relative rotation: tutorial, \href{https://doi.org/10.1364/JOSAA.432558}{J. Opt. Soc. Am. A \textbf{38}, 1521 (2021)}.
+\bibitem{georgi} P. Georgi \emph{et al.}, Optical secret sharing with cascaded metasurface holography, \href{https://doi.org/10.1126/sciadv.abf9718}{Sci. Adv. \textbf{7}, eabf9718 (2021)}.
+\bibitem{peng} Y. Peng, X. Dun, Q. Sun, and W. Heidrich, Mix-and-match holography, \href{https://doi.org/10.1145/3130800.3130839}{ACM Trans. Graph. \textbf{36}, 191 (2017)}.
+\bibitem{wei} Q. Wei \emph{et al.}, Rotational multiplexing method based on cascaded metasurface holography, \href{https://doi.org/10.1002/adom.202102166}{Adv. Opt. Mater. \textbf{10}, 2102166 (2022)}.
+\bibitem{fan} Z. Fan \emph{et al.}, Holographic multiplexing metasurface with twisted diffractive neural network, \href{https://doi.org/10.1038/s41467-024-53749-6}{Nat. Commun. \textbf{15}, 9416 (2024)}.
+\bibitem{jia} W. Jia, D. Lin, and B. Sensale-Rodriguez, Machine learning enables multi-degree-of-freedom reconfigurable terahertz holograms with cascaded diffractive optical elements, \href{https://doi.org/10.1002/adom.202202538}{Adv. Opt. Mater. \textbf{11}, 2202538 (2023)}.
+\bibitem{mag} G. Ma \emph{et al.}, Multiplexed all-optical permutation operations using a reconfigurable diffractive optical network, \href{https://doi.org/10.1002/lpor.202400238}{Laser Photonics Rev. \textbf{18}, 2400238 (2024)}.
+\bibitem{feng} P. Feng \emph{et al.}, Diffractive magic cube network with super-high capacity enabled by mechanical reconfiguration, \href{https://doi.org/10.1038/s41467-026-68310-w}{Nat. Commun. \textbf{17}, 1605 (2026)}.
+\bibitem{ma} T. Ma \emph{et al.}, Spectropolarimetric holographic multiplexing metasurface with super-high capacity empowered by mechanical rotation, \href{https://doi.org/10.1002/nap2.70117}{Nanophotonics \textbf{15}, e70117 (2026)}.
+\bibitem{reiter} C. A. Reiter, A local cellular model for snow crystal growth, \href{https://doi.org/10.1016/s0960-0779(04)00374-1}{Chaos Solitons Fractals \textbf{23}, 1111 (2005)}.
+\bibitem{malitson} I. H. Malitson, Interspecimen comparison of the refractive index of fused silica, \href{https://doi.org/10.1364/JOSA.55.001205}{J. Opt. Soc. Am. \textbf{55}, 1205 (1965)}.
+\bibitem{adam} D. P. Kingma and J. Ba, Adam: a method for stochastic optimization, \href{https://arxiv.org/abs/1412.6980}{arXiv:1412.6980 (2014)}.
+\bibitem{gordon} Y. Gordon, On Milman's inequality and random subspaces which escape through a mesh in $\mathbb R^n$, \href{https://doi.org/10.1007/BFb0081737}{Lect. Notes Math. \textbf{1317}, 84 (1988)}.
+\end{thebibliography}
+\end{document}

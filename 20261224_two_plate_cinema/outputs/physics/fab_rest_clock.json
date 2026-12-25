@@ -1,0 +1,61 @@
+{
+ "generated": "2026-12-24 22:18",
+ "runtime_s": 124.1,
+ "peak_memory_gb": 1.99,
+ "reel": "clock",
+ "frames": [
+  37,
+  302,
+  567
+ ],
+ "point_sampled": {
+  "corr": 0.9862,
+  "corr_min": 0.9855,
+  "psnr_db": 23.62,
+  "light": 0.03663,
+  "contrast": 205.9
+ },
+ "reference_area_averaged": {
+  "corr": 0.9865,
+  "corr_min": 0.9858,
+  "psnr_db": 23.76,
+  "light": 0.03598,
+  "contrast": 214.6
+ },
+ "depth": [
+  {
+   "case": "all steps +5 percent",
+   "corr": 0.985,
+   "corr_min": 0.9845,
+   "psnr_db": 23.3,
+   "light": 0.03525,
+   "contrast": 172.5
+  }
+ ],
+ "shape": [
+  {
+   "case": "sloped walls, sigma 0.25 um",
+   "corr": 0.9857,
+   "corr_min": 0.9848,
+   "psnr_db": 23.49,
+   "light": 0.03429,
+   "contrast": 187.6
+  },
+  {
+   "case": "sloped walls, sigma 0.5 um",
+   "corr": 0.9753,
+   "corr_min": 0.9735,
+   "psnr_db": 21.16,
+   "light": 0.0277,
+   "contrast": 74.5
+  },
+  {
+   "case": "openings about 0.25 um too wide per edge (sigma 0.5 um)",
+   "corr": 0.9854,
+   "corr_min": 0.9844,
+   "psnr_db": 23.4,
+   "light": 0.03155,
+   "contrast": 186.2
+  }
+ ]
+}

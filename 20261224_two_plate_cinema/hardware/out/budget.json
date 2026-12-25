@@ -1,0 +1,180 @@
+{
+ "seat_errors": {
+  "hour": {
+   "0.1 um per ball seat": {
+    "sideways_rms_um": 0.115,
+    "sideways_p95_um": 0.2,
+    "rotation_rms_mrad": 0.005
+   },
+   "0.3 um per ball seat": {
+    "sideways_rms_um": 0.346,
+    "sideways_p95_um": 0.601,
+    "rotation_rms_mrad": 0.014
+   },
+   "0.5 um per ball seat": {
+    "sideways_rms_um": 0.578,
+    "sideways_p95_um": 1.002,
+    "rotation_rms_mrad": 0.024
+   },
+   "1.0 um per ball seat": {
+    "sideways_rms_um": 1.157,
+    "sideways_p95_um": 2.005,
+    "rotation_rms_mrad": 0.048
+   },
+   "2.0 um per ball seat": {
+    "sideways_rms_um": 2.311,
+    "sideways_p95_um": 4.001,
+    "rotation_rms_mrad": 0.096
+   }
+  },
+  "minute": {
+   "0.1 um per ball seat": {
+    "sideways_rms_um": 0.131,
+    "sideways_p95_um": 0.227,
+    "rotation_rms_mrad": 0.005
+   },
+   "0.3 um per ball seat": {
+    "sideways_rms_um": 0.394,
+    "sideways_p95_um": 0.681,
+    "rotation_rms_mrad": 0.014
+   },
+   "0.5 um per ball seat": {
+    "sideways_rms_um": 0.656,
+    "sideways_p95_um": 1.137,
+    "rotation_rms_mrad": 0.024
+   },
+   "1.0 um per ball seat": {
+    "sideways_rms_um": 1.315,
+    "sideways_p95_um": 2.27,
+    "rotation_rms_mrad": 0.048
+   },
+   "2.0 um per ball seat": {
+    "sideways_rms_um": 2.621,
+    "sideways_p95_um": 4.534,
+    "rotation_rms_mrad": 0.096
+   }
+  }
+ },
+ "mass_g": {
+  "hour cell": 5.1,
+  "minute cell": 6.78,
+  "hour carrier": 23.47,
+  "hour elevator": 11.69,
+  "minute carrier": 25.61,
+  "minute elevator": 15.6,
+  "cam": 31.84
+ },
+ "inertia_g_mm2": {
+  "hour cell": 741,
+  "minute cell": 769,
+  "hour carrier": 6075,
+  "minute carrier": 6545
+ },
+ "magnet": {
+  "gap_mm": 0.357,
+  "pull_each_N": 0.303,
+  "pull_each_lifted_N": 0.099,
+  "remanence_T_assumed": 1.3
+ },
+ "contact": {
+  "preload_total_N": 0.91,
+  "normal_force_per_contact_N": 0.214,
+  "peak_pressure_GPa": 1.42,
+  "contact_radius_um": 8.5,
+  "approach_um": 0.144,
+  "approach_change_for_10_percent_preload_um": 0.0094
+ },
+ "friction_stick": {
+  "friction_coefficient_assumed": 0.1,
+  "note": "self centring needs tan 45 deg = 1 greater than friction",
+  "friction_force_N": 0.09
+ },
+ "wear_counts_per_year": {
+  "minute_plate_seatings": 525600,
+  "per_minute_groove": 26280,
+  "per_minute_ball": 525600,
+  "hour_plate_seatings": 8760,
+  "per_hour_groove": 2190,
+  "cam_strokes": 525600
+ },
+ "lift_motor": {
+  "load_hour_N": 2.5,
+  "load_minute_N": 2.58,
+  "pin_friction_assumed": 0.12,
+  "thrust_ball_friction_assumed": 0.01,
+  "spring_force_each_N_assumed": 0.4,
+  "peak_torque_at_cam_mNm": 30.5,
+  "peak_torque_at_motor_mNm": 3.39,
+  "ratio": 9.0,
+  "motor_holding_torque_mNm": 6.0
+ },
+ "turn_minute": {
+  "degrees": 6,
+  "time_s": 0.1,
+  "full_steps": 2.0,
+  "peak_torque_at_motor_mNm": 0.134,
+  "bearing_drag_mNm_assumed": 0.3,
+  "motor_holding_torque_mNm": 1.6,
+  "ring_error_from_step_accuracy_mrad": 5.24,
+  "ring_error_from_backlash_mrad": 3.25
+ },
+ "turn_hour": {
+  "degrees": 30,
+  "time_s": 0.25,
+  "full_steps": 10.0,
+  "peak_torque_at_motor_mNm": 0.113,
+  "bearing_drag_mNm_assumed": 0.3,
+  "motor_holding_torque_mNm": 1.6,
+  "ring_error_from_step_accuracy_mrad": 5.24,
+  "ring_error_from_backlash_mrad": 3.25
+ },
+ "carrier_play": {
+  "pin_clearance_mm": 0.25,
+  "runout_allowance_mm": 0.02,
+  "sideways_from_angle_error_mm": 0.127
+ },
+ "timing_s": {
+  "lift": 0.15,
+  "minute_turn": 0.1,
+  "drop": 0.15,
+  "minute_total": 0.4,
+  "hour_total": 0.85
+ },
+ "landing": {
+  "speed_mm_s": 8.47,
+  "energy_nJ": 243.41
+ },
+ "thermal_10K": {
+  "gap_change_um": {
+   "hour_gap": 0.21,
+   "minute_gap": 0.57
+  },
+  "ring_radius_growth_against_cell_um": 0.19,
+  "note": "ring and cell share an axis and the balls slide along the grooves, so this growth does not move the plate centre"
+ },
+ "thermal_gradient": {
+  "side_to_side_K": 1.0,
+  "bridge_expansion_shift_um": 0.43,
+  "note": "uneven heating of the bridge plate moves the minute seat sideways, first order estimate"
+ },
+ "dust": {
+  "smallest_gap_um": 50,
+  "seat_shift_per_um_of_debris_on_one_flank_um": 0.47
+ },
+ "limits_for_correlation_0.9": {
+  "sideways_um_both_plates_opposite_ways": 2.9,
+  "rotation_mrad_both_plates_opposite_ways": 1.93
+ },
+ "total_sideways_um_rms": {
+  "alignment_left_um_assumed": 1.0,
+  "bridge_side_to_side_K_assumed": 2,
+  "ordinary ground grooves, 1 um": {
+   "hour": 1.53,
+   "minute": 1.86
+  },
+  "grooves measured and allowed for, 0.3 um left": {
+   "hour": 1.06,
+   "minute": 1.38
+  }
+ }
+}

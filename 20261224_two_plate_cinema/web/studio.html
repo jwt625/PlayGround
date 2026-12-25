@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glass Cinema: studio</title>
+<meta name="description" content="Draw or drop a short film and compute two etched glass plates that project it, in your browser.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/study.css">
+<link rel="stylesheet" href="css/studio.css">
+</head>
+<body>
+<header><strong>Glass Cinema</strong><nav aria-label="Pages"><a href="index.html">Bench</a><a href="how.html">How it works</a><a href="clockwork.html">Clockwork</a><a class="on" aria-current="page" href="studio.html">Studio</a><a href="keys.html">Two keys</a><a href="study.html">Study</a></nav></header>
+<main id="studio">
+<section id="film" aria-label="Film">
+ <div class="row head"><h1>Film</h1><button class="i" aria-label="About the film" data-tip="Draw 2 to 24 frames, or open an animated GIF, several pictures or a short video. White is light on the wall, black is dark. The film runs in a circle: after the last frame comes the first.&#10;&#10;Files stay on this device. Nothing is uploaded.">i</button>
+  <span class="dim">Stays on this device, no upload</span><span class="grow"></span><button id="hide" aria-label="Hide the film panel">Hide</button></div>
+ <div class="row"><button id="open">Open file</button><input id="file" type="file" multiple hidden accept="image/*,video/*,.zip,.gif">
+  <span class="dim">or start from</span><span class="group" role="group" aria-label="Examples"><button data-start="ball">Ball</button><button data-start="walker">Walker</button><button data-start="eye">Eye</button><button data-start="blank">Blank</button></span></div>
+ <div id="importer" hidden>
+  <div class="row"><b id="srcName"></b><span id="srcInfo" class="dim"></span><span class="grow"></span><button id="srcClose">Done</button></div>
+  <div class="ctls">
+   <label>Frames <output></output><input id="iN" type="range" min="2" max="24" step="1"></label>
+   <label>Start <output></output><input id="iFrom" type="range" min="0" max="95" step="1" data-unit="%"></label>
+   <label>End <output></output><input id="iTo" type="range" min="5" max="100" step="1" data-unit="%"></label>
+   <label>Zoom <output></output><input id="iZoom" type="range" min="40" max="300" step="1" data-unit="%"></label>
+   <label>Left, right <output></output><input id="iX" type="range" min="-100" max="100" step="1"></label>
+   <label>Up, down <output></output><input id="iY" type="range" min="-100" max="100" step="1"></label>
+  </div>
+  <div class="row"><label class="chk"><input id="iInvert" type="checkbox">Invert</label>
+   <label class="chk"><input id="iBack" type="checkbox">Remove background</label><button class="i" aria-label="About background removal" data-tip="Takes the middle value of every point over all frames as the still background and subtracts it. Works for something that moves across the picture. Something that stays in place is taken for background and vanishes.">i</button>
+   <span class="group" role="group" aria-label="Tones"><button data-tone="grey">Greys</button><button data-tone="cut">Two tones</button></span><button id="iAuto">Auto</button></div>
+  <div class="ctls">
+   <label id="lBlack">Black point <output></output><input id="iBlack" type="range" min="0" max="250" step="1"></label>
+   <label id="lWhite">White point <output></output><input id="iWhite" type="range" min="5" max="255" step="1"></label>
+   <label id="lMid">Midtones <output></output><input id="iMid" type="range" min="30" max="300" step="1" data-unit="%"></label>
+   <label id="lCut">Threshold <output></output><input id="iCut" type="range" min="1" max="254" step="1"></label>
+  </div>
+ </div>
+ <div class="row"><span class="group" role="group" aria-label="Tool"><button data-tool="brush">Brush</button><button data-tool="erase">Eraser</button></span>
+  <label class="inline">Size <input id="size" type="range" min="2" max="64" value="14" aria-label="Brush size"></label>
+  <span class="group" role="group" aria-label="Brightness"><button data-ink="255" aria-label="White" class="ink"><i style="background:#fff"></i></button><button data-ink="180" aria-label="Light grey" class="ink"><i style="background:#b4b4b4"></i></button><button data-ink="110" aria-label="Dark grey" class="ink"><i style="background:#6e6e6e"></i></button></span>
+  <label class="chk"><input id="onion" type="checkbox" checked>Onion skin</label>
+  <button id="undo">Undo</button><button id="redo">Redo</button>
+  <button class="i" aria-label="Drawing keys" data-tip="Onion skin shows the previous frame in blue.&#10;&#10;Keys: B brush, E eraser, comma and period previous and next frame, Ctrl or Cmd Z undo.&#10;&#10;Drawing without a pointer: focus the picture, move with the arrow keys (Shift for small steps), Space puts the brush down or lifts it.">i</button></div>
+ <div id="pad"><canvas id="draw" tabindex="0" role="application" aria-label="Drawing area"></canvas></div>
+ <div class="row"><button id="prev" aria-label="Previous frame">&lsaquo;</button><span id="where" class="num"></span><button id="next" aria-label="Next frame">&rsaquo;</button><button id="run">Play</button>
+  <span class="grow"></span><button id="add">Add</button><button id="copy">Copy</button><button id="left" aria-label="Move frame earlier">Earlier</button><button id="right" aria-label="Move frame later">Later</button><button id="clear">Clear</button><button id="del">Delete</button></div>
+ <div id="strip" role="group" aria-label="Frames"></div>
+</section>
+<div id="split" role="separator" aria-orientation="vertical" aria-label="Width of the film panel" tabindex="0"></div>
+<section id="out" aria-label="Plates and wall">
+ <div class="row head"><button id="show" hidden>Show film</button><h2>Plates</h2><button class="i" aria-label="About the plates" data-tip="Two discs of etched glass, 50 µm apart, in a green laser beam. The first stands still, the second turns by one step per frame. Both are found by running light through them, comparing the wall with your film, and correcting every pixel, over and over. This is a simulation; nothing has been fabricated.">i</button><span class="grow"></span><button id="load">Open plates</button><button id="save">Save plates</button><button id="gif">Save GIF</button>
+  <button class="i" aria-label="About the files" data-tip="Plates: a zip with one grey PNG per plate (256 grey levels are one full wave of delay), reel.json with the optics, angles and scores, and the pictures of your film. Open it here again to go on.&#10;&#10;GIF: the simulated wall as it is played now, stepped or continuous, repeating forever.">i</button></div>
+ <div class="row"><label class="inline">Pixels <select id="pixels"><option value="256">256 x 256</option><option value="512" selected>512 x 512</option><option value="1024">1024 x 1024</option></select></label>
+  <label class="inline">Picture <select id="shape"><option value="1.5">3:2</option><option value="1">1:1</option><option value="2">2:1</option></select></label>
+  <label class="inline">Detail <select id="lines"><option value="64" selected>64 lines</option><option value="96">96 lines</option><option value="128">128 lines</option></select></label>
+  <label class="inline">Steps <select id="steps"><option value="60">60</option><option value="150" selected>150</option><option value="400">400</option></select></label>
+  <button id="go" class="main">Compute plates</button></div>
+ <div class="row"><span id="load2" class="num"></span><button class="i" aria-label="About the load" data-tip="Picture samples asked for, divided by the plate pixels the beam crosses. A plate pixel holds one adjustable number, so beyond about one sample per pixel the pictures turn grainy and shine through each other. Fewer frames, less detail or larger plates lower it.">i</button><span id="warn"></span></div>
+ <div id="bar" hidden><i></i></div>
+ <p id="say" role="status" aria-live="polite"></p>
+ <div id="views">
+  <figure><canvas id="wall" aria-label="Simulated wall"></canvas><figcaption><b>Wall</b> <span id="wallCap" class="num"></span></figcaption><div id="none">Press Compute plates</div></figure>
+  <figure><canvas id="target" aria-label="Wanted picture"></canvas><figcaption><b>Wanted</b> <span id="targetCap"></span></figcaption></figure>
+ </div>
+ <div id="player">
+  <div class="row"><button id="play">Play</button><button id="wPrev" aria-label="Previous picture">&lsaquo;</button><button id="wNext" aria-label="Next picture">&rsaquo;</button>
+   <span class="group" role="group" aria-label="Turning"><button data-turn="step">Stepped</button><button data-turn="flow">Continuous</button></span>
+   <button class="i" aria-label="About turning" data-tip="Stepped: the plate jumps from one frame angle to the next and rests there. Continuous: it turns steadily, so the wall also shows what lies between the frames, which is mostly speckle. A real projector would flash the laser at the frame angles.">i</button>
+   <label class="inline">Speed <input id="fps" type="range" min="1" max="24" value="8" aria-label="Frames per second"><output id="fpsOut" class="num"></output></label>
+   <label class="chk"><input id="wide" type="checkbox">Zoom out</label></div>
+  <label class="wide1">Angle <input id="angle" type="range" min="0" step="0.01" aria-label="Plate angle"><output id="angleOut" class="num"></output></label>
+  <div id="plates"></div>
+  <div class="row"><b>Match</b><button class="i" aria-label="About the match score" data-tip="Correlation between the light on the wall and your film, both in linear light, for each frame. 100 % is a perfect copy. It is computed from the plates exactly as they are saved, by the wave simulation of the bench and not by the design code.&#10;&#10;The frames of a film resemble each other, so even one fixed average picture would score well. The second number leaves that part out: it counts only what differs from the average picture.">i</button><span id="score" class="num"></span></div>
+  <div id="scores" role="group" aria-label="Match per frame"></div>
+ </div>
+</section>
+</main>
+<div id="drop" hidden>Drop it here</div>
+<div id="tip" role="tooltip" hidden></div>
+<script type="module" src="js/studio.js"></script>
+</body>
+</html>

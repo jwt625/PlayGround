@@ -1,0 +1,54 @@
+{
+ "sheet_mm": [
+  92.0,
+  92.0
+ ],
+ "smallest_square_um": 12,
+ "grid_um": 1,
+ "readback": [
+  {
+   "film": "A",
+   "gerber_wrong_um2": 0,
+   "gds_wrong_um2": 0,
+   "clear_fraction_of_circle": 0.293,
+   "png_wrong_dots": 0,
+   "png_dpi": 25400.0
+  },
+  {
+   "film": "B",
+   "gerber_wrong_um2": 0,
+   "gds_wrong_um2": 0,
+   "clear_fraction_of_circle": 0.3363,
+   "png_wrong_dots": 0,
+   "png_dpi": 25400.0
+  },
+  {
+   "film": "A",
+   "gerber_wrong_um2": 0,
+   "gds_wrong_um2": 0,
+   "clear_fraction_of_circle": 0.293
+  },
+  {
+   "film": "B",
+   "gerber_wrong_um2": 0,
+   "gds_wrong_um2": 0,
+   "clear_fraction_of_circle": 0.3363
+  }
+ ],
+ "pictures_from_gerber_corr": [
+  0.746,
+  0.767,
+  0.771,
+  0.744,
+  0.754,
+  0.751
+ ],
+ "reads_as": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6
+ ]
+}

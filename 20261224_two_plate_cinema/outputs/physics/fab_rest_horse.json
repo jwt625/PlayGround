@@ -1,0 +1,149 @@
+{
+ "generated": "2026-12-24 21:51",
+ "runtime_s": 224.5,
+ "peak_memory_gb": 1.9,
+ "reel": "horse",
+ "frames": [
+  0,
+  6,
+  12
+ ],
+ "point_sampled": {
+  "corr": 0.9931,
+  "corr_min": 0.9923,
+  "psnr_db": 28.36,
+  "light": 0.0476,
+  "contrast": 342.2
+ },
+ "reference_area_averaged": {
+  "corr": 0.9935,
+  "corr_min": 0.9923,
+  "psnr_db": 28.66,
+  "light": 0.04695,
+  "contrast": 386.6
+ },
+ "depth": [
+  {
+   "case": "all steps +2 percent",
+   "corr": 0.9931,
+   "corr_min": 0.9917,
+   "psnr_db": 28.37,
+   "light": 0.04691,
+   "contrast": 346.8
+  },
+  {
+   "case": "all steps +5 percent",
+   "corr": 0.9909,
+   "corr_min": 0.9893,
+   "psnr_db": 27.21,
+   "light": 0.04666,
+   "contrast": 229.0
+  },
+  {
+   "case": "all steps -5 percent",
+   "corr": 0.9911,
+   "corr_min": 0.9897,
+   "psnr_db": 27.24,
+   "light": 0.04665,
+   "contrast": 223.3
+  },
+  {
+   "case": "all steps +10 percent",
+   "corr": 0.9836,
+   "corr_min": 0.9813,
+   "psnr_db": 24.66,
+   "light": 0.04568,
+   "contrast": 105.4
+  },
+  {
+   "case": "deepest step +2 percent",
+   "corr": 0.9931,
+   "corr_min": 0.9918,
+   "psnr_db": 28.4,
+   "light": 0.04693,
+   "contrast": 351.0
+  },
+  {
+   "case": "deepest step +5 percent",
+   "corr": 0.9912,
+   "corr_min": 0.9896,
+   "psnr_db": 27.33,
+   "light": 0.04679,
+   "contrast": 238.4
+  },
+  {
+   "case": "each step random, 3 percent rms",
+   "corr": 0.9932,
+   "corr_min": 0.9919,
+   "psnr_db": 28.45,
+   "light": 0.04692,
+   "contrast": 357.5
+  }
+ ],
+ "shape": [
+  {
+   "case": "check: blur 0.01 um",
+   "corr": 0.9935,
+   "corr_min": 0.9923,
+   "psnr_db": 28.66,
+   "light": 0.04695,
+   "contrast": 386.6
+  },
+  {
+   "case": "sloped walls, sigma 0.1 um",
+   "corr": 0.9935,
+   "corr_min": 0.9923,
+   "psnr_db": 28.66,
+   "light": 0.04695,
+   "contrast": 386.6
+  },
+  {
+   "case": "sloped walls, sigma 0.25 um",
+   "corr": 0.9914,
+   "corr_min": 0.9899,
+   "psnr_db": 27.43,
+   "light": 0.04562,
+   "contrast": 236.5
+  },
+  {
+   "case": "sloped walls, sigma 0.5 um",
+   "corr": 0.967,
+   "corr_min": 0.9631,
+   "psnr_db": 21.62,
+   "light": 0.04176,
+   "contrast": 45.9
+  },
+  {
+   "case": "sloped walls, sigma 1 um",
+   "corr": 0.8609,
+   "corr_min": 0.8502,
+   "psnr_db": 15.56,
+   "light": 0.04542,
+   "contrast": 11.1
+  },
+  {
+   "case": "rounded mask corners, sigma 0.5 um",
+   "corr": 0.9933,
+   "corr_min": 0.9921,
+   "psnr_db": 28.52,
+   "light": 0.0465,
+   "contrast": 369.4
+  },
+  {
+   "case": "rounded mask corners, sigma 1 um",
+   "corr": 0.9918,
+   "corr_min": 0.9903,
+   "psnr_db": 27.58,
+   "light": 0.04561,
+   "contrast": 262.0
+  },
+  {
+   "case": "openings about 0.25 um too wide per edge (sigma 0.5 um)",
+   "corr": 0.9916,
+   "corr_min": 0.9902,
+   "psnr_db": 27.55,
+   "light": 0.04323,
+   "contrast": 245.5
+  }
+ ]
+}

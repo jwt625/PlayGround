@@ -1,0 +1,130 @@
+{
+ "generated": "2026-12-24 21:54",
+ "runtime_s": 203.9,
+ "peak_memory_gb": 1.27,
+ "reel": "horse",
+ "frames": [
+  0,
+  6,
+  12
+ ],
+ "point_sampled": {
+  "corr": 0.9931,
+  "corr_min": 0.9923,
+  "psnr_db": 28.36,
+  "light": 0.0476,
+  "contrast": 342.2
+ },
+ "reference_area_averaged": {
+  "corr": 0.9935,
+  "corr_min": 0.9923,
+  "psnr_db": 28.66,
+  "light": 0.04695,
+  "contrast": 386.6
+ },
+ "check_four_masks_without_error": {
+  "corr": 0.9935,
+  "corr_min": 0.9923,
+  "psnr_db": 28.66,
+  "light": 0.04695,
+  "contrast": 386.6
+ },
+ "overlay": [
+  {
+   "length_um": 0.1,
+   "draws": [
+    {
+     "corr": 0.9934,
+     "corr_min": 0.9922,
+     "psnr_db": 28.59,
+     "light": 0.04428,
+     "contrast": 370.5
+    },
+    {
+     "corr": 0.9934,
+     "corr_min": 0.9921,
+     "psnr_db": 28.56,
+     "light": 0.04402,
+     "contrast": 367.9
+    }
+   ],
+   "corr": 0.9934,
+   "corr_min": 0.9921,
+   "psnr_db": 28.575,
+   "light": 0.0441,
+   "contrast": 369.2
+  },
+  {
+   "length_um": 0.25,
+   "draws": [
+    {
+     "corr": 0.9928,
+     "corr_min": 0.9915,
+     "psnr_db": 28.21,
+     "light": 0.04059,
+     "contrast": 315.1
+    },
+    {
+     "corr": 0.9928,
+     "corr_min": 0.9914,
+     "psnr_db": 28.16,
+     "light": 0.03999,
+     "contrast": 309.2
+    }
+   ],
+   "corr": 0.9928,
+   "corr_min": 0.9914,
+   "psnr_db": 28.185,
+   "light": 0.0403,
+   "contrast": 312.15
+  },
+  {
+   "length_um": 0.5,
+   "draws": [
+    {
+     "corr": 0.9906,
+     "corr_min": 0.9891,
+     "psnr_db": 27.05,
+     "light": 0.03519,
+     "contrast": 206.4
+    },
+    {
+     "corr": 0.9904,
+     "corr_min": 0.9887,
+     "psnr_db": 26.91,
+     "light": 0.03421,
+     "contrast": 198.4
+    }
+   ],
+   "corr": 0.9905,
+   "corr_min": 0.9889,
+   "psnr_db": 26.98,
+   "light": 0.0347,
+   "contrast": 202.4
+  },
+  {
+   "length_um": 1.0,
+   "draws": [
+    {
+     "corr": 0.98,
+     "corr_min": 0.9772,
+     "psnr_db": 23.8,
+     "light": 0.02692,
+     "contrast": 79.2
+    },
+    {
+     "corr": 0.9788,
+     "corr_min": 0.9752,
+     "psnr_db": 23.51,
+     "light": 0.02553,
+     "contrast": 74.2
+    }
+   ],
+   "corr": 0.9794,
+   "corr_min": 0.9762,
+   "psnr_db": 23.655,
+   "light": 0.0262,
+   "contrast": 76.7
+  }
+ ]
+}

@@ -1,0 +1,482 @@
+{
+ "points": [
+  {
+   "work": "Feng et al. 2026",
+   "layers": 3,
+   "pixels": 400,
+   "pictures": 144,
+   "picture_px": 200,
+   "cells_across": [
+    35.8,
+    40.6
+   ],
+   "load_cells": 0.43807636607682016,
+   "load_px": 12.0,
+   "source": "text, Fig. 2f",
+   "psnr_db": 23.2,
+   "corr": 0.99,
+   "light": 0.045
+  },
+  {
+   "work": "Feng et al. 2026",
+   "layers": 3,
+   "pixels": 400,
+   "pictures": 144,
+   "picture_px": 200,
+   "cells_across": [
+    35.8,
+    40.6
+   ],
+   "load_cells": 0.43807636607682016,
+   "load_px": 12.0,
+   "source": "text, Fig. 2g (measured)",
+   "psnr_db": 18.6,
+   "corr": 0.91,
+   "light": null
+  },
+  {
+   "work": "Feng et al. 2026",
+   "layers": 3,
+   "pixels": 400,
+   "pictures": 36,
+   "picture_px": 200,
+   "cells_across": [
+    35.8,
+    50.8
+   ],
+   "load_cells": 0.13804539784495143,
+   "load_px": 3.0,
+   "source": "Fig. 5b",
+   "psnr_db": 29.7,
+   "corr": 0.998,
+   "light": 0.045
+  },
+  {
+   "work": "Feng et al. 2026",
+   "layers": 3,
+   "pixels": 400,
+   "pictures": 144,
+   "picture_px": 200,
+   "cells_across": [
+    35.8,
+    50.8
+   ],
+   "load_cells": 0.5521815913798057,
+   "load_px": 12.0,
+   "source": "Fig. 5b",
+   "psnr_db": 23.1,
+   "corr": 0.987,
+   "light": 0.045
+  },
+  {
+   "work": "Feng et al. 2026",
+   "layers": 3,
+   "pixels": 400,
+   "pictures": 252,
+   "picture_px": 200,
+   "cells_across": [
+    35.8,
+    50.8
+   ],
+   "load_cells": 0.9663177849146599,
+   "load_px": 21.0,
+   "source": "Fig. 5b",
+   "psnr_db": 20.5,
+   "corr": 0.967,
+   "light": 0.045
+  },
+  {
+   "work": "Feng et al. 2026",
+   "layers": 3,
+   "pixels": 400,
+   "pictures": 360,
+   "picture_px": 200,
+   "cells_across": [
+    35.8,
+    50.8
+   ],
+   "load_cells": 1.3804539784495142,
+   "load_px": 30.0,
+   "source": "Fig. 5b",
+   "psnr_db": 18.4,
+   "corr": 0.943,
+   "light": 0.045
+  },
+  {
+   "work": "Feng et al. 2026",
+   "layers": 3,
+   "pixels": 400,
+   "pictures": 468,
+   "picture_px": 200,
+   "cells_across": [
+    35.8,
+    50.8
+   ],
+   "load_cells": 1.7945901719843682,
+   "load_px": 39.0,
+   "source": "Fig. 5b",
+   "psnr_db": 17.2,
+   "corr": 0.916,
+   "light": 0.045
+  },
+  {
+   "work": "Feng et al. 2026",
+   "layers": 3,
+   "pixels": 400,
+   "pictures": 576,
+   "picture_px": 200,
+   "cells_across": [
+    35.8,
+    50.8
+   ],
+   "load_cells": 2.208726365519223,
+   "load_px": 48.0,
+   "source": "Fig. 5b",
+   "psnr_db": 16.5,
+   "corr": 0.892,
+   "light": 0.045
+  },
+  {
+   "work": "Feng et al. 2026",
+   "layers": 3,
+   "pixels": 200,
+   "pictures": 80,
+   "picture_px": 200,
+   "cells_across": [
+    35.8,
+    50.8
+   ],
+   "load_cells": 1.2270702030662348,
+   "load_px": 26.666666666666668,
+   "source": "Fig. 5e",
+   "psnr_db": 23.0,
+   "light": 0.045
+  },
+  {
+   "work": "Feng et al. 2026",
+   "layers": 3,
+   "pixels": 300,
+   "pictures": 116,
+   "picture_px": 200,
+   "cells_across": [
+    35.8,
+    50.8
+   ],
+   "load_cells": 0.7907785753093514,
+   "load_px": 17.185185185185187,
+   "source": "Fig. 5e",
+   "psnr_db": 23.0,
+   "light": 0.045
+  },
+  {
+   "work": "Feng et al. 2026",
+   "layers": 3,
+   "pixels": 400,
+   "pictures": 160,
+   "picture_px": 200,
+   "cells_across": [
+    35.8,
+    50.8
+   ],
+   "load_cells": 0.6135351015331174,
+   "load_px": 13.333333333333334,
+   "source": "Fig. 5e",
+   "psnr_db": 23.0,
+   "light": 0.045
+  },
+  {
+   "work": "Feng et al. 2026",
+   "layers": 3,
+   "pixels": 500,
+   "pictures": 208,
+   "picture_px": 200,
+   "cells_across": [
+    35.8,
+    50.8
+   ],
+   "load_cells": 0.5104612044755537,
+   "load_px": 11.093333333333334,
+   "source": "Fig. 5e",
+   "psnr_db": 23.0,
+   "light": 0.045
+  },
+  {
+   "work": "Feng et al. 2026",
+   "layers": 3,
+   "pixels": 600,
+   "pictures": 256,
+   "picture_px": 200,
+   "cells_across": [
+    35.8,
+    50.8
+   ],
+   "load_cells": 0.43629162775688346,
+   "load_px": 9.481481481481481,
+   "source": "Fig. 5e",
+   "psnr_db": 23.0,
+   "light": 0.045
+  },
+  {
+   "work": "Feng et al. 2026",
+   "layers": 3,
+   "pixels": 200,
+   "pictures": 144,
+   "picture_px": 106,
+   "cells_across": [
+    19.0,
+    26.9
+   ],
+   "load_cells": 0.6204312360743497,
+   "load_px": 13.4832,
+   "source": "Fig. 5c",
+   "psnr_db": 23.0,
+   "light": 0.045
+  },
+  {
+   "work": "Feng et al. 2026",
+   "layers": 3,
+   "pixels": 300,
+   "pictures": 144,
+   "picture_px": 164,
+   "cells_across": [
+    29.4,
+    41.6
+   ],
+   "load_cells": 0.6600656036333891,
+   "load_px": 14.344533333333333,
+   "source": "Fig. 5c",
+   "psnr_db": 23.0,
+   "light": 0.045
+  },
+  {
+   "work": "Feng et al. 2026",
+   "layers": 3,
+   "pixels": 400,
+   "pictures": 144,
+   "picture_px": 220,
+   "cells_across": [
+    39.4,
+    55.8
+   ],
+   "load_cells": 0.6681397255695648,
+   "load_px": 14.52,
+   "source": "Fig. 5c",
+   "psnr_db": 23.0,
+   "light": 0.045
+  },
+  {
+   "work": "Feng et al. 2026",
+   "layers": 3,
+   "pixels": 500,
+   "pictures": 144,
+   "picture_px": 290,
+   "cells_across": [
+    51.9,
+    73.6
+   ],
+   "load_cells": 0.7430155493606666,
+   "load_px": 16.1472,
+   "source": "Fig. 5c",
+   "psnr_db": 23.0,
+   "light": 0.045
+  },
+  {
+   "work": "Feng et al. 2026",
+   "layers": 3,
+   "pixels": 600,
+   "pictures": 144,
+   "picture_px": 366,
+   "cells_across": [
+    65.6,
+    92.9
+   ],
+   "load_cells": 0.8218670806097028,
+   "load_px": 17.8608,
+   "source": "Fig. 5c",
+   "psnr_db": 23.0,
+   "light": 0.045
+  },
+  {
+   "work": "Fan et al. 2024",
+   "layers": 2,
+   "pixels": 512,
+   "pictures": 1,
+   "picture_px": 200,
+   "cells_across": [
+    300.8,
+    300.8
+   ],
+   "load_cells": 0.2196629955243075,
+   "load_px": 0.0971404681957369,
+   "corr": 1.0,
+   "source": "Fig. 3c",
+   "cells_assumed": true
+  },
+  {
+   "work": "Fan et al. 2024",
+   "layers": 2,
+   "pixels": 512,
+   "pictures": 10,
+   "picture_px": 200,
+   "cells_across": [
+    300.8,
+    300.8
+   ],
+   "load_cells": 2.196629955243075,
+   "load_px": 0.9714046819573691,
+   "corr": 0.975,
+   "source": "Fig. 3c",
+   "cells_assumed": true
+  },
+  {
+   "work": "Fan et al. 2024",
+   "layers": 2,
+   "pixels": 512,
+   "pictures": 20,
+   "picture_px": 200,
+   "cells_across": [
+    300.8,
+    300.8
+   ],
+   "load_cells": 4.39325991048615,
+   "load_px": 1.9428093639147381,
+   "corr": 0.91,
+   "source": "Fig. 3c",
+   "cells_assumed": true
+  },
+  {
+   "work": "Fan et al. 2024",
+   "layers": 2,
+   "pixels": 512,
+   "pictures": 30,
+   "picture_px": 200,
+   "cells_across": [
+    300.8,
+    300.8
+   ],
+   "load_cells": 6.5898898657292255,
+   "load_px": 2.9142140458721073,
+   "corr": 0.85,
+   "source": "Fig. 3c",
+   "cells_assumed": true
+  },
+  {
+   "work": "Fan et al. 2024",
+   "layers": 2,
+   "pixels": 512,
+   "pictures": 40,
+   "picture_px": 200,
+   "cells_across": [
+    300.8,
+    300.8
+   ],
+   "load_cells": 8.7865198209723,
+   "load_px": 3.8856187278294763,
+   "corr": 0.855,
+   "source": "Fig. 3c",
+   "cells_assumed": true
+  },
+  {
+   "work": "Fan et al. 2024",
+   "layers": 2,
+   "pixels": 512,
+   "pictures": 50,
+   "picture_px": 200,
+   "cells_across": [
+    300.8,
+    300.8
+   ],
+   "load_cells": 10.983149776215376,
+   "load_px": 4.857023409786845,
+   "corr": 0.855,
+   "source": "Fig. 3c",
+   "cells_assumed": true
+  },
+  {
+   "work": "Fan et al. 2024",
+   "layers": 2,
+   "pixels": 512,
+   "pictures": 60,
+   "picture_px": 200,
+   "cells_across": [
+    300.8,
+    300.8
+   ],
+   "load_cells": 13.179779731458451,
+   "load_px": 5.828428091744215,
+   "corr": 0.85,
+   "source": "Fig. 3c",
+   "cells_assumed": true
+  },
+  {
+   "work": "Fan et al. 2024",
+   "layers": 2,
+   "pixels": 512,
+   "pictures": 70,
+   "picture_px": 200,
+   "cells_across": [
+    300.8,
+    300.8
+   ],
+   "load_cells": 15.376409686701525,
+   "load_px": 6.799832773701583,
+   "corr": 0.835,
+   "source": "Fig. 3c",
+   "cells_assumed": true
+  },
+  {
+   "work": "Fan et al. 2024",
+   "layers": 2,
+   "pixels": 512,
+   "pictures": 80,
+   "picture_px": 200,
+   "cells_across": [
+    300.8,
+    300.8
+   ],
+   "load_cells": 17.5730396419446,
+   "load_px": 7.7712374556589525,
+   "corr": 0.82,
+   "source": "Fig. 3c",
+   "cells_assumed": true
+  },
+  {
+   "work": "Fan et al. 2024",
+   "layers": 2,
+   "pixels": 512,
+   "pictures": 90,
+   "picture_px": 200,
+   "cells_across": [
+    300.8,
+    300.8
+   ],
+   "load_cells": 19.76966959718768,
+   "load_px": 8.742642137616322,
+   "corr": 0.81,
+   "source": "Fig. 3c",
+   "cells_assumed": true
+  },
+  {
+   "work": "Fan et al. 2024",
+   "layers": 2,
+   "pixels": 512,
+   "pictures": 100,
+   "picture_px": 200,
+   "cells_across": [
+    300.8,
+    300.8
+   ],
+   "load_cells": 21.96629955243075,
+   "load_px": 9.71404681957369,
+   "corr": 0.8,
+   "source": "Fig. 3c",
+   "cells_assumed": true
+  }
+ ],
+ "still_picture_correlation_of_our_test_sets": {
+  "letters, 144": 0.702143132686615,
+  "letters, 576": 0.6966437697410583,
+  "numbers, 30": 0.680746853351593,
+  "numbers, 100": 0.6376779079437256
+ }
+}

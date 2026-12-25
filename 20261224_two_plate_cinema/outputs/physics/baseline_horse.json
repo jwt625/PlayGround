@@ -1,0 +1,38 @@
+{
+ "generated": "2026-12-24 21:34",
+ "runtime_s": 14.7,
+ "peak_memory_gb": 1.69,
+ "reel": "horse",
+ "grid_convergence": [
+  {
+   "samples_per_pixel": 2,
+   "corr": 0.9921,
+   "corr_min": 0.9917,
+   "psnr_db": 27.8,
+   "light": 0.0493,
+   "contrast": 262.8
+  },
+  {
+   "samples_per_pixel": 3,
+   "corr": 0.9931,
+   "corr_min": 0.9923,
+   "psnr_db": 28.4,
+   "light": 0.04797,
+   "contrast": 335.0
+  },
+  {
+   "samples_per_pixel": 4,
+   "corr": 0.9935,
+   "corr_min": 0.9923,
+   "psnr_db": 28.67,
+   "light": 0.04754,
+   "contrast": 370.0
+  }
+ ],
+ "checks": {
+  "tilt_1e-9_rad_equals_no_tilt": 0.0,
+  "flat_field_after_gap_stays_flat": 0.0,
+  "energy_after_gap": 0.99877,
+  "tilted_column_vs_exact_plane": 4e-05
+ }
+}

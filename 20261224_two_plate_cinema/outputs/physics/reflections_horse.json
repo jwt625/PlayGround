@@ -1,0 +1,199 @@
+{
+ "generated": "2026-12-24 21:35",
+ "runtime_s": 33.9,
+ "peak_memory_gb": 1.62,
+ "reel": "horse",
+ "reflectance_bare": 0.03505,
+ "faces": [
+  "entry face of plate 1",
+  "relief 1",
+  "relief 2",
+  "exit face of plate 2"
+ ],
+ "check_blank_glass_axis_amplitude_vs_direct": [
+  0.9973,
+  1.0
+ ],
+ "frames": [
+  0,
+  3,
+  6,
+  9,
+  12
+ ],
+ "path_power_leaving_relative_to_incident_times_rho4": {
+  "entry face of plate 1 / relief 1": 0.9724,
+  "relief 1 / relief 2": 0.9817,
+  "entry face of plate 1 / relief 2": 0.9592,
+  "relief 2 / exit face of plate 2": 0.9679,
+  "relief 1 / exit face of plate 2": 0.9637,
+  "entry face of plate 1 / exit face of plate 2": 0.9415
+ },
+ "cases": {
+  "no reflections": {
+   "long_coherence_mean_min_max": {
+    "corr": [
+     0.993,
+     0.993,
+     0.993
+    ],
+    "psnr_db": [
+     28.34,
+     28.34,
+     28.34
+    ],
+    "light": [
+     0.04798,
+     0.04798,
+     0.04798
+    ],
+    "contrast": [
+     326.3,
+     326.3,
+     326.3
+    ]
+   },
+   "short_coherence": {
+    "corr": 0.993,
+    "corr_min": 0.9921,
+    "psnr_db": 28.34,
+    "light": 0.04798,
+    "contrast": 326.3
+   },
+   "flicker_of_bright_samples_rms": 0.0,
+   "flicker_of_picture_total_rms": 0.0
+  },
+  "bare glass": {
+   "long_coherence_mean_min_max": {
+    "corr": [
+     0.99277,
+     0.9927,
+     0.9928
+    ],
+    "psnr_db": [
+     28.19333,
+     28.18,
+     28.21
+    ],
+    "light": [
+     0.04159,
+     0.04137,
+     0.04191
+    ],
+    "contrast": [
+     307.8625,
+     307.2,
+     308.9
+    ]
+   },
+   "short_coherence": {
+    "corr": 0.993,
+    "corr_min": 0.9921,
+    "psnr_db": 28.33,
+    "light": 0.04164,
+    "contrast": 308.1
+   },
+   "flicker_of_bright_samples_rms": 0.0189,
+   "flicker_of_picture_total_rms": 0.0032
+  },
+  "flat faces coated to 0.5 percent": {
+   "long_coherence_mean_min_max": {
+    "corr": [
+     0.9929,
+     0.9929,
+     0.9929
+    ],
+    "psnr_db": [
+     28.29875,
+     28.29,
+     28.31
+    ],
+    "light": [
+     0.04423,
+     0.04412,
+     0.04434
+    ],
+    "contrast": [
+     321.41667,
+     321.1,
+     321.7
+    ]
+   },
+   "short_coherence": {
+    "corr": 0.993,
+    "corr_min": 0.9921,
+    "psnr_db": 28.34,
+    "light": 0.04424,
+    "contrast": 321.4
+   },
+   "flicker_of_bright_samples_rms": 0.0095,
+   "flicker_of_picture_total_rms": 0.0012
+  },
+  "all faces coated to 0.5 percent": {
+   "long_coherence_mean_min_max": {
+    "corr": [
+     0.993,
+     0.993,
+     0.993
+    ],
+    "psnr_db": [
+     28.33,
+     28.33,
+     28.33
+    ],
+    "light": [
+     0.04704,
+     0.04699,
+     0.04706
+    ],
+    "contrast": [
+     325.9625,
+     325.9,
+     326.0
+    ]
+   },
+   "short_coherence": {
+    "corr": 0.993,
+    "corr_min": 0.9921,
+    "psnr_db": 28.34,
+    "light": 0.04703,
+    "contrast": 325.9
+   },
+   "flicker_of_bright_samples_rms": 0.0028,
+   "flicker_of_picture_total_rms": 0.0004
+  },
+  "only the facing reliefs reflect (bare)": {
+   "long_coherence_mean_min_max": {
+    "corr": [
+     0.993,
+     0.993,
+     0.993
+    ],
+    "psnr_db": [
+     28.3125,
+     28.31,
+     28.32
+    ],
+    "light": [
+     0.04468,
+     0.04467,
+     0.04469
+    ],
+    "contrast": [
+     323.34167,
+     323.2,
+     323.6
+    ]
+   },
+   "short_coherence": {
+    "corr": 0.993,
+    "corr_min": 0.9921,
+    "psnr_db": 28.34,
+    "light": 0.04468,
+    "contrast": 323.4
+   },
+   "flicker_of_bright_samples_rms": 0.0064,
+   "flicker_of_picture_total_rms": 0.0003
+  }
+ }
+}

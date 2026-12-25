@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Glass Cinema: clockwork</title>
+<meta name="description" content="A mechanism that lifts, turns and drops the two moving plates of the glass clock, running in 3D. A design study: nothing has been built.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230c0e10'/%3E%3Ccircle cx='6' cy='8' r='4' fill='none' stroke='%23cfd5db'/%3E%3Ccircle cx='10' cy='8' r='4' fill='none' stroke='%2360e080'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/clockwork.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js"}}</script>
+</head>
+<body>
+<header>
+  <h1>Glass Cinema</h1>
+  <button class="i" aria-label="About" data-tip="The glass clock has one fixed plate and two that jump. This is a design for the mechanism that would move them: the same CAD model that was checked for collisions, driven by the same movement. It is a design study. Nothing has been built.">i</button>
+  <nav id="site" aria-label="Pages">
+    <a href="index.html">Bench</a><a href="how.html">How it works</a><a href="clockwork.html" aria-current="page">Clockwork</a><a href="studio.html">Studio</a><a href="keys.html">Two keys</a><a href="study.html">Study</a>
+  </nav>
+  <span class="grow"></span>
+  <button id="toggle" aria-label="Hide or show controls" title="Hide or show controls"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor"><path d="M1.5 2.5h13v11h-13zM10.5 2.5v11"/></svg></button>
+</header>
+<main>
+  <section id="stage" aria-label="Mechanism">
+    <canvas id="view" role="img" aria-label="The clock mechanism in 3D"></canvas>
+    <div id="picture"><div class="bar"><span>On the wall</span><button class="i" aria-label="About the wall" data-tip="The picture the three plates make at this minute, computed on your device. The laser is switched off while a plate is in the air, because the picture is wrong until it has landed.">i</button></div><canvas id="wallpic" role="img" aria-label="Projected time"></canvas></div>
+    <div id="name" hidden></div>
+    <div id="corner"><span class="dim">Drag to orbit, scroll to zoom</span><button id="reset">Reset view</button></div>
+    <div id="msg" role="status">Loading</div>
+  </section>
+  <div id="split" role="separator" aria-orientation="vertical" aria-label="Resize controls" tabindex="0"></div>
+  <aside id="panel" aria-label="Controls">
+    <button id="grip" aria-label="Expand or collapse controls"><span></span></button>
+    <div class="transport">
+      <button id="play" aria-label="Play"></button><button id="step">Next minute</button><button id="hour">To the hour</button>
+      <span id="label"></span>
+    </div>
+    <div id="phase" aria-live="off"></div>
+    <div class="scroll">
+      <section>
+        <label class="ctl"><span>One step</span><input id="within" type="range" min="0" max="1" step="0.001" value="0"><output id="withinOut"></output></label>
+        <label class="ctl"><span>Speed</span><input id="speed" type="range" min="-6" max="0" step="0.5" value="-3"><output id="speedOut"></output></label>
+        <div class="seg" id="mode"><button data-m="quick">Minute after minute</button><button data-m="real">Your local time</button></div>
+      </section>
+      <section>
+        <label class="ctl"><span>Take apart</span><input id="explode" type="range" min="0" max="1" step="0.005" value="0"><output id="explodeOut"></output></label>
+        <label class="check"><input id="cut" type="checkbox" checked>Cut open</label>
+        <label class="check"><input id="cover" type="checkbox">Dust cover and lid</label>
+      </section>
+      <section>
+        <h2>Moving plates <button class="i" aria-label="How a step works" data-tip="Three small balls under each plate rest in V-shaped grooves: 12 grooves for the hour plate, 60 for the minute plate. A step lifts the plate off, turns it, and drops it into the next grooves. The balls and grooves decide where it lands. The gears and bearings only have to bring it close, so their play does not matter.">i</button></h2>
+        <table><thead><tr><th></th><th>Hour</th><th>Minute</th></tr></thead><tbody>
+          <tr><td>Angle</td><td id="ha"></td><td id="ma"></td></tr>
+          <tr><td>Lifted</td><td id="hl"></td><td id="ml"></td></tr>
+          <tr><td>Landings a year</td><td>8,760</td><td>525,600</td></tr></tbody></table>
+      </section>
+      <section>
+        <h2>Is it precise enough? <button class="i" aria-label="Basis of the numbers" data-tip="Calculated, not measured. Expected values are root mean square. They assume grooves ground to 1 µm, 1 µm of alignment error left after glueing, and a bridge plate 2 K warmer on one side. The limit is where the simulated picture falls to a correlation of 0.90 with the wanted one when both plates are off in opposite directions. Without any error it is 0.985.">i</button></h2>
+        <table><thead><tr><th></th><th>Expected</th><th>Limit</th></tr></thead><tbody>
+          <tr><td>Hour plate, sideways</td><td id="bh"></td><td class="lim"></td></tr>
+          <tr><td>Minute plate, sideways</td><td id="bm"></td><td class="lim"></td></tr>
+          <tr><td>Rotation</td><td id="br"></td><td id="rl"></td></tr></tbody></table>
+        <p>On paper yes, with little to spare.<button class="i" aria-label="More on the verdict" data-tip="An error of this size varies from minute to minute, so some minutes would look weaker than others. If the grooves came out rougher, their errors could be measured first and the plates designed around them, since each minute always lands in the same grooves.">i</button></p>
+      </section>
+      <section>
+        <h2>Will it last?</h2>
+        <p>Unknown.<button class="i" aria-label="More on wear" data-tip="Published tests of such ball seats cover dozens to hundreds of landings, not half a million. In one, steel balls on steel grooves drifted to about 10 µm after several hundred heavily loaded cycles, while ceramic balls on steel settled to better than 1 µm (Slocum, Int. J. Machine Tools and Manufacture 50, 310, 2010). This design uses ceramic balls at low force. Wear debris and dust in a groove are the main risk: 1 µm on one side of a groove moves the plate about 0.5 µm.">i</button></p>
+      </section>
+      <footer>Design study. Nothing has been built.</footer>
+    </div>
+  </aside>
+</main>
+<div id="tip" role="tooltip" hidden></div>
+<script type="module" src="js/clockwork.js"></script>
+<noscript><p class="old">This page needs JavaScript.</p></noscript>
+</body>
+</html>

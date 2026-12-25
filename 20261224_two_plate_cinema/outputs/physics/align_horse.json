@@ -1,0 +1,372 @@
+{
+ "generated": "2026-12-24 21:43",
+ "runtime_s": 293.1,
+ "peak_memory_gb": 1.57,
+ "reel": "horse",
+ "frames": [
+  0,
+  3,
+  6,
+  9,
+  12
+ ],
+ "baseline": {
+  "corr": 0.9931,
+  "corr_min": 0.9923,
+  "psnr_db": 28.4,
+  "light": 0.04797,
+  "contrast": 335.0
+ },
+ "shift_um plate 2": {
+  "error_for_drop_of_0.02": 2.09,
+  "error_for_drop_of_0.10": 3.46,
+  "rows": [
+   [
+    0.5,
+    {
+     "corr": 0.9926,
+     "corr_min": 0.9923,
+     "psnr_db": 28.08,
+     "light": 0.04733,
+     "contrast": 304.7
+    }
+   ],
+   [
+    1,
+    {
+     "corr": 0.9897,
+     "corr_min": 0.9862,
+     "psnr_db": 26.72,
+     "light": 0.04534,
+     "contrast": 214.9
+    }
+   ],
+   [
+    1.5,
+    {
+     "corr": 0.9845,
+     "corr_min": 0.9794,
+     "psnr_db": 24.99,
+     "light": 0.04285,
+     "contrast": 140.4
+    }
+   ],
+   [
+    2,
+    {
+     "corr": 0.9769,
+     "corr_min": 0.9753,
+     "psnr_db": 23.11,
+     "light": 0.0403,
+     "contrast": 94.4
+    }
+   ],
+   [
+    3,
+    {
+     "corr": 0.9361,
+     "corr_min": 0.9321,
+     "psnr_db": 18.85,
+     "light": 0.03437,
+     "contrast": 33.9
+    }
+   ],
+   [
+    4,
+    {
+     "corr": 0.8419,
+     "corr_min": 0.7784,
+     "psnr_db": 15.26,
+     "light": 0.02943,
+     "contrast": 13.3
+    }
+   ]
+  ]
+ },
+ "angle_mrad plate 2": {
+  "error_for_drop_of_0.02": 1.48,
+  "error_for_drop_of_0.10": 2.86,
+  "rows": [
+   [
+    0.25,
+    {
+     "corr": 0.993,
+     "corr_min": 0.9923,
+     "psnr_db": 28.31,
+     "light": 0.04786,
+     "contrast": 327.9
+    }
+   ],
+   [
+    0.5,
+    {
+     "corr": 0.9918,
+     "corr_min": 0.9903,
+     "psnr_db": 27.72,
+     "light": 0.04754,
+     "contrast": 293.4
+    }
+   ],
+   [
+    1,
+    {
+     "corr": 0.9862,
+     "corr_min": 0.9837,
+     "psnr_db": 25.47,
+     "light": 0.0463,
+     "contrast": 188.8
+    }
+   ],
+   [
+    1.5,
+    {
+     "corr": 0.9726,
+     "corr_min": 0.9696,
+     "psnr_db": 22.5,
+     "light": 0.04502,
+     "contrast": 98.5
+    }
+   ],
+   [
+    2,
+    {
+     "corr": 0.9495,
+     "corr_min": 0.9413,
+     "psnr_db": 19.88,
+     "light": 0.04387,
+     "contrast": 54.6
+    }
+   ],
+   [
+    3,
+    {
+     "corr": 0.8839,
+     "corr_min": 0.8612,
+     "psnr_db": 16.41,
+     "light": 0.04192,
+     "contrast": 24.6
+    }
+   ]
+  ]
+ },
+ "gap_um + between plate 1 and plate 2": {
+  "error_for_drop_of_0.02": null,
+  "error_for_drop_of_0.10": null,
+  "rows": [
+   [
+    2,
+    {
+     "corr": 0.9931,
+     "corr_min": 0.9921,
+     "psnr_db": 28.34,
+     "light": 0.04784,
+     "contrast": 332.5
+    }
+   ],
+   [
+    5,
+    {
+     "corr": 0.993,
+     "corr_min": 0.9921,
+     "psnr_db": 28.21,
+     "light": 0.0477,
+     "contrast": 323.2
+    }
+   ],
+   [
+    10,
+    {
+     "corr": 0.9925,
+     "corr_min": 0.9919,
+     "psnr_db": 27.95,
+     "light": 0.04759,
+     "contrast": 293.7
+    }
+   ],
+   [
+    20,
+    {
+     "corr": 0.99,
+     "corr_min": 0.989,
+     "psnr_db": 26.81,
+     "light": 0.04757,
+     "contrast": 209.6
+    }
+   ],
+   [
+    40,
+    {
+     "corr": 0.9813,
+     "corr_min": 0.9801,
+     "psnr_db": 24.02,
+     "light": 0.04681,
+     "contrast": 105.4
+    }
+   ]
+  ]
+ },
+ "gap_um - between plate 1 and plate 2": {
+  "error_for_drop_of_0.02": null,
+  "error_for_drop_of_0.10": null,
+  "rows": [
+   [
+    2,
+    {
+     "corr": 0.9931,
+     "corr_min": 0.9925,
+     "psnr_db": 28.42,
+     "light": 0.04812,
+     "contrast": 334.5
+    }
+   ],
+   [
+    5,
+    {
+     "corr": 0.993,
+     "corr_min": 0.9927,
+     "psnr_db": 28.32,
+     "light": 0.04835,
+     "contrast": 327.5
+    }
+   ],
+   [
+    10,
+    {
+     "corr": 0.9924,
+     "corr_min": 0.9922,
+     "psnr_db": 27.78,
+     "light": 0.04865,
+     "contrast": 298.4
+    }
+   ],
+   [
+    20,
+    {
+     "corr": 0.9894,
+     "corr_min": 0.9872,
+     "psnr_db": 26.48,
+     "light": 0.0483,
+     "contrast": 207.5
+    }
+   ],
+   [
+    40,
+    {
+     "corr": 0.9802,
+     "corr_min": 0.9792,
+     "psnr_db": 23.25,
+     "light": 0.04826,
+     "contrast": 105.8
+    }
+   ]
+  ]
+ },
+ "tilt_mrad plate 2": {
+  "error_for_drop_of_0.02": null,
+  "error_for_drop_of_0.10": null,
+  "gap_change_at_edge_um_per_mrad": 2.05,
+  "touches_at_mrad": 24.4,
+  "rows": [
+   [
+    0.1,
+    {
+     "corr": 0.9931,
+     "corr_min": 0.9923,
+     "psnr_db": 28.13,
+     "light": 0.04934,
+     "contrast": 347.1
+    }
+   ],
+   [
+    0.3,
+    {
+     "corr": 0.9931,
+     "corr_min": 0.9923,
+     "psnr_db": 28.12,
+     "light": 0.04935,
+     "contrast": 347.4
+    }
+   ],
+   [
+    1,
+    {
+     "corr": 0.993,
+     "corr_min": 0.9922,
+     "psnr_db": 28.11,
+     "light": 0.04935,
+     "contrast": 347.5
+    }
+   ],
+   [
+    3,
+    {
+     "corr": 0.9929,
+     "corr_min": 0.9919,
+     "psnr_db": 28.04,
+     "light": 0.04938,
+     "contrast": 344.4
+    }
+   ],
+   [
+    10,
+    {
+     "corr": 0.9917,
+     "corr_min": 0.99,
+     "psnr_db": 27.42,
+     "light": 0.04957,
+     "contrast": 304.0
+    }
+   ]
+  ]
+ },
+ "combined": [
+  {
+   "label": "precision stage",
+   "sigma_shift_um_per_axis": 0.3,
+   "sigma_angle_mrad": 0.1,
+   "sigma_gap_um": 2,
+   "sigma_tilt_mrad": 0.2,
+   "draws": 5,
+   "mean": {
+    "corr": 0.9928,
+    "corr_min": 0.9916,
+    "psnr_db": 28.2,
+    "light": 0.0477,
+    "contrast": 319.66
+   },
+   "worst_corr": 0.992
+  },
+  {
+   "label": "good bearing",
+   "sigma_shift_um_per_axis": 1.0,
+   "sigma_angle_mrad": 0.3,
+   "sigma_gap_um": 5,
+   "sigma_tilt_mrad": 1.0,
+   "draws": 5,
+   "mean": {
+    "corr": 0.9854,
+    "corr_min": 0.9753,
+    "psnr_db": 24.75,
+    "light": 0.0444,
+    "contrast": 170.48
+   },
+   "worst_corr": 0.9813
+  },
+  {
+   "label": "hobby bearing",
+   "sigma_shift_um_per_axis": 5.0,
+   "sigma_angle_mrad": 1.0,
+   "sigma_gap_um": 10,
+   "sigma_tilt_mrad": 3.0,
+   "draws": 5,
+   "mean": {
+    "corr": 0.5408,
+    "corr_min": 0.1255,
+    "psnr_db": 11.83,
+    "light": 0.0261,
+    "contrast": 5.88
+   },
+   "worst_corr": 0.408
+  }
+ ]
+}

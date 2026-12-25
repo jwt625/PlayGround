@@ -1,0 +1,4 @@
+{"p": 64, "light": "whole wall", "c": 0.939717, "k_independent": 213.960075, "k_over_p": 3.343126, "half_a": 0.372333}
+{"p": 64, "light": "window", "c": 1.577766, "k_independent": 127.434585, "k_over_p": 1.991165, "half_a": 0.687661}
+{"p": 128, "light": "whole wall", "c": 0.939717, "k_independent": 427.920149, "k_over_p": 3.343126, "half_a": 0.372333}
+{"p": 128, "light": "window", "c": 1.657226, "k_independent": 242.648825, "k_over_p": 1.895694, "half_a": 0.723036}

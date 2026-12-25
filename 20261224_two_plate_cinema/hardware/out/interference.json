@@ -1,0 +1,162 @@
+{
+ "threshold_mm3": 0.0001,
+ "unsupported_parts": {
+  "seated": [],
+  "both lifted": []
+ },
+ "states": [
+  {
+   "state": "both plates seated",
+   "cam_deg": 0,
+   "hour_deg": 0,
+   "minute_deg": 0,
+   "hour_cell_lift_mm": 0.0,
+   "minute_cell_lift_mm": 0.0,
+   "parts": 106,
+   "pairs_tested": 388,
+   "overlaps_mm3": []
+  },
+  {
+   "state": "minute plate rising",
+   "cam_deg": 20,
+   "hour_deg": 0,
+   "minute_deg": 0,
+   "hour_cell_lift_mm": 0.0,
+   "minute_cell_lift_mm": 0.1277,
+   "parts": 106,
+   "pairs_tested": 388,
+   "overlaps_mm3": []
+  },
+  {
+   "state": "minute plate up and half way through its turn",
+   "cam_deg": 40,
+   "hour_deg": 0,
+   "minute_deg": 3,
+   "hour_cell_lift_mm": 0.0,
+   "minute_cell_lift_mm": 0.4,
+   "parts": 106,
+   "pairs_tested": 385,
+   "overlaps_mm3": []
+  },
+  {
+   "state": "minute plate seated one step on",
+   "cam_deg": 0,
+   "hour_deg": 0,
+   "minute_deg": 6,
+   "hour_cell_lift_mm": 0.0,
+   "minute_cell_lift_mm": 0.0,
+   "parts": 106,
+   "pairs_tested": 388,
+   "overlaps_mm3": []
+  },
+  {
+   "state": "minute plate seated at minute 37",
+   "cam_deg": 0,
+   "hour_deg": 0,
+   "minute_deg": 222,
+   "hour_cell_lift_mm": 0.0,
+   "minute_cell_lift_mm": 0.0,
+   "parts": 106,
+   "pairs_tested": 389,
+   "overlaps_mm3": []
+  },
+  {
+   "state": "hour plate rising, both moving",
+   "cam_deg": 60,
+   "hour_deg": 0,
+   "minute_deg": 357,
+   "hour_cell_lift_mm": 0.1282,
+   "minute_cell_lift_mm": 0.5508,
+   "parts": 106,
+   "pairs_tested": 385,
+   "overlaps_mm3": []
+  },
+  {
+   "state": "both plates up, both half way through the turn",
+   "cam_deg": 80,
+   "hour_deg": 15,
+   "minute_deg": 357,
+   "hour_cell_lift_mm": 0.4,
+   "minute_cell_lift_mm": 0.7,
+   "parts": 106,
+   "pairs_tested": 369,
+   "overlaps_mm3": []
+  },
+  {
+   "state": "both plates up at the new hour",
+   "cam_deg": 80,
+   "hour_deg": 30,
+   "minute_deg": 360,
+   "hour_cell_lift_mm": 0.4,
+   "minute_cell_lift_mm": 0.7,
+   "parts": 106,
+   "pairs_tested": 368,
+   "overlaps_mm3": []
+  },
+  {
+   "state": "seated at seven o'clock",
+   "cam_deg": 0,
+   "hour_deg": 210,
+   "minute_deg": 0,
+   "hour_cell_lift_mm": 0.0,
+   "minute_cell_lift_mm": 0.0,
+   "parts": 106,
+   "pairs_tested": 388,
+   "overlaps_mm3": []
+  },
+  {
+   "state": "control: hour plate dropped between two grooves",
+   "cam_deg": 0,
+   "hour_deg": 15,
+   "minute_deg": 0,
+   "hour_cell_lift_mm": 0.0,
+   "minute_cell_lift_mm": 0.0,
+   "parts": 106,
+   "pairs_tested": 389,
+   "overlaps_mm3": [
+    [
+     "Hour seat ball 1",
+     "Hour groove ring",
+     0.07767
+    ],
+    [
+     "Hour seat ball 2",
+     "Hour groove ring",
+     0.07767
+    ],
+    [
+     "Hour seat ball 3",
+     "Hour groove ring",
+     0.07767
+    ]
+   ]
+  },
+  {
+   "state": "control: minute plate dropped between two grooves",
+   "cam_deg": 0,
+   "hour_deg": 0,
+   "minute_deg": 3,
+   "hour_cell_lift_mm": 0.0,
+   "minute_cell_lift_mm": 0.0,
+   "parts": 106,
+   "pairs_tested": 388,
+   "overlaps_mm3": [
+    [
+     "Minute seat ball 1",
+     "Minute groove ring",
+     0.06169
+    ],
+    [
+     "Minute seat ball 2",
+     "Minute groove ring",
+     0.06169
+    ],
+    [
+     "Minute seat ball 3",
+     "Minute groove ring",
+     0.06169
+    ]
+   ]
+  }
+ ]
+}

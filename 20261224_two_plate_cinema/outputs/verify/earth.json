@@ -1,0 +1,883 @@
+{
+ "version": "b758189821ffc018",
+ "version_recomputed_equal": true,
+ "reel": "earth",
+ "generated": "2026-12-24 21:57",
+ "code": "scripts/verify.py",
+ "samples_per_pixel": 4,
+ "sample_um": 1.0,
+ "grid": 4096,
+ "padded_grid": 6144,
+ "guard_um": 2048.0,
+ "largest_walkoff_um": 16.8,
+ "wall_step_lambda_over_D": 0.25,
+ "precision": "complex64 fields, float64 phases",
+ "wavelengths_um": [
+  0.638,
+  0.532,
+  0.45
+ ],
+ "frames_total": 24,
+ "frames_checked": 24,
+ "summary": {
+  "corr": {
+   "mean": 0.9382,
+   "min": 0.8879,
+   "max": 0.9811
+  },
+  "corr_cell": {
+   "mean": 0.9673,
+   "min": 0.9262,
+   "max": 0.9854
+  },
+  "psnr_db": {
+   "mean": 28.205,
+   "min": 21.94,
+   "max": 34.05
+  },
+  "psnr_unclipped_db": {
+   "mean": 27.8983,
+   "min": 20.87,
+   "max": 34.05
+  },
+  "psnr_best_gain_db": {
+   "mean": 28.2913,
+   "min": 20.89,
+   "max": 35.41
+  },
+  "psnr_cell_db": {
+   "mean": 30.3492,
+   "min": 24.59,
+   "max": 35.38
+  },
+  "light_in_window": {
+   "mean": 0.0226,
+   "min": 0.0064,
+   "max": 0.0428
+  },
+  "light_leaving_last_plate": {
+   "mean": 0.9958,
+   "min": 0.9955,
+   "max": 0.996
+  }
+ },
+ "notes": {
+  "corr": "Pearson correlation, wall sampled every quarter lambda/D; the target, two pixels per lambda/D, is interpolated linearly, which favours smooth pictures slightly over the published metric",
+  "corr_cell": "same after averaging over cells of one lambda/D",
+  "psnr_db": "display value intensity/white clipped to 0..1, against the target",
+  "psnr_unclipped_db": "same without the clip; comparable to the published metric",
+  "psnr_best_gain_db": "one free brightness factor per picture, no clipping",
+  "light_in_window": "share of the light that passed the first aperture"
+ },
+ "registration": {
+  "frame": 12,
+  "best_shift_right": -0.0,
+  "best_shift_up": 0.0,
+  "corr_at_best": 0.973,
+  "unit": "lambda/D"
+ },
+ "identification": {
+  "tested": 24,
+  "candidates": 24,
+  "correct": 24,
+  "wrong": [],
+  "smallest_margin": 0.2734
+ },
+ "control": {
+  "target_vs_other_targets": {
+   "mean": 0.1853,
+   "min": -0.0684,
+   "max": 0.7005
+  },
+  "mean_target_vs_targets": {
+   "mean": 0.4455,
+   "min": 0.2299,
+   "max": 0.7211
+  }
+ },
+ "missing_plates": [
+  {
+   "present": "plate 1 only",
+   "frames": 12,
+   "corr_own_frame": {
+    "mean": 0.1968,
+    "min": 0.1336,
+    "max": 0.2873
+   },
+   "corr_any_frame": {
+    "mean": 0.1918,
+    "min": 0.1336,
+    "max": 0.2873
+   },
+   "corr_with_changing_part": {
+    "mean": -0.0574,
+    "min": -0.2771,
+    "max": 0.2017
+   },
+   "corr_with_full_stack_picture": {
+    "mean": 0.2224,
+    "min": 0.1619,
+    "max": 0.2977
+   },
+   "identified": 1,
+   "light_in_window": {
+    "mean": 0.0361,
+    "min": 0.0322,
+    "max": 0.039
+   },
+   "corr_with_average_picture": {
+    "mean": 0.4127,
+    "min": 0.4127,
+    "max": 0.4127
+   }
+  },
+  {
+   "present": "plate 2 only",
+   "frames": 12,
+   "corr_own_frame": {
+    "mean": 0.0171,
+    "min": -0.0064,
+    "max": 0.047
+   },
+   "corr_any_frame": {
+    "mean": 0.0073,
+    "min": -0.025,
+    "max": 0.047
+   },
+   "corr_with_changing_part": {
+    "mean": -0.002,
+    "min": -0.0417,
+    "max": 0.0394
+   },
+   "corr_with_full_stack_picture": {
+    "mean": 0.0187,
+    "min": -0.0064,
+    "max": 0.0499
+   },
+   "identified": 3,
+   "light_in_window": {
+    "mean": 0.0251,
+    "min": 0.0218,
+    "max": 0.0291
+   },
+   "corr_with_average_picture": {
+    "mean": 0.0156,
+    "min": -0.0181,
+    "max": 0.0501
+   }
+  }
+ ],
+ "convergence": [
+  {
+   "samples_per_pixel": 2,
+   "frame": 12,
+   "corr": 0.9762,
+   "psnr_db": 34.85,
+   "light_in_window": 0.00844,
+   "corr_with_main_run": 0.99863,
+   "rms_difference_from_main_run": 0.1418
+  },
+  {
+   "samples_per_pixel": 3,
+   "frame": 12,
+   "corr": 0.9734,
+   "psnr_db": 35.83,
+   "light_in_window": 0.00784,
+   "corr_with_main_run": 0.99955,
+   "rms_difference_from_main_run": 0.0411
+  },
+  {
+   "samples_per_pixel": 6,
+   "frame": 12,
+   "corr": 0.9727,
+   "psnr_db": 35.88,
+   "light_in_window": 0.00758,
+   "corr_with_main_run": 0.99984,
+   "rms_difference_from_main_run": 0.0239
+  }
+ ],
+ "published_metrics": {
+  "psnr_db": 27.6622,
+  "corr": 0.9408,
+  "corr_min": 0.9138,
+  "efficiency": 0.0226,
+  "relief_levels": 256,
+  "frames_scored": 24
+ },
+ "runtime_s": 140.1,
+ "peak_memory_gb": 2.39,
+ "frames": [
+  {
+   "frame": 0,
+   "label": "+0 deg longitude",
+   "corr": [
+    0.938,
+    0.9278,
+    0.9339
+   ],
+   "corr_cell": [
+    0.9722,
+    0.9759,
+    0.9795
+   ],
+   "psnr_db": 22.17,
+   "psnr_unclipped_db": 21.69,
+   "psnr_best_gain_db": 21.83,
+   "psnr_cell_db": 24.59,
+   "light_in_window": [
+    0.03314,
+    0.03348,
+    0.0311
+   ],
+   "light_leaving_last_plate": [
+    0.9955,
+    0.9958,
+    0.996
+   ]
+  },
+  {
+   "frame": 1,
+   "label": "-15 deg longitude",
+   "corr": [
+    0.9388,
+    0.9275,
+    0.9341
+   ],
+   "corr_cell": [
+    0.9708,
+    0.9751,
+    0.9754
+   ],
+   "psnr_db": 23.7,
+   "psnr_unclipped_db": 22.69,
+   "psnr_best_gain_db": 22.75,
+   "psnr_cell_db": 26.6,
+   "light_in_window": [
+    0.03142,
+    0.0313,
+    0.02893
+   ],
+   "light_leaving_last_plate": [
+    0.9956,
+    0.9958,
+    0.996
+   ]
+  },
+  {
+   "frame": 2,
+   "label": "-30 deg longitude",
+   "corr": [
+    0.9566,
+    0.9387,
+    0.9361
+   ],
+   "corr_cell": [
+    0.9776,
+    0.9777,
+    0.9712
+   ],
+   "psnr_db": 25.59,
+   "psnr_unclipped_db": 24.88,
+   "psnr_best_gain_db": 24.91,
+   "psnr_cell_db": 28.26,
+   "light_in_window": [
+    0.02579,
+    0.02682,
+    0.0265
+   ],
+   "light_leaving_last_plate": [
+    0.9955,
+    0.9958,
+    0.996
+   ]
+  },
+  {
+   "frame": 3,
+   "label": "-45 deg longitude",
+   "corr": [
+    0.9686,
+    0.9525,
+    0.9328
+   ],
+   "corr_cell": [
+    0.9801,
+    0.9798,
+    0.9641
+   ],
+   "psnr_db": 27.72,
+   "psnr_unclipped_db": 27.36,
+   "psnr_best_gain_db": 27.39,
+   "psnr_cell_db": 29.83,
+   "light_in_window": [
+    0.02051,
+    0.02183,
+    0.02442
+   ],
+   "light_leaving_last_plate": [
+    0.9955,
+    0.9958,
+    0.996
+   ]
+  },
+  {
+   "frame": 4,
+   "label": "-60 deg longitude",
+   "corr": [
+    0.9807,
+    0.9651,
+    0.9322
+   ],
+   "corr_cell": [
+    0.9854,
+    0.981,
+    0.9586
+   ],
+   "psnr_db": 30.15,
+   "psnr_unclipped_db": 30.13,
+   "psnr_best_gain_db": 30.25,
+   "psnr_cell_db": 31.78,
+   "light_in_window": [
+    0.01618,
+    0.01775,
+    0.02259
+   ],
+   "light_leaving_last_plate": [
+    0.9955,
+    0.9958,
+    0.996
+   ]
+  },
+  {
+   "frame": 5,
+   "label": "-75 deg longitude",
+   "corr": [
+    0.9689,
+    0.9588,
+    0.9246
+   ],
+   "corr_cell": [
+    0.9785,
+    0.978,
+    0.9495
+   ],
+   "psnr_db": 30.85,
+   "psnr_unclipped_db": 30.84,
+   "psnr_best_gain_db": 31.1,
+   "psnr_cell_db": 32.66,
+   "light_in_window": [
+    0.01335,
+    0.0151,
+    0.02131
+   ],
+   "light_leaving_last_plate": [
+    0.9955,
+    0.9958,
+    0.996
+   ]
+  },
+  {
+   "frame": 6,
+   "label": "-90 deg longitude",
+   "corr": [
+    0.9514,
+    0.9418,
+    0.9236
+   ],
+   "corr_cell": [
+    0.9723,
+    0.9718,
+    0.9472
+   ],
+   "psnr_db": 30.84,
+   "psnr_unclipped_db": 30.82,
+   "psnr_best_gain_db": 31.22,
+   "psnr_cell_db": 32.53,
+   "light_in_window": [
+    0.01019,
+    0.01245,
+    0.02068
+   ],
+   "light_leaving_last_plate": [
+    0.9955,
+    0.9958,
+    0.996
+   ]
+  },
+  {
+   "frame": 7,
+   "label": "-105 deg longitude",
+   "corr": [
+    0.925,
+    0.9178,
+    0.911
+   ],
+   "corr_cell": [
+    0.9601,
+    0.9634,
+    0.9403
+   ],
+   "psnr_db": 30.42,
+   "psnr_unclipped_db": 30.27,
+   "psnr_best_gain_db": 30.65,
+   "psnr_cell_db": 32.86,
+   "light_in_window": [
+    0.00945,
+    0.01156,
+    0.02034
+   ],
+   "light_leaving_last_plate": [
+    0.9956,
+    0.9958,
+    0.996
+   ]
+  },
+  {
+   "frame": 8,
+   "label": "-120 deg longitude",
+   "corr": [
+    0.9355,
+    0.9234,
+    0.9107
+   ],
+   "corr_cell": [
+    0.9653,
+    0.9652,
+    0.9411
+   ],
+   "psnr_db": 31.21,
+   "psnr_unclipped_db": 31.15,
+   "psnr_best_gain_db": 31.67,
+   "psnr_cell_db": 33.45,
+   "light_in_window": [
+    0.00824,
+    0.01046,
+    0.02025
+   ],
+   "light_leaving_last_plate": [
+    0.9956,
+    0.9958,
+    0.996
+   ]
+  },
+  {
+   "frame": 9,
+   "label": "-135 deg longitude",
+   "corr": [
+    0.9455,
+    0.9278,
+    0.8975
+   ],
+   "corr_cell": [
+    0.968,
+    0.9614,
+    0.9306
+   ],
+   "psnr_db": 32.18,
+   "psnr_unclipped_db": 32.11,
+   "psnr_best_gain_db": 32.84,
+   "psnr_cell_db": 34.11,
+   "light_in_window": [
+    0.00729,
+    0.00907,
+    0.02022
+   ],
+   "light_leaving_last_plate": [
+    0.9955,
+    0.9958,
+    0.996
+   ]
+  },
+  {
+   "frame": 10,
+   "label": "-150 deg longitude",
+   "corr": [
+    0.9568,
+    0.9359,
+    0.8954
+   ],
+   "corr_cell": [
+    0.9708,
+    0.9606,
+    0.9298
+   ],
+   "psnr_db": 33.33,
+   "psnr_unclipped_db": 33.33,
+   "psnr_best_gain_db": 34.37,
+   "psnr_cell_db": 34.92,
+   "light_in_window": [
+    0.00638,
+    0.00832,
+    0.02006
+   ],
+   "light_leaving_last_plate": [
+    0.9955,
+    0.9958,
+    0.996
+   ]
+  },
+  {
+   "frame": 11,
+   "label": "-165 deg longitude",
+   "corr": [
+    0.9639,
+    0.9402,
+    0.8881
+   ],
+   "corr_cell": [
+    0.9718,
+    0.9604,
+    0.9262
+   ],
+   "psnr_db": 33.82,
+   "psnr_unclipped_db": 33.82,
+   "psnr_best_gain_db": 35.22,
+   "psnr_cell_db": 35.33,
+   "light_in_window": [
+    0.00682,
+    0.0084,
+    0.01996
+   ],
+   "light_leaving_last_plate": [
+    0.9955,
+    0.9958,
+    0.996
+   ]
+  },
+  {
+   "frame": 12,
+   "label": "-180 deg longitude",
+   "corr": [
+    0.973,
+    0.9501,
+    0.8965
+   ],
+   "corr_cell": [
+    0.9788,
+    0.9654,
+    0.9308
+   ],
+   "psnr_db": 34.05,
+   "psnr_unclipped_db": 34.05,
+   "psnr_best_gain_db": 35.41,
+   "psnr_cell_db": 35.38,
+   "light_in_window": [
+    0.00768,
+    0.00912,
+    0.02009
+   ],
+   "light_leaving_last_plate": [
+    0.9955,
+    0.9958,
+    0.996
+   ]
+  },
+  {
+   "frame": 13,
+   "label": "+165 deg longitude",
+   "corr": [
+    0.9774,
+    0.9588,
+    0.8879
+   ],
+   "corr_cell": [
+    0.9821,
+    0.974,
+    0.9263
+   ],
+   "psnr_db": 33.19,
+   "psnr_unclipped_db": 33.19,
+   "psnr_best_gain_db": 34.44,
+   "psnr_cell_db": 34.71,
+   "light_in_window": [
+    0.01005,
+    0.01099,
+    0.02011
+   ],
+   "light_leaving_last_plate": [
+    0.9955,
+    0.9958,
+    0.996
+   ]
+  },
+  {
+   "frame": 14,
+   "label": "+150 deg longitude",
+   "corr": [
+    0.9811,
+    0.9587,
+    0.8966
+   ],
+   "corr_cell": [
+    0.9847,
+    0.975,
+    0.9309
+   ],
+   "psnr_db": 32.14,
+   "psnr_unclipped_db": 32.13,
+   "psnr_best_gain_db": 32.93,
+   "psnr_cell_db": 33.65,
+   "light_in_window": [
+    0.01318,
+    0.0135,
+    0.02057
+   ],
+   "light_leaving_last_plate": [
+    0.9955,
+    0.9958,
+    0.996
+   ]
+  },
+  {
+   "frame": 15,
+   "label": "+135 deg longitude",
+   "corr": [
+    0.9799,
+    0.9622,
+    0.8984
+   ],
+   "corr_cell": [
+    0.9852,
+    0.9786,
+    0.9329
+   ],
+   "psnr_db": 30.75,
+   "psnr_unclipped_db": 30.73,
+   "psnr_best_gain_db": 31.12,
+   "psnr_cell_db": 32.47,
+   "light_in_window": [
+    0.01699,
+    0.01675,
+    0.02139
+   ],
+   "light_leaving_last_plate": [
+    0.9955,
+    0.9958,
+    0.996
+   ]
+  },
+  {
+   "frame": 16,
+   "label": "+120 deg longitude",
+   "corr": [
+    0.9727,
+    0.9601,
+    0.9118
+   ],
+   "corr_cell": [
+    0.9813,
+    0.9793,
+    0.9477
+   ],
+   "psnr_db": 28.93,
+   "psnr_unclipped_db": 28.85,
+   "psnr_best_gain_db": 28.99,
+   "psnr_cell_db": 30.9,
+   "light_in_window": [
+    0.02122,
+    0.02047,
+    0.02267
+   ],
+   "light_leaving_last_plate": [
+    0.9955,
+    0.9958,
+    0.996
+   ]
+  },
+  {
+   "frame": 17,
+   "label": "+105 deg longitude",
+   "corr": [
+    0.9667,
+    0.953,
+    0.9203
+   ],
+   "corr_cell": [
+    0.9793,
+    0.9794,
+    0.9563
+   ],
+   "psnr_db": 27.1,
+   "psnr_unclipped_db": 26.89,
+   "psnr_best_gain_db": 26.93,
+   "psnr_cell_db": 29.32,
+   "light_in_window": [
+    0.02595,
+    0.0246,
+    0.0242
+   ],
+   "light_leaving_last_plate": [
+    0.9955,
+    0.9958,
+    0.996
+   ]
+  },
+  {
+   "frame": 18,
+   "label": "+90 deg longitude",
+   "corr": [
+    0.9636,
+    0.9498,
+    0.9273
+   ],
+   "corr_cell": [
+    0.9773,
+    0.9779,
+    0.9664
+   ],
+   "psnr_db": 25.25,
+   "psnr_unclipped_db": 25.14,
+   "psnr_best_gain_db": 25.4,
+   "psnr_cell_db": 27.1,
+   "light_in_window": [
+    0.02878,
+    0.02824,
+    0.02659
+   ],
+   "light_leaving_last_plate": [
+    0.9955,
+    0.9958,
+    0.996
+   ]
+  },
+  {
+   "frame": 19,
+   "label": "+75 deg longitude",
+   "corr": [
+    0.9542,
+    0.9445,
+    0.921
+   ],
+   "corr_cell": [
+    0.9751,
+    0.9778,
+    0.9692
+   ],
+   "psnr_db": 24.08,
+   "psnr_unclipped_db": 23.64,
+   "psnr_best_gain_db": 23.66,
+   "psnr_cell_db": 26.63,
+   "light_in_window": [
+    0.03614,
+    0.03402,
+    0.02861
+   ],
+   "light_leaving_last_plate": [
+    0.9955,
+    0.9958,
+    0.996
+   ]
+  },
+  {
+   "frame": 20,
+   "label": "+60 deg longitude",
+   "corr": [
+    0.9486,
+    0.9396,
+    0.9236
+   ],
+   "corr_cell": [
+    0.9742,
+    0.9784,
+    0.9734
+   ],
+   "psnr_db": 23.18,
+   "psnr_unclipped_db": 22.48,
+   "psnr_best_gain_db": 22.5,
+   "psnr_cell_db": 25.95,
+   "light_in_window": [
+    0.04004,
+    0.03801,
+    0.03092
+   ],
+   "light_leaving_last_plate": [
+    0.9955,
+    0.9958,
+    0.996
+   ]
+  },
+  {
+   "frame": 21,
+   "label": "+45 deg longitude",
+   "corr": [
+    0.9433,
+    0.9316,
+    0.9269
+   ],
+   "corr_cell": [
+    0.973,
+    0.9756,
+    0.9763
+   ],
+   "psnr_db": 22.39,
+   "psnr_unclipped_db": 21.58,
+   "psnr_best_gain_db": 21.59,
+   "psnr_cell_db": 25.25,
+   "light_in_window": [
+    0.04222,
+    0.04067,
+    0.03207
+   ],
+   "light_leaving_last_plate": [
+    0.9955,
+    0.9958,
+    0.996
+   ]
+  },
+  {
+   "frame": 22,
+   "label": "+30 deg longitude",
+   "corr": [
+    0.9349,
+    0.9239,
+    0.9263
+   ],
+   "corr_cell": [
+    0.9698,
+    0.9753,
+    0.978
+   ],
+   "psnr_db": 21.94,
+   "psnr_unclipped_db": 20.92,
+   "psnr_best_gain_db": 20.93,
+   "psnr_cell_db": 25.08,
+   "light_in_window": [
+    0.04282,
+    0.04102,
+    0.03289
+   ],
+   "light_leaving_last_plate": [
+    0.9956,
+    0.9958,
+    0.996
+   ]
+  },
+  {
+   "frame": 23,
+   "label": "+15 deg longitude",
+   "corr": [
+    0.9333,
+    0.9176,
+    0.9281
+   ],
+   "corr_cell": [
+    0.9686,
+    0.9742,
+    0.9782
+   ],
+   "psnr_db": 21.94,
+   "psnr_unclipped_db": 20.87,
+   "psnr_best_gain_db": 20.89,
+   "psnr_cell_db": 25.02,
+   "light_in_window": [
+    0.04036,
+    0.03884,
+    0.03221
+   ],
+   "light_leaving_last_plate": [
+    0.9956,
+    0.9958,
+    0.996
+   ]
+  }
+ ]
+}
