@@ -1,9 +1,11 @@
-"""Interaction check on the built page, opened from disk: wheel, arrows, rail, orbit, Frame, info popover, Play, frame time, console errors."""
+"""Interaction check on the built page, opened from disk: wheel, arrows, rail, orbit, Frame, info popover, Play, frame time, console errors.
+Usage: uv run python scripts/check_page.py [page name]"""
+import sys
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
-page = Path(__file__).resolve().parents[1] / "outputs/objective-cover.html"
+page = Path(__file__).resolve().parents[1] / f"outputs/{sys.argv[1] if len(sys.argv) > 1 else 'objective-cover'}.html"
 with sync_playwright() as p:
     b = p.chromium.launch(channel="chrome", headless=True, args=["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"])
     pg = b.new_page(viewport={"width": 1440, "height": 860})

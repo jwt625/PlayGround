@@ -31,7 +31,7 @@ A1 mini, settings unchanged from the lens cap project of that afternoon (0.20 mm
 
 ## TODO
 - [x] Dimensions, CAD, solve, page, interaction check
-- [ ] Fit check on the real objective; adjust `print` clearances in `config/params.yaml`
+- [x] Fit check on the real objective (2026-12-28): "the prints are working great"; clearances unchanged
 
 ## Audit (2026-12-28, fresh-context subagent)
 - CAD: seated and along both paths only the flexing lips and arms touch the objective, for both noses. No print defect.

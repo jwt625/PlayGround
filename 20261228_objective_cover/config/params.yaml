@@ -58,3 +58,28 @@ material:               # Bambu PLA Basic data sheet (third-party copy, additive
   nu: 0.35              # typical, not in the data sheet
   density: 1.24         # g/cm3
   mu: [0.2, 0.3, 0.45]  # assumption: PLA on metal
+ringlight:              # AmScope-style 144-LED ring light
+  outer_d: 89           # user, "3.5 in ish"; listings give 92.5 to 100
+  bore_d: 60            # user; listings give 61 to 62.5
+  height: 28            # user, "between 1 in and 3 cm"
+  screws: 3             # 120 deg apart, user and OEM photos
+  screw_d: [3.0, 3.5]   # estimate, scaled off photos against the bore
+  screw_reach: [10, 15] # estimate, same photos: how far the tips stick into the bore
+  mass_g: 250           # Amazon listing LED-144S 0.23 kg, marketplace listing LED-144B-ZK 8.8 oz
+adapter:                # holds the ring light, snaps over both edges of the grip ring
+  z: [20.0, 48.0]       # rear and front end, height 28 as the light
+  outer_d: 57.0         # 1.5 mm radial gap to a 60 mm bore
+  sleeve_wall: 6.5      # rigid, carries the screw holes
+  finger_t: 1.2
+  fingers: 6
+  slot_w: 5.0
+  root_z: 45.0          # end of the finger slots
+  lip_r: 16.3
+  lip_land: 1.0
+  lip_preload: 0.3      # radial, minus the seat gap leaves 0.2 when seated
+  seat_gap: 0.1         # axial, front cone to ring edge before the lip pulls it home
+  lip_leadin_deg: 27
+  screw_z: 28.0         # 8 mm below the rear end
+  csk_d: 8.0            # 90 deg countersink mouth
+  hole_d: 3.6           # M3 tip drops in, M4 tip sits on the cone
+  hole_depth: 4.6       # blind, from the sleeve surface

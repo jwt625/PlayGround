@@ -1,6 +1,6 @@
 """Snap-on solve: 3D linear elasticity (quadratic tets) of each cover against the rigid objective profile.
 Contact is an inequality problem on the inner nodes, condensed to the contact points, re-linearised at every pose.
-Usage: uv run python scripts/fem.py side|axial [--h 1.1] [--ver new]   -> outputs/fem_<name>.npz + printed summary
+Usage: uv run python scripts/fem.py side|axial|adapter [--h 1.1] [--ver new]   -> outputs/fem_<name>.npz + printed summary
 Grip-ring grooves are left out of the contact profile (lands only)."""
 import argparse
 import math
@@ -11,7 +11,7 @@ import gmsh
 import numpy as np
 import scipy.sparse as sp
 import scipy.sparse.linalg as spl
-from build123d import export_step
+from build123d import Cylinder, export_step
 from skfem import Basis, ElementTetP2, ElementVector, FacetBasis, MeshTet, asm  # noqa: F401
 from skfem.models.elasticity import lame_parameters, linear_elasticity
 
@@ -109,6 +109,12 @@ def run(name, h, hl, ver, save=True):
     if side:
         part, half = side_cover() & sector(40, 0, 70, 0, 180, n=60), 180
         E = P["material"]["E_xy"]
+    elif name == "adapter":
+        import adapter as ad
+        half = 180 / P["adapter"]["fingers"]
+        r_web = P["adapter"]["outer_d"] / 2 - P["adapter"]["sleeve_wall"]
+        part = ad.adapter() & sector(40, 0, 70, 0, half, n=2) & Cylinder(r_web, 200)
+        E = P["material"]["E_z"]
     else:
         half = 180 / P["axial"]["fingers"]
         part, E = axial_cover() & sector(40, 0, 70, 0, half, n=2), P["material"]["E_z"]
@@ -131,12 +137,16 @@ def run(name, h, hl, ver, save=True):
                     rows.append(dof[on, i]), cols.append(dof[on, j]), vals.append(np.full(len(on), big * n[i] * n[j]))
     K = K + sp.csr_matrix((np.concatenate(vals), (np.concatenate(rows), np.concatenate(cols))), K.shape)
     fix = X[2] > C["floor_z"] - 0.01
+    if name == "adapter":  # held by the rigid sleeve
+        fix = r > r_web - 0.02
     if side:  # thumb on the ribs
         fix |= (th < 18) & (r > R_IN + S["wall"] - 0.05) & (X[2] > 30) & (X[2] < 45)
     free = np.setdiff1d(np.arange(ib.N), dof[fix].ravel())
     lu = spl.splu(K[free][:, free].tocsc(), permc_spec="COLAMD" if ib.N < 2000 else "MMD_AT_PLUS_A", options={"SymmetricMode": True}, diag_pivot_thresh=0.01)
     inner = (r < R_IN + 0.02) & (X[2] < 45) & ~fix
     cand = np.flatnonzero(inner & ((X[2] < O["ring_z"][0] + 2.0) if not side else ((th > 50) & (X[2] < 36))))
+    if name == "adapter":  # the front seat touches too
+        cand = np.flatnonzero(inner & ((X[2] < O["ring_z"][0] + 2.0) | ((X[2] > 36.5) & (X[2] < 38.5))))
     if side:  # only points the ring or barrel can reach: lips and the arm tips
         cand = cand[(r[cand] < R_IN - 0.02) | (th[cand] > 95)]
     print(f"{name}: tets {m.t.shape[1]} nodes {X.shape[1]} contact points {len(cand)} factor {time.time()-t0:.1f}s", flush=True)
@@ -162,7 +172,9 @@ def run(name, h, hl, ver, save=True):
         weight = 2.0
     else:
         poses = [(0.0, s) for s in np.concatenate([np.linspace(17.5, 13.5, 41), np.linspace(13, 1.75, 6), np.linspace(1.5, 0, 16)])]
-        weight = 2.0 * P["axial"]["fingers"]
+        if name == "adapter":  # seats 0.1 mm further, on its front cone
+            poses += [(0.0, -P["adapter"]["seat_gap"] * k) for k in (0.5, 1.0)]
+        weight = 2.0 * P["adapter" if name == "adapter" else "axial"]["fingers"]
     lam = np.zeros(len(cand))
     X0 = X[:, cand].T
     disp, rec = [], []
@@ -233,7 +245,7 @@ def run(name, h, hl, ver, save=True):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("name", choices=["side", "axial"])
+    ap.add_argument("name", choices=["side", "axial", "adapter"])
     ap.add_argument("--h", type=float, default=1.3)
     ap.add_argument("--hl", type=float, default=0.7)
     ap.add_argument("--ver", default="new")

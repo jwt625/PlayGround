@@ -26,3 +26,13 @@ uv run python scripts/check_page.py               # interaction check
 ```
 
 `scripts/iterate.py` runs one design variant on a coarse mesh; results so far are in `outputs/generations.jsonl`.
+
+## Ring light adapter
+
+Snaps on the same grip ring and carries an AmScope-style 144-LED ring light by its three set screws. Page: `outputs/ringlight-adapter.html`. CAD: `cad/ringlight_adapter.*`. First print 2026-12-28, fit not checked; notes in `DevLog/DevLog-001-ringlight-adapter.md`.
+
+```
+uv run python scripts/adapter.py
+cd scripts && uv run python fem.py adapter --h 1.0 --hl 0.5 && uv run python export_web.py ring
+cd ../web && node build.mjs ring
+```

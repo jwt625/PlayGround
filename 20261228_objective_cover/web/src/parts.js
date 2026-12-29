@@ -1,13 +1,13 @@
 // Geometry: covers deform from the solved poses; objective and bench are rigid. Model frame: z from the mounting shoulder to the sample.
 import * as THREE from 'three';
-import M from '../data/model.js';
+import M from 'model-data'; // chosen in build.mjs
 
-const dec = (s, T) => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return new T(u.buffer); };
-const pos = (s) => Float32Array.from(dec(s, Int16Array), (v) => (v / 32767) * 80);
-export const P = M.params;
+export const dec = (s, T) => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return new T(u.buffer); };
+export const pos = (s) => Float32Array.from(dec(s, Int16Array), (v) => (v / 32767) * 80);
+export const P = M.params, DATA = M;
 export const STRAIN_MAX = 0.007;
 
-const std = (color, roughness, metalness, extra = {}) => new THREE.MeshPhysicalMaterial({ color, roughness, metalness, ...extra });
+export const std = (color, roughness, metalness, extra = {}) => new THREE.MeshPhysicalMaterial({ color, roughness, metalness, ...extra });
 export const MAT = {
   chrome: std(0xd3d6da, 0.34, 0.92), gold: std(0xd9b65c, 0.32, 0.95), black: std(0x101113, 0.6, 0.1),
   lens: std(0x0d1a24, 0.04, 0.0, { clearcoat: 1, clearcoatRoughness: 0.02, iridescence: 0.6, iridescenceIOR: 1.6, iridescenceThicknessRange: [120, 260] }),
@@ -91,10 +91,10 @@ export class Cover {
     for (const a of ['position', 'color', 'normal']) this.geo.attributes[a].needsUpdate = true;
   }
   /** Cut everything on the +n side of the world plane through point c. amount 0..1 slides the plane in from outside. */
-  cut(n, c, amount) {
+  cut(n, c, amount, reach = 24) {
     const on = amount > 0; this.cap.visible = on && this.group.visible; this.sten.forEach((m) => { m.visible = on; });
     if (!on) { this.clip.constant = 1e4; return; }
-    const q = c.clone().addScaledVector(n, (1 - amount) * 24); this.clip.setFromNormalAndCoplanarPoint(n.clone().negate(), q);
+    const q = c.clone().addScaledVector(n, (1 - amount) * reach); this.clip.setFromNormalAndCoplanarPoint(n.clone().negate(), q);
     this.cap.position.copy(q); this.cap.lookAt(q.clone().add(n));
   }
 }

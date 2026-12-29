@@ -1,10 +1,10 @@
-"""Stills of the page at exact states. uv run python scripts/shot.py 0.5,2.6 OUTDIR [WxH] [az,el]   (chapter index + progress)"""
+"""Stills of the page at exact states. uv run python scripts/shot.py 0.5,2.6 OUTDIR [WxH] [az,el] [page name]   (chapter index + progress)"""
 import sys
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
-page = Path(__file__).resolve().parents[1] / "outputs/objective-cover.html"
+page = Path(__file__).resolve().parents[1] / f"outputs/{sys.argv[5] if len(sys.argv) > 5 else 'objective-cover'}.html"
 out = Path(sys.argv[2])
 out.mkdir(parents=True, exist_ok=True)
 w, h = map(int, (sys.argv[3] if len(sys.argv) > 3 else "1600x900").split("x"))
