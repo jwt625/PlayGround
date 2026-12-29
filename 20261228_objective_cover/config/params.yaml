@@ -1,0 +1,60 @@
+# All lengths mm, angles deg. Axis z = distance from the mounting shoulder, positive toward the sample.
+# basis: drawing = printed dimension; measured = scaled off the drawing's lines; estimate = no source
+objective:
+  body_d: 32.2          # drawing (Edmund 46144, Thorlabs MY10X-803, Mitutoyo catalog p446)
+  ring_d: 34.0          # drawing (same three)
+  ring_z: [22.97, 38.03]  # measured, Edmund 46144; Thorlabs drawing gives 23.0 to 38.0
+  ring_chamfer: 0.9     # measured, 45 deg, equals the 0.9 radial lip
+  ring_grooves: 18      # measured, Edmund 46144: groove pitch 20 deg
+  groove_chord: 3.1     # measured
+  groove_depth: 0.53    # measured from the groove run-out on the chamfer
+  rear_chamfer: 0.8     # measured
+  thread_len: 5.0       # drawing
+  thread_d: 26.0        # drawing, M26 x 36 TPI (0.706 pitch)
+  thread_relief: [1.4, 25.0]  # measured: length, diameter
+  new:                  # 378-803-3, chamfered nose
+    length: 61.0        # drawing
+    face_d: 28.2        # drawing
+    lens_recess: 1.0    # estimate, from photos
+    bore_d: 25.4        # estimate, from photos
+  old:                  # 378-803-2, black rubber ring
+    length: 61.5        # drawing
+    nose_d: 25.0        # drawing
+    nose_face_d: 24.0   # drawing
+    nose_len: 2.2       # drawing
+    ring_z: [22.2, 37.8]  # measured, catalog line art, about +-0.3
+  working_distance: 34.0  # drawing
+print:                  # A1 mini, 0.4 nozzle, PLA
+  body_clear: 0.25      # radial gap cup to barrel
+  ring_clear: 0.30      # radial gap wall to grip ring
+cover:                  # shared nose cup and lip
+  seat_r: 15.0          # cone seat ends here; older shoulder rests on the flat ledge outside it
+  floor_z: 63.0         # inside floor, clears both noses
+  floor_t: 1.6
+  lip_r: 16.3
+  lip_land: 1.0
+  lip_preload: 0.2      # radial, pulls the cover against the nose
+  lip_leadin_deg: 35    # from the axis
+side:                   # clicks on from the side, then slides up
+  wall: 1.6
+  rim_z: 56.5           # top of the closed cup rim
+  slide: 6.5
+  spine_half: 50
+  wrap_half: 120
+  lip_arc: [92, 110]
+axial:                  # slides on along the axis
+  wall: 1.2
+  cup_wall: 1.6
+  fingers: 6
+  slot_w: 4.0
+  root_z: 53.0
+material:               # Bambu PLA Basic data sheet (third-party copy, additive-x.com)
+  E_xy: 2680
+  E_z: 2160
+  strength_xy: 39
+  strength_z: 35
+  break_strain_xy: 0.122
+  break_strain_z: 0.075
+  nu: 0.35              # typical, not in the data sheet
+  density: 1.24         # g/cm3
+  mu: [0.2, 0.3, 0.45]  # assumption: PLA on metal

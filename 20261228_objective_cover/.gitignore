@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+node_modules/
+logs/
+outputs/*.npz
+web/data/model.js
+references/*.pdf
+references/*.png
+outputs/*.gcode.3mf
