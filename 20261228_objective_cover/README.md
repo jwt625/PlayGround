@@ -16,7 +16,7 @@
 
 Chamfered nose is the current 378-803-3; the older 378-803-2 has a rubber ring.
 
-Pages, one file each, open from disk: `outputs/objective-cover.html`, `outputs/ringlight-adapter.html`, `outputs/drop-in-cover.html`.
+Pages, one file each, open from disk: `outputs/objective-cover.html`, `outputs/ringlight-adapter.html`, `outputs/drop-in-cover.html` (ring light and drop-in cover, start to finish).
 Forces below are from coarse solves with an assumed friction of 0.3 (range 0.2 to 0.45); good for order of magnitude.
 
 ## 1. Lens covers

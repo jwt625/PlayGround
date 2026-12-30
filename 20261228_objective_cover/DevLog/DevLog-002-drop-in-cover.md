@@ -38,6 +38,9 @@ The averaged pull curve in `scripts/export_web.py` peaks at 3 N because contact 
 - Text: the release force now states its range. Leader lines on pale parts got an outline.
 - Passed: clearances, wall thickness, overhangs, hand checks of the forces, page stills.
 
+## Page, second version (2026-12-30)
+At his request the page now also has the ring light steps of `outputs/ringlight-adapter.html`: light on, set screws, snap on, grip section, lit, and both coming off, with the slotted holder. 15 steps; the ring light text is imported from `web/src/ringstory.js`. The cover leaves before the light comes down, so it no longer crosses the cable.
+
 ## Limits
 - The entry side is open for 6.5 mm above the cup's front edge, beside the barrel: not a dust seal.
 - The light is drawn level with the holder. If it hangs lower, the cover has to enter lower by the same amount (about 22 mm to spare above the sample).
