@@ -1,0 +1,6 @@
+__pycache__/
+logs/
+.pytest_cache/
+.ruff_cache/
+outputs/camera_link_*/
+outputs/autofocus_*/
