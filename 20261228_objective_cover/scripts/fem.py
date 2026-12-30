@@ -1,6 +1,6 @@
 """Snap-on solve: 3D linear elasticity (quadratic tets) of each cover against the rigid objective profile.
 Contact is an inequality problem on the inner nodes, condensed to the contact points, re-linearised at every pose.
-Usage: uv run python scripts/fem.py side|axial|adapter [--h 1.1] [--ver new]   -> outputs/fem_<name>.npz + printed summary
+Usage: uv run python scripts/fem.py side|axial|adapter|adapter_slots|cap [--h 1.1] [--ver new]   -> outputs/fem_<name>.npz + printed summary
 Grip-ring grooves are left out of the contact profile (lands only)."""
 import argparse
 import math
@@ -11,7 +11,7 @@ import gmsh
 import numpy as np
 import scipy.sparse as sp
 import scipy.sparse.linalg as spl
-from build123d import Cylinder, export_step
+from build123d import Cylinder, Rot, export_step
 from skfem import Basis, ElementTetP2, ElementVector, FacetBasis, MeshTet, asm  # noqa: F401
 from skfem.models.elasticity import lame_parameters, linear_elasticity
 
@@ -52,8 +52,8 @@ def mesh(part, name, h, hl):
 class Profile:
     """Signed distance and outward normal in the (r, z) half plane, solid of revolution."""
 
-    def __init__(self, ver):
-        p = np.array([(0, 0)] + outer_profile(ver) + [(0, outer_profile(ver)[-1][1])], float)
+    def __init__(self, ver, pts=None):
+        p = np.array(pts or [(0, 0)] + outer_profile(ver) + [(0, outer_profile(ver)[-1][1])], float)
         self.a, self.b = p[:-1], p[1:]
 
     def __call__(self, r, z):
@@ -105,10 +105,19 @@ def lcp(A, g, lam):
 
 def run(name, h, hl, ver, save=True):
     t0 = time.time()
-    side = name == "side"
+    side, cap, slots = name == "side", name == "cap", name == "adapter_slots"
     if side:
         part, half = side_cover() & sector(40, 0, 70, 0, 180, n=60), 180
         E = P["material"]["E_xy"]
+    elif cap:
+        import dropin as di
+        part, half, E = di.half_cover(), 180, P["material"]["E_z"]
+    elif slots:  # finger next to a slot, with the whole sleeve behind it held at its outside: does the slot soften the finger root?
+        import dropin as di
+        half, r_web = 180 / P["adapter"]["fingers"], P["adapter"]["outer_d"] / 2 - 0.05
+        part, E = di.adapter_slots() & sector(40, 0, 70, 0, 60, n=8) & sector(40, 0, 70, 60 - half, 60, n=8), P["material"]["E_z"]
+        part = Rot(0, 0, half - 60) * part
+        name = "adapter"
     elif name == "adapter":
         import adapter as ad
         half = 180 / P["adapter"]["fingers"]
@@ -137,6 +146,8 @@ def run(name, h, hl, ver, save=True):
                     rows.append(dof[on, i]), cols.append(dof[on, j]), vals.append(np.full(len(on), big * n[i] * n[j]))
     K = K + sp.csr_matrix((np.concatenate(vals), (np.concatenate(rows), np.concatenate(cols))), K.shape)
     fix = X[2] > C["floor_z"] - 0.01
+    if cap:  # the middle of the floor is the fixed reference
+        fix &= r < 17
     if name == "adapter":  # held by the rigid sleeve
         fix = r > r_web - 0.02
     if side:  # thumb on the ribs
@@ -149,6 +160,10 @@ def run(name, h, hl, ver, save=True):
         cand = np.flatnonzero(inner & ((X[2] < O["ring_z"][0] + 2.0) | ((X[2] > 36.5) & (X[2] < 38.5))))
     if side:  # only points the ring or barrel can reach: lips and the arm tips
         cand = cand[(r[cand] < R_IN - 0.02) | (th[cand] > 95)]
+    if slots:  # mirror: the slot sits at angle `half`, the finger is centred on it
+        cand = np.flatnonzero((r < R_IN + 0.02) & ~fix & ((X[2] < O["ring_z"][0] + 2.0) | ((X[2] > 36.5) & (X[2] < 38.5))))
+    if cap:  # outside of the leg tips
+        cand = np.flatnonzero((r > P["dropin"]["leg_r"][1] - 0.6) & (X[2] < 47.5))
     print(f"{name}: tets {m.t.shape[1]} nodes {X.shape[1]} contact points {len(cand)} factor {time.time()-t0:.1f}s", flush=True)
     cd = dof[cand].ravel()
     loc = -np.ones(ib.N, int)
@@ -160,7 +175,11 @@ def run(name, h, hl, ver, save=True):
         U[free, s:s + 96] = lu.solve(B)
     Cc = U[cd].astype(float)
     print(f"  compliance {time.time()-t0:.1f}s", flush=True)
-    prof = Profile(ver)
+    if cap:
+        w = di.slot_wall()
+        prof = Profile(ver, [(28.5, 48), *w, (28.5, w[-1][1]), (28.5, 48)])
+    else:
+        prof = Profile(ver)
     dz_seat = 0.0
     if ver == "old":  # its flat shoulder rests on the ledge at a slightly different height
         n = O["new"]
@@ -169,6 +188,9 @@ def run(name, h, hl, ver, save=True):
     if side:
         poses = [(x, S["slide"]) for x in np.concatenate([np.linspace(-20.5, -7, 28), np.linspace(-6.5, 0, 14)])]
         poses += [(0.0, s) for s in np.concatenate([np.linspace(6, 1.75, 6), np.linspace(1.5, 0, 16)])]
+        weight = 2.0
+    elif cap:
+        poses = [(0.0, s) for s in np.concatenate([[P["dropin"]["drop"]], np.linspace(6.6, 0, 67)])]
         weight = 2.0
     else:
         poses = [(0.0, s) for s in np.concatenate([np.linspace(17.5, 13.5, 41), np.linspace(13, 1.75, 6), np.linspace(1.5, 0, 16)])]
@@ -212,6 +234,23 @@ def run(name, h, hl, ver, save=True):
         gmin = prof(np.hypot(X0[:, 0] + un[:, 0] - dx, X0[:, 1] + un[:, 1]), X0[:, 2] + un[:, 2] + s - dz_seat)[0].min()
         rec.append([dx, s, *f, lam.sum() * weight, *push, np.abs(disp[-1]).max(), err, gmin])
     print(f"  {len(poses)} poses {time.time()-t0:.1f}s", flush=True)
+    if cap:  # last pose: legs squeezed by the fingertips until the latch bump clears the slot wall by 0.1 mm
+        pad = np.flatnonzero((r > P["dropin"]["leg_r"][1] - 0.01) & (X[2] > 50.5) & (X[2] < 58))
+        out = np.zeros(ib.N)
+        for lo, hi, share in ((45, 75, 1.0), (165, 181, 0.5)):  # one whole leg, half of the spine leg
+            k = pad[(th[pad] > lo) & (th[pad] < hi)]
+            out[dof[k, 0]], out[dof[k, 1]] = -X[0, k] / r[k] * share / len(k), -X[1, k] / r[k] * share / len(k)
+        u = np.zeros(ib.N)
+        u[free] = lu.solve(out[free])
+        crest = np.flatnonzero((r > P["dropin"]["bump_r"] - 0.03) & (X[2] < 46))
+        ur = -(u.reshape(-1, 3)[crest] * (X[:2, crest] / r[crest]).T.dot(np.eye(2, 3))).sum(1)
+        need = P["dropin"]["bump_r"] - P["dropin"]["slot_r"][1] + 0.1
+        sq = need / ur.min()
+        print(f"  squeeze {sq:.1f} N on each leg moves the crests {sq * ur.min():.2f} to {sq * ur.max():.2f} mm in")
+        disp.append(u.reshape(-1, 3) * sq)
+        rec.append([0, -1.0, 0, 0, 0, 0, 0, 0, 0, np.abs(disp[-1]).max(), 0, sq])
+        disp.append(0 * disp[-1])  # and relaxed again
+        rec.append([0, -2.0] + [0] * 10)
     # strain at the nodes: element averages of the largest principal strain and stresses
     gb = Basis(m, ElementVector(ElementTetP2()), quadrature=(np.array([[.25], [.25], [.25]]), np.array([1 / 6])))
     la, mu_ = lame_parameters(E, P["material"]["nu"])
@@ -237,7 +276,7 @@ def run(name, h, hl, ver, save=True):
     print("   dx      s      Fx      Fy(half)  Fz    N_total  push(mu lo/mid/hi)     umax   err   gmin  strain  s1_MPa  szz_MPa")
     print(rec[:: 2 if len(rec) > 30 else 1])
     if save:
-        np.savez_compressed(ROOT / f"outputs/fem_{name}{'' if ver == 'new' else '_' + ver}.npz", X=X.T, disp=np.array(disp, np.float32),
+        np.savez_compressed(ROOT / f"outputs/fem_{'adapter_slots' if slots else name}{'' if ver == 'new' else '_' + ver}.npz", X=X.T, disp=np.array(disp, np.float32),
                             strain=np.array(e1s, np.float32), rec=rec, p=m.p, t=m.t, facets=m.facets[:, m.boundary_facets()], el=ib.element_dofs)
     print(f"  done {time.time()-t0:.1f}s")
     return rec
@@ -245,7 +284,7 @@ def run(name, h, hl, ver, save=True):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("name", choices=["side", "axial", "adapter"])
+    ap.add_argument("name", choices=["side", "axial", "adapter", "adapter_slots", "cap"])
     ap.add_argument("--h", type=float, default=1.3)
     ap.add_argument("--hl", type=float, default=0.7)
     ap.add_argument("--ver", default="new")

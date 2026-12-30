@@ -83,3 +83,29 @@ adapter:                # holds the ring light, snaps over both edges of the gri
   csk_d: 8.0            # 90 deg countersink mouth
   hole_d: 3.6           # M3 tip drops in, M4 tip sits on the cone
   hole_depth: 4.6       # blind, from the sleeve surface
+dropin:                 # cover that latches into slots in the ring light adapter; all choices, not measurements
+  legs: 3               # at 60, 180, 300 deg; set screws are at 0, 120, 240
+  leg_r: [24.4, 26.0]
+  leg_half_deg: 13.5      # below the adapter; the step to the tongue is the stop
+  tongue_half_deg: 9
+  tip_z: 41.5
+  bump_r: 26.7          # crest of the latch bump
+  bump_z: [45.0, 45.3, 46.0]  # crest start, crest end, foot of the 45 deg holding face
+  tip_r: 25.6
+  slot_r: [23.2, 26.25]
+  tip_half_w: 2.9       # mm, tongue sides taper to this at the tip, from tip_taper_z
+  tip_taper_z: 44.5
+  slot_side_clear: 0.5  # the cover can sit 0.5 off center against the cradle
+  slot_side_chamfer: 0.4
+  slot_groove_r: 26.9
+  slot_z: 41.0          # straight part ends here, 45 deg roof above
+  slot_mouth: 0.6
+  preload: 0.15         # radial bend left when seated
+  floor_z: 63.0
+  floor_t: 1.6
+  cup_r: 16.6           # 0.5 radial gap to the barrel
+  cup_wall: 1.6
+  front_rim_z: 54.5
+  cradle_z: 48.3        # 0.3 short of the adapter, the legs are the stop
+  cradle_half: 75
+  drop: 7.5             # up travel after the side entry

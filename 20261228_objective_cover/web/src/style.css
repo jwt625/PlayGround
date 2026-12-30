@@ -59,3 +59,5 @@ h1, h2, p, blockquote { margin: 0; }
 /* ring light page: labels and title also sit on bright cut faces */
 .ring #labels div { background: rgba(9, 11, 14, .8); padding: 0 5px; text-shadow: none; }
 @media (min-width: 701px) { .ring #head::before { display: block; width: 52vw; height: 46vh; background: radial-gradient(ellipse at 0 0, rgba(9, 11, 14, .94) 35%, rgba(9, 11, 14, 0) 72%); } }
+/* drop-in cover page: leader lines cross pale parts */
+.dropin #labels svg { filter: drop-shadow(0 0 1px #000) drop-shadow(0 0 1.5px #000); }

@@ -46,17 +46,18 @@ export function bench() { // adapter with the matching thread hole, tube above i
 }
 
 const c0 = new THREE.Color(0x2b8c93), c1 = new THREE.Color(0xffd24a), c2 = new THREE.Color(0xff4a2b), tmp = new THREE.Color();
-const RAMP = new Float32Array(257 * 3); for (let i = 0; i <= 256; i++) { const t = i / 256; (t < 0.5 ? tmp.copy(c0).lerp(c1, t * 2) : tmp.copy(c1).lerp(c2, t * 2 - 1)).toArray(RAMP, i * 3); }
+const ramp = (c0) => { const RAMP = new Float32Array(257 * 3); for (let i = 0; i <= 256; i++) { const t = i / 256; (t < 0.5 ? tmp.copy(c0).lerp(c1, t * 2) : tmp.copy(c1).lerp(c2, t * 2 - 1)).toArray(RAMP, i * 3); } return RAMP; };
 
 export class Cover {
-  constructor(name) {
+  constructor(name, { id = name === 'side' ? 1 : 2, base = c0, max = STRAIN_MAX, face = 0xe9c79a } = {}) { // id: stencil slot in the draw order, one per cover
+    this.ramp = ramp(base); this.max = max;
     const d = (this.d = M[name]), n = d.n; this.name = name; this.rec = d.rec; this.rest = pos(d.pos);
     this.mu = dec(d.mu, Int16Array); this.me = dec(d.me, Int16Array); this.seam = dec(d.seam, Uint8Array);
     const g = (this.geo = new THREE.BufferGeometry());
     g.setAttribute('position', new THREE.BufferAttribute(this.rest.slice(), 3)); g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(n * 3), 3)); g.setIndex(new THREE.BufferAttribute(dec(d.idx, Uint32Array), 1));
     const h = (d.half * Math.PI) / 180; this.planes = [[0, 1], [-Math.sin(h), Math.cos(h)]];
     this.clip = new THREE.Plane(new THREE.Vector3(0, 0, -1), 1e4);
-    const o = (this.group = new THREE.Group()), cp = [this.clip], id = name === 'side' ? 1 : 2; // stencil bit per cover
+    const o = (this.group = new THREE.Group()), cp = [this.clip];
     const skin = std(0xffffff, 0.56, 0, { vertexColors: true, clippingPlanes: cp, side: THREE.DoubleSide, clipShadows: true });
     const st = (side, op) => new THREE.MeshBasicMaterial({ side, clippingPlanes: cp, colorWrite: false, depthWrite: false, depthTest: false, stencilWrite: true, stencilFunc: THREE.AlwaysStencilFunc, stencilFail: op, stencilZFail: op, stencilZPass: op });
     const back = st(THREE.BackSide, THREE.IncrementWrapStencilOp), front = st(THREE.FrontSide, THREE.DecrementWrapStencilOp);
@@ -68,7 +69,7 @@ export class Cover {
         if (mat === skin) x.castShadow = x.receiveShadow = true; else this.sten.push(x); o.add(x);
       }
     }
-    const cap = (this.cap = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), std(0xe9c79a, 0.8, 0, { side: THREE.DoubleSide, stencilWrite: true, stencilRef: 0, stencilFunc: THREE.NotEqualStencilFunc, stencilFail: THREE.ZeroStencilOp, stencilZFail: THREE.ZeroStencilOp, stencilZPass: THREE.ZeroStencilOp })));
+    const cap = (this.cap = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), std(face, 0.8, 0, { side: THREE.DoubleSide, stencilWrite: true, stencilRef: 0, stencilFunc: THREE.NotEqualStencilFunc, stencilFail: THREE.ZeroStencilOp, stencilZFail: THREE.ZeroStencilOp, stencilZPass: THREE.ZeroStencilOp })));
     cap.renderOrder = 3 + id * 10; cap.visible = false;
     this.last = -1; this.pose(0);
   }
@@ -83,9 +84,9 @@ export class Cover {
   pose(i) {
     if (i === this.last) return; this.last = i;
     const d = this.d, n = d.n, p = this.geo.attributes.position.array, k = Math.min(d.cu.length - 1, Math.floor(i)), k2 = Math.min(k + 1, d.cu.length - 1), f = i - k, mix = (c) => c[k].map((v, j) => v + (c[k2][j] - v) * f);
-    const cu = mix(d.cu), ce = mix(d.ce), col = this.geo.attributes.color.array; p.set(this.rest);
+    const cu = mix(d.cu), ce = mix(d.ce), RAMP = this.ramp, col = this.geo.attributes.color.array; p.set(this.rest);
     cu.forEach((c, m) => { const q = c / 32767, o = m * n * 3; if (Math.abs(c) > 1e-5) for (let j = 0; j < n * 3; j++) p[j] += q * this.mu[o + j]; });
-    for (let v = 0; v < n; v++) { let e = 0; for (let m = 0; m < d.ke; m++) e += ce[m] * this.me[m * n + v]; const t = Math.max(0, Math.min(256, Math.round((e / 32767 / STRAIN_MAX) * 256))) * 3; col[v * 3] = RAMP[t]; col[v * 3 + 1] = RAMP[t + 1]; col[v * 3 + 2] = RAMP[t + 2]; }
+    for (let v = 0; v < n; v++) { let e = 0; for (let m = 0; m < d.ke; m++) e += ce[m] * this.me[m * n + v]; const t = Math.max(0, Math.min(256, Math.round((e / 32767 / this.max) * 256))) * 3; col[v * 3] = RAMP[t]; col[v * 3 + 1] = RAMP[t + 1]; col[v * 3 + 2] = RAMP[t + 2]; }
     this.geo.computeVertexNormals(); const N = this.geo.attributes.normal.array;
     for (let v = 0; v < n; v++) if (this.seam[v]) { const [a, b] = this.planes[this.seam[v] - 1], j = v * 3, q = N[j] * a + N[j + 1] * b; N[j] -= q * a; N[j + 1] -= q * b; const L = Math.hypot(N[j], N[j + 1], N[j + 2]) || 1; N[j] /= L; N[j + 1] /= L; N[j + 2] /= L; }
     for (const a of ['position', 'color', 'normal']) this.geo.attributes[a].needsUpdate = true;

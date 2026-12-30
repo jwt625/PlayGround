@@ -1,5 +1,5 @@
 """Parts on one plate, with all printer, filament and process settings taken unchanged from an existing Bambu Studio project.
-Usage: uv run python scripts/plate_3mf.py <project.3mf> <out.3mf> [part name, alone in the plate center]"""
+Usage: uv run python scripts/plate_3mf.py <project.3mf> <out.3mf> [part name, alone in the plate center, or `dropin` for the slotted holder and its cover]"""
 import json
 import sys
 import zipfile
@@ -10,7 +10,9 @@ import trimesh
 ROOT = Path(__file__).resolve().parents[1]
 src, out = Path(sys.argv[1]).expanduser(), Path(sys.argv[2])
 PARTS = [("cover_side_click", 1, 62.0, 90.0), ("cover_slide_on", 2, 118.0, 90.0)]  # name, object id, plate x, y (180 mm bed)
-if len(sys.argv) > 3:
+if sys.argv[3:] == ["dropin"]:
+    PARTS = [("ringlight_adapter_slots", 1, 58.0, 90.0), ("cover_drop_in", 2, 124.0, 90.0)]
+elif len(sys.argv) > 3:
     PARTS = [(sys.argv[3], 1, 90.0, 90.0)]
 KEEP = ("Metadata/project_settings.config", "Metadata/filament_sequence.json")
 
