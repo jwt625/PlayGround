@@ -1,6 +1,6 @@
 # DevLog-002: lens cover that goes on with the ring light in place
 
-Date: 2026-12-30. Status: CAD, coarse solve and page done; first print started 2026-12-30 00:39. Authors: Claude, at Wentao Jiang's request.
+Date: 2026-12-30. Status: CAD, coarse solve and page done; first print held too weakly; the 2x stiffer cover works well (2026-12-30). Authors: Claude, at Wentao Jiang's request.
 
 ## Request
 Combine the ring light holder with a lens cover, so the light stays on when the lens is covered. Suggested: an extra slot on the holder that the cover slides in and up; cover a hybrid of the two first versions. Show it in a new scroll animation. Also: README to cover the ring light holder and this round.
@@ -41,6 +41,18 @@ The averaged pull curve in `scripts/export_web.py` peaks at 3 N because contact 
 ## Page, second version (2026-12-30)
 At his request the page now also has the ring light steps of `outputs/ringlight-adapter.html`: light on, set screws, snap on, grip section, lit, and both coming off, with the slotted holder. 15 steps; the ring light text is imported from `web/src/ringstory.js`. The cover leaves before the light comes down, so it no longer crosses the cable.
 
+## Stiffer covers (2026-12-30)
+Feedback on the first print: floor and legs too thin, "almost no holding force in practice"; the ring light holder felt at least 10x tighter. Asked for two thicker versions (settled on 2x and 4x), a stronger 90 degree corner, and some preload by printing the legs slightly outward.
+
+- Holder unchanged, so the printed one is reused. Slot room limits the leg to about 2.1 mm inside the slot.
+- Sweep (latch load against the first cover's 4.48 N): floor 1.6 to 2.4 mm alone gives 1.46x; legs 2.0 with floor 2.4, 2.2x; 3 mm rounded corner and lean add the rest.
+- Built: 2x = legs 1.7, floor 2.0, lean 0.12 (9.14 N, 2.04x). 4x = legs 2.2, 2.0 in the slot, floor 2.4, lean 0.15 (17.7 N, 3.95x).
+- Largest stress across layers, squeezed: 6.5 and 8.4 MPa, against 35 MPa strength.
+- Solve against practice: solved ratio holder to first cover is 4 (33 N to 8 N), felt ratio 10 or more. Possible cause, not measured: fit about 0.34 mm looser than drawn. The holder bends 0.92 mm, the cover 0.45 mm, so the cover loses three quarters and the holder a third. With that loss the new covers would hold about 3x and 7x the first one, still under the holder.
+- If the solve were right instead, 4x would pull off at about the holder's own 33 N: squeeze to release.
+- Printed at 100 % infill, as the solve assumes solid plastic. Plate: 119 layers, 19.7 g, 42 min. No support.
+- Page: the push-up step (one plot, both force curves) and the section step show 2x and 4x side by side; other steps show the 2x; the print step shows both with their STL links.
+
 ## Limits
 - The entry side is open for 6.5 mm above the cup's front edge, beside the barrel: not a dust seal.
 - The light is drawn level with the holder. If it hangs lower, the cover has to enter lower by the same amount (about 22 mm to spare above the sample).
@@ -52,5 +64,7 @@ A1 mini, same settings as the first holder (0.20 mm, 2 walls, 15 % infill, PLA B
 ## TODO
 - [x] CAD, path check, solve, page, README
 - [x] Fresh-context audit
-- [ ] Print both parts (started 2026-12-30 00:39)
-- [ ] Check the fit on the objective and the light
+- [x] Print both parts (finished 2026-12-30 01:40)
+- [x] First cover tried: almost no holding force
+- [x] Print the 2x and 4x covers (finished 2026-12-30 08:55)
+- [x] 2x tried: "2x is great". 4x result not recorded

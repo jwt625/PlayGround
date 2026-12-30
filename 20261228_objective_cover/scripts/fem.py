@@ -103,7 +103,7 @@ def lcp(A, g, lam):
     return lam
 
 
-def run(name, h, hl, ver, save=True):
+def run(name, h, hl, ver, save=True, variant=None):
     t0 = time.time()
     side, cap, slots = name == "side", name == "cap", name == "adapter_slots"
     if side:
@@ -111,6 +111,7 @@ def run(name, h, hl, ver, save=True):
         E = P["material"]["E_xy"]
     elif cap:
         import dropin as di
+        di.use(variant)
         part, half, E = di.half_cover(), 180, P["material"]["E_z"]
     elif slots:  # finger next to a slot, with the whole sleeve behind it held at its outside: does the slot soften the finger root?
         import dropin as di
@@ -235,6 +236,7 @@ def run(name, h, hl, ver, save=True):
         rec.append([dx, s, *f, lam.sum() * weight, *push, np.abs(disp[-1]).max(), err, gmin])
     print(f"  {len(poses)} poses {time.time()-t0:.1f}s", flush=True)
     if cap:  # last pose: legs squeezed by the fingertips until the latch bump clears the slot wall by 0.1 mm
+        lean = P["dropin"].get("lean", 0)
         pad = np.flatnonzero((r > P["dropin"]["leg_r"][1] - 0.01) & (X[2] > 50.5) & (X[2] < 58))
         out = np.zeros(ib.N)
         for lo, hi, share in ((45, 75, 1.0), (165, 181, 0.5)):  # one whole leg, half of the spine leg
@@ -242,13 +244,16 @@ def run(name, h, hl, ver, save=True):
             out[dof[k, 0]], out[dof[k, 1]] = -X[0, k] / r[k] * share / len(k), -X[1, k] / r[k] * share / len(k)
         u = np.zeros(ib.N)
         u[free] = lu.solve(out[free])
-        crest = np.flatnonzero((r > P["dropin"]["bump_r"] - 0.03) & (X[2] < 46))
+        crest = np.flatnonzero((r > P["dropin"]["bump_r"] + lean - 0.03) & (X[2] < 46))
         ur = -(u.reshape(-1, 3)[crest] * (X[:2, crest] / r[crest]).T.dot(np.eye(2, 3))).sum(1)
-        need = P["dropin"]["bump_r"] - P["dropin"]["slot_r"][1] + 0.1
+        need = P["dropin"]["bump_r"] + lean - P["dropin"]["slot_r"][1] + 0.1
         sq = need / ur.min()
         print(f"  squeeze {sq:.1f} N on each leg moves the crests {sq * ur.min():.2f} to {sq * ur.max():.2f} mm in")
         disp.append(u.reshape(-1, 3) * sq)
         rec.append([0, -1.0, 0, 0, 0, 0, 0, 0, 0, np.abs(disp[-1]).max(), 0, sq])
+        tg = np.flatnonzero((X[2] < 47) & (r > 22))
+        rin = [np.hypot(*(X[:2, tg] + d[tg, :2].T)).min() for d in (max(disp[:-1], key=lambda d: np.abs(d).max()), disp[-1])]
+        print(f"  tongue inner side at r {rin[0]:.2f} while latching, {rin[1]:.2f} squeezed; slot starts at {P['dropin']['slot_r'][0]}")
         disp.append(0 * disp[-1])  # and relaxed again
         rec.append([0, -2.0] + [0] * 10)
     # strain at the nodes: element averages of the largest principal strain and stresses
@@ -276,7 +281,7 @@ def run(name, h, hl, ver, save=True):
     print("   dx      s      Fx      Fy(half)  Fz    N_total  push(mu lo/mid/hi)     umax   err   gmin  strain  s1_MPa  szz_MPa")
     print(rec[:: 2 if len(rec) > 30 else 1])
     if save:
-        np.savez_compressed(ROOT / f"outputs/fem_{'adapter_slots' if slots else name}{'' if ver == 'new' else '_' + ver}.npz", X=X.T, disp=np.array(disp, np.float32),
+        np.savez_compressed(ROOT / f"outputs/fem_{'adapter_slots' if slots else name}{'_' + variant if variant else ''}{'' if ver == 'new' else '_' + ver}.npz", X=X.T, disp=np.array(disp, np.float32),
                             strain=np.array(e1s, np.float32), rec=rec, p=m.p, t=m.t, facets=m.facets[:, m.boundary_facets()], el=ib.element_dofs)
     print(f"  done {time.time()-t0:.1f}s")
     return rec
@@ -288,5 +293,6 @@ if __name__ == "__main__":
     ap.add_argument("--h", type=float, default=1.3)
     ap.add_argument("--hl", type=float, default=0.7)
     ap.add_argument("--ver", default="new")
+    ap.add_argument("--variant", help="cap only: x2 or x4")
     a = ap.parse_args()
-    run(a.name, a.h, a.hl, a.ver)
+    run(a.name, a.h, a.hl, a.ver, variant=a.variant)

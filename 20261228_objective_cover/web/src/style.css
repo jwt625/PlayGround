@@ -61,3 +61,7 @@ h1, h2, p, blockquote { margin: 0; }
 @media (min-width: 701px) { .ring #head::before { display: block; width: 52vw; height: 46vh; background: radial-gradient(ellipse at 0 0, rgba(9, 11, 14, .94) 35%, rgba(9, 11, 14, 0) 72%); } }
 /* drop-in cover page: leader lines cross pale parts */
 .dropin #labels svg { filter: drop-shadow(0 0 1px #000) drop-shadow(0 0 1.5px #000); }
+.dropin #labels .which { background: none; top: auto; bottom: 5vh; text-align: center; font-size: 14px; line-height: 1.35; text-shadow: 0 1px 6px #000, 0 0 3px #000; } .dropin #labels .which b { font-size: 17px; }
+.dropin #meter dd small { font-size: 12px; }
+@media (min-width: 701px) { .split #plot { height: 170px; } .split #head { max-width: 25vw; } .split #config { font-size: clamp(24px, 2.7vw, 44px); } }
+@media (max-width: 700px) { .dropin #labels .which { bottom: auto; top: 58vh; font-size: 11px; } .dropin #labels .which b { font-size: 14px; } .dropin #labels .which.low { top: 72vh; } }

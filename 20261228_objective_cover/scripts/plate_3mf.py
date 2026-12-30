@@ -1,5 +1,5 @@
 """Parts on one plate, with all printer, filament and process settings taken unchanged from an existing Bambu Studio project.
-Usage: uv run python scripts/plate_3mf.py <project.3mf> <out.3mf> [part name, alone in the plate center, or `dropin` for the slotted holder and its cover]"""
+Usage: uv run python scripts/plate_3mf.py <project.3mf> <out.3mf> [part name, alone in the plate center, `dropin` for the slotted holder and its cover, or `covers` for the two stiffer covers, printed solid]"""
 import json
 import sys
 import zipfile
@@ -12,6 +12,8 @@ src, out = Path(sys.argv[1]).expanduser(), Path(sys.argv[2])
 PARTS = [("cover_side_click", 1, 62.0, 90.0), ("cover_slide_on", 2, 118.0, 90.0)]  # name, object id, plate x, y (180 mm bed)
 if sys.argv[3:] == ["dropin"]:
     PARTS = [("ringlight_adapter_slots", 1, 58.0, 90.0), ("cover_drop_in", 2, 124.0, 90.0)]
+elif sys.argv[3:] == ["covers"]:
+    PARTS = [("cover_drop_in_x2", 1, 58.0, 90.0), ("cover_drop_in_x4", 2, 122.0, 90.0)]
 elif len(sys.argv) > 3:
     PARTS = [(sys.argv[3], 1, 90.0, 90.0)]
 KEEP = ("Metadata/project_settings.config", "Metadata/filament_sequence.json")
@@ -35,8 +37,10 @@ settings = ('<?xml version="1.0" encoding="UTF-8"?>\n<config>' + "".join(conf) +
             '<metadata key="plater_name" value=""/><metadata key="locked" value="false"/>' + "".join(inst) + "</plate></config>")
 with zipfile.ZipFile(src) as z, zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as o:
     ps = json.loads(z.read("Metadata/project_settings.config"))
+    if sys.argv[3:] == ["covers"]:  # the solve assumes solid plastic
+        ps["sparse_infill_density"], ps["sparse_infill_pattern"] = "100%", "zig-zag"
     for n in KEEP:
-        o.writestr(n, z.read(n))
+        o.writestr(n, json.dumps(ps, indent=4) if n == KEEP[0] and sys.argv[3:] == ["covers"] else z.read(n))
     o.writestr("[Content_Types].xml", '<?xml version="1.0" encoding="UTF-8"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
                '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
                '<Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/></Types>')

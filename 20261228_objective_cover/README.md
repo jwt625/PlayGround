@@ -12,7 +12,8 @@
 | Slide-on cover | Goes straight on along the axis | both noses | 10.4 g | Printed 2026-12-28, works |
 | Ring light holder | Snaps over both edges of the grip ring | chamfered nose | 42 g | Printed 2026-12-28, fit not recorded |
 | Ring light holder with slots | Same, plus three slots for the drop-in cover | chamfered nose | 41 g | First print 2026-12-30, fit not checked |
-| Drop-in cover | Slides in under the nose, clicks up into the slots | the holder with slots | 8.0 g | First print 2026-12-30, fit not checked |
+| Drop-in cover | Slides in under the nose, clicks up into the slots | the holder with slots | 8.0 g | Printed 2026-12-30, holds too weakly |
+| Drop-in cover, stiffer | Same, with 2x or 4x the latch force | the holder with slots | 9.2 g, 10.6 g | Printed 2026-12-30: 2x works well, use this one; 4x result not recorded |
 
 Chamfered nose is the current 378-803-3; the older 378-803-2 has a rubber ring.
 
@@ -51,6 +52,20 @@ A mix of the two covers from round 1: sideways entry from the side-click version
 - The entry side stays open for 6.5 mm above the cup's front edge, beside the barrel. It keeps things off the lens but is not a dust seal.
 - Needs the holder with slots; the first holder has none.
 
+**Stiffer versions.** The first print held almost nothing. Two replacements fit the same slots: thicker legs and floor, a 3 mm rounded corner where the legs meet the floor, and legs printed leaning slightly outward so they stay bent once latched. Dots under the floor tell them apart.
+
+| | First | 2x | 4x |
+|---|---|---|---|
+| Legs / floor | 1.6 / 1.6 mm | 1.7 / 2.0 mm | 2.2 / 2.4 mm |
+| Outward lean at the latch | 0 | 0.12 mm | 0.15 mm |
+| Latch load, solved | 4.5 N | 9.1 N | 17.7 N |
+| Pull off without squeezing, solved | about 8 N | about 17 N | about 33 N |
+| Squeeze to release, per leg | 4.5 N | 10 N | 18.5 N |
+| Space needed below the nose | 11 mm | 11.5 mm | 12 mm |
+| Dots under the floor | none | 2 | 4 |
+
+CAD: `cad/cover_drop_in_x2.*`, `cad/cover_drop_in_x4.*`, print plate `cad/stiffer_covers_plate.3mf` (100 % infill). The animation page shows both side by side in the push and section steps.
+
 CAD: `cad/ringlight_adapter_slots.*`, `cad/cover_drop_in.*`, print plate `cad/drop_in_cover_plate.3mf`. Notes: `DevLog/DevLog-002-drop-in-cover.md`.
 
 ## Rebuild
@@ -87,6 +102,8 @@ Drop-in cover (uses the holder's solve from above):
 uv run python scripts/dropin.py                        # solids and path check
 uv run python scripts/fem.py cap --h 1.4 --hl 0.7      # legs: push, hold, squeeze
 uv run python scripts/fem.py adapter_slots --h 1.5 --hl 0.6   # finger next to a slot
+uv run python scripts/dropin.py x2                     # stiffer cover, also x4
+uv run python scripts/fem.py cap --h 1.4 --hl 0.7 --variant x2
 uv run python scripts/export_web.py dropin
 (cd web && node build.mjs dropin)
 uv run python scripts/check_page.py drop-in-cover

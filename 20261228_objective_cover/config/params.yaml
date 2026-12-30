@@ -109,3 +109,7 @@ dropin:                 # cover that latches into slots in the ring light adapte
   cradle_z: 48.3        # 0.3 short of the adapter, the legs are the stop
   cradle_half: 75
   drop: 7.5             # up travel after the side entry
+dropin_variants:        # stiffer covers for the same slots; latch load against the first cover, coarse solve
+  x2: {leg_in: 24.3, tongue_in: 24.3, floor_t: 2.0, lean: 0.12, root_r: 3.0, dots: 2}   # legs 1.7
+  x4: {leg_in: 23.8, tongue_in: 24.0, floor_t: 2.4, lean: 0.15, root_r: 3.0, dots: 4}   # legs 2.2, 2.0 in the slot
+  # lean: outward at the latch as printed, adds to the preload; root_r: rounded inner corner of the leg at the floor; dots: marks under the floor

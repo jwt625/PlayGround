@@ -1,7 +1,10 @@
 """Ring light adapter with three latch slots, and the lens cover that slides in under the nose and up into them.
-Writes cad/ringlight_adapter_slots.* and cad/cover_drop_in.*, and checks the path for interference. Frame as in cad.py."""
+Writes cad/ringlight_adapter_slots.* and cad/cover_drop_in.*, and checks the path for interference. Frame as in cad.py.
+`dropin.py x2` or `x4` writes only that stiffer cover, cad/cover_drop_in_x2.* or _x4.*"""
+import sys
+
 import numpy as np
-from build123d import Align, Box, Face, Pos, Rot, Solid, Wire, export_step, export_stl
+from build123d import Align, Box, Cylinder, Face, Pos, Rot, Solid, Wire, export_step, export_stl
 
 from adapter import A
 from adapter import adapter as plain_adapter
@@ -10,6 +13,12 @@ from cad import O, P, ROOT, objective, rev, sector
 D = P["dropin"]
 ANG = [180, 60, 300]  # spine leg first; the opening faces 0 deg
 FRONT = A["z"][1]
+
+
+def use(variant):
+    """Switch to a cover variant from params.yaml (thicker legs and floor, same latch and slots)."""
+    if variant:
+        D.update(P["dropin_variants"][variant])
 
 
 def radial_prism(pts):
@@ -48,11 +57,17 @@ def cover():
     body += rev([(rc, zf + 0.2), (rc, D["front_rim_z"]), (rc + w, D["front_rim_z"]), (rc + w, zf + 0.2)])
     body += rev([(rc, zf + 0.2), (rc, D["cradle_z"]), (rc + w, D["cradle_z"]), (rc + w, zf + 0.2)]) & sector(30, 40, 70, 180 - D["cradle_half"], 180 + D["cradle_half"])
     c0, c1, foot = D["bump_z"]
-    leg = [(l0, FRONT - 0.2), (l1, FRONT - 0.2), (l1, zf + 0.2), (l0 - 1.2, zf + 0.2), (l0 - 1.2, zf), (l0, zf - 1.2)]
+    lb, l0 = D.get("leg_in", l0), D.get("tongue_in", l0)  # inner faces below the holder and in the slot
+    out, root = D.get("lean", 0), D.get("root_r")  # legs printed leaning outward by `lean` at the latch; rounded inner corner at the floor
+    foot_in = [(lb - 1.2, zf), (lb, zf - 1.2)] if not root else [(lb - root * (1 - np.sin(a)), zf - root * (1 - np.cos(a))) for a in np.linspace(0, np.pi / 2, 9)]
+
+    def ln(pts):
+        return [(float(r + out * (zf - z) / (zf - (c0 + c1) / 2)) if z < zf else r, float(z)) for r, z in pts]
+
+    leg = [(l0, FRONT), (l1, FRONT), (l1, zf), (l1, zf + 0.2), (foot_in[0][0], zf + 0.2), *foot_in] + ([(lb, FRONT + l0 - lb)] if lb < l0 else [])
     tongue = [(l0, FRONT + 1), (l1, FRONT + 1), (l1, foot), (D["bump_r"], c1), (D["bump_r"], c0), (D["tip_r"], D["tip_z"]), (l0 + 0.4, D["tip_z"]), (l0, D["tip_z"] + 0.8)]
-    leg[0], leg[1] = (l0, FRONT), (l1, FRONT)
-    ring, tip = rev(leg), rev(tongue)
-    ribs = [rev([(l1 - 0.2, z + 0.8), (l1 + 0.6, z), (l1 - 0.2, z - 0.8)]) for z in (52.0, 54.6, 57.2, 59.8)]
+    ring, tip = rev(ln(leg)), rev(ln(tongue))
+    ribs = [rev(ln([(l1 - 0.2, z + 0.8), (l1 + 0.6, z), (l1 - 0.2, z - 0.8)])) for z in (52.0, 54.6, 57.2, 59.8)]
     for a in ANG:
         s = sector(40, 30, 70, a - D["leg_half_deg"], a + D["leg_half_deg"], n=16)
         body += ring & s
@@ -61,6 +76,9 @@ def cover():
         body += tip & sector(40, 30, 70, a - D["tongue_half_deg"], a + D["tongue_half_deg"], n=16) & taper
         for r in ribs:
             body += r & sector(40, 30, 70, a - 10, a + 10, n=16)
+    n = D.get("dots", 0)
+    for i in range(n):  # tells the variants apart
+        body -= Pos((i - (n - 1) / 2) * 6, 0, zb - 0.4) * Cylinder(1.5, 1, align=(Align.CENTER, Align.CENTER, Align.MIN))
     return body
 
 
@@ -97,10 +115,12 @@ def path_check(cv, ad):
 
 
 if __name__ == "__main__":
+    variant = sys.argv[1] if len(sys.argv) > 1 else None
+    use(variant)
     out = ROOT / "cad"
     zb = D["floor_z"] + D["floor_t"]
     cv, ad = cover(), adapter_slots()
-    for name, s, z in (("ringlight_adapter_slots", ad, FRONT), ("cover_drop_in", cv, zb)):
+    for name, s, z in [(f"cover_drop_in_{variant}", cv, zb)] if variant else [("ringlight_adapter_slots", ad, FRONT), ("cover_drop_in", cv, zb)]:
         s = Pos(0, 0, z) * Rot(180, 0, 0) * s
         export_step(s, str(out / f"{name}.step"))
         export_stl(s, str(out / f"{name}.stl"), tolerance=0.01, angular_tolerance=0.08)

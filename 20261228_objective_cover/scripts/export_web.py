@@ -95,7 +95,7 @@ def cover(name, half):
             rec[i, 2:9] = raw[w, 2:9].mean(0)
         print(f"  push on: raw peak {raw[:, 7].max():.1f} N, averaged {rec[:, 7].max():.1f} N")
 
-    if name in ("adapter", "cap"):  # wedge with friction: axial force = radial load x tan(wedge angle +- friction angle)
+    if name[:3] in ("ada", "cap"):  # wedge with friction: axial force = radial load x tan(wedge angle +- friction angle)
         raw = rec.copy()
         mu = np.array(P["material"]["mu"])
         rad = (raw[:, 8] - raw[:, 6]) / (mu[2] - mu[0])
@@ -116,7 +116,7 @@ def cover(name, half):
         print("  on, friction lo/mid/hi: peak", on[k].max(0).round(1), " off: peak", off[k & (s < 2)].max(0).round(1), " slide", on[np.argmin(np.abs(s - 6))].round(1))
         print(np.round(np.column_stack([s, rad, on[:, 1], off[:, 1], rec[:, 9], 100 * rec[:, 12]])[-20:], 2))
 
-    if name == "cap":  # strain in the bending legs, without the crushed corners of the latch bumps
+    if name[:3] == "cap":  # strain in the bending legs, without the crushed corners of the latch bumps
         rec[:, 12] = d["strain"][:, d["X"][:, 2] > 47.8].max(1)  # unsmoothed
         print(f"  leg strain: latching {100*rec[rec[:, 1] >= 0, 12].max():.2f} %, squeezed {100*rec[rec[:, 1] == -1, 12].max():.2f} %")
 
@@ -200,12 +200,13 @@ def ring(dropin=False):
     model = dict(params=P, adapter=cover("adapter", 180 / a["fingers"]), objNew=objective("new", "378-803-3"),
                  sleeve=dict(pos=b64(np.round(m.vertices[src] / 80 * 32767), "<i2"), idx=b64(T, "<u4")))
     if dropin:
-        model["cap"] = cover("cap", 180)
-        d = np.load(ROOT / "outputs/fem_cap.npz")
-        g = [prof(np.hypot(*(d["X"] + u)[:, :2].T), (d["X"] + u)[:, 2] + s)[0].min() for s, u in zip(d["rec"][:, 1], d["disp"]) if s >= 0]
         x = np.linspace(-60, 0, 61)
-        e = [prof(np.hypot(d["X"][:, 0] + a, d["X"][:, 1]), d["X"][:, 2] + P["dropin"]["drop"])[0].min() for a in x]
-        print(f"cover to objective: closest {min(e):.2f} mm sliding in (at x {x[int(np.argmin(e))]:.0f}), {min(g):.2f} mm going up")
+        for v in P["dropin_variants"]:
+            model[f"cap_{v}"] = cover(f"cap_{v}", 180)
+            d = np.load(ROOT / f"outputs/fem_cap_{v}.npz")
+            g = [prof(np.hypot(*(d["X"] + u)[:, :2].T), (d["X"] + u)[:, 2] + s)[0].min() for s, u in zip(d["rec"][:, 1], d["disp"]) if s >= 0]
+            e = [prof(np.hypot(d["X"][:, 0] + a, d["X"][:, 1]), d["X"][:, 2] + P["dropin"]["drop"])[0].min() for a in x]
+            print(f"cover {v} to objective: closest {min(e):.2f} mm sliding in (at x {x[int(np.argmin(e))]:.0f}), {min(g):.2f} mm going up")
     f = ROOT / f"web/data/model_{'dropin' if dropin else 'ring'}.js"
     f.write_text("export default " + json.dumps(model, separators=(",", ":")) + ";\n")
     print(f.name, round(f.stat().st_size / 1e6, 2), "MB")
