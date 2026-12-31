@@ -69,6 +69,14 @@ class FakeCamera:
             self.srv.accept()
             self.connections += 1
 
+    def events(self):
+        """More events for the next poll; see simulators.py."""
+        return b""
+
+    def other(self, code, params):
+        """Response code and data for any other command; see simulators.py."""
+        return cl.OK, None
+
     def command(self, s):
         kind, body = cl.Link._recv(s)
         assert kind == 6
@@ -95,7 +103,7 @@ class FakeCamera:
             self.sets[prop] = value
         elif code == 0x9116:
             data = struct.pack("<IIII", 16, 0xC189, cl.EVF_MODE, 0) + struct.pack("<IIII", 16, 0xC189, cl.EVF_OUTPUT, 1)
-            data += struct.pack("<II", 8, 0)
+            data += self.events() + struct.pack("<II", 8, 0)
         elif code == 0x9153:
             self.evf += 1
             if self.mode == "drop" and self.evf > 3:
@@ -107,6 +115,8 @@ class FakeCamera:
                 rc = (cl.BUSY, cl.NOT_READY)[self.evf % 2]
             else:
                 data = struct.pack("<III", 12, 5, 0) + struct.pack("<II", 8 + len(self.jpeg), 1) + self.jpeg
+        else:
+            rc, data = self.other(code, struct.unpack(f"<{len(body[10:]) // 4}I", body[10:]))
         if data is not None:
             self.send(s, 9, struct.pack("<IQ", tid, len(data)))
             half = len(data) // 2

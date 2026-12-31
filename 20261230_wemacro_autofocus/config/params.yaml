@@ -1,0 +1,158 @@
+# Printed parts, drive and stage. All lengths mm, angles deg. Every entry: v = value, basis = where it comes from.
+# basis words: drawing = printed dimension on a maker's drawing; photo = measured in a listing photo;
+# datasheet = maker's table; choice = design decision; estimate = not verified, check by hand.
+# Micrometer frame used for the drive parts: a = along the micrometer, outward from the stage center; b = across; c = up from the micrometer axis.
+# Lower axis: a = +Y, b = -X. Upper axis: a = +X, b = +Y. Same part fits both, because the upper half of the stage is the lower one turned 90 deg.
+stage:                  # Keenso SEMY100-AC. drawing = seller's drawing; photo = measured in two listing photos 2026-12-30, camera solved from the 16 threaded holes. MEASURE all photo values on the real stage
+  size: {v: 100, basis: drawing}
+  top_h: {v: 40, basis: "drawing; table surface above the stage underside"}
+  travel_half: {v: 12.5, basis: "drawing, +/-12.5"}
+  axis_h_low: {v: 17, basis: "drawing, lower micrometer axis above the stage underside"}
+  axis_h_up: {v: 37, basis: drawing}
+  mount_pitch: {v: 90, basis: "drawing, 4 x 4.5 mm holes"}
+  mount_land: {v: 1.2, basis: "drawing: head seat 1.2 above the underside, 8 mm counterbore"}
+  top_m4_pitch: {v: 70, basis: "drawing; also 90 and a 25 mm grid"}
+  top_m4_depth: {v: 6, basis: drawing}
+  block_a: {v: [65.9, 82.1], basis: "photo, +/-1, mid travel; drawing: outer end 79"}
+  block_b: {v: 10, basis: "photo 9.4 and 9.9, half width; drawing 12"}
+  block_c: {v: [-17, 7.3], basis: "drawing: top 44.3 above the underside on the upper axis; lower face from the photo, +/-1"}
+  knob_d: {v: 18.0, basis: "photo 18.4 and 17.8; drawing 13"}
+  knob_a: {v: [121, 143.4], basis: "photo, +/-2, mid travel; push button behind it ends at 147; drawing tip 134.5"}
+  arm_h: {v: 7, basis: "photo, +/-1: arm from the table to the block, height above the lower face of the block"}
+  block_chamfer: {v: 1.8, basis: photo}
+  sleeve_d: {v: 15.0, basis: "photo 14.7 and 15.0, fixed sleeve with the scale"}
+  thimble: {v: [99, 17.2], basis: "photo, +/-1.5: front edge along the axis at mid travel, diameter"}
+  spindle_d: {v: 6.0, basis: "photo, +/-1.5"}
+  button: {v: [147, 7.6], basis: "photo, +/-2: end along the axis at mid travel, diameter"}
+  layers: {v: [7, 20], basis: "photo, +/-0.7: joint heights of the lower half; the upper half is the same, 20 higher, turned 90 deg"}
+  rail_screw: {v: [31.2, 40.8, 10.4, 6.6], basis: "photo, +/-1: two offsets from the middle; height above the layer underside 9.3 and head 8 in the photo, drawn higher and smaller so that the moving heads pass over the fixed layer"}
+  rail_screw_h: {v: 2, basis: "estimate from the drawing outline, heads outside the 100 mm"}
+  lock: {v: [0, 14.5, 10, 61.3], basis: "along the axis: photo -2 to 2, drawing 6 off center, but the slot of the photo only allows the full travel near 0; height above the layer underside, diameter and outer end from the drawing"}
+  lock_plate: {v: [-1, 18.5, 23.4, 38.4], basis: "photo, +/-1: center along the axis, half length, lower and upper edge on the upper half"}
+base_plate:             # his WeMacro base plate, Z = 0 on top
+  width: {v: 170, basis: "maker's page"}
+  thickness: {v: 8, basis: "estimate from a photo"}
+  hole_x: {v: 76, basis: "config/rig.yaml, photo, +/-1.5; paper drawing IMG_6602 scales to 75"}
+  hole_y: {v: [30, -10, -50], basis: "config/rig.yaml, photo, +/-1.5; IMG_6602 gives 29.5, -10.5, -50.5; 1/4-20 threaded"}
+  front_y: {v: 70.5, basis: "config/rig.yaml, photo, range 68 to 73"}
+  foot_screw: {v: [67, 50], basis: "config/rig.yaml, photo, +/-4"}
+adapter:
+  t: {v: 12, basis: "choice; puts the drive clamp floor 0.5 above the base plate"}
+  half_x: {v: 85, basis: "choice, base plate width"}
+  y: {v: [-66, 51], basis: "choice, 1 in front of the stage"}
+  ear_y1: {v: 5, basis: "choice, stays behind the front foot screws"}
+  rows: {v: [1, 2], basis: "choice: second and third threaded row from the front"}
+  slot_w: {v: 10.8, basis: "choice: 1/4 in shank plus 2.2 each side in X"}
+  slot_y: {v: 5.0, basis: "choice: +/-5 in Y covers hole error 2 and lens axis error 2.5"}
+  land: {v: 6, basis: "choice, plastic under the 1/4 in head"}
+  recess_w: {v: 24, basis: "choice, washer 18.6 plus 2.2 each side"}
+motor:                  # 11HS20-0674S; drawing read is the same-size ISL MOT-11HS-51-067-4, the StepperOnline PDF was not opened
+  size: {v: 28, basis: "drawing (ISL)"}
+  length: {v: 51, basis: "drawing (ISL) +/-1; StepperOnline page"}
+  hole_pitch: {v: 23, basis: "drawing (ISL) +/-0.2, M2.5"}
+  hole_depth: {v: 3.0, basis: "estimate; thread depth is not on the drawing"}
+  boss_d: {v: 22, basis: "drawing (ISL)"}
+  boss_h: {v: 2, basis: "drawing (ISL) +/-0.25"}
+  shaft_d: {v: 5, basis: "drawing (ISL), StepperOnline page"}
+  shaft_l: {v: 20, basis: "drawing (ISL) +/-1, StepperOnline page"}
+  holding_torque_nm: {v: 0.12, basis: "StepperOnline page"}
+drive:
+  gear_ratio: {v: 2.0, basis: "choice, motor turns per knob turn = 44/22"}
+  pitch_mm_per_turn: {v: 0.5, basis: "assumption for this micrometer: the photo shows half-millimeter marks on the sleeve and 50 marks around the thimble; check on the real stage that one knob turn moves 0.5"}
+  module: {v: 1.0, basis: "choice, printable with a 0.4 nozzle"}
+  pressure_angle: {v: 20, basis: choice}
+  z_gear: {v: 44, basis: "choice: the thicker hub for the 18 mm knob passes 2 beside the motor"}
+  z_pinion: {v: 22, basis: "choice, half of the gear, no undercut at 20 deg"}
+  thin: {v: 0.10, basis: "choice, tooth thickness taken off each gear"}
+  center_extra: {v: 0.10, basis: "choice, added to the center distance"}
+  motor_drop: {v: 6.0, basis: "choice: motor top stays 4.5 below the sweeping stage lock knob"}
+  # positions along the micrometer follow from stage.knob_a and the motor (cad_drive.py): teeth at 136 to 144, motor plate at 117 to 122.5, pinion 123.5 to 158, hub from 121.5
+  gear_w: {v: 8, basis: "choice, width of the teeth"}
+  past_knob: {v: 0.6, basis: "choice, outer face of the gear past the end of the knurl; the push button stays free"}
+  motor_rear_min: {v: 66, basis: "choice: screw heads of the stage reach 64.5 at full travel"}
+  knob_play: {v: 0.2, basis: "choice, bore of the gear = stage.knob_d plus this; slides over the knob, clamped by an M3 screw"}
+  hub_wall: {v: 3.0, basis: choice}
+  hub_l: {v: 22.5, basis: "choice, gear and hub together; the hub clamps on the knurl"}
+  screw_off: {v: 2.7, basis: "choice, clamp screw line outside the bore"}
+  pinion_bore: {v: 5.0, basis: "choice, press fit with retaining compound; ream or shrink after a test print"}
+clamp:
+  floor_c: {v: -28.5, basis: "choice, underside; 0.5 above the base plate with the 12 mm adapter"}
+  plate_t: {v: 5.5, basis: "choice, motor plate"}
+  grip_l: {v: 15.5, basis: "choice, length held on the block, from its outer face; 0.7 shorter than the block"}
+  wall_b: {v: 13.2, basis: "choice, fixed wall from the axis: leaves room for a spacer on blocks 18.5 to 24.4 wide"}
+  slab_b: {v: 9.0, basis: "choice, floor under the block, narrower than half of the narrowest block"}
+  wall_top: {v: 2, basis: "choice: the screws of the slotted plate on the stage pass 1.7 above it"}
+switch:                 # Omron SS-01GL
+  body: {v: [19.8, 10.2, 6.4], basis: datasheet}
+  hole_x: {v: [5.1, 14.6], basis: "datasheet, 9.5 apart, 2.35 dia"}
+  hole_y: {v: 2.5, basis: "datasheet, above the terminal side"}
+  op: {v: 8.8, basis: "datasheet, lever at the switching point above the hole line, +/-0.8"}
+  fp: {v: 13.6, basis: "datasheet, free position, maximum"}
+  trip_at: {v: 11.5, basis: "choice, knob travel from mid where it trips; screw slots give +/-1.5"}
+  boss: {v: 2.3, basis: "choice, level with the motor floor; raises the inner switch above the clamp arm so the gear disc, not the teeth, meets the lever"}
+stand:
+  offset_y: {v: 15.3, basis: "config/rig.yaml mpe.axis_y, estimated range 10 to 20: the MP-E axis sits closer to the operator than the 10x"}
+  slot_y: {v: 6, basis: "choice, +/-6 in Y on the stage's M4 holes"}
+  axis_h: {v: 85, basis: "choice: tilt axis above the stage top. 17 higher than the first version, so that the low end of an OSFP carrier clears the stage lock knob, the base and the lower motor over the whole slide at every tilt (calculated 2026-12-31)"}
+  tilts: {v: [0, 35, 45, 55], basis: DevLog-002}
+  slot_r: {v: 46, basis: choice}
+  pin_r: {v: 55, basis: choice}
+  rocker_r: {v: 60, basis: choice}
+  bolt_angles: {v: [-48, -7], basis: "choice, from straight down, positive toward the end that goes down"}
+  pin_angle: {v: -27.5, basis: choice}
+  rocker_t: {v: 14, basis: choice}
+  cheek_t: {v: 8, basis: choice}
+  side_gap: {v: 0.2, basis: choice}
+  base_t: {v: 6, basis: choice}
+tray:                   # carrier under every sample; its underside is 10 below the board top = tilt axis
+  under_board: {v: 10, basis: choice}
+  half_bottom: {v: 18, basis: choice}
+  half_top: {v: 16, basis: choice}
+  taper_h: {v: 3.2, basis: choice}
+  side_clear: {v: 0.2, basis: "choice, per side in the rails"}
+qsfp:
+  width: {v: 18.35, basis: "drawing SFF-8661"}
+  height: {v: 8.5, basis: "drawing SFF-8661"}
+  board_top: {v: 3.25, basis: "derived, 2.25 + 1.0"}
+  body_l: {v: 48.2, basis: "drawing, minimum, hard stop to enlarged front"}
+  overall: {v: 78.3, basis: "derived, QSFP-DD Type 1"}
+  rear: {v: 10.06, basis: "derived, behind the hard stop"}
+  front_w: {v: 19, basis: "drawing, maximum"}
+  step: {v: 1.6, basis: "drawing, maximum"}
+  lip_w: {v: 13.68, basis: drawing}
+  lip_t: {v: 0.65, basis: "drawing, 0.60 +/-0.05"}
+  pads: {v: [5, 27], basis: "derived, plain side wall"}
+osfp:
+  width: {v: 22.58, basis: "drawing OSFP 5.22"}
+  height: {v: 13.0, basis: drawing}
+  board_top: {v: 4.40, basis: "drawing, reference"}
+  body_l: {v: 69.8, basis: "drawing, minimum"}
+  overall: {v: 100.4, basis: "drawing, maximum, Type 1"}
+  rear: {v: 9.62, basis: "drawing, bottom lip behind the hard stop"}
+  front_w: {v: 22.93, basis: "drawing, maximum"}
+  step: {v: 1.6, basis: "drawing, maximum"}
+  lip_w: {v: 16.25, basis: drawing}
+  lip_t: {v: 1.0, basis: "drawing, maximum"}
+  pads: {v: [2, 42], basis: "derived, plain side wall"}
+front_stop:
+  len: {v: 6.4, basis: "choice, block along the module"}
+  screw_x: {v: 3.2, basis: "choice, screw line behind the contact face"}
+  screw_y: {v: 12, basis: "choice, outside every fiber and connector opening"}
+  qsfp_range: {v: [62, 71.2], basis: "contact face from the hard stop; Type 1 front 68.2, longest QSFP read 72 overall = 70"}
+  osfp_range: {v: [84, 98.2], basis: "Type 1 front 90.8, OSFP DR8 107 overall = 97.4"}
+leaf:
+  t: {v: 1.2, basis: "choice, three lines"}
+  l: {v: 18, basis: choice}
+  preload: {v: 0.4, basis: choice}
+  E_mpa: {v: 2680, basis: "Bambu PLA Basic data sheet, from the objective cover project"}
+tic:                    # Pololu Tic T500
+  board: {v: [38.1, 26.7, 1.57], basis: "drawing, Pololu 0J1747"}
+  holes: {v: [[5.1, 2.5], [35.6, 24.2]], basis: "drawing, 2.18 dia, for M2"}
+  usb_x: {v: [3.6, 11.6], basis: "drawing; sticks out 1.4"}
+  height_above: {v: 8.4, basis: "drawing, terminal block; 8.0 capacitor"}
+optics:
+  mpe_barrel_d: {v: 62, basis: "estimate from a photo, +/-2"}
+  mpe_wd: {v: {2: 63, 3: 51, 4: 44, 5: 41}, basis: "Canon chart, +/-1"}
+  ring_d: {v: 100, basis: "task value; config/rig.yaml says 94 +/-2"}
+  ring_above_focus: {v: 30, basis: "worst case; rig.yaml has 44.5 by photo, the lens nose is 34"}
+  nose_d: {v: 34, basis: "Mitutoyo 10x body, objective cover project"}

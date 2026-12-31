@@ -1,12 +1,14 @@
 """Hold one Wi-Fi connection to a paired Canon EOS camera and serve live view.
 
 Connects once and keeps the connection. If it is lost, connects again only after
-the camera has left the network and returned. Takes no picture. Live view is off
-unless asked for with POST /live?seconds=N, and always switches itself off. If live view fails it logs the error and stays
-connected. Stopping this program drops the connection, and the camera may then
-need reconnecting from its menu.
+the camera has left the network and returned. Live view is off unless asked for with
+POST /live?seconds=N, and always switches itself off. If live view fails it logs the
+error and stays connected. Takes a picture only on POST /shoot, and only within the
+allowance set with POST /shots?allow=N, which starts at 0 (see shutter.py). Stopping
+this program drops the connection, and the camera may then need reconnecting from its menu.
 
-Local pages: /stream (video), /frame.jpg (latest frame), /status (JSON).
+Local pages: /stream (video), /frame.jpg (latest frame), /status (JSON), /shutter (JSON),
+/file?handle=H&size=S&name=N (one picture read from the card). Only this computer can open them.
 Run: uv run --no-project python scripts/camera_link.py CAMERA_IP
 """
 
@@ -25,6 +27,8 @@ import threading
 import time
 import urllib.parse
 
+import shutter
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SETTINGS = pathlib.Path.home() / ".gphoto" / "settings"
 OK, BUSY, SESSION_OPEN, NOT_READY = 0x2001, 0x2019, 0x201E, 0xA102
@@ -32,6 +36,7 @@ EVF_OUTPUT, EVF_MODE = 0xD1B0, 0xD1B1
 NAMES = {"iso": 0xD103, "shutter": 0xD102, "aperture": 0xD101, "mode": 0xD105, "battery": 0xD111}
 MAX_LIVE_S = 180
 REPLY_S = 20  # silence longer than this means the camera is off or stuck
+IDLE_S = 1  # between event checks while live view is off
 TO_COMPUTER = 2
 
 
@@ -44,6 +49,7 @@ class Link:
 
     def __init__(self, host, port, guid, name, log):
         self.log, self.tid, self.props, self.options = log, -1, {}, {}
+        self.added, self.capturing = collections.deque(maxlen=50), False
         self.cmd = self._open(host, port)
         self.cmd.settimeout(60)
         body = guid + (name + "\0").encode("utf-16le") + struct.pack("<I", 0x00010000)
@@ -137,6 +143,10 @@ class Link:
                 prop, form, count = struct.unpack_from("<III", data, pos + 8)
                 if form == 3 and 20 + 4 * count <= size:
                     self.options[prop] = list(struct.unpack_from(f"<{count}I", data, pos + 20))
+            elif kind in (0xC181, 0xC1A7) and (new := shutter.parse_added(data[pos : pos + size])):
+                self.added.append(new)
+            elif kind == 0xC18B and size >= 12:
+                self.capturing = struct.unpack_from("<I", data, pos + 8)[0] == 1
             pos += size
         return rc
 
@@ -161,6 +171,7 @@ class State:
         self.times = collections.deque(maxlen=100)
         self.save_dir, self.saved_at = None, 0.0
         self.live_until, self.jobs, self.settings, self.stop = 0.0, queue.Queue(), {}, False
+        self.shutter, self.shutter_settings = shutter.Shutter(), {}
 
     def log(self, msg):
         line = f"{datetime.datetime.now().isoformat(timespec='milliseconds')} {msg}"
@@ -200,6 +211,8 @@ class State:
             "gap_ms_longest": round(gaps[-1] * 1000) if gaps else None,
             "last_frame_age_s": round(time.time() - t[-1], 2) if t else None,
             "last_error": self.last_error,
+            "pictures_taken": self.shutter.taken,
+            "pictures_left": self.shutter.left,
         }
 
 
@@ -242,6 +255,11 @@ def serve(state, port):
                     self.reply(200, "application/json", json.dumps(done.get(timeout=10)).encode())
                 except queue.Empty:
                     self.reply(504, "text/plain", b"camera did not answer")
+            elif url.path == "/shots" and set(q) == {"allow"}:
+                self.reply(200, "application/json", json.dumps({"left": state.shutter.allow(q["allow"])}).encode())
+            elif url.path == "/shoot" and set(q) <= {"download"}:
+                result = state.shutter.request(state, bool(q.get("download")))
+                self.reply(200 if result["ok"] else 409, "application/json", json.dumps(result).encode())
             else:
                 self.reply(404, "text/plain", b"unknown")
 
@@ -253,6 +271,21 @@ def serve(state, port):
                     self.reply(200, "image/jpeg", state.jpeg)
                 elif self.path == "/settings":
                     self.reply(200, "application/json", json.dumps(state.settings).encode())
+                elif self.path.startswith("/file?"):
+                    try:
+                        q = dict(urllib.parse.parse_qsl(self.path.split("?", 1)[1]))
+                        item = shutter.Added(int(q["handle"]), 0, int(q["size"]), q["name"])
+                        if not (0 <= item.handle < 1 << 32 and 0 < item.size < 1 << 28):
+                            raise ValueError
+                    except (KeyError, ValueError):
+                        return self.reply(400, "text/plain", b"handle, size and name")
+                    result = state.shutter.read(state, item, q.get("check") == "1")
+                    if result["ok"]:
+                        self.reply(200, "application/octet-stream", result["data"])
+                    else:
+                        self.reply(409, "application/json", json.dumps({"message": result["message"]}).encode())
+                elif self.path == "/shutter":
+                    self.reply(200, "application/json", json.dumps(state.shutter_settings).encode())
                 elif self.path == "/stream":
                     self.send_response(200)
                     self.send_header("Content-Type", "multipart/x-mixed-replace; boundary=frame")
@@ -289,10 +322,12 @@ def run(link, state):
     while True:
         job = None
         try:
-            job = state.jobs.get(timeout=0 if live else 1)
+            job = state.jobs.get(timeout=0 if live else IDLE_S)
         except queue.Empty:
             pass
-        if job:
+        if isinstance(job, shutter.Shot):
+            job.run(link, state, live)
+        elif job:
             state.last_error = None
             result = {}
             for name, value in job[0].items():
@@ -321,6 +356,7 @@ def run(link, state):
             raise ConnectionError("stopped on request, live view is off")
         link.poll_events()
         state.settings = {n: {"value": link.props.get(p), "options": link.options.get(p, [])} for n, p in NAMES.items()}
+        state.shutter_settings = shutter.report(link)
         if not live:
             continue
         if time.time() - kept > 30:

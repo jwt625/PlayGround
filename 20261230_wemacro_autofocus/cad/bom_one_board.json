@@ -1,0 +1,99 @@
+{
+ "note": "Only what the one-board choice adds. It takes the place of four Pololu boards, their two boxes, capacitors and USB cables.",
+ "printed": [
+  {
+   "name": "Box for one controller board",
+   "part": "one_box",
+   "qty": 1,
+   "file": "cad/one_board/one_box.stl"
+  },
+  {
+   "name": "Cover of the switch end, one board",
+   "part": "one_cover",
+   "qty": 1,
+   "file": "cad/one_board/one_cover.stl"
+  }
+ ],
+ "bought": [
+  {
+   "name": "Controller board for four motors, BIGTREETECH SKR Pico V1.0",
+   "part": "board_skr",
+   "qty": 1,
+   "usd_each": 39.85,
+   "url": "https://us.biqu.equipment/products/btt-skr-pico-v1-0",
+   "date": "2026-12-30",
+   "price_basis": "search result; the shop page refused our request (DevLog-009)"
+  },
+  {
+   "name": "Kit of 2.5 mm plugs, JST XH type, with crimp contacts",
+   "part": "plugs_skr",
+   "qty": 1,
+   "usd_each": 24.95,
+   "url": "https://www.adafruit.com/product/4423",
+   "date": "2026-12-30",
+   "price_basis": "shop page"
+  },
+  {
+   "name": "Fuse holder for the panel, 5 x 20 mm, Multicomp Pro CFH05",
+   "part": "fuse_holder",
+   "qty": 1,
+   "usd_each": null,
+   "gbp_each": 2.47,
+   "url": "https://uk.farnell.com/multicomp-pro/cfh05/fuse-holder-enclosed-screw-250v/dp/1437178",
+   "date": "2026-12-30",
+   "price_basis": "search result, British shop; no US price seen"
+  },
+  {
+   "name": "Fuse 3 A, 5 x 20 mm, slow",
+   "qty": 1,
+   "usd_each": null,
+   "url": null,
+   "date": null,
+   "price_basis": "N/A"
+  },
+  {
+   "name": "USB A to USB-C data cable, 0.3 m",
+   "qty": 1,
+   "usd_each": 3.95,
+   "url": "https://www.adafruit.com/product/4473",
+   "date": "2026-12-30",
+   "price_basis": "shop page"
+  }
+ ],
+ "fasteners": [],
+ "print": {
+  "plates": [
+   {
+    "file": "cad/one_board/plate_one_board.3mf",
+    "minutes": 135,
+    "g": 75.4
+   }
+  ],
+  "without": [
+   {
+    "file": "cad/plates/plate_1_adapter.3mf",
+    "parts": [
+     "switch_cover"
+    ],
+    "minutes": 137,
+    "g": 93.9
+   },
+   {
+    "file": "cad/plates/plate_4_box_samples.3mf",
+    "parts": [
+     "controller_box"
+    ],
+    "minutes": 78,
+    "g": 47.4
+   },
+   {
+    "file": "cad/motor_stand/plates/plate_1_motor_base.3mf",
+    "parts": [
+     "ms_driver_box"
+    ],
+    "minutes": 168,
+    "g": 78.9
+   }
+  ]
+ }
+}

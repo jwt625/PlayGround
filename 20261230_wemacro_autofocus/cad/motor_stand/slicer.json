@@ -1,0 +1,24 @@
+{
+ "date": "2026-12-31",
+ "how": "Bambu Studio command line, A1 mini, PLA Basic, 0.2 mm layers, 4 walls, 25 percent infill, no support",
+ "plates": [
+  {
+   "file": "cad/motor_stand/plates/plate_1_motor_base.3mf",
+   "minutes": 221,
+   "g": 113.1
+  },
+  {
+   "file": "cad/motor_stand/plates/plate_2_motor_top.3mf",
+   "minutes": 132,
+   "g": 62.8
+  }
+ ],
+ "minutes": 354,
+ "g": 175.9,
+ "g_per_cm3": 0.86,
+ "manual_parts_not_needed": {
+  "parts": "stand_base, tilt_rocker, turntable, two rim_clamp",
+  "minutes": 193,
+  "g": 109.1
+ }
+}

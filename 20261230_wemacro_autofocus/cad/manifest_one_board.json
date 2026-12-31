@@ -1,0 +1,641 @@
+{
+ "parts": [
+  {
+   "id": "one_box",
+   "name": "Box for one controller board",
+   "file": "cad/one_board/one_box.stl",
+   "kind": "printed",
+   "color": "#d5d8dd",
+   "metal": 0.0,
+   "rough": 0.75,
+   "pos": [
+    -131.4,
+    80.0,
+    0.0
+   ],
+   "rot": [
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "group": "one_board",
+   "qty": 1,
+   "follows": null,
+   "setup": "both",
+   "step": 5,
+   "explode": [
+    -60.0,
+    0.0,
+    60.0
+   ],
+   "cable_exit": [
+    {
+     "pos": [
+      -91.0,
+      65.2,
+      13.0
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "pos": [
+      -91.0,
+      52.1,
+      13.0
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "pos": [
+      -91.0,
+      39.0,
+      13.0
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "pos": [
+      -91.0,
+      25.9,
+      13.0
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "pos": [
+      -91.0,
+      89.25,
+      16.0
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "pos": [
+      -113.0,
+      -8.0,
+      10.6
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ]
+    },
+    {
+     "pos": [
+      -103.4,
+      118.4,
+      7.5
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "one_board",
+   "name": "Controller board for four motors, SKR Pico",
+   "file": "cad/one_board/board_skr.stl",
+   "kind": "bought",
+   "color": "#2b3038",
+   "metal": 0.1,
+   "rough": 0.6,
+   "pos": [
+    -161.7,
+    78.0,
+    7.4
+   ],
+   "rot": [
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "group": "one_board",
+   "qty": 1,
+   "follows": null,
+   "setup": "both",
+   "step": 5,
+   "explode": [
+    -60.0,
+    0.0,
+    100.0
+   ]
+  },
+  {
+   "id": "one_board_screw_1",
+   "name": "M2.5 x 6 screw",
+   "file": "cad/bought/screw_m2.5x6.stl",
+   "kind": "bought",
+   "color": "#b9bdc4",
+   "metal": 1.0,
+   "rough": 0.35,
+   "pos": [
+    -158.2,
+    74.5,
+    9.0
+   ],
+   "rot": [
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "group": "one_board",
+   "qty": 1,
+   "follows": null,
+   "setup": "both",
+   "step": 5,
+   "explode": [
+    -60.0,
+    0.0,
+    120.0
+   ]
+  },
+  {
+   "id": "one_board_screw_2",
+   "name": "M2.5 x 6 screw",
+   "file": "cad/bought/screw_m2.5x6.stl",
+   "kind": "bought",
+   "color": "#b9bdc4",
+   "metal": 1.0,
+   "rough": 0.35,
+   "pos": [
+    -158.2,
+    16.5,
+    9.0
+   ],
+   "rot": [
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "group": "one_board",
+   "qty": 1,
+   "follows": null,
+   "setup": "both",
+   "step": 5,
+   "explode": [
+    -60.0,
+    0.0,
+    120.0
+   ]
+  },
+  {
+   "id": "one_board_screw_3",
+   "name": "M2.5 x 6 screw",
+   "file": "cad/bought/screw_m2.5x6.stl",
+   "kind": "bought",
+   "color": "#b9bdc4",
+   "metal": 1.0,
+   "rough": 0.35,
+   "pos": [
+    -109.2,
+    74.5,
+    9.0
+   ],
+   "rot": [
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "group": "one_board",
+   "qty": 1,
+   "follows": null,
+   "setup": "both",
+   "step": 5,
+   "explode": [
+    -60.0,
+    0.0,
+    120.0
+   ]
+  },
+  {
+   "id": "one_board_screw_4",
+   "name": "M2.5 x 6 screw",
+   "file": "cad/bought/screw_m2.5x6.stl",
+   "kind": "bought",
+   "color": "#b9bdc4",
+   "metal": 1.0,
+   "rough": 0.35,
+   "pos": [
+    -109.2,
+    16.5,
+    9.0
+   ],
+   "rot": [
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "group": "one_board",
+   "qty": 1,
+   "follows": null,
+   "setup": "both",
+   "step": 5,
+   "explode": [
+    -60.0,
+    0.0,
+    120.0
+   ]
+  },
+  {
+   "id": "one_plugs",
+   "name": "Ten plugs, JST XH",
+   "file": "cad/one_board/plugs_skr.stl",
+   "kind": "bought",
+   "color": "#e4e0d4",
+   "metal": 0.0,
+   "rough": 0.6,
+   "pos": [
+    -161.7,
+    78.0,
+    7.4
+   ],
+   "rot": [
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "group": "one_board",
+   "qty": 1,
+   "follows": null,
+   "setup": "both",
+   "step": 5,
+   "explode": [
+    -60.0,
+    0.0,
+    120.0
+   ]
+  },
+  {
+   "id": "one_power_switch",
+   "name": "24 V motor power switch, NKK S1A",
+   "file": "cad/bought/power_switch.stl",
+   "kind": "bought",
+   "color": "#d4d7dc",
+   "metal": 1.0,
+   "rough": 0.25,
+   "pos": [
+    -123.4,
+    115.4,
+    14.4
+   ],
+   "rot": [
+    [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ]
+   ],
+   "group": "one_board",
+   "qty": 1,
+   "follows": null,
+   "setup": "both",
+   "step": 5,
+   "explode": [
+    -60.0,
+    0.0,
+    120.0
+   ]
+  },
+  {
+   "id": "one_fuse",
+   "name": "Fuse holder with a 3 A fuse",
+   "file": "cad/one_board/fuse_holder.stl",
+   "kind": "bought",
+   "color": "#1c1d20",
+   "metal": 0.0,
+   "rough": 0.6,
+   "pos": [
+    -156.4,
+    118.4,
+    14.0
+   ],
+   "rot": [
+    [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ]
+   ],
+   "group": "one_board",
+   "qty": 1,
+   "follows": null,
+   "setup": "both",
+   "step": 5,
+   "explode": [
+    -60.0,
+    45.0,
+    60.0
+   ]
+  },
+  {
+   "id": "one_cover",
+   "name": "Cover of the switch end, one board",
+   "file": "cad/one_board/one_cover.stl",
+   "kind": "printed",
+   "color": "#d5d8dd",
+   "metal": 0.0,
+   "rough": 0.75,
+   "pos": [
+    -131.4,
+    80.0,
+    28.4
+   ],
+   "rot": [
+    [
+     0.0,
+     -1.0,
+     -0.0
+    ],
+    [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   ],
+   "group": "one_board",
+   "qty": 1,
+   "follows": null,
+   "setup": "both",
+   "step": 5,
+   "explode": [
+    -60.0,
+    0.0,
+    150.0
+   ]
+  },
+  {
+   "id": "one_cover_screw_1",
+   "name": "M2.5 x 6 screw",
+   "file": "cad/bought/screw_m2.5x6.stl",
+   "kind": "bought",
+   "color": "#b9bdc4",
+   "metal": 1.0,
+   "rough": 0.35,
+   "pos": [
+    -96.6,
+    112.2,
+    28.4
+   ],
+   "rot": [
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "group": "one_board",
+   "qty": 1,
+   "follows": null,
+   "setup": "both",
+   "step": 5,
+   "explode": [
+    -60.0,
+    0.0,
+    170.0
+   ]
+  },
+  {
+   "id": "one_cover_screw_2",
+   "name": "M2.5 x 6 screw",
+   "file": "cad/bought/screw_m2.5x6.stl",
+   "kind": "bought",
+   "color": "#b9bdc4",
+   "metal": 1.0,
+   "rough": 0.35,
+   "pos": [
+    -173.5,
+    112.2,
+    28.4
+   ],
+   "rot": [
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "group": "one_board",
+   "qty": 1,
+   "follows": null,
+   "setup": "both",
+   "step": 5,
+   "explode": [
+    -60.0,
+    0.0,
+    170.0
+   ]
+  }
+ ],
+ "replaces_ids": [
+  "controller_box",
+  "tic_1",
+  "tic_1_screw_1",
+  "tic_1_screw_2",
+  "tic_2",
+  "tic_2_screw_1",
+  "tic_2_screw_2",
+  "cap_1",
+  "cap_2",
+  "power_switch",
+  "switch_cover",
+  "switch_cover_screw_1",
+  "switch_cover_screw_2",
+  "lid_screw_3",
+  "lid_insert_3",
+  "ms_driver_box",
+  "tic_3",
+  "tic_3_screw_1",
+  "tic_3_screw_2",
+  "ms_cap_3",
+  "tic_4",
+  "tic_4_screw_1",
+  "tic_4_screw_2",
+  "ms_cap_4",
+  "ms_pi_box",
+  "ms_pi_board",
+  "ms_pi_screw_1",
+  "ms_pi_screw_2",
+  "ms_pi_screw_3",
+  "ms_pi_screw_4",
+  "ms_pi_cover",
+  "ms_pi_cover_nut_1",
+  "ms_pi_cover_screw_1",
+  "ms_pi_cover_nut_2",
+  "ms_pi_cover_screw_2",
+  "ms_pi_cover_nut_3",
+  "ms_pi_cover_screw_3",
+  "ms_lid_screw_1",
+  "ms_lid_screw_2",
+  "ms_lid_screw_3"
+ ],
+ "back_ids": [
+  "pi_box",
+  "pi_board",
+  "pi_screw_1",
+  "pi_screw_2",
+  "pi_screw_3",
+  "pi_screw_4",
+  "pi_cover",
+  "pi_cover_nut_1",
+  "pi_cover_screw_1",
+  "pi_cover_nut_2",
+  "pi_cover_screw_2",
+  "pi_cover_nut_3",
+  "pi_cover_screw_3",
+  "lid_screw_1",
+  "lid_screw_2"
+ ]
+}

@@ -1,0 +1,3980 @@
+[
+ {
+  "id": "ms_base",
+  "name": "Stand base with tilt motor seat",
+  "file": "cad/motor_stand/ms_base.stl",
+  "kind": "printed",
+  "color": "#2b2d31",
+  "metal": 0.0,
+  "rough": 0.85,
+  "pos": [
+   -0.12,
+   15.3,
+   52.0
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "x",
+  "setup": "mpe",
+  "step": 6,
+  "explode": [
+   0.0,
+   0.0,
+   60.0
+  ]
+ },
+ {
+  "id": "ms_base_screw_1",
+  "name": "M4 x 8 screw",
+  "file": "cad/bought/screw_m4x8.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   45.0,
+   -45.0,
+   55.0
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "x",
+  "setup": "mpe",
+  "step": 6,
+  "explode": [
+   0.0,
+   0.0,
+   90.0
+  ]
+ },
+ {
+  "id": "ms_base_screw_2",
+  "name": "M4 x 8 screw",
+  "file": "cad/bought/screw_m4x8.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   45.0,
+   45.0,
+   55.0
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "x",
+  "setup": "mpe",
+  "step": 6,
+  "explode": [
+   0.0,
+   0.0,
+   90.0
+  ]
+ },
+ {
+  "id": "ms_base_screw_3",
+  "name": "M4 x 8 screw",
+  "file": "cad/bought/screw_m4x8.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -45.0,
+   45.0,
+   55.0
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "x",
+  "setup": "mpe",
+  "step": 6,
+  "explode": [
+   0.0,
+   0.0,
+   90.0
+  ]
+ },
+ {
+  "id": "ms_base_screw_4",
+  "name": "M4 x 8 screw",
+  "file": "cad/bought/screw_m4x8.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -25.0,
+   0.0,
+   55.0
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "x",
+  "setup": "mpe",
+  "step": 6,
+  "explode": [
+   0.0,
+   0.0,
+   90.0
+  ]
+ },
+ {
+  "id": "ms_tilt_motor",
+  "name": "NEMA 11 motor, tilt",
+  "file": "cad/bought/motor_nema11.stl",
+  "kind": "bought",
+  "color": "#1c1d20",
+  "metal": 0.0,
+  "rough": 0.6,
+  "pos": [
+   -19.74,
+   -29.476,
+   85.4911
+  ],
+  "rot": [
+   [
+    0.0,
+    -0.0,
+    1.0
+   ],
+   [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "x",
+  "setup": "mpe",
+  "step": 7,
+  "explode": [
+   -80.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "id": "ms_tilt_motor_screw_1",
+  "name": "M2.5 x 6 screw",
+  "file": "cad/motor_stand/screw_m2.5x6.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -15.74,
+   -40.976,
+   96.9911
+  ],
+  "rot": [
+   [
+    0.0,
+    -0.0,
+    1.0
+   ],
+   [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "x",
+  "setup": "mpe",
+  "step": 7,
+  "explode": [
+   60.0,
+   -0.0,
+   0.0
+  ]
+ },
+ {
+  "id": "ms_tilt_motor_screw_2",
+  "name": "M2.5 x 6 screw",
+  "file": "cad/motor_stand/screw_m2.5x6.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -15.74,
+   -17.976,
+   96.9911
+  ],
+  "rot": [
+   [
+    0.0,
+    -0.0,
+    1.0
+   ],
+   [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "x",
+  "setup": "mpe",
+  "step": 7,
+  "explode": [
+   60.0,
+   -0.0,
+   0.0
+  ]
+ },
+ {
+  "id": "ms_tilt_motor_screw_3",
+  "name": "M2.5 x 6 screw",
+  "file": "cad/motor_stand/screw_m2.5x6.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -15.74,
+   -17.976,
+   73.9911
+  ],
+  "rot": [
+   [
+    0.0,
+    -0.0,
+    1.0
+   ],
+   [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "x",
+  "setup": "mpe",
+  "step": 7,
+  "explode": [
+   60.0,
+   -0.0,
+   0.0
+  ]
+ },
+ {
+  "id": "ms_tilt_pinion",
+  "name": "Pinion, tilt",
+  "file": "cad/motor_stand/ms_pinion_tilt.stl",
+  "kind": "printed",
+  "color": "#d5d8dd",
+  "metal": 0.0,
+  "rough": 0.75,
+  "pos": [
+   -17.34,
+   -29.476,
+   85.4911
+  ],
+  "rot": [
+   [
+    0.0,
+    -0.0,
+    1.0
+   ],
+   [
+    0.656059,
+    -0.75471,
+    -0.0
+   ],
+   [
+    0.75471,
+    0.656059,
+    0.0
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "ms_tilt_pinion",
+  "setup": "mpe",
+  "step": 7,
+  "explode": [
+   -60.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "id": "ms_tilt_pinion_setscrew",
+  "name": "M3 x 6 set screw",
+  "file": "cad/bought/setscrew_m3x6.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -11.64,
+   -24.2276,
+   91.5287
+  ],
+  "rot": [
+   [
+    -1.0,
+    -0.0,
+    0.0
+   ],
+   [
+    0.0,
+    -0.75471,
+    0.656059
+   ],
+   [
+    0.0,
+    0.656059,
+    0.75471
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "ms_tilt_pinion",
+  "setup": "mpe",
+  "step": 7,
+  "explode": [
+   0.0,
+   16.401,
+   18.868
+  ]
+ },
+ {
+  "id": "ms_tilt_pinion_nut",
+  "name": "M3 nut",
+  "file": "cad/bought/nut_m3.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -11.64,
+   -27.0552,
+   88.2759
+  ],
+  "rot": [
+   [
+    -1.0,
+    -0.0,
+    0.0
+   ],
+   [
+    0.0,
+    -0.75471,
+    0.656059
+   ],
+   [
+    0.0,
+    0.656059,
+    0.75471
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "ms_tilt_pinion",
+  "setup": "mpe",
+  "step": 7,
+  "explode": [
+   -75.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "id": "ms_tilt_switch",
+  "name": "Home switch, tilt",
+  "file": "cad/bought/switch_ss5gl.stl",
+  "kind": "bought",
+  "color": "#1c1d20",
+  "metal": 0.0,
+  "rough": 0.6,
+  "pos": [
+   21.5,
+   1.5,
+   100.8538
+  ],
+  "rot": [
+   [
+    -0.0,
+    0.0,
+    -1.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "x",
+  "setup": "mpe",
+  "step": 7,
+  "explode": [
+   40.0,
+   -0.0,
+   -0.0
+  ]
+ },
+ {
+  "id": "ms_tilt_switch_screw_1",
+  "name": "M2 x 12 screw",
+  "file": "cad/bought/screw_m2x12.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   21.5,
+   -3.6,
+   103.3538
+  ],
+  "rot": [
+   [
+    0.0,
+    -0.0,
+    1.0
+   ],
+   [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "x",
+  "setup": "mpe",
+  "step": 7,
+  "explode": [
+   60.0,
+   -0.0,
+   0.0
+  ]
+ },
+ {
+  "id": "ms_tilt_switch_nut_1",
+  "name": "M2 nut",
+  "file": "cad/bought/nut_m2.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   9.5,
+   -3.6,
+   103.3538
+  ],
+  "rot": [
+   [
+    0.0,
+    -0.0,
+    1.0
+   ],
+   [
+    0.866025,
+    -0.5,
+    -0.0
+   ],
+   [
+    0.5,
+    0.866025,
+    0.0
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "x",
+  "setup": "mpe",
+  "step": 7,
+  "explode": [
+   -25.0,
+   0.0,
+   -0.0
+  ]
+ },
+ {
+  "id": "ms_tilt_switch_screw_2",
+  "name": "M2 x 12 screw",
+  "file": "cad/bought/screw_m2x12.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   21.5,
+   -13.1,
+   103.3538
+  ],
+  "rot": [
+   [
+    0.0,
+    -0.0,
+    1.0
+   ],
+   [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "x",
+  "setup": "mpe",
+  "step": 7,
+  "explode": [
+   60.0,
+   -0.0,
+   0.0
+  ]
+ },
+ {
+  "id": "ms_tilt_switch_nut_2",
+  "name": "M2 nut",
+  "file": "cad/bought/nut_m2.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   9.5,
+   -13.1,
+   103.3538
+  ],
+  "rot": [
+   [
+    0.0,
+    -0.0,
+    1.0
+   ],
+   [
+    0.866025,
+    -0.5,
+    -0.0
+   ],
+   [
+    0.5,
+    0.866025,
+    0.0
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "x",
+  "setup": "mpe",
+  "step": 7,
+  "explode": [
+   -25.0,
+   0.0,
+   -0.0
+  ]
+ },
+ {
+  "id": "ms_friction_nut",
+  "name": "M4 nut",
+  "file": "cad/bought/nut_m4.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -34.42,
+   -9.2964,
+   84.2529
+  ],
+  "rot": [
+   [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    -0.0,
+    0.0
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "x",
+  "setup": "mpe",
+  "step": 7,
+  "explode": [
+   0.0,
+   0.0,
+   30.0
+  ]
+ },
+ {
+  "id": "ms_friction_disc",
+  "name": "Friction disc, tilt",
+  "file": "cad/motor_stand/ms_friction_disc.stl",
+  "kind": "printed",
+  "color": "#d5d8dd",
+  "metal": 0.0,
+  "rough": 0.75,
+  "pos": [
+   -29.59,
+   -9.2964,
+   84.2529
+  ],
+  "rot": [
+   [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "x",
+  "setup": "mpe",
+  "step": 7,
+  "explode": [
+   30.0,
+   -0.0,
+   -0.0
+  ]
+ },
+ {
+  "id": "ms_friction_spring",
+  "name": "Friction spring, tilt",
+  "file": "cad/motor_stand/spring_friction_tilt.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -12.94,
+   -9.2964,
+   84.2529
+  ],
+  "rot": [
+   [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "x",
+  "setup": "mpe",
+  "step": 7,
+  "explode": [
+   40.0,
+   -0.0,
+   -0.0
+  ]
+ },
+ {
+  "id": "ms_friction_pad",
+  "name": "Friction pad, tilt",
+  "file": "cad/motor_stand/ms_friction_pad.stl",
+  "kind": "printed",
+  "color": "#d5d8dd",
+  "metal": 0.0,
+  "rough": 0.75,
+  "pos": [
+   -12.94,
+   -9.2964,
+   84.2529
+  ],
+  "rot": [
+   [
+    0.0,
+    -0.0,
+    1.0
+   ],
+   [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "x",
+  "setup": "mpe",
+  "step": 7,
+  "explode": [
+   50.0,
+   -0.0,
+   -0.0
+  ]
+ },
+ {
+  "id": "ms_friction_setscrew",
+  "name": "M4 x 16 set screw, tilt friction",
+  "file": "cad/motor_stand/setscrew_m4x16.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -47.19,
+   -9.2964,
+   84.2529
+  ],
+  "rot": [
+   [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "x",
+  "setup": "mpe",
+  "step": 7,
+  "explode": [
+   -40.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "id": "ms_friction_pad_film",
+  "name": "PTFE tape on the friction pad",
+  "file": "cad/motor_stand/ptfe_pad.stl",
+  "kind": "bought",
+  "color": "#1c1d20",
+  "metal": 0.0,
+  "rough": 0.6,
+  "pos": [
+   -7.09,
+   -9.2964,
+   84.2529
+  ],
+  "rot": [
+   [
+    0.0,
+    -0.0,
+    1.0
+   ],
+   [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "x",
+  "setup": "mpe",
+  "step": 7,
+  "explode": [
+   58.0,
+   -0.0,
+   -0.0
+  ]
+ },
+ {
+  "id": "ms_cheek_film",
+  "name": "PTFE tape on the cheek that carries the plate",
+  "file": "cad/motor_stand/ptfe_cheek.stl",
+  "kind": "bought",
+  "color": "#1c1d20",
+  "metal": 0.0,
+  "rough": 0.6,
+  "pos": [
+   -0.12,
+   15.3,
+   52.0
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "x",
+  "setup": "mpe",
+  "step": 7,
+  "explode": [
+   -12.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "id": "ms_tilt_plate",
+  "name": "Tilting plate with turn motor block",
+  "file": "cad/motor_stand/ms_tilt_plate.stl",
+  "kind": "printed",
+  "color": "#2b2d31",
+  "metal": 0.0,
+  "rough": 0.85,
+  "pos": [
+   0.0,
+   15.3,
+   119.0
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    1.0,
+    -0.0,
+    -0.0
+   ],
+   [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "tilt",
+  "setup": "mpe",
+  "step": 8,
+  "explode": [
+   0.0,
+   0.0,
+   90.0
+  ]
+ },
+ {
+  "id": "ms_sector",
+  "name": "Toothed sector, 156 teeth per turn",
+  "file": "cad/motor_stand/ms_sector.stl",
+  "kind": "printed",
+  "color": "#d5d8dd",
+  "metal": 0.0,
+  "rough": 0.75,
+  "pos": [
+   -1.0,
+   15.3,
+   137.0
+  ],
+  "rot": [
+   [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "tilt",
+  "setup": "mpe",
+  "step": 8,
+  "explode": [
+   -40.0,
+   0.0,
+   90.0
+  ]
+ },
+ {
+  "id": "ms_sector_screw_1",
+  "name": "M3 x 12 flat head screw",
+  "file": "cad/motor_stand/screw_m3x12_flat.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -6.885,
+   -6.6662,
+   107.8498
+  ],
+  "rot": [
+   [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "tilt",
+  "setup": "mpe",
+  "step": 8,
+  "explode": [
+   -80.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "id": "ms_sector_nut_1",
+  "name": "M3 nut",
+  "file": "cad/bought/nut_m3.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   5.05,
+   -6.6662,
+   107.8498
+  ],
+  "rot": [
+   [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "tilt",
+  "setup": "mpe",
+  "step": 8,
+  "explode": [
+   22.0,
+   -0.0,
+   -0.0
+  ]
+ },
+ {
+  "id": "ms_sector_screw_2",
+  "name": "M3 x 12 flat head screw",
+  "file": "cad/motor_stand/screw_m3x12_flat.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -6.885,
+   2.8163,
+   102.7012
+  ],
+  "rot": [
+   [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "tilt",
+  "setup": "mpe",
+  "step": 8,
+  "explode": [
+   -80.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "id": "ms_sector_nut_2",
+  "name": "M3 nut",
+  "file": "cad/bought/nut_m3.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   5.05,
+   2.8163,
+   102.7012
+  ],
+  "rot": [
+   [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "tilt",
+  "setup": "mpe",
+  "step": 8,
+  "explode": [
+   22.0,
+   -0.0,
+   -0.0
+  ]
+ },
+ {
+  "id": "ms_sector_screw_3",
+  "name": "M3 x 12 flat head screw",
+  "file": "cad/motor_stand/screw_m3x12_flat.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -6.885,
+   27.7837,
+   102.7012
+  ],
+  "rot": [
+   [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "tilt",
+  "setup": "mpe",
+  "step": 8,
+  "explode": [
+   -80.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "id": "ms_sector_nut_3",
+  "name": "M3 nut",
+  "file": "cad/bought/nut_m3.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   5.05,
+   27.7837,
+   102.7012
+  ],
+  "rot": [
+   [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "tilt",
+  "setup": "mpe",
+  "step": 8,
+  "explode": [
+   22.0,
+   -0.0,
+   -0.0
+  ]
+ },
+ {
+  "id": "ms_sector_screw_4",
+  "name": "M3 x 12 flat head screw",
+  "file": "cad/motor_stand/screw_m3x12_flat.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -6.885,
+   38.8114,
+   104.6393
+  ],
+  "rot": [
+   [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "tilt",
+  "setup": "mpe",
+  "step": 8,
+  "explode": [
+   -80.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "id": "ms_sector_nut_4",
+  "name": "M3 nut",
+  "file": "cad/bought/nut_m3.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   5.05,
+   38.8114,
+   104.6393
+  ],
+  "rot": [
+   [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "tilt",
+  "setup": "mpe",
+  "step": 8,
+  "explode": [
+   22.0,
+   -0.0,
+   -0.0
+  ]
+ },
+ {
+  "id": "ms_turn_motor",
+  "name": "NEMA 14 motor, turn",
+  "file": "cad/motor_stand/motor_nema14.stl",
+  "kind": "bought",
+  "color": "#1c1d20",
+  "metal": 0.0,
+  "rough": 0.6,
+  "pos": [
+   48.1,
+   15.3,
+   105.0
+  ],
+  "rot": [
+   [
+    -1.0,
+    -0.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "tilt",
+  "setup": "mpe",
+  "step": 8,
+  "explode": [
+   0,
+   0,
+   -70.0
+  ]
+ },
+ {
+  "id": "ms_turn_motor_screw_1",
+  "name": "M3 x 8 screw",
+  "file": "cad/bought/screw_m3x8.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   61.1,
+   2.3,
+   110.0
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "tilt",
+  "setup": "mpe",
+  "step": 8,
+  "explode": [
+   0.0,
+   0.0,
+   60.0
+  ]
+ },
+ {
+  "id": "ms_turn_motor_screw_2",
+  "name": "M3 x 8 screw",
+  "file": "cad/bought/screw_m3x8.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   35.1,
+   2.3,
+   110.0
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "tilt",
+  "setup": "mpe",
+  "step": 8,
+  "explode": [
+   0.0,
+   0.0,
+   60.0
+  ]
+ },
+ {
+  "id": "ms_turn_motor_screw_3",
+  "name": "M3 x 8 screw",
+  "file": "cad/bought/screw_m3x8.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   61.1,
+   28.3,
+   110.0
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "tilt",
+  "setup": "mpe",
+  "step": 8,
+  "explode": [
+   0.0,
+   0.0,
+   60.0
+  ]
+ },
+ {
+  "id": "ms_turn_motor_screw_4",
+  "name": "M3 x 8 screw",
+  "file": "cad/bought/screw_m3x8.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   35.1,
+   28.3,
+   110.0
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "tilt",
+  "setup": "mpe",
+  "step": 8,
+  "explode": [
+   0.0,
+   0.0,
+   60.0
+  ]
+ },
+ {
+  "id": "ms_turn_pinion",
+  "name": "Pinion, turn",
+  "file": "cad/motor_stand/ms_pinion.stl",
+  "kind": "printed",
+  "color": "#d5d8dd",
+  "metal": 0.0,
+  "rough": 0.75,
+  "pos": [
+   48.1,
+   15.3,
+   107.4
+  ],
+  "rot": [
+   [
+    -1.0,
+    -0.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "ms_turn_pinion",
+  "setup": "mpe",
+  "step": 8,
+  "explode": [
+   0.0,
+   0.0,
+   45.0
+  ]
+ },
+ {
+  "id": "ms_turn_pinion_setscrew",
+  "name": "M3 x 6 set screw",
+  "file": "cad/bought/setscrew_m3x6.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   40.1,
+   15.3,
+   113.1
+  ],
+  "rot": [
+   [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "ms_turn_pinion",
+  "setup": "mpe",
+  "step": 8,
+  "explode": [
+   -25.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "id": "ms_turn_pinion_nut",
+  "name": "M3 nut",
+  "file": "cad/bought/nut_m3.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   44.41,
+   15.3,
+   113.1
+  ],
+  "rot": [
+   [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "ms_turn_pinion",
+  "setup": "mpe",
+  "step": 8,
+  "explode": [
+   0.0,
+   0.0,
+   32.0
+  ]
+ },
+ {
+  "id": "ms_turn_switch",
+  "name": "Home switch, turn",
+  "file": "cad/bought/switch_ss5gl.stl",
+  "kind": "bought",
+  "color": "#1c1d20",
+  "metal": 0.0,
+  "rough": 0.6,
+  "pos": [
+   -18.8,
+   33.5,
+   108.5
+  ],
+  "rot": [
+   [
+    -0.0,
+    0.0,
+    -1.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "tilt",
+  "setup": "mpe",
+  "step": 8,
+  "explode": [
+   0.0,
+   0.0,
+   -35.0
+  ]
+ },
+ {
+  "id": "ms_turn_switch_screw_1",
+  "name": "M2 x 12 screw",
+  "file": "cad/bought/screw_m2x12.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -29.4,
+   28.4,
+   111.0
+  ],
+  "rot": [
+   [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "tilt",
+  "setup": "mpe",
+  "step": 8,
+  "explode": [
+   -40.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "id": "ms_turn_switch_nut_1",
+  "name": "M2 nut",
+  "file": "cad/bought/nut_m2.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -17.15,
+   28.4,
+   111.0
+  ],
+  "rot": [
+   [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "tilt",
+  "setup": "mpe",
+  "step": 8,
+  "explode": [
+   25.0,
+   -0.0,
+   -0.0
+  ]
+ },
+ {
+  "id": "ms_turn_switch_screw_2",
+  "name": "M2 x 12 screw",
+  "file": "cad/bought/screw_m2x12.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -29.4,
+   18.9,
+   111.0
+  ],
+  "rot": [
+   [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "tilt",
+  "setup": "mpe",
+  "step": 8,
+  "explode": [
+   -40.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "id": "ms_turn_switch_nut_2",
+  "name": "M2 nut",
+  "file": "cad/bought/nut_m2.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -17.15,
+   18.9,
+   111.0
+  ],
+  "rot": [
+   [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "tilt",
+  "setup": "mpe",
+  "step": 8,
+  "explode": [
+   25.0,
+   -0.0,
+   -0.0
+  ]
+ },
+ {
+  "id": "ms_lock_washer_1",
+  "name": "M4 washer",
+  "file": "cad/bought/washer_m4.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -15.34,
+   -20.371,
+   104.8817
+  ],
+  "rot": [
+   [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "x",
+  "setup": "mpe",
+  "step": 9,
+  "explode": [
+   -35.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "id": "ms_lock_screw_1",
+  "name": "M4 x 35 screw, tilt guide and lock",
+  "file": "cad/bought/screw_m4x35.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -16.14,
+   -20.371,
+   104.8817
+  ],
+  "rot": [
+   [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "x",
+  "setup": "mpe",
+  "step": 9,
+  "explode": [
+   -75.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "id": "ms_lock_nut_1",
+  "name": "M4 lock nut",
+  "file": "cad/motor_stand/nut_m4_nyloc.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   9.9,
+   -20.371,
+   104.8817
+  ],
+  "rot": [
+   [
+    0.0,
+    -0.0,
+    1.0
+   ],
+   [
+    0.866025,
+    -0.5,
+    -0.0
+   ],
+   [
+    0.5,
+    0.866025,
+    0.0
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "x",
+  "setup": "mpe",
+  "step": 9,
+  "explode": [
+   35.0,
+   -0.0,
+   0.0
+  ]
+ },
+ {
+  "id": "ms_lock_washer_2",
+  "name": "M4 washer",
+  "file": "cad/bought/washer_m4.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -15.34,
+   9.4503,
+   89.3578
+  ],
+  "rot": [
+   [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "x",
+  "setup": "mpe",
+  "step": 9,
+  "explode": [
+   -35.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "id": "ms_lock_screw_2",
+  "name": "M4 x 35 screw, tilt guide and lock",
+  "file": "cad/bought/screw_m4x35.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -16.14,
+   9.4503,
+   89.3578
+  ],
+  "rot": [
+   [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "x",
+  "setup": "mpe",
+  "step": 9,
+  "explode": [
+   -75.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "id": "ms_lock_nut_2",
+  "name": "M4 lock nut",
+  "file": "cad/motor_stand/nut_m4_nyloc.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   9.9,
+   9.4503,
+   89.3578
+  ],
+  "rot": [
+   [
+    0.0,
+    -0.0,
+    1.0
+   ],
+   [
+    0.866025,
+    -0.5,
+    -0.0
+   ],
+   [
+    0.5,
+    0.866025,
+    0.0
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "x",
+  "setup": "mpe",
+  "step": 9,
+  "explode": [
+   35.0,
+   -0.0,
+   0.0
+  ]
+ },
+ {
+  "id": "ms_table_washer",
+  "name": "M5 washer",
+  "file": "cad/motor_stand/washer_m5.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   0.0,
+   15.3,
+   111.8
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "turn",
+  "setup": "mpe",
+  "step": 8,
+  "explode": [
+   -40.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "id": "ms_table_spring",
+  "name": "Friction spring, turn",
+  "file": "cad/motor_stand/spring_friction_turn.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   0.0,
+   15.3,
+   105.25
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "turn",
+  "setup": "mpe",
+  "step": 8,
+  "explode": [
+   -48.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "id": "ms_table_collar",
+  "name": "Friction collar, turn",
+  "file": "cad/motor_stand/ms_friction_collar.stl",
+  "kind": "printed",
+  "color": "#d5d8dd",
+  "metal": 0.0,
+  "rough": 0.75,
+  "pos": [
+   0.0,
+   15.3,
+   105.25
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    1.0,
+    -0.0,
+    -0.0
+   ],
+   [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "turn",
+  "setup": "mpe",
+  "step": 8,
+  "explode": [
+   -56.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "id": "ms_table_nut",
+  "name": "M5 lock nut",
+  "file": "cad/bought/nut_m5_nyloc.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   0.0,
+   15.3,
+   104.3
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    1.0,
+    -0.0,
+    -0.0
+   ],
+   [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "turn",
+  "setup": "mpe",
+  "step": 8,
+  "explode": [
+   -64.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "id": "ms_table",
+  "name": "Turntable, 80 teeth",
+  "file": "cad/motor_stand/ms_table.stl",
+  "kind": "printed",
+  "color": "#2b2d31",
+  "metal": 0.0,
+  "rough": 0.85,
+  "pos": [
+   0.0,
+   15.3,
+   119.0
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "turn",
+  "setup": "mpe",
+  "step": 10,
+  "explode": [
+   0.0,
+   0.0,
+   60.0
+  ]
+ },
+ {
+  "id": "ms_table_bolt",
+  "name": "M5 x 25 hex bolt",
+  "file": "cad/motor_stand/bolt_m5x25_hex.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   0.0,
+   15.3,
+   122.0
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "turn",
+  "setup": "mpe",
+  "step": 10,
+  "explode": [
+   0.0,
+   0.0,
+   90.0
+  ]
+ },
+ {
+  "id": "ms_table_lock_nut",
+  "name": "M3 lock nut",
+  "file": "cad/bought/nut_m3_nyloc.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -18.78,
+   25.5,
+   130.6
+  ],
+  "rot": [
+   [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    -0.0,
+    0.0
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "turn",
+  "setup": "mpe",
+  "step": 10,
+  "explode": [
+   0.0,
+   0.0,
+   85.0
+  ]
+ },
+ {
+  "id": "ms_table_setscrew",
+  "name": "M3 x 8 set screw",
+  "file": "cad/bought/setscrew_m3x8.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -24.25,
+   25.5,
+   130.6
+  ],
+  "rot": [
+   [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  ],
+  "group": "motor_stand",
+  "qty": 1,
+  "follows": "turn",
+  "setup": "mpe",
+  "step": 10,
+  "explode": [
+   -40.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "id": "carrier_osfp",
+  "name": "Module carrier, OSFP",
+  "file": "cad/printed/carrier_osfp.stl",
+  "kind": "printed",
+  "color": "#2b2d31",
+  "metal": 0.0,
+  "rough": 0.85,
+  "pos": [
+   0.0,
+   15.3,
+   127.0
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": "slide",
+  "setup": "mpe",
+  "step": 11,
+  "explode": [
+   0.0,
+   120.0,
+   0.0
+  ]
+ },
+ {
+  "id": "module_osfp",
+  "name": "Opened OSFP module, simplified",
+  "file": "cad/bought/module_osfp.stl",
+  "kind": "existing",
+  "color": "#a9a69f",
+  "metal": 0.9,
+  "rough": 0.4,
+  "pos": [
+   -0.0,
+   -30.68,
+   137.0
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": "slide",
+  "setup": "mpe",
+  "step": 11,
+  "explode": [
+   0.0,
+   120.0,
+   45.0
+  ]
+ },
+ {
+  "id": "module_osfp_board",
+  "name": "Module board, simplified",
+  "file": "cad/bought/module_osfp_board.stl",
+  "kind": "existing",
+  "color": "#1f5a3c",
+  "metal": 0.1,
+  "rough": 0.6,
+  "pos": [
+   -0.0,
+   -30.68,
+   137.0
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": "slide",
+  "setup": "mpe",
+  "step": 11,
+  "explode": [
+   0.0,
+   120.0,
+   60.0
+  ]
+ },
+ {
+  "id": "front_stop_osfp",
+  "name": "Front stop, OSFP",
+  "file": "cad/printed/front_stop.stl",
+  "kind": "printed",
+  "color": "#2b2d31",
+  "metal": 0.0,
+  "rough": 0.85,
+  "pos": [
+   0.0,
+   60.13,
+   130.2
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": "slide",
+  "setup": "mpe",
+  "step": 11,
+  "explode": [
+   0.0,
+   150.0,
+   30.0
+  ]
+ },
+ {
+  "id": "front_stop_osfp_screw_1",
+  "name": "M2 x 5 screw",
+  "file": "cad/bought/screw_m2x5.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   12.0,
+   63.33,
+   132.3
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": "slide",
+  "setup": "mpe",
+  "step": 11,
+  "explode": [
+   0.0,
+   150.0,
+   50.0
+  ]
+ },
+ {
+  "id": "front_stop_osfp_nut_1",
+  "name": "M2 nut",
+  "file": "cad/bought/nut_m2.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   12.0,
+   63.33,
+   127.05
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": "slide",
+  "setup": "mpe",
+  "step": 11,
+  "explode": [
+   0.0,
+   150.0,
+   -20.0
+  ]
+ },
+ {
+  "id": "front_stop_osfp_screw_2",
+  "name": "M2 x 5 screw",
+  "file": "cad/bought/screw_m2x5.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -12.0,
+   63.33,
+   132.3
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": "slide",
+  "setup": "mpe",
+  "step": 11,
+  "explode": [
+   0.0,
+   150.0,
+   50.0
+  ]
+ },
+ {
+  "id": "front_stop_osfp_nut_2",
+  "name": "M2 nut",
+  "file": "cad/bought/nut_m2.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -12.0,
+   63.33,
+   127.05
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": "slide",
+  "setup": "mpe",
+  "step": 11,
+  "explode": [
+   0.0,
+   150.0,
+   -20.0
+  ]
+ },
+ {
+  "id": "ms_driver_box",
+  "name": "Second controller box, on top of the first",
+  "file": "cad/motor_stand/ms_driver_box.stl",
+  "kind": "printed",
+  "color": "#d5d8dd",
+  "metal": 0.0,
+  "rough": 0.75,
+  "pos": [
+   -131.4,
+   80.0,
+   26.4
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "motor_stand_controller",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 5,
+  "explode": [
+   0.0,
+   0.0,
+   80.0
+  ],
+  "cable_exit": [
+   {
+    "pos": [
+     -91.0,
+     57.0,
+     46.8
+    ],
+    "dir": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "pos": [
+     -91.0,
+     31.0,
+     46.8
+    ],
+    "dir": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "pos": [
+     -91.0,
+     5.0,
+     46.8
+    ],
+    "dir": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "pos": [
+     -133.8,
+     45.0,
+     35.8
+    ],
+    "dir": [
+     -1.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "pos": [
+     -133.8,
+     -7.5,
+     35.8
+    ],
+    "dir": [
+     -1.0,
+     0.0,
+     0.0
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tic_3",
+  "name": "Pololu Tic T500, tilt",
+  "file": "cad/bought/tic_t500.stl",
+  "kind": "bought",
+  "color": "#8a1f24",
+  "metal": 0.1,
+  "rough": 0.6,
+  "pos": [
+   -103.1,
+   37.4,
+   32.8
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "motor_stand_controller",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 5,
+  "explode": [
+   0.0,
+   0.0,
+   110.0
+  ]
+ },
+ {
+  "id": "tic_3_screw_1",
+  "name": "M2 x 6 screw",
+  "file": "cad/bought/screw_m2x6.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -105.6,
+   42.5,
+   34.37
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "motor_stand_controller",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 5,
+  "explode": [
+   0.0,
+   0.0,
+   130.0
+  ]
+ },
+ {
+  "id": "tic_3_screw_2",
+  "name": "M2 x 6 screw",
+  "file": "cad/bought/screw_m2x6.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -127.3,
+   73.0,
+   34.37
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "motor_stand_controller",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 5,
+  "explode": [
+   0.0,
+   0.0,
+   130.0
+  ]
+ },
+ {
+  "id": "ms_cap_3",
+  "name": "Capacitor 100 uF 50 V, driver 3",
+  "file": "cad/bought/cap_100u.stl",
+  "kind": "bought",
+  "color": "#1c1d20",
+  "metal": 0.0,
+  "rough": 0.6,
+  "pos": [
+   -121.4,
+   30.1,
+   32.8
+  ],
+  "rot": [
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    -0.0,
+    0.0
+   ]
+  ],
+  "group": "motor_stand_controller",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 5,
+  "explode": [
+   0.0,
+   0.0,
+   110.0
+  ]
+ },
+ {
+  "id": "tic_4",
+  "name": "Pololu Tic T500, turn",
+  "file": "cad/bought/tic_t500.stl",
+  "kind": "bought",
+  "color": "#8a1f24",
+  "metal": 0.1,
+  "rough": 0.6,
+  "pos": [
+   -103.1,
+   -15.1,
+   32.8
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "motor_stand_controller",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 5,
+  "explode": [
+   0.0,
+   0.0,
+   110.0
+  ]
+ },
+ {
+  "id": "tic_4_screw_1",
+  "name": "M2 x 6 screw",
+  "file": "cad/bought/screw_m2x6.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -105.6,
+   -10.0,
+   34.37
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "motor_stand_controller",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 5,
+  "explode": [
+   0.0,
+   0.0,
+   130.0
+  ]
+ },
+ {
+  "id": "tic_4_screw_2",
+  "name": "M2 x 6 screw",
+  "file": "cad/bought/screw_m2x6.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -127.3,
+   20.5,
+   34.37
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "motor_stand_controller",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 5,
+  "explode": [
+   0.0,
+   0.0,
+   130.0
+  ]
+ },
+ {
+  "id": "ms_cap_4",
+  "name": "Capacitor 100 uF 50 V, driver 4",
+  "file": "cad/bought/cap_100u.stl",
+  "kind": "bought",
+  "color": "#1c1d20",
+  "metal": 0.0,
+  "rough": 0.6,
+  "pos": [
+   -107.9,
+   30.1,
+   32.8
+  ],
+  "rot": [
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    -0.0,
+    0.0
+   ]
+  ],
+  "group": "motor_stand_controller",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 5,
+  "explode": [
+   0.0,
+   0.0,
+   110.0
+  ]
+ },
+ {
+  "id": "ms_pi_box",
+  "name": "Raspberry Pi tray, closes the controller box",
+  "file": "cad/printed/pi_box.stl",
+  "kind": "printed",
+  "color": "#d5d8dd",
+  "metal": 0.0,
+  "rough": 0.75,
+  "pos": [
+   -131.4,
+   80.0,
+   52.8
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "motor_stand_controller",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 5,
+  "explode": [
+   0.0,
+   0.0,
+   150.0
+  ]
+ },
+ {
+  "id": "ms_pi_board",
+  "name": "Raspberry Pi 4 Model B",
+  "file": "cad/bought/pi4.stl",
+  "kind": "bought",
+  "color": "#1f5a3c",
+  "metal": 0.1,
+  "rough": 0.6,
+  "pos": [
+   -165.4,
+   65.6,
+   61.7
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "motor_stand_controller",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 5,
+  "explode": [
+   0.0,
+   0.0,
+   220.0
+  ],
+  "cable_exit": [
+   {
+    "pos": [
+     -156.4,
+     -22.4,
+     67.1
+    ],
+    "dir": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   {
+    "pos": [
+     -156.4,
+     -22.4,
+     75.1
+    ],
+    "dir": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   {
+    "pos": [
+     -138.4,
+     -22.4,
+     67.1
+    ],
+    "dir": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   {
+    "pos": [
+     -138.4,
+     -22.4,
+     75.1
+    ],
+    "dir": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   {
+    "pos": [
+     -166.7,
+     54.4,
+     64.7
+    ],
+    "dir": [
+     -1.0,
+     0.0,
+     0.0
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ms_pi_screw_1",
+  "name": "M2.5 x 6 screw",
+  "file": "cad/bought/screw_m2.5x6.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -161.9,
+   62.1,
+   63.1
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "motor_stand_controller",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 5,
+  "explode": [
+   0.0,
+   0.0,
+   245.0
+  ]
+ },
+ {
+  "id": "ms_pi_screw_2",
+  "name": "M2.5 x 6 screw",
+  "file": "cad/bought/screw_m2.5x6.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -161.9,
+   4.1,
+   63.1
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "motor_stand_controller",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 5,
+  "explode": [
+   0.0,
+   0.0,
+   245.0
+  ]
+ },
+ {
+  "id": "ms_pi_screw_3",
+  "name": "M2.5 x 6 screw",
+  "file": "cad/bought/screw_m2.5x6.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -112.9,
+   62.1,
+   63.1
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "motor_stand_controller",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 5,
+  "explode": [
+   0.0,
+   0.0,
+   245.0
+  ]
+ },
+ {
+  "id": "ms_pi_screw_4",
+  "name": "M2.5 x 6 screw",
+  "file": "cad/bought/screw_m2.5x6.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -112.9,
+   4.1,
+   63.1
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "motor_stand_controller",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 5,
+  "explode": [
+   0.0,
+   0.0,
+   245.0
+  ]
+ },
+ {
+  "id": "ms_pi_cover",
+  "name": "Raspberry Pi cover",
+  "file": "cad/printed/pi_cover.stl",
+  "kind": "printed",
+  "color": "#d5d8dd",
+  "metal": 0.0,
+  "rough": 0.75,
+  "pos": [
+   -131.4,
+   80.0,
+   80.2
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "motor_stand_controller",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 5,
+  "explode": [
+   0.0,
+   0.0,
+   270.0
+  ]
+ },
+ {
+  "id": "ms_pi_cover_nut_1",
+  "name": "M3 nut",
+  "file": "cad/bought/nut_m3.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -161.4,
+   75.0,
+   73.78
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "motor_stand_controller",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 5,
+  "explode": [
+   0.0,
+   25.0,
+   150.0
+  ]
+ },
+ {
+  "id": "ms_pi_cover_screw_1",
+  "name": "M3 x 10 screw",
+  "file": "cad/bought/screw_m3x10.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -161.4,
+   75.0,
+   82.2
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "motor_stand_controller",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 5,
+  "explode": [
+   0.0,
+   0.0,
+   295.0
+  ]
+ },
+ {
+  "id": "ms_pi_cover_nut_2",
+  "name": "M3 nut",
+  "file": "cad/bought/nut_m3.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -123.4,
+   75.0,
+   73.78
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "motor_stand_controller",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 5,
+  "explode": [
+   0.0,
+   25.0,
+   150.0
+  ]
+ },
+ {
+  "id": "ms_pi_cover_screw_2",
+  "name": "M3 x 10 screw",
+  "file": "cad/bought/screw_m3x10.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -123.4,
+   75.0,
+   82.2
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "motor_stand_controller",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 5,
+  "explode": [
+   0.0,
+   0.0,
+   295.0
+  ]
+ },
+ {
+  "id": "ms_pi_cover_nut_3",
+  "name": "M3 nut",
+  "file": "cad/bought/nut_m3.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -172.0,
+   -8.0,
+   73.78
+  ],
+  "rot": [
+   [
+    0.5,
+    0.866025,
+    0.0
+   ],
+   [
+    -0.866025,
+    0.5,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "motor_stand_controller",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 5,
+  "explode": [
+   -25.0,
+   0.0,
+   150.0
+  ]
+ },
+ {
+  "id": "ms_pi_cover_screw_3",
+  "name": "M3 x 10 screw",
+  "file": "cad/bought/screw_m3x10.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -172.0,
+   -8.0,
+   82.2
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "motor_stand_controller",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 5,
+  "explode": [
+   0.0,
+   0.0,
+   295.0
+  ]
+ },
+ {
+  "id": "ms_lid_screw_1",
+  "name": "M3 x 35 screw",
+  "file": "cad/motor_stand/screw_m3x35.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -96.8,
+   76.6,
+   55.2
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "motor_stand_controller",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 5,
+  "explode": [
+   0.0,
+   0.0,
+   180.0
+  ]
+ },
+ {
+  "id": "ms_lid_screw_2",
+  "name": "M3 x 35 screw",
+  "file": "cad/motor_stand/screw_m3x35.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -96.8,
+   -16.6,
+   55.2
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "motor_stand_controller",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 5,
+  "explode": [
+   0.0,
+   0.0,
+   180.0
+  ]
+ },
+ {
+  "id": "ms_lid_screw_3",
+  "name": "M3 x 35 screw",
+  "file": "cad/motor_stand/screw_m3x35.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -128.0,
+   30.1,
+   55.2
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "motor_stand_controller",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 5,
+  "explode": [
+   0.0,
+   0.0,
+   180.0
+  ]
+ }
+]

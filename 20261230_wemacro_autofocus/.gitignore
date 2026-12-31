@@ -4,3 +4,11 @@ logs/
 .ruff_cache/
 outputs/camera_link_*/
 outputs/autofocus_*/
+outputs/tile_run_*/
+.venv/
+node_modules/
+references/vendor/
+references/photos/
+web/data/
+outputs/shots/
+outputs/splat_run_*/

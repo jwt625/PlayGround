@@ -1,0 +1,40 @@
+# One controller board for all four motors, in one box, in place of four Pololu Tic T500 in two boxes. Second choice of the motorized version (DevLog-012).
+# Takes the BIGTREETECH SKR Pico V1.0 and our own board (DevLog-010): same outline, holes and connector sides. Every entry: v = value, basis = where it comes from.
+# Board frame: seen from the top, x along the 85 side, y along the 56 side, motor plugs at y = 56, USB-C and 24 V terminal at x = 85. mm. Nothing here has been measured on a real board.
+board:
+  size: {v: [85, 56], basis: "DevLog-010 section 1, SKR size drawing"}
+  corner: {v: 3, basis: "same"}
+  t: {v: 1.6, basis: "same, chosen for our own board"}
+  holes: {v: [[3.5, 3.5], [61.5, 3.5], [3.5, 52.5], [61.5, 52.5]], basis: "same, from the maker's STEP file; for M2.5, keep 6 dia free"}
+  motor_x: {v: [12.8, 25.9, 39.0, 52.1], basis: "same: turn, stage X, stage Y, tilt; 4 pins"}
+  switch2_x: {v: [11.2, 19.8], basis: "same: X inner, Y inner; 2 pins"}
+  switch3_x: {v: [29.7, 41.0, 52.5], basis: "same: X outer, Y outer, tilt; 3 pins"}
+  turn_own_x: {v: 70.0, basis: "same: turn switch on our own board, lying at the edge like the others"}
+  turn_skr: {v: [54, 12.5], basis: "same: turn switch on the SKR Pico, standing inside the board"}
+  usb_y: {v: 48.7, basis: "same"}
+  power_y: {v: 6.0, basis: "same; wires enter from +x, + is the lower one"}
+  over_edge: {v: 4.1, basis: "same: sockets over the long edges, largest of both boards"}
+  above_skr: {v: 10.1, basis: "same, without its heat sink, which is not in the maker's drawing: measure it"}
+  above_own: {v: 11.5, basis: "same"}
+  below: {v: 3.8, basis: "same: solder pins of the SKR"}
+plug:                   # JST XH
+  mated: {v: [11.5, 14.3], basis: "JST data sheet eXH, side entry: length of the socket, and of socket with plug; the plug stands out 2.8"}
+  height: {v: 6.1, basis: "same sheet, side entry above the board"}
+  standing: {v: 9.8, basis: "same sheet, standing socket with plug above the board"}
+  width: {v: 4.9, basis: "estimate: socket width beyond the outer pins, both sides together; check on the board"}
+  bend: {v: 5, basis: "estimate: room for the wires to turn behind a plug"}
+fuse:                   # 3 A, 5 x 20 mm, in a panel holder that opens from outside
+  hole: {v: [13.0, 14.0, 1.8], basis: "Multicomp Pro CFH05 data sheet 23/06/22, https://www.farnell.com/datasheets/3758119.pdf: hole, across the key, width of the key"}
+  cap: {v: [16.0, 11.0], basis: "same sheet: diameter and length outside"}
+  behind: {v: 23.2, basis: "same sheet: 34.2 over all less the 11.0 outside; from the outer face of the panel"}
+box:                    # frame of the present controller box: x away from the operator, y toward the stage, floor underside on z = 0
+  board_at: {v: [2.0, -30.3], basis: "chosen: lower left corner of the board. 13 to the end wall for the 24 V wires, 15 to the outer wall for switch plugs and wires, 12.3 to the stage wall for motor plugs"}
+  post: {v: 5.0, basis: "DevLog-010: leave 5 below the board"}
+  y0: {v: -45.3, basis: "chosen: inner face of the outer wall, 0.3 beyond the edge of the Raspberry Pi tray"}
+  panel_x: {v: -35.4, basis: "as the present box"}
+  switch_yz: {v: [8.0, 14.4], basis: "chosen; height as the present box"}
+  fuse_yz: {v: [-25.0, 14.0], basis: chosen}
+  lead_yz: {v: [28.0, 7.5], basis: "chosen: 24 V lead in"}
+  cover_screws: {v: [[-32.2, 34.8], [-32.2, -42.1]], basis: chosen}
+  hooks: {v: [[34, 54], [70, 82]], basis: "chosen: two noses over the edge of the tray, beside its cover post and power plug. They replace the third lid screw, whose post would stand in the board"}
+  hook_play: {v: 0.15, basis: "chosen: room between nose and tray"}

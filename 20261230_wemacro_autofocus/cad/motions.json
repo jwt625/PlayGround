@@ -1,0 +1,1417 @@
+{
+ "units": "mm, deg",
+ "note": "Apply a part's own motion first, then its parent, up to the root. Axes and points are in the home pose. turn rides on tilt (not the other way round): the camera looks straight down, so only turning on top of the tilt changes the view.",
+ "motions": {
+  "y": {
+   "type": "linear",
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "point": [
+    0,
+    0,
+    29
+   ],
+   "range": [
+    -12.5,
+    12.5
+   ],
+   "home": 0,
+   "parent": null,
+   "what": "lower stage axis"
+  },
+  "x": {
+   "type": "linear",
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "point": [
+    0,
+    0,
+    49
+   ],
+   "range": [
+    -12.5,
+    12.5
+   ],
+   "home": 0,
+   "parent": "y",
+   "what": "upper stage axis"
+  },
+  "tilt": {
+   "type": "rotary",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "point": [
+    0,
+    15.3,
+    137
+   ],
+   "range": [
+    0,
+    55
+   ],
+   "stops": [
+    0,
+    35,
+    45,
+    55
+   ],
+   "home": 0,
+   "parent": "x",
+   "setup": "mpe"
+  },
+  "turn": {
+   "type": "rotary",
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "point": [
+    0,
+    15.3,
+    137
+   ],
+   "range": [
+    0,
+    360
+   ],
+   "stops": [
+    0,
+    45,
+    90,
+    135,
+    180,
+    225,
+    270,
+    315
+   ],
+   "home": 0,
+   "parent": "tilt",
+   "setup": "mpe"
+  },
+  "slide": {
+   "type": "linear",
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "point": [
+    0,
+    15.3,
+    137
+   ],
+   "range": [
+    -37,
+    37
+   ],
+   "home": 0,
+   "parent": "turn",
+   "setup": "mpe"
+  },
+  "slide_flat": {
+   "type": "linear",
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "point": [
+    0,
+    0,
+    67
+   ],
+   "range": [
+    -37,
+    37
+   ],
+   "home": 0,
+   "parent": "x",
+   "setup": "10x"
+  },
+  "gear_y": {
+   "type": "rotary",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "point": [
+    0.0,
+    136.0,
+    29.0
+   ],
+   "driver": "y",
+   "deg_per_mm": 720.0,
+   "home": 0,
+   "parent": "y",
+   "what": "knob, gear: turns and moves with the stage"
+  },
+  "pinion_y": {
+   "type": "rotary",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "point": [
+    32.5517,
+    136.0,
+    23.0
+   ],
+   "driver": "y",
+   "deg_per_mm": -1440.0,
+   "home": 0,
+   "parent": null,
+   "what": "motor shaft"
+  },
+  "gear_x": {
+   "type": "rotary",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "point": [
+    136.0,
+    0.0,
+    49.0
+   ],
+   "driver": "x",
+   "deg_per_mm": 720.0,
+   "home": 0,
+   "parent": "x",
+   "what": "knob, gear: turns and moves with the stage"
+  },
+  "pinion_x": {
+   "type": "rotary",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "point": [
+    136.0,
+    -32.5517,
+    43.0
+   ],
+   "driver": "x",
+   "deg_per_mm": -1440.0,
+   "home": 0,
+   "parent": "y",
+   "what": "motor shaft"
+  }
+ },
+ "gears": {
+  "teeth": [
+   44,
+   22
+  ],
+  "module": 1.0,
+  "ratio_pinion_to_gear": -2.0,
+  "mm_per_knob_turn": 0.5,
+  "mm_per_knob_turn_basis": "vendor page",
+  "sign": "looking along +axis (outward), positive deg moves the stage outward; right-hand micrometer thread assumed"
+ },
+ "homing": {
+  "trips_at_mm_from_mid": 11.5,
+  "direction": "+axis (micrometer drawn back)",
+  "inner_switch_trips_at_mm_from_mid": -11.5
+ },
+ "sequence": [
+  {
+   "n": 1,
+   "text": "Slide M4 nut 1 from the middle window into its slot until it drops into the seat",
+   "ids": [
+    "stage_nut_1"
+   ],
+   "move": [
+    20.0,
+    20.0,
+    0.0
+   ],
+   "setup": "both",
+   "bench": true,
+   "carry": false
+  },
+  {
+   "n": 2,
+   "text": "Slide M4 nut 2 from the middle window into its slot until it drops into the seat",
+   "ids": [
+    "stage_nut_2"
+   ],
+   "move": [
+    20.0,
+    -20.0,
+    0.0
+   ],
+   "setup": "both",
+   "bench": true,
+   "carry": false
+  },
+  {
+   "n": 3,
+   "text": "Slide M4 nut 3 from the middle window into its slot until it drops into the seat",
+   "ids": [
+    "stage_nut_3"
+   ],
+   "move": [
+    -20.0,
+    20.0,
+    0.0
+   ],
+   "setup": "both",
+   "bench": true,
+   "carry": false
+  },
+  {
+   "n": 4,
+   "text": "Slide M4 nut 4 from the middle window into its slot until it drops into the seat",
+   "ids": [
+    "stage_nut_4"
+   ],
+   "move": [
+    -20.0,
+    -20.0,
+    0.0
+   ],
+   "setup": "both",
+   "bench": true,
+   "carry": false
+  },
+  {
+   "n": 5,
+   "text": "Lay the adapter plate on the base plate",
+   "ids": [
+    "adapter_plate",
+    "stage_nut_1",
+    "stage_nut_2",
+    "stage_nut_3",
+    "stage_nut_4"
+   ],
+   "move": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "setup": "both",
+   "bench": false,
+   "carry": true
+  },
+  {
+   "n": 6,
+   "text": "Bolt it to four threaded holes, washers under the heads, slots centered",
+   "ids": [
+    "adapter_washer_1",
+    "adapter_screw_1",
+    "adapter_washer_2",
+    "adapter_screw_2",
+    "adapter_washer_3",
+    "adapter_screw_3",
+    "adapter_washer_4",
+    "adapter_screw_4"
+   ],
+   "move": [
+    0.0,
+    0.0,
+    60.0
+   ],
+   "setup": "both",
+   "bench": false,
+   "carry": false
+  },
+  {
+   "n": 7,
+   "text": "Set the stage on the adapter plate, lower micrometer toward you",
+   "ids": [
+    "stage_lower",
+    "stage_micrometer_y",
+    "stage_sleeve_y",
+    "stage_sleeve_x",
+    "stage_lock_plate_y",
+    "stage_lock_y",
+    "stage_lock_plate_x",
+    "stage_lock_x",
+    "stage_middle",
+    "stage_micrometer_x",
+    "stage_top",
+    "stage_knob_y",
+    "stage_knob_x"
+   ],
+   "move": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "setup": "both",
+   "bench": false,
+   "carry": false
+  },
+  {
+   "n": 8,
+   "text": "Wind the lower axis fully in: two M4 screws at the front are open from above",
+   "ids": [
+    "stage_screw_2",
+    "stage_screw_4"
+   ],
+   "move": [
+    0.0,
+    0.0,
+    60.0
+   ],
+   "setup": "both",
+   "bench": false,
+   "carry": false,
+   "pose": {
+    "y": -12.5
+   }
+  },
+  {
+   "n": 9,
+   "text": "Wind it fully out: the two at the back",
+   "ids": [
+    "stage_screw_1",
+    "stage_screw_3"
+   ],
+   "move": [
+    0.0,
+    0.0,
+    60.0
+   ],
+   "setup": "both",
+   "bench": false,
+   "carry": false,
+   "pose": {
+    "y": 12.5
+   }
+  },
+  {
+   "n": 10,
+   "text": "Slide a motor into the clamp from the stage side, lower axis",
+   "ids": [
+    "motor_y"
+   ],
+   "move": [
+    -0.0,
+    -70.0,
+    0.0
+   ],
+   "setup": "both",
+   "bench": true,
+   "carry": false
+  },
+  {
+   "n": 11,
+   "text": "Four M2.5 screws",
+   "ids": [
+    "motor_y_screw_1",
+    "motor_y_screw_2",
+    "motor_y_screw_3",
+    "motor_y_screw_4"
+   ],
+   "move": [
+    0.0,
+    60.0,
+    0.0
+   ],
+   "setup": "both",
+   "bench": true,
+   "carry": false
+  },
+  {
+   "n": 12,
+   "text": "M3 nut into the pinion, push it on the shaft, set screw on the flat",
+   "ids": [
+    "pinion_y",
+    "pinion_y_setscrew",
+    "pinion_y_nut"
+   ],
+   "move": [
+    0.0,
+    60.0,
+    0.0
+   ],
+   "setup": "both",
+   "bench": true,
+   "carry": false
+  },
+  {
+   "n": 13,
+   "text": "Two M3 nuts up into the clamp",
+   "ids": [
+    "jaw_y_nut_1",
+    "jaw_y_nut_2"
+   ],
+   "move": [
+    0.0,
+    0.0,
+    -30.0
+   ],
+   "setup": "both",
+   "bench": true,
+   "carry": false
+  },
+  {
+   "n": 14,
+   "text": "Inner end switch on its seat, two M2 screws from above",
+   "ids": [
+    "switch_in_y",
+    "switch_in_y_screw_1",
+    "switch_in_y_screw_2"
+   ],
+   "move": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "setup": "both",
+   "bench": true,
+   "carry": false
+  },
+  {
+   "n": 15,
+   "text": "Two M2 nuts from below",
+   "ids": [
+    "switch_in_y_nut_1",
+    "switch_in_y_nut_2"
+   ],
+   "move": [
+    0.0,
+    0.0,
+    -20.0
+   ],
+   "setup": "both",
+   "bench": true,
+   "carry": false
+  },
+  {
+   "n": 16,
+   "text": "Hang the block spacer on the wall of the clamp",
+   "ids": [
+    "spacer_y"
+   ],
+   "move": [
+    0.0,
+    0.0,
+    40.0
+   ],
+   "setup": "both",
+   "bench": true,
+   "carry": false
+  },
+  {
+   "n": 17,
+   "text": "Slide the clamp over the lower micrometer until its lip meets the block",
+   "ids": [
+    "clamp_y",
+    "spacer_y",
+    "motor_y",
+    "motor_y_screw_1",
+    "motor_y_screw_2",
+    "motor_y_screw_3",
+    "motor_y_screw_4",
+    "pinion_y",
+    "pinion_y_setscrew",
+    "pinion_y_nut",
+    "jaw_y_nut_1",
+    "jaw_y_nut_2",
+    "switch_in_y",
+    "switch_in_y_screw_1",
+    "switch_in_y_nut_1",
+    "switch_in_y_screw_2",
+    "switch_in_y_nut_2"
+   ],
+   "move": [
+    0.0,
+    110.0,
+    0.0
+   ],
+   "setup": "both",
+   "bench": false,
+   "carry": true
+  },
+  {
+   "n": 18,
+   "text": "Clamp jaw and two M3 screws",
+   "ids": [
+    "jaw_y",
+    "jaw_y_screw_1",
+    "jaw_y_screw_2"
+   ],
+   "move": [
+    -45.0,
+    0.0,
+    0.0
+   ],
+   "setup": "both",
+   "bench": false,
+   "carry": false
+  },
+  {
+   "n": 19,
+   "text": "Slide the gear over the knob into the pinion, tighten its screw",
+   "ids": [
+    "gear_y",
+    "gear_y_screw",
+    "gear_y_nut"
+   ],
+   "move": [
+    0.0,
+    60.0,
+    0.0
+   ],
+   "setup": "both",
+   "bench": false,
+   "carry": false
+  },
+  {
+   "n": 20,
+   "text": "Spacer and homing switch, two M2 screws from above. Set both switches so that they click before the end of travel, and never wind the stage past the click by hand: at the very end the gear is 0.1 mm from the switch body",
+   "ids": [
+    "switch_shim_y",
+    "switch_y",
+    "switch_y_screw_1",
+    "switch_y_screw_2"
+   ],
+   "move": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "setup": "both",
+   "bench": false,
+   "carry": false
+  },
+  {
+   "n": 21,
+   "text": "Two M2 nuts from below",
+   "ids": [
+    "switch_y_nut_1",
+    "switch_y_nut_2"
+   ],
+   "move": [
+    0.0,
+    0.0,
+    -20.0
+   ],
+   "setup": "both",
+   "bench": false,
+   "carry": false
+  },
+  {
+   "n": 22,
+   "text": "Slide a motor into the clamp from the stage side, upper axis",
+   "ids": [
+    "motor_x"
+   ],
+   "move": [
+    -70.0,
+    0.0,
+    0.0
+   ],
+   "setup": "both",
+   "bench": true,
+   "carry": false
+  },
+  {
+   "n": 23,
+   "text": "Four M2.5 screws",
+   "ids": [
+    "motor_x_screw_1",
+    "motor_x_screw_2",
+    "motor_x_screw_3",
+    "motor_x_screw_4"
+   ],
+   "move": [
+    60.0,
+    0.0,
+    0.0
+   ],
+   "setup": "both",
+   "bench": true,
+   "carry": false
+  },
+  {
+   "n": 24,
+   "text": "M3 nut into the pinion, push it on the shaft, set screw on the flat",
+   "ids": [
+    "pinion_x",
+    "pinion_x_setscrew",
+    "pinion_x_nut"
+   ],
+   "move": [
+    60.0,
+    0.0,
+    0.0
+   ],
+   "setup": "both",
+   "bench": true,
+   "carry": false
+  },
+  {
+   "n": 25,
+   "text": "Two M3 nuts up into the clamp",
+   "ids": [
+    "jaw_x_nut_1",
+    "jaw_x_nut_2"
+   ],
+   "move": [
+    0.0,
+    0.0,
+    -30.0
+   ],
+   "setup": "both",
+   "bench": true,
+   "carry": false
+  },
+  {
+   "n": 26,
+   "text": "Inner end switch on its seat, two M2 screws from above",
+   "ids": [
+    "switch_in_x",
+    "switch_in_x_screw_1",
+    "switch_in_x_screw_2"
+   ],
+   "move": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "setup": "both",
+   "bench": true,
+   "carry": false
+  },
+  {
+   "n": 27,
+   "text": "Two M2 nuts from below",
+   "ids": [
+    "switch_in_x_nut_1",
+    "switch_in_x_nut_2"
+   ],
+   "move": [
+    0.0,
+    0.0,
+    -20.0
+   ],
+   "setup": "both",
+   "bench": true,
+   "carry": false
+  },
+  {
+   "n": 28,
+   "text": "Hang the block spacer on the wall of the clamp",
+   "ids": [
+    "spacer_x"
+   ],
+   "move": [
+    0.0,
+    0.0,
+    40.0
+   ],
+   "setup": "both",
+   "bench": true,
+   "carry": false
+  },
+  {
+   "n": 29,
+   "text": "Slide the clamp over the upper micrometer until its lip meets the block",
+   "ids": [
+    "clamp_x",
+    "spacer_x",
+    "motor_x",
+    "motor_x_screw_1",
+    "motor_x_screw_2",
+    "motor_x_screw_3",
+    "motor_x_screw_4",
+    "pinion_x",
+    "pinion_x_setscrew",
+    "pinion_x_nut",
+    "jaw_x_nut_1",
+    "jaw_x_nut_2",
+    "switch_in_x",
+    "switch_in_x_screw_1",
+    "switch_in_x_nut_1",
+    "switch_in_x_screw_2",
+    "switch_in_x_nut_2"
+   ],
+   "move": [
+    110.0,
+    0.0,
+    0.0
+   ],
+   "setup": "both",
+   "bench": false,
+   "carry": true
+  },
+  {
+   "n": 30,
+   "text": "Clamp jaw and two M3 screws",
+   "ids": [
+    "jaw_x",
+    "jaw_x_screw_1",
+    "jaw_x_screw_2"
+   ],
+   "move": [
+    0.0,
+    45.0,
+    0.0
+   ],
+   "setup": "both",
+   "bench": false,
+   "carry": false
+  },
+  {
+   "n": 31,
+   "text": "Slide the gear over the knob into the pinion, tighten its screw",
+   "ids": [
+    "gear_x",
+    "gear_x_screw",
+    "gear_x_nut"
+   ],
+   "move": [
+    60.0,
+    0.0,
+    0.0
+   ],
+   "setup": "both",
+   "bench": false,
+   "carry": false
+  },
+  {
+   "n": 32,
+   "text": "Spacer and homing switch, two M2 screws from above. Set both switches so that they click before the end of travel, and never wind the stage past the click by hand: at the very end the gear is 0.1 mm from the switch body",
+   "ids": [
+    "switch_shim_x",
+    "switch_x",
+    "switch_x_screw_1",
+    "switch_x_screw_2"
+   ],
+   "move": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "setup": "both",
+   "bench": false,
+   "carry": false
+  },
+  {
+   "n": 33,
+   "text": "Two M2 nuts from below",
+   "ids": [
+    "switch_x_nut_1",
+    "switch_x_nut_2"
+   ],
+   "move": [
+    0.0,
+    0.0,
+    -20.0
+   ],
+   "setup": "both",
+   "bench": false,
+   "carry": false
+  },
+  {
+   "n": 34,
+   "text": "Two controller boards into the box",
+   "ids": [
+    "tic_1",
+    "tic_2",
+    "tic_1_screw_1",
+    "tic_1_screw_2",
+    "tic_2_screw_1",
+    "tic_2_screw_2"
+   ],
+   "move": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "setup": "both",
+   "bench": true,
+   "carry": false
+  },
+  {
+   "n": 35,
+   "text": "Two capacitors between the ribs, leads into the motor power terminals of the two boards, stripe to GND",
+   "ids": [
+    "cap_1",
+    "cap_2"
+   ],
+   "move": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "setup": "both",
+   "bench": true,
+   "carry": false
+  },
+  {
+   "n": 36,
+   "text": "24 V switch into the front end from above, nut tight on the panel",
+   "ids": [
+    "power_switch"
+   ],
+   "move": [
+    0.0,
+    0.0,
+    50.0
+   ],
+   "setup": "both",
+   "bench": true,
+   "carry": false
+  },
+  {
+   "n": 37,
+   "text": "Its cover, two M2.5 screws",
+   "ids": [
+    "switch_cover",
+    "switch_cover_screw_1",
+    "switch_cover_screw_2"
+   ],
+   "move": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "setup": "both",
+   "bench": true,
+   "carry": false
+  },
+  {
+   "n": 38,
+   "text": "Heat-set inserts into the box",
+   "ids": [
+    "lid_insert_1",
+    "lid_insert_2",
+    "lid_insert_3"
+   ],
+   "move": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "setup": "both",
+   "bench": true,
+   "carry": false
+  },
+  {
+   "n": 39,
+   "text": "The Raspberry Pi tray closes the box, three M3 screws",
+   "ids": [
+    "pi_box",
+    "lid_screw_1",
+    "lid_screw_2",
+    "lid_screw_3"
+   ],
+   "move": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "setup": "both",
+   "bench": true,
+   "carry": false
+  },
+  {
+   "n": 40,
+   "text": "Three M3 nuts into the tray, two from the card end",
+   "ids": [
+    "pi_cover_nut_1",
+    "pi_cover_nut_2"
+   ],
+   "move": [
+    0.0,
+    20.0,
+    0.0
+   ],
+   "setup": "both",
+   "bench": true,
+   "carry": false
+  },
+  {
+   "n": 41,
+   "text": "One from the power side",
+   "ids": [
+    "pi_cover_nut_3"
+   ],
+   "move": [
+    -20.0,
+    0.0,
+    0.0
+   ],
+   "setup": "both",
+   "bench": true,
+   "carry": false
+  },
+  {
+   "n": 42,
+   "text": "Raspberry Pi, four M2.5 screws",
+   "ids": [
+    "pi_board",
+    "pi_screw_1",
+    "pi_screw_2",
+    "pi_screw_3",
+    "pi_screw_4"
+   ],
+   "move": [
+    0.0,
+    0.0,
+    60.0
+   ],
+   "setup": "both",
+   "bench": true,
+   "carry": false
+  },
+  {
+   "n": 43,
+   "text": "Cover, three M3 screws",
+   "ids": [
+    "pi_cover",
+    "pi_cover_screw_1",
+    "pi_cover_screw_2",
+    "pi_cover_screw_3"
+   ],
+   "move": [
+    0.0,
+    0.0,
+    60.0
+   ],
+   "setup": "both",
+   "bench": true,
+   "carry": false
+  },
+  {
+   "n": 44,
+   "text": "Bolt the box to the free threaded hole at the front right",
+   "ids": [
+    "controller_box",
+    "tic_1",
+    "tic_2",
+    "cap_1",
+    "cap_2",
+    "tic_1_screw_1",
+    "tic_1_screw_2",
+    "tic_2_screw_1",
+    "tic_2_screw_2",
+    "switch_cover_screw_1",
+    "switch_cover_screw_2",
+    "pi_screw_1",
+    "pi_screw_2",
+    "pi_screw_3",
+    "pi_screw_4",
+    "pi_cover_nut_1",
+    "pi_cover_screw_1",
+    "pi_cover_nut_2",
+    "pi_cover_screw_2",
+    "pi_cover_nut_3",
+    "pi_cover_screw_3",
+    "lid_screw_1",
+    "lid_insert_1",
+    "lid_screw_2",
+    "lid_insert_2",
+    "lid_screw_3",
+    "lid_insert_3",
+    "pi_box",
+    "pi_board",
+    "pi_cover",
+    "power_switch",
+    "switch_cover"
+   ],
+   "move": [
+    0.0,
+    0.0,
+    70.0
+   ],
+   "setup": "both",
+   "bench": false,
+   "carry": true
+  },
+  {
+   "n": 45,
+   "text": "1/4 in screw and washer",
+   "ids": [
+    "controller_washer",
+    "controller_screw"
+   ],
+   "move": [
+    0.0,
+    0.0,
+    50.0
+   ],
+   "setup": "both",
+   "bench": false,
+   "carry": false
+  },
+  {
+   "n": 46,
+   "text": "For the 10x: sample plate, four M4 screws",
+   "ids": [
+    "sample_plate",
+    "sample_plate_lock_nut_1",
+    "sample_plate_lock_nut_2",
+    "sample_plate_screw_1",
+    "sample_plate_screw_2",
+    "sample_plate_screw_3",
+    "sample_plate_screw_4"
+   ],
+   "move": [
+    0.0,
+    0.0,
+    60.0
+   ],
+   "setup": "10x",
+   "bench": false,
+   "carry": false
+  },
+  {
+   "n": 47,
+   "text": "Slide the opened module onto its carrier from the front, rear lip under the bridge",
+   "ids": [
+    "module_qsfpdd",
+    "module_qsfpdd_board"
+   ],
+   "move": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "setup": "10x",
+   "bench": true,
+   "carry": false
+  },
+  {
+   "n": 48,
+   "text": "Front stop against the module front, two M2 screws from above",
+   "ids": [
+    "front_stop_qsfp",
+    "front_stop_qsfp_screw_1",
+    "front_stop_qsfp_screw_2"
+   ],
+   "move": [
+    0.0,
+    0.0,
+    40.0
+   ],
+   "setup": "10x",
+   "bench": true,
+   "carry": false
+  },
+  {
+   "n": 49,
+   "text": "Two M2 nuts from below, tighten",
+   "ids": [
+    "front_stop_qsfp_nut_1",
+    "front_stop_qsfp_nut_2"
+   ],
+   "move": [
+    0.0,
+    0.0,
+    -20.0
+   ],
+   "setup": "10x",
+   "bench": true,
+   "carry": false
+  },
+  {
+   "n": 50,
+   "text": "Slide the carrier into the rails",
+   "ids": [
+    "carrier_qsfp",
+    "module_qsfpdd",
+    "module_qsfpdd_board",
+    "front_stop_qsfp",
+    "front_stop_qsfp_screw_1",
+    "front_stop_qsfp_nut_1",
+    "front_stop_qsfp_screw_2",
+    "front_stop_qsfp_nut_2"
+   ],
+   "move": [
+    0.0,
+    110.0,
+    0.0
+   ],
+   "setup": "10x",
+   "bench": false,
+   "carry": true
+  },
+  {
+   "n": 51,
+   "text": "Set screws",
+   "ids": [
+    "sample_plate_setscrew_1",
+    "sample_plate_setscrew_2"
+   ],
+   "move": [
+    -30.0,
+    0.0,
+    0.0
+   ],
+   "setup": "10x",
+   "bench": false,
+   "carry": false
+  },
+  {
+   "n": 52,
+   "text": "For the MP-E: stand base, four M4 screws, slots centered",
+   "ids": [
+    "stand_base",
+    "stand_base_screw_1",
+    "stand_base_screw_2",
+    "stand_base_screw_3",
+    "stand_base_screw_4"
+   ],
+   "move": [
+    0.0,
+    0.0,
+    60.0
+   ],
+   "setup": "mpe",
+   "bench": false,
+   "carry": false
+  },
+  {
+   "n": 53,
+   "text": "Lock nut into the side slot of the tilting plate",
+   "ids": [
+    "turntable_nut"
+   ],
+   "move": [
+    -40.0,
+    0.0,
+    0.0
+   ],
+   "setup": "mpe",
+   "bench": true,
+   "carry": false
+  },
+  {
+   "n": 54,
+   "text": "Lower the tilting plate between the cheeks",
+   "ids": [
+    "tilt_rocker",
+    "turntable_nut"
+   ],
+   "move": [
+    0.0,
+    0.0,
+    70.0
+   ],
+   "setup": "mpe",
+   "bench": false,
+   "carry": true
+  },
+  {
+   "n": 55,
+   "text": "Two M4 screws through the arc slot",
+   "ids": [
+    "tilt_washer_1",
+    "tilt_screw_1",
+    "tilt_washer_2",
+    "tilt_screw_2"
+   ],
+   "move": [
+    -60.0,
+    0.0,
+    0.0
+   ],
+   "setup": "mpe",
+   "bench": false,
+   "carry": false
+  },
+  {
+   "n": 56,
+   "text": "Their nuts from the other side",
+   "ids": [
+    "tilt_nut_1",
+    "tilt_nut_2"
+   ],
+   "move": [
+    40.0,
+    0.0,
+    0.0
+   ],
+   "setup": "mpe",
+   "bench": false,
+   "carry": false
+  },
+  {
+   "n": 57,
+   "text": "Stop pin: 0, 35, 45 or 55 degrees",
+   "ids": [
+    "tilt_pin"
+   ],
+   "move": [
+    -60.0,
+    0.0,
+    0.0
+   ],
+   "setup": "mpe",
+   "bench": false,
+   "carry": false
+  },
+  {
+   "n": 58,
+   "text": "Spring and ball",
+   "ids": [
+    "detent_spring",
+    "detent_ball"
+   ],
+   "move": [
+    0.0,
+    0.0,
+    40.0
+   ],
+   "setup": "mpe",
+   "bench": false,
+   "carry": false
+  },
+  {
+   "n": 59,
+   "text": "Turntable and its M5 screw",
+   "ids": [
+    "turntable",
+    "turntable_lock_nut",
+    "turntable_screw"
+   ],
+   "move": [
+    0.0,
+    0.0,
+    60.0
+   ],
+   "setup": "mpe",
+   "bench": false,
+   "carry": false
+  },
+  {
+   "n": 60,
+   "text": "Two rim clamps, nuts from below",
+   "ids": [
+    "rim_clamp_1",
+    "rim_clamp_2",
+    "rim_clamp_screw_1",
+    "rim_clamp_screw_2"
+   ],
+   "move": [
+    0.0,
+    0.0,
+    50.0
+   ],
+   "setup": "mpe",
+   "bench": false,
+   "carry": false
+  },
+  {
+   "n": 61,
+   "text": "Rim clamp nuts",
+   "ids": [
+    "rim_clamp_nut_1",
+    "rim_clamp_nut_2"
+   ],
+   "move": [
+    0.0,
+    0.0,
+    -15.0
+   ],
+   "setup": "mpe",
+   "bench": false,
+   "carry": false
+  },
+  {
+   "n": 62,
+   "text": "Slide the opened module onto its carrier from the front, rear lip under the bridge",
+   "ids": [
+    "module_osfp",
+    "module_osfp_board"
+   ],
+   "move": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "setup": "mpe",
+   "bench": true,
+   "carry": false
+  },
+  {
+   "n": 63,
+   "text": "Front stop against the module front, two M2 screws from above",
+   "ids": [
+    "front_stop_osfp",
+    "front_stop_osfp_screw_1",
+    "front_stop_osfp_screw_2"
+   ],
+   "move": [
+    0.0,
+    0.0,
+    40.0
+   ],
+   "setup": "mpe",
+   "bench": true,
+   "carry": false
+  },
+  {
+   "n": 64,
+   "text": "Two M2 nuts from below, tighten",
+   "ids": [
+    "front_stop_osfp_nut_1",
+    "front_stop_osfp_nut_2"
+   ],
+   "move": [
+    0.0,
+    0.0,
+    -20.0
+   ],
+   "setup": "mpe",
+   "bench": true,
+   "carry": false
+  },
+  {
+   "n": 65,
+   "text": "Slide the carrier with the module into the turntable",
+   "ids": [
+    "carrier_osfp",
+    "module_osfp",
+    "module_osfp_board",
+    "front_stop_osfp",
+    "front_stop_osfp_screw_1",
+    "front_stop_osfp_nut_1",
+    "front_stop_osfp_screw_2",
+    "front_stop_osfp_nut_2"
+   ],
+   "move": [
+    0.0,
+    130.0,
+    0.0
+   ],
+   "setup": "mpe",
+   "bench": false,
+   "carry": true
+  },
+  {
+   "n": 66,
+   "text": "Set screw",
+   "ids": [
+    "turntable_setscrew"
+   ],
+   "move": [
+    -25.0,
+    0.0,
+    0.0
+   ],
+   "setup": "mpe",
+   "bench": false,
+   "carry": false
+  }
+ ]
+}

@@ -1,0 +1,138 @@
+# His rig as photographed 2026-12-30, camera removed. mm, project frame: Z = 0 at the plate top, origin on the lens axis,
+# +Y toward the operator, pillar at -Y, +X on the operator's left. scripts/cad_rig.py reads this file.
+# v: value used. r: likely range. b: basis
+#   paper    printed sheet in his box        vendor  WeMacro or Canon page or drawing (references/rig_and_lens.md)
+#   photo    solved from five photos at once: camera positions, scale from the 270 x 170 plate and the objective
+#   photo1   read from one photo on a known plane, weaker
+#   sibling  ../20261228_objective_cover     choice  assumed so that the part is complete
+key:
+  plate_front_y:      {v: 70.5, r: [68, 73], b: photo}
+  plate_back_y:       {v: -199.5, r: [-202, -197], b: photo}
+  pillar_face_y:      {v: -141, r: [-144, -138], b: photo}     # face toward the lens; so lens axis to pillar face is 141
+  lens_tip_z:         {v: 128, r: [125, 131], b: photo}        # Mitutoyo nose, carriage where he left it
+  focus_z:            {v: 94, r: [91, 97], b: photo}           # tip minus 34; matches the board of the module on the slider
+  ringlight_bottom_z: {v: 138, r: [135, 141], b: photo}
+  ringlight_outer_d:  {v: 94, r: [92, 96], b: photo}           # sibling project has 89 from him
+  table_z:            {v: -30, r: [-35, -27], b: photo1}       # feet are sunk in carpet in the photos
+rail_position:   # where the rail body sits in its two pillar clamps. All other rail, carriage and optics heights below are the photo pose, before this shift
+  shift:      {v: 0, r: [-9, 15], b: choice, note: "the rail stays where the photos show it: with the tilt axis at 137 the MP-E reaches it at 2x and at 5x, and the 10x reaches the sample plate, from the same rail position. Carriage left over: 15.5 mm at 2x and 9.5 at 5x; rail 3 mm higher gives 12.5 at both. That is also what a collar foot more than 37 mm below the lens flange needs (mpe.foot_below_flange). Range: both ends stay inside the carriage travel at the drawn foot. A value other than 0 is added to all heights below"}
+  applies_to: [rail_fixed, rail_moving, tube_optics, mpe_optics, camera]
+  pillar_clamps_z: {v: [361.5, 281.5], r: 2, b: photo, note: "clamp centers above the plate, unchanged"}
+  rail_lower_end_z: {v: 218, r: [216, 220], b: photo, note: "underside of the lower end plate above the plate, as in the photos"}
+poses:   # rail body position on the pillar. The manifest is drawn in "reclamped"
+  photographed: {rail_body_dz: 0, carriage_dz: 0, setup: 10x, show_groups: [slider_old, module], variant: qsfp28, cable: motor_cable_photo, note: "his rig as photographed; focus lands on the module at Z 94"}
+  reclamped:    {rail_body_dz: 0, cable: motor_cable, note: "for the motor stage, both lenses; the same place as in the photos, because the shift is 0"}
+  # rail_body_dz moves every part of the groups in rail_position.applies_to along Z (not the pillar clamps, washers and screws).
+  # carriage dz (motion.home) comes on top, for parts with follows: rail only. 0 now: nothing to loosen.
+  # Only the motor cable differs in shape: entries with a "pose" field are shown in that pose only.
+motion:
+  moving_groups: [rail_moving, tube_optics, mpe_optics, camera]   # same parts carry follows: rail in the manifest
+  fixed_groups: [stand, rail_fixed, slider_old, module, electronics]
+  axis: [0, 0, 1]
+  # dz = carriage offset from the manifest pose; the carriage sits on the rail where it was in the photos
+  range_dz:       {v: [-56, 44], b: photo, note: "hard contact: bushings on the lower plate at -61, cap screws on the coupling at 49; paper: about 100 mm"}
+  carriage_center_z_at_dz0: {v: 295.5, r: [293, 298], b: photo}
+  home:           # for a subject at height T: dz = T - focus_z_at_dz0
+    10x:    {focus_z_at_dz0: 94,    tip_z_at_dz0: 128,   working_distance: 34, b: photo, dz: -27, subject_z: 67}
+    mpe_2x: {focus_z_at_dz0: 177.5, tip_z_at_dz0: 240.5, working_distance: 63, b: choice, dz: -40.5, subject_z: 137}
+    mpe_5x: {focus_z_at_dz0: 102.5, tip_z_at_dz0: 143.5, working_distance: 41, b: choice, dz: 34.5, subject_z: 137}
+    today:  {focus_z_at_dz0: 94, dz: 0, subject_z: 94, b: photo, note: "pose photographed (rail_body_dz 0), 10x over the module on the 4-way slider"}
+    # subject_z: sample plate board height and tilt axis, read from cad/motions.json 2026-12-31
+  speed_slow_mm_s: {v: 0.2, b: photo, note: "timed on the rail, DevLog-000; assumes 6400 pulses per mm"}
+plate:
+  size:       {v: [170, 270], b: vendor, note: "photo scale agrees"}
+  thickness:  {v: 8, r: [6.5, 8.5], b: photo}
+  corner_r:   {v: 12, r: [9, 15], b: photo1}
+  # holes as [x, y]
+  threaded_quarter_inch: {v: [[75, 29.5], [75, -10.5], [75, -50.5], [-75, 29.5], [-75, -10.5], [-75, -50.5], [46, 60], [-46, 60]], r: 1.5, b: photo, note: "8 in the paper drawing; 5 seen, the rest by symmetry"}
+  bracket_m8: {v: [[61.5, -161], [-61.5, -161], [0, -99.5]], r: 2, b: photo}
+  foot_screws: {v: [[67, 50], [-67, 50], [67, -185.7], [-67, -185.7]], r: 4, b: photo}
+  long_slots: {v: {x: 44, width: 31, y: [40.5, -110]}, r: 2, b: photo}
+  center_slot: {v: {x: 0, width: 6.8, y: [58.5, -48.5]}, r: 2, b: photo1, note: "one long slot in the photos, middle hidden by the slider; the paper drawing shows a 36 mm slot and two holes"}
+  foot: {v: {d: 43, h: 22}, r: 3, b: vendor}
+pillar:
+  size:   {v: [40, 40], r: [37, 41], b: photo, note: "50 mm screw = 40 pillar + 3 washer + 7 thread fits; an owner's 2 inch does not"}
+  length: {v: 420, b: vendor, note: "plus a 5 mm end cap in the photos"}
+  cap:    {v: 5, r: [4, 6], b: photo1}
+  slot:   {v: {open: 8.5, inner: 14.5, lip: 3, depth: 10.5}, r: 1.5, b: photo1}
+  clamp_screws_z: {v: [361.5, 281.5], r: 2, b: photo}
+  washer: {v: {d: 29, t: 3}, r: 2, b: photo1}
+bracket:
+  leg:       {v: 50, r: [48, 52], b: photo}
+  width:     {v: 37, r: [35, 40], b: photo}
+  t:         {v: 9, r: [7, 10], b: photo}
+  bolt_from_face: {v: 41.5, r: [40, 43], b: photo}
+  bolt_z:    {v: 41.5, r: [39, 44], b: photo}
+clamp:   # quick release clamp, four alike
+  seat_t:    {v: 10.7, r: [9, 12], b: photo}
+  jaw_h:     {v: 6.5, r: [5, 8], b: photo}
+  length:    {v: 38, r: [36, 40], b: photo}
+  half_w:    {v: 23.5, r: [22, 27], b: photo}
+  knob:      {v: {d: 13.5, out: 41.5}, r: 2, b: photo}
+rail:
+  length:    {v: 250, b: paper, note: "photos give 250.0 from lower end plate to motor bracket top"}
+  bottom_z:  {v: 218, r: [216, 220], b: photo}
+  width:     {v: 80, b: paper}
+  foot:      {v: {t: 9.3, back_y: -130.3, z: [218, 417.5], w: 38}, r: 1.5, b: photo}
+  end_plate_t: {v: 10, r: [9, 11], b: photo}
+  rod:       {v: {d: 8, x: 30, y: -91.4}, r: 1, b: photo}
+  screw:     {v: {d: 8, y: -91.4, lead: 1}, b: photo1, note: "lead 1 mm inferred from 6400 pulses per mm"}
+  coupling:  {v: {d: 20, z: [386, 408]}, r: 2, b: photo1}
+  motor:     {v: {side: 42.3, z: [418.5, 465]}, r: 2, b: photo, note: "NEMA 17 outline"}
+  motor_bracket: {v: {x: -43, y: [-72, -112], t: 3, bottom_z: 431.5}, r: 2, b: photo}
+  connector: {v: {z: 450, y: -92}, r: 2, b: photo}
+carriage:   # position in the photos
+  block_z:   {v: [296, 331], r: 1.5, b: photo}
+  cap_t:     {v: 3, r: [2, 4], b: photo}
+  block_y:   {v: [-79.3, -103.3], r: 1.5, b: photo}
+  t_plate:   {v: {y: [-50.7, -56.2], z: [265, 365.5], w: 40}, r: 2, b: photo}
+  clamp_z:   {v: [343.7, 282.7], r: 1.5, b: photo}
+  plate200:  {v: {z: [180, 380], y: [-30, -40], w: 38}, r: 1.5, b: photo, note: "length 200 on paper"}
+tube:
+  od:        {v: 46, r: [45.5, 46.5], b: paper, note: "46C clamp; photos give 46.0"}
+  tubes_z:   {v: [222, 272, 322, 372, 382], r: 1.5, b: photo, note: "three 50 mm tubes and the 10 mm tube"}
+  mount:     {v: {d: 64.4, z: [382, 386]}, r: 1.5, b: photo}
+  clamp_z:   {v: [[313.5, 328.5], [230, 245]], r: 1.5, b: photo}
+  clamp_half_w: {v: 26.5, r: 2, b: photo}
+  clamp_front_y: {v: 38, r: 2, b: photo1}
+  clamp_screw_y: {v: 30.7, r: 1.5, b: photo}
+  knurled_ring: {v: {d: 52.2, z: [205.5, 220]}, r: 1.5, b: photo, note: "Raynox holder rings; which is which is not known"}
+  lower_flange: {v: {d: 51.6, z: [191.5, 197]}, r: 1.5, b: photo, note: "M42 to M26 adapter"}
+objective:
+  shoulder_z: {v: 189, r: [186, 192], b: photo, note: "61 long, sibling drawing"}
+ringlight:
+  height:    {v: 26.5, r: [23, 28], b: photo, note: "he gave 25 to 30"}
+  screw_z:   {v: 161, r: [159, 163], b: photo}
+  screw_deg: {v: [109, 229, 349], r: 4, b: photo}
+  jack_deg:  {v: 56, r: 4, b: photo}
+mpe:   # heights in the photo pose, before rail_position.shift
+  axis_y:    {v: 15.3, r: [10, 20], b: vendor, note: "NOT on the Mitutoyo axis: 15.3 closer to the operator. Collar foot screwed straight to the T plate, clamps and 200 mm plate removed; foot to axis 66 scaled from a vendor photo. The module stand has to sit this much further out than the 10x sample"}
+  mount:     {v: "collar foot on the T plate, 1/4 inch screw in the hole of the upper carriage clamp", b: choice}
+  mount_z:   {v: 343.7, r: 1.5, b: photo}
+  foot_below_flange: {v: 28, r: [20, 40], b: choice, note: "not published; measure. Moves the focus height one to one, take it up with rail_position.shift"}
+  flange_z:  {v: 371.5, r: [363, 384], b: choice}
+  length:    {v: {2x: 131, 5x: 228}, r: 2, b: vendor}
+  working_distance: {v: {2x: 63, 5x: 41}, r: 1, b: vendor}
+  barrel_d:  {v: 62, r: [60, 64], b: vendor}
+  ring_d:    {v: 81, b: vendor}
+  foot_to_axis: {v: 66, r: [62, 70], b: vendor}
+camera:
+  body:      {v: [139.0, 105.2, 78.5], b: vendor}
+  axis_to_base: {v: 40, r: [36, 45], b: choice, note: "not published"}
+  orientation: {v: "base toward the pillar, grip toward +X", b: choice, note: "camera was off in the photos"}
+  flange_z_tube: {v: 386, r: [384, 388], b: photo}
+  offset_for_mpe: {v: [0, 15.3, -14.5], b: choice}
+slider:   # 4-way slider he uses now; to be replaced by the motor stage
+  base_block:  {v: {x: [-32, 32], y: [-27, 31.3], z: [0, 32.5]}, r: 2, b: photo}
+  lower_rail:  {v: {x: [-115, 45], yc: 2.1, z: [19.8, 31.4], top_w: 29.4, bottom_w: 41.4}, r: 2, b: photo, note: "far end hidden; 160 long like the upper one"}
+  middle_block: {v: {x: [-12, 47], y: [-27.5, 31], z: [31.4, 62.2]}, r: 2, b: photo}
+  upper_rail:  {v: {y: [-84.5, 75.5], xc: 17.5, z: [50, 62.3]}, r: 1, b: photo}
+  top_plate:   {v: {x: [-39, 8], y: [-29, 19], z: [81, 88], rubber: 3}, r: 1.5, b: photo}
+  top_z:       {v: 91, r: [89, 93], b: photo}
+module:
+  position:   {v: {x: [-57.5, 14.3], yc: -2, bottom_z: 91}, r: 1.5, b: photo}
+  qsfp:       {v: {length: 71.75, width: 18.35, height: 8.5, board_top: 3.25, front_step: 1.52}, b: vendor, note: "references/pluggable_dimensions.md; inside layout simplified from the photos"}
+  osfp:       {v: {length: 107, width: 22.58, height: 13.0, front_step: 1.55}, b: vendor}
+control_box:
+  size: {v: [156, 57, 25], r: 4, b: photo1}
+  corner: {v: [-41, -229, -30], r: 6, b: photo1}

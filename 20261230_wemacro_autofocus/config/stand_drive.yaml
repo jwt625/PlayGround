@@ -1,0 +1,49 @@
+# Control and capture settings of the motorized tilt and turn stand. Mechanical values (ratios, limits, homing,
+# approach side, take-up, motor current) are read from config/motor_stand.yaml and are not repeated here.
+# value + basis as in stage.yaml. "PLACEHOLDER" = not known yet. value null = a real run refuses to start until it is
+# filled in; dry_run is then used for planning only.
+drive:
+  serial_tilt: {value: "", basis: "PLACEHOLDER: fill in from: stand.py list"}
+  serial_turn: {value: "", basis: "PLACEHOLDER: fill in from: stand.py list"}
+  hold_current_ma: {value: 174, basis: "PLACEHOLDER: same as the XY stage; whether it holds the tilted module is not tested"}
+  tilt_accel_deg_s2: {value: 10, basis: "assumption: full speed after 0.5 s"}
+  turn_accel_deg_s2: {value: 30, basis: "assumption: full speed after 0.5 s"}
+  settle_s: {value: 1.0, basis: "assumption: same as the XY stage, no settling measurement"}
+  home_check_tolerance_deg: {value: 0.5, basis: "choice: about half of the smallest loss a stepper makes, 4 full steps = 0.96 deg of tilt, 1.44 deg of turn (calculated from the gear ratios). Repeatability of the switches is not measured"}
+geometry:   # rig frame: X to the operator's left, Y toward the operator, Z up, mm (config/rig.yaml)
+  axis_point: {value: [0, 15.3, 137], basis: "the tilt axis and the turn axis cross here: adapter plate 12, stage 40, tilt axis 85 above its table (config/params.yaml)"}
+  tilt_axis: {value: [-1, 0, 0], basis: "cad/motions.json, tilt"}
+  turn_axis: {value: [0, 0, 1], basis: "cad/motions.json, turn; direction at tilt 0"}
+  slide_axis: {value: [0, 1, 0], basis: "cad/motions.json, slide; direction at tilt 0, turn 0"}
+  stage_to_rig: {value: [[-1, 0], [0, -1]], basis: "assumption from cad/motions.json homing: stage readings grow away from the outer switch, which is at +X and +Y"}
+  stage_on_axis_mm: {value: null, dry_run: [11.5, 11.5], basis: "PLACEHOLDER: stage X and Y reading with the turn axis under the lens center at tilt 0. Dry run: mid travel, cad/motions.json trips_at"}
+  image_right: {value: [1, 0, 0], basis: "assumption: rig.yaml camera orientation, base toward the pillar, grip toward +X; check with one picture"}
+  rail_up: {value: null, dry_run: 1, basis: "PLACEHOLDER: 1 if positive rail positions raise the camera, -1 if they lower it. Not measured (README)"}
+  subject_to_sensor_mm: {value: {1: 243, 2: 238, 3: 253, 4: 285, 5: 313}, basis: "Canon MP-E 65 manual, references/rig_and_lens.md section 5"}
+capture:
+  tilts_deg: {value: [0, 15, 30, 45, 55], basis: "choice, inside the 0 to 55 range"}
+  turn_step_deg: {value: 15, basis: "choice, 24 views per ring"}
+  one_view_at_zero_tilt: {value: true, basis: "choice: at tilt 0 turning only rotates the picture"}
+  reference_pose: {value: [0, 0], basis: "choice: tilt and turn at which you focus before the run; rail position 0 counts from there"}
+  f_number: {value: 4, basis: "choice, value set on the camera"}
+  blur_px: {value: 3.75, basis: "choice: 6000 pixels over the 1600 that 3D Gaussian splatting trains on by default (graphdeco-inria README)"}
+  stack_overlap: {value: 0.3, basis: "choice: each stack step is 70 percent of the depth of field"}
+  subject_box_mm: {value: [4, 4, 1], basis: "PLACEHOLDER: width, length, height to keep sharp, in module directions; give yours with --box"}
+  rail_limit_um: {value: 3000, basis: "choice: either side of the start; autofocus.py uses 900"}
+  autofocus_s: {value: 59, basis: "measured once, 2026-12-30: exposure done to focus done in logs/autofocus_2026-12-30_125110.log, with the 10x"}
+  max_pictures: {value: 4900, basis: "below the 5000 that shutter.py allows"}
+# How far the lens may be from the position the forbidden list was computed for (focused on the axis crossing, that point
+# under the lens center). First row whose tilt is not exceeded applies.
+clear_gap_mm:
+  value: [[30, 11], [55, 3]]
+  basis: "forbidden_basis in config/motor_stand.yaml: smallest lens gap left 11.4 mm up to 30 degrees, 3.0 above"
+# Forbidden poses come only from the list in config/motor_stand.yaml, computed with the motorized parts. The earlier rows
+# from the manual stand's shapes were removed on 2026-12-30.
+# Grid that list was sampled on. Between samples a pose is allowed only if every neighboring sample is allowed.
+forbidden_samples:
+  basis: "forbidden_basis in config/motor_stand.yaml and GT, GU, GS, GM in scripts/check_motor_stand.py, read 2026-12-30"
+  tilt: [10, 15, 20, 25, 30, 35, 40, 45, 50, 55]   # below 10 the samples at 10 count
+  turn_step: 15
+  slide: [-37, -27, -18, -9, 0, 9, 18, 27, 37]
+  magnification: [2, 3, 4, 5]
+  slide_limit: {osfp: 37, qsfp: 30}                # carriers checked; any other is refused

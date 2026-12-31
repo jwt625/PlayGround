@@ -1,0 +1,964 @@
+{
+ "date": "2026-12-30",
+ "rows": [
+  {
+   "name": "XY stage, 100 x 100 mm, 25 mm travel",
+   "manual": 1,
+   "motor": 1,
+   "shop": "Amazon",
+   "price": 113.85,
+   "url": "https://www.amazon.com/Keenso-SEMY100-AC-Translation-Displacement-100x100x40mm/dp/B07QW1KT3S/",
+   "seen": "page",
+   "stock": "in stock",
+   "part_no": "Keenso SEMY100-AC",
+   "pack": 1,
+   "bom": [
+    "XY stage Keenso SEMY100-AC"
+   ],
+   "note": "20 left on 2026-12-30. Sold by qoock-us, shipped by Amazon. Free returns until 2027-01-31, so try and measure it as soon as it is here, see Open points."
+  },
+  {
+   "name": "NEMA 11 motor, 0.67 A",
+   "manual": 2,
+   "motor": 3,
+   "shop": "StepperOnline",
+   "price": 10.76,
+   "url": "https://omc-stepperonline.com/nema-11-bipolar-1-8deg-12ncm-17oz-in-0-67a-6-2v-28x28x51mm-4-wires.html",
+   "seen": "search",
+   "stock": "in stock",
+   "part_no": "11HS20-0674S",
+   "pack": 1,
+   "bom": [
+    "NEMA 11 motor 11HS20-0674S",
+    "NEMA 11 motor 11HS20-0674S, tilt"
+   ],
+   "note": "The shop page could not be opened. OYOstepper lists the same part number at $16.40 on its page."
+  },
+  {
+   "name": "NEMA 14 motor, 0.4 A, 26 mm long",
+   "manual": 0,
+   "motor": 1,
+   "shop": "StepperOnline",
+   "price": 9.13,
+   "url": "https://www.omc-stepperonline.com/hybrid-stepper-motor/nema-14-bipolar-18deg-14ncm-20ozin-04a-12v-35x35x26mm-4-wires-14hs10-0404s.html",
+   "seen": "search",
+   "part_no": "14HS10-0404S",
+   "pack": 1,
+   "bom": [
+    "NEMA 14 motor 14HS10-0404S, turn"
+   ],
+   "note": "This price may date from 2024. OYOstepper lists the same part number at $12.06 on its page."
+  },
+  {
+   "name": "Tic T500 motor controller, connectors soldered",
+   "manual": 2,
+   "motor": 4,
+   "one": 0,
+   "shop": "Pololu",
+   "price": 34.95,
+   "url": "https://www.pololu.com/product/3134",
+   "seen": "page",
+   "stock": "in stock",
+   "part_no": "3134",
+   "pack": 1,
+   "bom": [
+    "Pololu Tic T500, soldered (3134)"
+   ],
+   "note": "142 in stock. $32.15 each from five pieces."
+  },
+  {
+   "name": "One controller board for four motors, SKR Pico V1.0",
+   "manual": 0,
+   "motor": 0,
+   "one": 1,
+   "shop": "BIQU",
+   "price": 39.85,
+   "url": "https://us.biqu.equipment/products/btt-skr-pico-v1-0",
+   "seen": "search",
+   "part_no": "BTT SKR Pico V1.0",
+   "pack": 1,
+   "bom": [
+    "Controller board for four motors, BIGTREETECH SKR Pico V1.0"
+   ],
+   "note": "10 in stock in the search result; the shop page could not be opened. Our own board fits the same box: about $140 to $170 for five boards, two of them assembled (estimate, with shipping and duty). Its layout is not done yet."
+  },
+  {
+   "name": "Plug kit, 2.5 mm pitch, JST XH type",
+   "manual": 0,
+   "motor": 0,
+   "one": 1,
+   "shop": "Adafruit",
+   "price": 24.95,
+   "url": "https://www.adafruit.com/product/4423",
+   "seen": "page",
+   "stock": "in stock",
+   "part_no": "4423",
+   "pack": 1,
+   "bom": [
+    "Kit of 2.5 mm plugs, JST XH type, with crimp contacts"
+   ],
+   "note": "73 in stock. Ten plugs are used: four with 4 pins, four with 3, two with 2. Not needed if you have JST XH plugs. Crimping pliers are not included."
+  },
+  {
+   "name": "USB A to USB-C cable, 0.3 m",
+   "manual": 0,
+   "motor": 0,
+   "one": 1,
+   "shop": "Adafruit",
+   "price": 3.95,
+   "url": "https://www.adafruit.com/product/4473",
+   "seen": "page",
+   "stock": "in stock",
+   "part_no": "4473",
+   "pack": 1,
+   "bom": [
+    "USB A to USB-C data cable, 0.3 m"
+   ],
+   "note": "Has data wires. Without the Raspberry Pi a longer one has to reach the Mac."
+  },
+  {
+   "name": "Fuse holder for the box wall, 5 x 20 mm",
+   "manual": 0,
+   "motor": 0,
+   "one": 1,
+   "shop": "Farnell",
+   "price": null,
+   "url": "https://uk.farnell.com/multicomp-pro/cfh05/fuse-holder-enclosed-screw-250v/dp/1437178",
+   "seen": "search",
+   "part_no": "Multicomp Pro CFH05",
+   "pack": 1,
+   "bom": [
+    "Fuse holder for the panel, 5 x 20 mm, Multicomp Pro CFH05"
+   ],
+   "note": "British shop, no US price seen. Another holder fits if its hole is 13 mm wide and it reaches at most 24 mm behind the wall.",
+   "other": "GBP 2.47"
+  },
+  {
+   "name": "Fuse 3 A, 5 x 20 mm, slow",
+   "manual": 0,
+   "motor": 0,
+   "one": 1,
+   "shop": "Any shop",
+   "price": null,
+   "seen": "",
+   "pack": 1,
+   "bom": [
+    "Fuse 3 A, 5 x 20 mm, slow"
+   ],
+   "note": "In the + wire of the 24 V. No price looked up."
+  },
+  {
+   "name": "24 V 60 W supply",
+   "manual": 1,
+   "motor": 1,
+   "shop": "Bravo Electro",
+   "price": 19.4,
+   "url": "https://www.bravoelectro.com/gst60a24-p1j.html",
+   "seen": "page",
+   "stock": "in stock",
+   "part_no": "GST60A24-P1J",
+   "pack": 1,
+   "bom": [
+    "24 V 60 W supply, Mean Well GST60A24-P1J (AC cord and 2.1 mm jack not included)"
+   ],
+   "note": "Enough for all four motors on paper: about 29 W into the coils at full current, worst case, plus driver losses, against 60 W. Calculated, not measured."
+  },
+  {
+   "name": "AC cord, US plug to C13, 6 ft",
+   "manual": 1,
+   "motor": 1,
+   "shop": "DigiKey",
+   "price": 7.76,
+   "url": "https://www.digikey.com/en/products/detail/eaton-tripp-lite/P006-006/1533389",
+   "seen": "search",
+   "stock": "in stock",
+   "part_no": "P006-006",
+   "pack": 1,
+   "note": "Any US cord with a C13 end fits. You may already have one."
+  },
+  {
+   "name": "Power jack 2.1 x 5.5 mm with wire leads, 3 ft",
+   "manual": 1,
+   "motor": 1,
+   "shop": "DigiKey",
+   "price": 4.48,
+   "url": "https://www.digikey.com/en/products/detail/tensility-international-corp/10-02247/6412282",
+   "seen": "search",
+   "part_no": "10-02247",
+   "pack": 1,
+   "note": "Fits the plug of the 24 V supply, center positive. Current rating 8.5 A comes from a search result; at least 3 A is needed."
+  },
+  {
+   "name": "Microswitch",
+   "manual": 4,
+   "motor": 6,
+   "shop": "DigiKey",
+   "price": 4.23,
+   "url": "https://www.digikey.com/en/products/detail/omron-electronics-inc-emc-div/SS-01GL/369830",
+   "seen": "search",
+   "stock": "in stock",
+   "part_no": "SS-01GL",
+   "pack": 1,
+   "bom": [
+    "Microswitch Omron SS-01GL"
+   ],
+   "note": "791 in stock. Made for small currents (gold alloy contacts, from 1 mA at 5 V), which is what the motor controllers use."
+  },
+  {
+   "name": "Hand switch for the 24 V motor supply",
+   "manual": 1,
+   "motor": 1,
+   "shop": "DigiKey",
+   "price": 8.73,
+   "url": "https://www.digikey.com/en/products/detail/nkk-switches/S1A/1049381",
+   "seen": "search",
+   "part_no": "S1A",
+   "pack": 1,
+   "bom": [
+    "Toggle switch NKK S1A, on-off, 20 A at 30 V DC, M12 bushing"
+   ],
+   "note": "Search results disagree on whether it is in stock."
+  },
+  {
+   "name": "Capacitor 100 uF, 50 V, 8 x 11.5 mm",
+   "manual": 2,
+   "motor": 4,
+   "one": 0,
+   "shop": "DigiKey",
+   "price": null,
+   "url": "https://www.digikey.com/en/products/detail/panasonic-industry/ECA-1HM101/245041",
+   "seen": "search",
+   "stock": "in stock",
+   "part_no": "ECA-1HM101",
+   "pack": 1,
+   "bom": [
+    "Electrolytic capacitor 100 uF 50 V, Panasonic ECA-1HM101, 8 x 11.5 mm"
+   ],
+   "note": "No US price seen. One sits at each motor controller.",
+   "other": "CAD 0.65"
+  },
+  {
+   "name": "Raspberry Pi 4 Model B, 1 GB",
+   "manual": 1,
+   "motor": 1,
+   "shop": "Amazon",
+   "price": 70.95,
+   "url": "https://www.amazon.com/Raspberry-Pi-EB7520-Model-1GB/dp/B09TTL7C69/",
+   "seen": "page",
+   "stock": "in stock",
+   "part_no": "B09TTL7C69",
+   "pack": 1,
+   "bom": [
+    "Raspberry Pi 4 Model B, 1 GB"
+   ],
+   "note": "Sold by a reseller, STOCKYFY, shipped by Amazon. Free returns until 2027-01-31. A used one, like new, was $59.99. List price is $35.00; the electronics shops checked were out of stock."
+  },
+  {
+   "name": "USB A to Micro-B cable, 0.3 m",
+   "manual": 2,
+   "motor": 4,
+   "one": 0,
+   "shop": "SparkFun",
+   "price": 4.5,
+   "url": "https://www.sparkfun.com/reversible-usb-a-to-reversible-micro-b-cable-0-3m.html",
+   "seen": "page",
+   "stock": "in stock",
+   "part_no": "CAB-15429",
+   "pack": 1,
+   "bom": [
+    "USB A to Micro-B cable, about 0.3 m",
+    "USB A to Micro-B cable"
+   ],
+   "note": "Must carry data, not only charge; the page says USB 2.0 but does not say data in words. Without the Raspberry Pi the cables have to reach the Mac: Pololu sells a 6 ft data cable for $2.97."
+  },
+  {
+   "name": "Wire 22 AWG, stranded, red, 25 ft",
+   "manual": 1,
+   "motor": 1,
+   "shop": "SparkFun",
+   "price": 5.95,
+   "url": "https://www.sparkfun.com/hook-up-stranded-wire-red-22-awg.html",
+   "seen": "page",
+   "stock": "in stock",
+   "part_no": "PRT-08865",
+   "pack": 1,
+   "note": "You have some. 24 V side, about 1 m used.",
+   "optional": true
+  },
+  {
+   "name": "Wire 22 AWG, stranded, black, 25 ft",
+   "manual": 1,
+   "motor": 1,
+   "shop": "SparkFun",
+   "price": 5.95,
+   "url": "https://www.sparkfun.com/hook-up-stranded-wire-black-22-awg.html",
+   "seen": "page",
+   "stock": "in stock",
+   "part_no": "PRT-08867",
+   "pack": 1,
+   "note": "You have some. 24 V side, about 1 m used.",
+   "optional": true
+  },
+  {
+   "name": "Two-conductor wire 22 AWG, 25 ft",
+   "manual": 1,
+   "motor": 1,
+   "shop": "SparkFun",
+   "price": 5.95,
+   "url": "https://www.sparkfun.com/hook-up-wire-2-conductor-clear-22awg-7x30-stranded-25ft.html",
+   "seen": "page",
+   "stock": "in stock",
+   "part_no": "PRT-18382",
+   "pack": 1,
+   "note": "You have some. For the switches, about 5 m (estimated).",
+   "optional": true
+  },
+  {
+   "name": "Raspberry Pi power supply, 15 W USB-C",
+   "manual": 1,
+   "motor": 1,
+   "shop": "PiShop",
+   "price": 8.8,
+   "url": "https://www.pishop.us/product/raspberry-pi-15w-power-supply-us-white/",
+   "seen": "page",
+   "stock": "in stock",
+   "part_no": "1660",
+   "pack": 1,
+   "bom": [
+    "Raspberry Pi 15 W USB-C power supply"
+   ],
+   "note": "You have some. The Raspberry Pi 4 needs 5 V at 3 A over USB-C.",
+   "optional": true
+  },
+  {
+   "name": "microSD card 256 GB, blank",
+   "manual": 1,
+   "motor": 1,
+   "shop": "PiShop",
+   "price": 49.95,
+   "url": "https://www.pishop.us/product/official-raspberry-pi-microsd-card-a2-v30-256gb-blank/",
+   "seen": "page",
+   "stock": "in stock",
+   "part_no": "SC1646",
+   "pack": 1,
+   "bom": [
+    "Raspberry Pi 256 GB A2 microSD card, blank"
+   ],
+   "note": "You have some. 64 GB is enough for one run with JPEG pictures; the largest RAW run needs 256 GB.",
+   "optional": true
+  },
+  {
+   "name": "Tilt spring, 7.62 outside, 22.2 long, 3.05 N/mm",
+   "manual": 0,
+   "motor": 1,
+   "shop": "Lee Spring",
+   "price": 8.04,
+   "url": "https://www.leespring.com/product/compression-spring-lc035d09m-music-wire",
+   "seen": "page",
+   "part_no": "LC 035D 09 M",
+   "pack": 1,
+   "bom": [
+    "Compression spring Gutekunst D-143H-10, 8.4 x 0.9 x 22 mm, 2.881 N/mm, tilt friction"
+   ],
+   "note": "Replaces the spring in the drawings (Gutekunst D-143H-10), which is not sold to private buyers. Checked by calculation: same holding margin, no printed part changes. Friction is still set with a scale."
+  },
+  {
+   "name": "Turn spring, 7.14 outside, 12.7 long, 1.93 N/mm",
+   "manual": 0,
+   "motor": 1,
+   "shop": "MW Components",
+   "price": null,
+   "url": "https://www.mwcomponents.com/shop/2555cs",
+   "seen": "page",
+   "part_no": "2555CS",
+   "pack": 1,
+   "bom": [
+    "Compression spring Gutekunst D-096, 6.93 x 0.63 x 11.5 mm, 1.834 N/mm, turn friction"
+   ],
+   "note": "Replaces the spring in the drawings (Gutekunst D-096), which is not sold to private buyers. Longer, so its collar sits 1.5 mm lower. No collision there, smallest gap 1.0 mm. If the plastic is very rough the collar has to go lower still and the gap shrinks to 0.45 mm. No price shown on the page; orders under $40 carry a $15 handling fee."
+  },
+  {
+   "name": "Low-friction tape, 1 in x 5 yd, 0.127 mm thick",
+   "manual": 0,
+   "motor": 1,
+   "shop": "Zoro",
+   "price": 10.49,
+   "url": "https://zoro.com/cs-hyde-tape-uhmw-acrylic-adhsv-3-mil-1x5-yd-19-3a-1-5/i/G3180130",
+   "seen": "search",
+   "part_no": "CS Hyde 19-3A-1-5",
+   "pack": 1,
+   "bom": [
+    "PTFE film tape 3M 5490, 0.09 mm with adhesive, 25 mm wide"
+   ],
+   "note": "Needed for the motorized stand; about 0.1 m is used. In place of 3M 5490 (0.094 mm), seen at $43.55 for the same length. 0.04 mm thicker: the tilting plate keeps 0.31 mm of play instead of 0.35."
+  },
+  {
+   "name": "Dowel pin 4 x 40 mm, steel",
+   "manual": 1,
+   "motor": 0,
+   "shop": "Zoro",
+   "price": 5.99,
+   "url": "https://www.zoro.com/zoro-select-standard-dowel-pin-4-mm-nominal-dia-40-mm-l-steel-25-pk-m390700400040/i/G3424456/",
+   "seen": "search",
+   "part_no": "M390700400040",
+   "pack": 25,
+   "bom": [
+    "Dowel pin 4 x 40"
+   ]
+  },
+  {
+   "name": "Spring for the turntable ball, 3.96 outside, 9.5 long",
+   "manual": 1,
+   "motor": 0,
+   "shop": "Zoro",
+   "price": 15.15,
+   "url": "https://www.zoro.com/spec-compression-spring-music-wire-pk5-c01560160380s-c01560160380s/i/G001841821/",
+   "seen": "search",
+   "part_no": "C01560160380S",
+   "pack": 5,
+   "bom": [
+    "Compression spring, 4 outside x about 10 free length, light"
+   ],
+   "note": "A spring from a ballpoint pen, cut to 10 mm, may do if it is no wider than 4 mm. Only makes the 45 degree clicks."
+  },
+  {
+   "name": "Steel ball 4 mm",
+   "manual": 1,
+   "motor": 0,
+   "shop": "Newegg",
+   "price": 7.99,
+   "url": "https://www.newegg.com/p/325-003X-00SP4",
+   "seen": "search",
+   "pack": 100,
+   "bom": [
+    "Steel ball 4 mm"
+   ],
+   "note": "Sold by a marketplace seller. Any 4 mm steel ball fits."
+  },
+  {
+   "name": "PLA filament, 1 kg",
+   "manual": 1,
+   "motor": 1,
+   "shop": "Bambu Lab",
+   "price": 22.99,
+   "url": "https://us.store.bambulab.com/en/pages/promotions/filament-bulk-sale",
+   "seen": "search",
+   "part_no": "PLA Basic",
+   "pack": 1,
+   "bom": [
+    "PLA"
+   ],
+   "note": "You have plenty. Parts and test plates need about 0.5 kg (manual) or 0.6 kg (motorized).",
+   "optional": true
+  },
+  {
+   "name": "Heat-set inserts M3 x 5.7",
+   "manual": 3,
+   "motor": 3,
+   "one": 2,
+   "shop": "Amazon",
+   "price": 9.99,
+   "url": "https://www.amazon.com/dp/B08BCRZZS3",
+   "seen": "search",
+   "stock": "in stock",
+   "part_no": "ruthex RX-M3x5.7",
+   "pack": 100,
+   "bom": [
+    "Heat-set insert M3 x 5.7, 4.6 mm outside, 4.2 mm hole"
+   ],
+   "note": "You have some. Seven are needed: three for the lid, four for the test plate. The hole is 4.2 mm wide and 7.2 mm deep, drawn for inserts 4.6 mm outside and 5.7 mm long; measure yours.",
+   "optional": true
+  },
+  {
+   "name": "Socket head screw 1/4-20 x 5/8 in",
+   "manual": 5,
+   "motor": 5,
+   "shop": "Bolt Depot",
+   "price": 0.19,
+   "url": "https://www.boltdepot.com/Product-Details.aspx?product=4882",
+   "seen": "search",
+   "part_no": "4882",
+   "pack": 1,
+   "bom": [
+    "Socket head screw 1/4-20 x 5/8 in"
+   ]
+  },
+  {
+   "name": "Socket head screw M4 x 12",
+   "manual": 4,
+   "motor": 4,
+   "shop": "Bolt Depot",
+   "price": 0.09,
+   "url": "https://boltdepot.com/Metric_socket_cap_Stainless_steel_18-8_(A-2)_4mm_x_0.7mm",
+   "seen": "search",
+   "part_no": "6394",
+   "pack": 1,
+   "bom": [
+    "Socket head screw M4 x 12"
+   ]
+  },
+  {
+   "name": "Socket head screw M4 x 8",
+   "manual": 8,
+   "motor": 8,
+   "shop": "Bolt Depot",
+   "price": 0.08,
+   "url": "https://boltdepot.com/Product-Details?product=6392",
+   "seen": "search",
+   "part_no": "6392",
+   "pack": 1,
+   "bom": [
+    "Socket head screw M4 x 8"
+   ]
+  },
+  {
+   "name": "Socket head screw M4 x 35",
+   "manual": 2,
+   "motor": 2,
+   "shop": "Bolt Depot",
+   "price": 0.18,
+   "url": "https://boltdepot.com/Metric_socket_cap_Stainless_steel_18-8_(A-2)_4mm_x_0.7mm",
+   "seen": "search",
+   "part_no": "6401",
+   "pack": 1,
+   "bom": [
+    "Socket head screw M4 x 35"
+   ]
+  },
+  {
+   "name": "Socket head screw M2.5 x 5",
+   "manual": 8,
+   "motor": 8,
+   "shop": "Bolt Depot",
+   "price": 0.09,
+   "url": "https://boltdepot.com/Product-Details?product=6369",
+   "seen": "search",
+   "part_no": "6369",
+   "pack": 1,
+   "bom": [
+    "Socket head screw M2.5 x 5"
+   ]
+  },
+  {
+   "name": "Socket head screw M2.5 x 6",
+   "manual": 6,
+   "motor": 9,
+   "one": 13,
+   "shop": "Bolt Depot",
+   "price": 0.09,
+   "url": "https://boltdepot.com/Product-Details?product=6370",
+   "seen": "search",
+   "part_no": "6370",
+   "pack": 1,
+   "bom": [
+    "Socket head screw M2.5 x 6"
+   ]
+  },
+  {
+   "name": "Socket head screw M3 x 16",
+   "manual": 4,
+   "motor": 4,
+   "shop": "Bolt Depot",
+   "price": 0.06,
+   "url": "https://boltdepot.com/Product-Details?product=6382",
+   "seen": "search",
+   "part_no": "6382",
+   "pack": 1,
+   "bom": [
+    "Socket head screw M3 x 16"
+   ],
+   "optional": true,
+   "note": "You have 30, with socket heads as drawn."
+  },
+  {
+   "name": "Socket head screw M3 x 10",
+   "manual": 5,
+   "motor": 5,
+   "shop": "Bolt Depot",
+   "price": 0.06,
+   "url": "https://boltdepot.com/Product-Details?product=6380",
+   "seen": "search",
+   "part_no": "6380",
+   "pack": 1,
+   "bom": [
+    "Socket head screw M3 x 10"
+   ]
+  },
+  {
+   "name": "Socket head screw M3 x 8",
+   "manual": 3,
+   "motor": 4,
+   "one": 6,
+   "shop": "Bolt Depot",
+   "price": 0.06,
+   "url": "https://boltdepot.com/Metric_socket_cap_Stainless_steel_18-8_(A-2)_3mm_x_0.5mm",
+   "seen": "search",
+   "part_no": "6379",
+   "pack": 1,
+   "bom": [
+    "Socket head screw M3 x 8"
+   ],
+   "optional": true,
+   "note": "You have 30, with socket heads as drawn."
+  },
+  {
+   "name": "Socket head screw M3 x 6",
+   "manual": 2,
+   "motor": 2,
+   "shop": "Bolt Depot",
+   "price": 0.05,
+   "url": "https://boltdepot.com/Metric_socket_cap_Stainless_steel_18-8_(A-2)_3mm_x_0.5mm",
+   "seen": "search",
+   "pack": 1,
+   "bom": [
+    "Socket head screw M3 x 6"
+   ],
+   "note": "You have 30, with socket heads as drawn.",
+   "optional": true
+  },
+  {
+   "name": "Socket head screw M3 x 35",
+   "manual": 0,
+   "motor": 3,
+   "one": 0,
+   "shop": "Bolt Depot",
+   "price": 0.15,
+   "url": "https://boltdepot.com/Metric_socket_cap_Stainless_steel_18-8_(A-2)_3mm_x_0.5mm",
+   "seen": "search",
+   "part_no": "6386",
+   "pack": 1,
+   "bom": [
+    "Socket head screw M3 x 35"
+   ]
+  },
+  {
+   "name": "Socket head screw M2 x 16",
+   "manual": 4,
+   "motor": 4,
+   "shop": "Bolt Depot",
+   "price": 0.2,
+   "url": "https://boltdepot.com/Metric_socket_cap_Class_12.9_alloy_steel_black_oxide_finish_2mm_x_0.4mm",
+   "seen": "search",
+   "part_no": "15695",
+   "pack": 1,
+   "bom": [
+    "Socket head screw M2 x 16"
+   ]
+  },
+  {
+   "name": "Socket head screw M2 x 5",
+   "manual": 2,
+   "motor": 2,
+   "shop": "Bolt Depot",
+   "price": 0.14,
+   "url": "https://boltdepot.com/Metric_socket_cap_Stainless_steel_316_(A-4)_2mm_x_0.4mm",
+   "seen": "search",
+   "part_no": "22446",
+   "pack": 1,
+   "bom": [
+    "Socket head screw M2 x 5"
+   ]
+  },
+  {
+   "name": "Socket head screw M2 x 12",
+   "manual": 4,
+   "motor": 8,
+   "shop": "Bolt Depot",
+   "price": 0.13,
+   "url": "https://boltdepot.com/Product-Details?product=6366",
+   "seen": "search",
+   "part_no": "6366",
+   "pack": 1,
+   "bom": [
+    "Socket head screw M2 x 12"
+   ]
+  },
+  {
+   "name": "Socket head screw M2 x 6",
+   "manual": 8,
+   "motor": 12,
+   "one": 4,
+   "shop": "Bolt Depot",
+   "price": 0.14,
+   "url": "https://boltdepot.com/Metric_socket_cap_Stainless_steel_316_(A-4)_2mm_x_0.4mm",
+   "seen": "search",
+   "part_no": "22447",
+   "pack": 1,
+   "bom": [
+    "Socket head screw M2 x 6"
+   ]
+  },
+  {
+   "name": "Flat head socket screw M5 x 30",
+   "manual": 1,
+   "motor": 0,
+   "shop": "Bolt Depot",
+   "price": 0.28,
+   "url": "https://boltdepot.com/Metric_socket_flat_head_Stainless_steel_18-8_(A-2)_5mm_x_0.8mm",
+   "seen": "search",
+   "part_no": "6678",
+   "pack": 1,
+   "bom": [
+    "Flat head socket screw M5 x 30"
+   ]
+  },
+  {
+   "name": "Flat head screw M3 x 12",
+   "manual": 0,
+   "motor": 4,
+   "shop": "Bolt Depot",
+   "price": 0.08,
+   "url": "https://boltdepot.com/BrowseList?Category=Socket_screws&F_Diameter=3mm&F_Thread_pitch=0.5mm&F_Length=12mm",
+   "seen": "search",
+   "part_no": "7215",
+   "pack": 1,
+   "bom": [
+    "Flat head screw M3 x 12"
+   ],
+   "note": "Must be flat heads, they sit flush in the toothed sector. Your 30 screws M3 x 12 have socket heads and do not fit here."
+  },
+  {
+   "name": "Button head screw M3 x 10",
+   "manual": 2,
+   "motor": 0,
+   "shop": "Bolt Depot",
+   "price": 0.06,
+   "url": "https://boltdepot.com/Product-Details?product=7220",
+   "seen": "search",
+   "part_no": "7220",
+   "pack": 1,
+   "bom": [
+    "Button head screw M3 x 10"
+   ]
+  },
+  {
+   "name": "Hex bolt M5 x 25, partly threaded",
+   "manual": 0,
+   "motor": 1,
+   "shop": "FMW Fasteners",
+   "price": 0.29,
+   "url": "https://www.fmwfasteners.com/products/m5-80-x-25-hex-cap-screw-8-8-din-931-zinc-plated",
+   "seen": "search",
+   "stock": "in stock",
+   "pack": 1,
+   "bom": [
+    "Hex bolt M5 x 25, part thread, ISO 4014"
+   ],
+   "note": "Must have a plain part under the head. The fully threaded one from Bolt Depot does not work."
+  },
+  {
+   "name": "Hex nut M4",
+   "manual": 6,
+   "motor": 5,
+   "shop": "Bolt Depot",
+   "price": 0.07,
+   "url": "https://boltdepot.com/Product-Details?product=4774",
+   "seen": "search",
+   "part_no": "4774",
+   "pack": 1,
+   "bom": [
+    "Hex nut M4"
+   ]
+  },
+  {
+   "name": "Hex nut M3",
+   "manual": 15,
+   "motor": 19,
+   "shop": "Bolt Depot",
+   "price": 0.05,
+   "url": "https://boltdepot.com/Product-Details?product=22981",
+   "seen": "search",
+   "part_no": "22981",
+   "pack": 1,
+   "bom": [
+    "Hex nut M3"
+   ],
+   "optional": true,
+   "note": "You have 120. Standard nuts, 5.5 mm across the flats."
+  },
+  {
+   "name": "Hex nut M2",
+   "manual": 14,
+   "motor": 18,
+   "shop": "Bolt Depot",
+   "price": 0.05,
+   "url": "https://boltdepot.com/Product-Details?product=22990",
+   "seen": "search",
+   "part_no": "22990",
+   "pack": 1,
+   "bom": [
+    "Hex nut M2"
+   ]
+  },
+  {
+   "name": "Lock nut M3, 4.0 mm high",
+   "manual": 3,
+   "motor": 3,
+   "shop": "Bolt Depot",
+   "price": 0.07,
+   "url": "https://boltdepot.com/Metric_hex_nylon_insert_lock_nuts_Stainless_steel_18-8_(A-2)",
+   "seen": "search",
+   "part_no": "4792",
+   "pack": 1,
+   "bom": [
+    "Lock nut M3, DIN 985, 4.0 high"
+   ],
+   "note": "Height 4.0 mm matters: measure one before printing the carriers and turntable."
+  },
+  {
+   "name": "Lock nut M4",
+   "manual": 0,
+   "motor": 2,
+   "shop": "Bolt Depot",
+   "price": 0.08,
+   "url": "https://boltdepot.com/Metric_hex_nylon_insert_lock_nuts_Stainless_steel_18-8_(A-2)",
+   "seen": "search",
+   "part_no": "4793",
+   "pack": 1,
+   "bom": [
+    "Lock nut M4"
+   ]
+  },
+  {
+   "name": "Lock nut M5",
+   "manual": 1,
+   "motor": 1,
+   "shop": "Bolt Depot",
+   "price": 0.09,
+   "url": "https://boltdepot.com/Metric_hex_nylon_insert_lock_nuts_Stainless_steel_18-8_(A-2)",
+   "seen": "search",
+   "part_no": "4794",
+   "pack": 1,
+   "bom": [
+    "Lock nut M5"
+   ]
+  },
+  {
+   "name": "Flat washer 1/4 in USS, 18.6 mm outside",
+   "manual": 5,
+   "motor": 5,
+   "shop": "Bolt Depot",
+   "price": 0.06,
+   "url": "https://boltdepot.com/Product-Details?product=2994",
+   "seen": "search",
+   "part_no": "2994",
+   "pack": 1,
+   "bom": [
+    "Flat washer 1/4 in USS, 18.6 mm outside"
+   ]
+  },
+  {
+   "name": "Washer M4",
+   "manual": 2,
+   "motor": 2,
+   "shop": "Bolt Depot",
+   "price": 0.05,
+   "url": "https://boltdepot.com/Metric_flat_washers_Stainless_steel_18-8_(A-2)",
+   "seen": "search",
+   "part_no": "4514",
+   "pack": 1,
+   "bom": [
+    "Washer M4"
+   ]
+  },
+  {
+   "name": "Washer M5",
+   "manual": 0,
+   "motor": 1,
+   "shop": "Bolt Depot",
+   "price": 0.05,
+   "url": "https://boltdepot.com/Product-Details?product=4515",
+   "seen": "search",
+   "part_no": "4515",
+   "pack": 1,
+   "bom": [
+    "Washer M5"
+   ]
+  },
+  {
+   "name": "Set screw M3 x 6",
+   "manual": 2,
+   "motor": 4,
+   "shop": "Bolt Depot",
+   "price": 0.1,
+   "url": "https://boltdepot.com/Metric_set_screws_Allen_Cup_point_Stainless_steel_316_(A-4)_3mm_x_0.5mm",
+   "seen": "search",
+   "part_no": "22898",
+   "pack": 1,
+   "bom": [
+    "Set screw M3 x 6"
+   ]
+  },
+  {
+   "name": "Set screw M3 x 8",
+   "manual": 1,
+   "motor": 1,
+   "shop": "Bolt Depot",
+   "price": 0.11,
+   "url": "https://boltdepot.com/Metric_set_screws_Allen_Cup_point_Stainless_steel_316_(A-4)_3mm_x_0.5mm",
+   "seen": "search",
+   "part_no": "22899",
+   "pack": 1,
+   "bom": [
+    "Set screw M3 x 8"
+   ]
+  },
+  {
+   "name": "Set screw M3 x 10",
+   "manual": 2,
+   "motor": 2,
+   "shop": "Bolt Depot",
+   "price": 0.12,
+   "url": "https://boltdepot.com/Metric_set_screws_Allen_Cup_point_Stainless_steel_316_(A-4)_3mm_x_0.5mm",
+   "seen": "search",
+   "part_no": "22900",
+   "pack": 1,
+   "bom": [
+    "Set screw M3 x 10"
+   ]
+  },
+  {
+   "name": "Set screw M4 x 16",
+   "manual": 0,
+   "motor": 1,
+   "shop": "Bolt Depot",
+   "price": 0.28,
+   "url": "https://boltdepot.com/Metric_set_screws_Allen_Cup_point_Stainless_steel_316_(A-4)_4mm_x_0.7mm",
+   "seen": "search",
+   "part_no": "22909",
+   "pack": 1,
+   "bom": [
+    "Set screw M4 x 16, flat end"
+   ],
+   "note": "Drawn with a flat end. This one has a cup end, which presses a ring into the printed disc behind the tilt spring. File it flat, or live with the mark."
+  }
+ ],
+ "open": [
+  {
+   "when": "Before you order",
+   "what": "Choose the controllers",
+   "why": "Four Pololu boards or one board, both are drawn and listed here. Neither has run a motor on this stand yet. The choice changes boxes, cables and screws; the stage stays the same.",
+   "do": "Order the stage now. If you like the single board, buy one SKR Pico first and turn one motor with it on the desk."
+  },
+  {
+   "when": "Before you print",
+   "what": "Measure three things",
+   "why": "Taken from photos or drawings so far. The stage's drawing says 13 mm for the knob, its photos about 18.",
+   "do": "Open each one: the picture shows what to measure and the size used now. Then I fix the sizes.",
+   "show": [["stage", "Stage micrometer"], ["plate", "Base plate"], ["insert", "M3 insert"]]
+  },
+  {
+   "when": "When it is built",
+   "what": "First run with the camera",
+   "why": "Never tried on the real setup: lens position over the stand, picture direction when X moves, remote shutter.",
+   "do": "We do the three together. Automatic runs stay locked until the lens position is measured."
+  },
+  {
+   "when": "When it is built",
+   "ver": "motor",
+   "what": "Settings for a turntable scan",
+   "why": "Subject size and number of views set how long it takes.",
+   "do": "Start with 2 x 2 x 0.5 mm, a view every 30 degrees and a focus stack for each: 879 pictures, about 67 minutes (calculated)."
+  }
+ ]
+}

@@ -1,0 +1,321 @@
+{
+ "note": "Only what the motorized stand adds to the manual version. The XY drive, carriers and lid are reused. The manual stand stays complete.",
+ "printed": [
+  {
+   "name": "Stand base with tilt motor seat",
+   "part": "ms_base",
+   "qty": 1,
+   "file": "cad/motor_stand/ms_base.stl"
+  },
+  {
+   "name": "Pinion, tilt",
+   "part": "ms_pinion_tilt",
+   "qty": 1,
+   "file": "cad/motor_stand/ms_pinion_tilt.stl"
+  },
+  {
+   "name": "Friction disc, tilt",
+   "part": "ms_friction_disc",
+   "qty": 1,
+   "file": "cad/motor_stand/ms_friction_disc.stl"
+  },
+  {
+   "name": "Friction pad, tilt",
+   "part": "ms_friction_pad",
+   "qty": 1,
+   "file": "cad/motor_stand/ms_friction_pad.stl"
+  },
+  {
+   "name": "Tilting plate with turn motor block",
+   "part": "ms_tilt_plate",
+   "qty": 1,
+   "file": "cad/motor_stand/ms_tilt_plate.stl"
+  },
+  {
+   "name": "Toothed sector, 156 teeth per turn",
+   "part": "ms_sector",
+   "qty": 1,
+   "file": "cad/motor_stand/ms_sector.stl"
+  },
+  {
+   "name": "Pinion, turn",
+   "part": "ms_pinion",
+   "qty": 1,
+   "file": "cad/motor_stand/ms_pinion.stl"
+  },
+  {
+   "name": "Friction collar, turn",
+   "part": "ms_friction_collar",
+   "qty": 1,
+   "file": "cad/motor_stand/ms_friction_collar.stl"
+  },
+  {
+   "name": "Turntable, 80 teeth",
+   "part": "ms_table",
+   "qty": 1,
+   "file": "cad/motor_stand/ms_table.stl"
+  },
+  {
+   "name": "Second controller box, on top of the first",
+   "part": "ms_driver_box",
+   "qty": 1,
+   "file": "cad/motor_stand/ms_driver_box.stl"
+  }
+ ],
+ "bought": [
+  {
+   "name": "NEMA 11 motor 11HS20-0674S, tilt",
+   "qty": 1,
+   "usd_each": 10.76,
+   "url": "https://omc-stepperonline.com/nema-11-bipolar-1-8deg-12ncm-17oz-in-0-67a-6-2v-28x28x51mm-4-wires.html",
+   "date": "2026-12-30",
+   "price_basis": "search snippet, same price as the XY motors in bom.json; the shop page refused to open"
+  },
+  {
+   "name": "NEMA 14 motor 14HS10-0404S, turn",
+   "qty": 1,
+   "usd_each": null,
+   "gbp_each": 7.21,
+   "url": "https://www.stepperonline.co.uk/nema-14-bipolar-1-8deg-14ncm-20oz-in-0-4a-35x35x26mm-4-wires-14hs10-0404s.html",
+   "date": "2026-12-30",
+   "price_basis": "vendor UK page; US price N/A"
+  },
+  {
+   "name": "Pololu Tic T500, soldered (3134)",
+   "qty": 2,
+   "usd_each": 34.95,
+   "url": "https://www.pololu.com/product/3134",
+   "date": "2026-12-30",
+   "price_basis": "vendor page"
+  },
+  {
+   "name": "Microswitch Omron SS-01GL",
+   "qty": 2,
+   "usd_each": 4.23,
+   "url": "https://www.digikey.com/en/products/detail/omron-electronics-inc-emc-div/SS-01GL/369830",
+   "date": "2026-12-30",
+   "price_basis": "search snippet of the shop page"
+  },
+  {
+   "name": "Compression spring Gutekunst D-143H-10, 8.4 x 0.9 x 22 mm, 2.881 N/mm, tilt friction",
+   "qty": 1,
+   "usd_each": null,
+   "eur_each": 4.85,
+   "url": "https://www.federnshop.com/en/products/compression_springs/d-143h-10.html",
+   "date": "2026-12-30",
+   "price_basis": "maker's shop page, 1 piece, without shipping"
+  },
+  {
+   "name": "Compression spring Gutekunst D-096, 6.93 x 0.63 x 11.5 mm, 1.834 N/mm, turn friction",
+   "qty": 1,
+   "usd_each": null,
+   "eur_each": 4.72,
+   "url": "https://www.federnshop.com/en/products/compression_springs/d-096.html",
+   "date": "2026-12-30",
+   "price_basis": "maker's shop page, 1 piece, without shipping"
+  },
+  {
+   "name": "PTFE film tape 3M 5490, 0.09 mm with adhesive, 25 mm wide, about 0.1 m used: inner face of the cheek with the tilt switch and the tip of the friction pad",
+   "qty": 1,
+   "usd_each": null,
+   "url": null,
+   "date": "2026-12-30",
+   "price_basis": "N/A; data sheet 5490-DS-ENG-BNL. Needed in both places. Instead: any PTFE or UHMW-PE film tape of about 0.1 mm"
+  },
+  {
+   "name": "Electrolytic capacitor 100 uF 50 V, Panasonic ECA-1HM101, 8 x 11.5 mm",
+   "qty": 2,
+   "usd_each": null,
+   "cad_each": 0.65,
+   "url": "https://www.digikey.ca/en/products/detail/panasonic-industry/ECA-1HM101/245041",
+   "date": "2026-12-30",
+   "price_basis": "search snippet of the shop page, Canadian dollars"
+  },
+  {
+   "name": "USB A to Micro-B cable",
+   "qty": 2,
+   "usd_each": null,
+   "url": null,
+   "date": null,
+   "price_basis": "N/A"
+  }
+ ],
+ "fasteners": [
+  {
+   "name": "Socket head screw M4 x 8",
+   "part": "screw_m4x8",
+   "qty": 4,
+   "usd_each": null,
+   "url": null
+  },
+  {
+   "name": "Socket head screw M2.5 x 6",
+   "part": "screw_m2.5x6",
+   "qty": 3,
+   "usd_each": null,
+   "url": null
+  },
+  {
+   "name": "Socket head screw M2 x 12",
+   "part": "screw_m2x12",
+   "qty": 4,
+   "usd_each": null,
+   "url": null
+  },
+  {
+   "name": "Hex nut M2",
+   "part": "nut_m2",
+   "qty": 4,
+   "usd_each": null,
+   "url": null
+  },
+  {
+   "name": "Flat head screw M3 x 12",
+   "part": "screw_m3x12_flat",
+   "qty": 4,
+   "usd_each": null,
+   "url": null
+  },
+  {
+   "name": "Hex nut M3",
+   "part": "nut_m3",
+   "qty": 6,
+   "usd_each": null,
+   "url": null
+  },
+  {
+   "name": "Socket head screw M3 x 8",
+   "part": "screw_m3x8",
+   "qty": 4,
+   "usd_each": null,
+   "url": null
+  },
+  {
+   "name": "Washer M4",
+   "part": "washer_m4",
+   "qty": 2,
+   "usd_each": null,
+   "url": null
+  },
+  {
+   "name": "Washer M5",
+   "part": "washer_m5",
+   "qty": 1,
+   "usd_each": null,
+   "url": null
+  },
+  {
+   "name": "Set screw M4 x 16, flat end",
+   "part": "setscrew_m4x16",
+   "qty": 1,
+   "usd_each": null,
+   "url": null
+  },
+  {
+   "name": "Hex nut M4",
+   "part": "nut_m4",
+   "qty": 1,
+   "usd_each": null,
+   "url": null
+  },
+  {
+   "name": "Socket head screw M4 x 35",
+   "part": "screw_m4x35",
+   "qty": 2,
+   "usd_each": null,
+   "url": null
+  },
+  {
+   "name": "Lock nut M4",
+   "part": "nut_m4_nyloc",
+   "qty": 2,
+   "usd_each": null,
+   "url": null
+  },
+  {
+   "name": "Lock nut M5",
+   "part": "nut_m5_nyloc",
+   "qty": 1,
+   "usd_each": null,
+   "url": null
+  },
+  {
+   "name": "Hex bolt M5 x 25, part thread, ISO 4014",
+   "part": "bolt_m5x25_hex",
+   "qty": 1,
+   "usd_each": null,
+   "url": null
+  },
+  {
+   "name": "Lock nut M3, DIN 985, 4.0 high",
+   "part": "nut_m3_nyloc",
+   "qty": 1,
+   "usd_each": null,
+   "url": null
+  },
+  {
+   "name": "Set screw M3 x 6",
+   "part": "setscrew_m3x6",
+   "qty": 2,
+   "usd_each": null,
+   "url": null
+  },
+  {
+   "name": "Set screw M3 x 8",
+   "part": "setscrew_m3x8",
+   "qty": 1,
+   "usd_each": null,
+   "url": null
+  },
+  {
+   "name": "Socket head screw M2 x 6",
+   "part": "screw_m2x6",
+   "qty": 4,
+   "usd_each": null,
+   "url": null
+  },
+  {
+   "name": "Socket head screw M3 x 35",
+   "part": "screw_m3x35",
+   "qty": 3,
+   "usd_each": null,
+   "url": null
+  }
+ ],
+ "priced_total_usd": 89.12,
+ "not_in_total": [
+  "turn motor (GBP 7.21)",
+  "two springs (EUR 9.57)",
+  "two capacitors (CAD 1.30)",
+  "PTFE tape (N/A)",
+  "two USB cables",
+  "fasteners",
+  "PLA",
+  "wire",
+  "tax and shipping"
+ ],
+ "print": {
+  "date": "2026-12-31",
+  "how": "Bambu Studio command line, A1 mini, PLA Basic, 0.2 mm layers, 4 walls, 25 percent infill, no support",
+  "plates": [
+   {
+    "file": "cad/motor_stand/plates/plate_1_motor_base.3mf",
+    "minutes": 221,
+    "g": 113.1
+   },
+   {
+    "file": "cad/motor_stand/plates/plate_2_motor_top.3mf",
+    "minutes": 132,
+    "g": 62.8
+   }
+  ],
+  "minutes": 354,
+  "g": 175.9,
+  "g_per_cm3": 0.86,
+  "manual_parts_not_needed": {
+   "parts": "stand_base, tilt_rocker, turntable, two rim_clamp",
+   "minutes": 193,
+   "g": 109.1
+  }
+ }
+}

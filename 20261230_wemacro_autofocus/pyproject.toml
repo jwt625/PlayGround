@@ -1,0 +1,15 @@
+[project]
+name = "wemacro-autofocus"
+version = "0.1.0"
+description = "Autofocus, XY tiling and module stand for a WeMacro macro rig"
+requires-python = ">=3.12,<3.13"
+dependencies = ["build123d", "numpy", "pyyaml", "trimesh", "scipy", "bleak", "pillow", "playwright", "pyserial", "manifold3d", "rtree"]
+[dependency-groups]
+dev = ["pytest", "ruff"]
+[tool.uv]
+package = false
+[tool.ruff]
+line-length = 120
+[tool.pytest.ini_options]
+pythonpath = ["scripts", "tests"]
+testpaths = ["tests"]

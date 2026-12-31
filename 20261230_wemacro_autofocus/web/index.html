@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XY drive and module stand for a macro rig</title>
+<link rel="icon" href="data:,">
+<!--style-->
+</head>
+<body>
+<div id="track"></div>
+<canvas id="view"></canvas>
+<div id="labels"></div>
+<div id="sheet" tabindex="-1"></div>
+<section id="head"><h1 id="name"></h1><p id="line"><span id="linetext"></span><button id="info" aria-label="Details">i</button></p><div id="pop" role="tooltip"></div></section>
+<div id="inset"><canvas id="scan"></canvas><dl><div><dt>Tile</dt><dd id="sT"></dd></div><div><dt>Stack</dt><dd id="sF"></dd></div></dl></div>
+<nav id="rail" aria-label="Steps"></nav>
+<div id="bar"><button id="play" title="Play or pause (Space)">Play</button><button id="prev" title="Previous step (Left arrow)" aria-label="Previous step">&lsaquo;</button><button id="next" title="Next step (Right arrow)" aria-label="Next step">&rsaquo;</button><button id="frame" title="Reset the view">Reset view</button><button id="tiltmount" title="Loose tilt wedges for the 4-way slider: first print">Tilt wedges</button><button id="ptoggle" title="Show or hide the panel">Panel</button><div id="scale"><i></i><span></span></div></div>
+<aside id="panel"><div id="split" title="Drag to resize"></div><div id="pbody"></div></aside>
+<div id="touch" role="status">In this pose the lens touches the module</div>
+<div id="tip"></div>
+<!--script-->
+</body>
+</html>

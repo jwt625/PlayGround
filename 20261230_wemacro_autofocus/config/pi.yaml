@@ -1,0 +1,69 @@
+# Raspberry Pi at the rig, for control over Wi-Fi (DevLog-007). Every entry: v = value, src = key in sources.
+# mm, USD. Pages opened 2026-12-30 (date in sources). N/A = not on the page. Nothing here is measured on a real board.
+# Board frame: origin at the corner between the short edge without USB sockets (microSD side) and the long edge with
+# USB-C and HDMI. x along the 85 side, y along the 56 side, z up from the top face of the board.
+sources:
+  brief: {opened: 2026-12-30, url: "https://pip.raspberrypi.com/documents/RP-008344-DS-raspberry-pi-4-product-brief.pdf", note: "product brief, published October 2026"}
+  drawing: {opened: 2026-12-30, url: "https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-mechanical-drawing.pdf", note: "official mechanical drawing, numbers read from the picture"}
+  power: {opened: 2026-12-30, url: "https://github.com/raspberrypi/documentation", note: "power-supplies.adoc"}
+  os: {opened: 2026-12-30, url: "https://downloads.raspberrypi.com/os_list_imagingutility_v4.json", note: "list used by Raspberry Pi Imager"}
+  pyusb: {opened: 2026-12-30, url: "https://github.com/pyusb/pyusb", note: "README"}
+  bleak: {opened: 2026-12-30, url: "https://github.com/hbldh/bleak", note: "README"}
+  rules: {opened: 2026-12-30, url: "https://github.com/pololu/pololu-tic-software/blob/master/udev-rules/99-pololu.rules", note: "USB permission rule"}
+  pishop: {opened: 2026-12-30, url: "https://www.pishop.us", note: "product pages; prices without shipping and tax"}
+  pishop_card: {opened: 2026-12-30, url: "https://www.pishop.us/product/official-raspberry-pi-microsd-card-a2-v30-256gb-blank/", note: "product page"}
+  manual_80d: {opened: 2026-12-30, url: "https://www.lensrentals.com/product-assets/50f5017f-7e41-48c9-8b09-010a0ac7856c/eos80d-im3-en.pdf", note: "Canon EOS 80D (W) instruction manual p. 143, approximate, ISO 100, Standard picture style; other settings differ"}
+  adafruit: {opened: 2026-12-30, url: "https://www.adafruit.com/product/4295", note: "product page"}
+model: {v: "Raspberry Pi 4 Model B, 1 GB", src: brief, why: "four USB ports for four controllers, Wi-Fi and Bluetooth on board, cheapest version"}
+price:
+  board: {v: 35, src: brief, note: "list price; Adafruit 38.50, out of stock 2026-12-30"}
+  board_2gb: {v: 67.50, src: brief, note: "alternative if the 1 GB is not to be had; PiShop also out of stock"}
+  power_supply: {v: 8.80, src: pishop, note: "official 15 W USB-C, in stock"}
+  card: {v: 49.95, src: pishop_card, note: "official 256 GB A2 microSD, blank, SC1646, in stock 2026-12-30. The 128 GB, 37.95, was out of stock and too small for the largest RAW run with margin. Without copies on the Pi the 32 GB for 19.95 is enough"}
+  usb_cables: {v: N/A, src: N/A, note: "four USB A to Micro-B, not priced"}
+  total_without_cables: {v: 93.75, src: "sum of board, power_supply, card"}
+board:        # for the mount
+  size: {v: [85, 56], src: drawing}
+  corner_radius: {v: 3.0, src: drawing}
+  holes: {v: [[3.5, 3.5], [61.5, 3.5], [3.5, 52.5], [61.5, 52.5]], src: drawing, note: "58 x 49 apart"}
+  hole_d: {v: 2.7, src: drawing}
+  hole_pad_d: {v: 6.0, src: drawing, note: "keep standoffs and screw heads within this"}
+  tallest_above: {v: 16.0, src: drawing, note: "USB sockets"}
+  thickness: {v: N/A, src: drawing, note: "measure"}
+  parts_below: {v: N/A, src: drawing, note: "height of parts and the microSD card under the board: measure"}
+connectors:   # where cables need room; center along the edge, z = top
+  usb_c: {edge: "y = 0", center: 11.2, z: 3.2, src: drawing}
+  hdmi: {edge: "y = 0", center: [26.0, 39.5], z: 3.0, src: drawing, note: "not used"}
+  audio: {edge: "y = 0", center: 54.0, z: 6.0, src: drawing, note: "not used"}
+  usb_a: {edge: "x = 85", center: [9, 27], z: 16.0, src: drawing, note: "two stacked pairs; stick out about 3 mm by eye, no number on the drawing"}
+  ethernet: {edge: "x = 85", center: 45.75, z: 13.5, src: drawing}
+  header: {edge: "y = 56", center: 32.5, z: 8.5, src: drawing, note: "along x; not used"}
+  microsd: {edge: "x = 0", center: N/A, src: drawing, note: "leave the edge open to change the card"}
+power:
+  input: {v: "5 V, at least 3 A, USB-C", src: brief}
+  usb_total_a: {v: 1.2, src: power, note: "for all four ports together"}
+  board_typical_a: {v: 0.6, src: power}
+  controller_usb_a: {v: N/A, src: N/A, note: "current one Tic takes from USB: not found; motors run from their own supply"}
+usb:
+  ports: {v: 4, src: brief, note: "2 x USB 3.0, 2 x USB 2.0"}
+  controllers: {v: 4, src: "config/stage.yaml, config/stand_drive.yaml"}
+  hub: {v: false, src: "4 ports, 4 controllers", note: "none left over, also not for a USB drive; camera is on Wi-Fi, rail on Bluetooth"}
+  permission_rule: {v: 'SUBSYSTEM=="usb", ATTRS{idVendor}=="1ffb", MODE="0666"', src: rules}
+wireless:
+  wifi: {v: "2.4 and 5 GHz, 802.11 b/g/n/ac", src: brief}
+  bluetooth: {v: "5.0 with BLE", src: brief}
+ambient_c: {v: [0, 50], src: brief}
+os:
+  image: {v: "Raspberry Pi OS Lite (64-bit), Debian Trixie, 2026-12-24", src: os}
+  pyusb: {v: "Linux supported, needs libusb 1.0", src: pyusb}
+  bleak: {v: "Linux with BlueZ 5.55 or later", src: bleak}
+storage:      # temporary picture copies on the Pi, read by scripts/pictures.py
+  jpeg_mb: {v: 7.6, src: manual_80d, note: "large, fine"}
+  raw_mb: {v: 28.9, src: manual_80d, note: "full size RAW, 24 megapixels"}
+  margin: {v: 1.3, src: "chosen: the manual gives sizes at ISO 100 only; replace after measuring own pictures"}
+  reserve_gb: {v: 4, src: "chosen: always left free for system, logs and the pictures of one tile or pose"}
+  fetch_mb_s: {v: 1.0, src: "chosen: limit for copying to the Mac while a job is in progress; no limit otherwise"}
+  usb_drive: {v: N/A, src: "all four USB ports are taken by the motor controllers; a USB drive would need a hub"}
+server:       # read by scripts/rig_server.py. The token, and the address used on the Mac, are kept outside the repo
+  port: {v: 47661, src: chosen}
+  stop_grace_s: {v: 10, src: "chosen: a program that has not ended this long after STOP is killed; the controllers then stop by themselves within 1 s"}

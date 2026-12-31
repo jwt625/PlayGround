@@ -1,0 +1,138 @@
+# Motorized tilt and turn stand. Second version beside the manual stand (config/params.yaml stand:, unchanged).
+# Every entry: v = value, basis = where it comes from. Words: vendor (page opened 2026-12-30), drawing, datasheet, chosen, calculated, assumed.
+# mm, degrees. Nothing here has been measured on a real part.
+control:                # what the control code needs
+  tilt:
+    motor_steps: {v: 200, basis: "vendor, 1.8 degree motor"}
+    microsteps: {v: 8, basis: "chosen, finest mode of the Tic T500 (Pololu guide 0J71 section 6)"}
+    gear_ratio: {v: 11.142857, basis: "chosen, motor turns per tilt turn: 156-tooth sector on 14-tooth pinion, module 0.8; pays for the higher friction"}
+    microsteps_per_deg: {v: 49.52381, basis: "calculated, 200 x 8 x 156 / 14 / 360"}
+    soft_limits_deg: {v: [0, 55], basis: "chosen; same range as the manual stand"}
+    hard_stops_deg: {v: [-3, 58], basis: "chosen, ends of the arc slot on the two M4 lock screws"}
+    home_switch_deg: {v: -1.5, basis: "chosen; the switching point varies +/-0.8 mm (datasheet), at 32 mm from the axis about +/-1.4 deg, so set it by hand in its slots"}
+    home_direction: {v: reverse, basis: "chosen, toward 0 and below"}
+    home_offset_deg: {v: -1.5, basis: "chosen: angle to assign at the switch edge; replace by a measured value"}
+    approach: {v: increasing, basis: "chosen: finish every move upward in angle, from at least take_up_deg below"}
+    take_up_deg: {v: 1.0, basis: "chosen, about 2.8 times the calculated gear play of 0.36"}
+    max_speed_deg_s: {v: 5, basis: "chosen, motor 0.15 turns per second"}
+    current_ma: {v: 634, basis: "Tic T500 current table, step below the 670 mA of the 11HS20-0674S (vendor drawing stepperonline.co.uk/download/11HS20-0674S.pdf, opened 2026-12-30)"}
+    rated_ma: {v: 670, basis: "vendor drawing, per phase with both phases on"}
+  turn:
+    motor_steps: {v: 200, basis: "vendor, 1.8 degree motor"}
+    microsteps: {v: 8, basis: "chosen, as tilt"}
+    gear_ratio: {v: 5.0, basis: "chosen, motor turns per table turn: 80 teeth on 16"}
+    microsteps_per_deg: {v: 22.22222, basis: "calculated, 200 x 8 x 5 / 360"}
+    soft_limits_deg: {v: null, basis: "no limit: no wire crosses the turning part, so turning forward can continue for any number of turns"}
+    home_switch_deg: {v: -6, basis: "calculated, about: the notch starts at -3 with a 46 degree ramp, and the lever has to rise 0.8 to 2.4 mm before the switch lets go"}
+    home_direction: {v: reverse, basis: "chosen"}
+    home_offset_deg: {v: -6, basis: "as home_switch_deg: angle to assign at the switch edge; replace by a measured value"}
+    approach: {v: increasing, basis: "chosen: always turn forward, also across 360. The home notch also reads as the reverse limit once per turn and then blocks reverse motion only"}
+    take_up_deg: {v: 1.5, basis: "chosen, about four times the calculated gear play of 0.41"}
+    max_speed_deg_s: {v: 15, basis: "chosen, motor 0.21 turns per second"}
+    current_ma: {v: 343, basis: "Tic T500 current table, step below the 400 mA of the 14HS10-0404S (vendor drawing stepperonline.co.uk/download/14HS10-0404S.pdf, opened 2026-12-30)"}
+    rated_ma: {v: 400, basis: "vendor drawing, per phase with both phases on"}
+  wiring:
+    tilt_switch: {v: "COM to GND, NC to TX, limit switch reverse, active high", basis: "Pololu guide 0J71 section 4.14; pressed at home; a broken wire reads as home"}
+    turn_switch: {v: "COM to GND, NO to TX, limit switch reverse, active high", basis: "same guide; the lever is pressed all round and released in the home notch; a broken wire reads as home"}
+    power_switch: {v: "toggle in the + wire between the 24 V supply and all four drivers", basis: "NKK S1A, 20 A at 30 V DC (catalog page A102); supply 2.5 A. It cuts the motors only: the Raspberry Pi has its own 5 V supply. USB still powers the driver logic, so the step count can look valid after the motors lost power: home again"}
+    capacitors: {v: "one 100 uF, 50 V aluminum electrolytic across the motor power terminals (VIN and GND) of each of the four drivers, leads as short as they go, stripe to GND", basis: "Pololu 0J16, voltage spikes when power is switched on through long wires; the driver page asks for at least 47 uF close to the board (pololu.com/docs/0J16 and pololu.com/product/2133, opened 2026-12-30). Limit of the Tic T500 35 V, supply 24 V"}
+    motor_plugs: {v: "never plug or unplug a motor with the 24 V on: switch off, then wait until the driver reports no motor power", basis: "Pololu guide 0J71 section 4.2: doing so can destroy the motor driver. The wait is chosen: the capacitors need a moment to empty"}
+# ---- geometry, read by scripts/cad_motor_stand.py. Stand frame: x toward the operator (the end that goes down), y = tilt axis, z up from the stage top.
+tilt_motor:             # 11HS20-0674S, same motor as the XY drive
+  size: {v: 28.2, basis: "vendor drawing, maximum: stepperonline.co.uk/download/11HS20-0674S.pdf, opened 2026-12-30"}
+  length: {v: 51, basis: "same drawing, maximum"}
+  shaft_l: {v: 20, basis: "same drawing, +/-1"}
+  hole_pitch: {v: 23, basis: "same drawing, +/-0.15, 4 x M2.5"}
+  hole_depth: {v: 4.0, basis: "same drawing, minimum"}
+  mass_kg: {v: 0.20, basis: "same drawing"}
+  holding_nm: {v: 0.12, basis: "same drawing"}
+turn_motor:             # 14HS10-0404S: NEMA 14, 26 long. A NEMA 11 is too long: under the table it would hit the upper micrometer block
+  size: {v: 35.2, basis: "vendor drawing, maximum: stepperonline.co.uk/download/14HS10-0404S.pdf, opened 2026-12-30"}
+  length: {v: 26, basis: "same drawing, maximum"}
+  shaft_l: {v: 20.5, basis: "same drawing, +/-1"}
+  hole_pitch: {v: 26, basis: "same drawing, +/-0.2, 4 x M3"}
+  hole_depth: {v: null, basis: "not on the drawing; 3.0 used by the screws, measure"}
+  mass_kg: {v: 0.14, basis: "same drawing"}
+  holding_nm: {v: 0.14, basis: "same drawing"}
+gears:
+  module: {v: 1.0, basis: "chosen, as the XY drive; used for the turn"}
+  module_tilt: {v: 0.8, basis: "chosen: more teeth on the same sector, for torque"}
+  pressure_angle: {v: 20, basis: chosen}
+  z_pinion: {v: 16, basis: "chosen, turn"}
+  z_pinion_tilt: {v: 14, basis: "chosen, tilt: more torque than 16 teeth; overlap of the drawn teeth is checked in mesh"}
+  z_sector: {v: 156, basis: "chosen: tip radius 63.2, clears the base by 1.8 at pitch radius 62.4"}
+  z_table: {v: 80, basis: "chosen: pitch radius 40, stays below the carriers"}
+  thin: {v: 0.10, basis: "chosen, as the XY drive"}
+  center_extra: {v: 0.10, basis: "chosen, as the XY drive; used for the turn"}
+  center_extra_tilt: {v: 0.25, basis: "chosen: the sector guides the plate on the two M4 screws and can sit up to 0.2 low (0.1 in its arc slot, 0.1 in the cheek holes); 0.10 of the gap is then left"}
+tilt:
+  pinion_angle: {v: -41, basis: "chosen, from straight down, toward the pillar"}
+  bolt_r: {v: 48, basis: chosen}
+  bolt_angles: {v: [-48, -7], basis: chosen}
+friction:               # both axes: a soft spring sets the friction, no clamping of printed parts
+  spring_tilt_free: {v: 22.0, basis: "Gutekunst D-143H-10, maker's data page opened 2026-12-30: https://www.federnshop.com/en/products/compression_springs/d-143h-10.html, 22 +/-0.61"}
+  spring_tilt_rate: {v: 2.881, basis: "same page, N per mm"}
+  spring_tilt_min: {v: 7.76, basis: "same page, shortest length in use, 41.0 N"}
+  spring_tilt_od: {v: 8.4, basis: "same page, +/-0.3; wire 0.9"}
+  spring_turn_free: {v: 11.5, basis: "Gutekunst D-096, maker's data page opened 2026-12-30: https://www.federnshop.com/en/products/compression_springs/d-096.html, 11.5 +/-0.49"}
+  spring_turn_rate: {v: 1.834, basis: "same page, N per mm"}
+  spring_turn_min: {v: 4.02, basis: "same page, shortest length in use, 13.7 N"}
+  spring_turn_od: {v: 6.93, basis: "same page, +/-0.25; wire 0.63"}
+  spring_tilt_len: {v: 16.65, basis: "calculated for the friction below at a coefficient of 0.1"}
+  spring_turn_len: {v: 6.55, basis: "calculated for the friction below at a coefficient of 0.3"}
+  mu_tilt: {v: [0.04, 0.06, 0.1, 0.15, 0.2], basis: "assumed for the PTFE tape against printed PLA; the 3M 5490 sheet gives no coefficient. 0.1 is drawn"}
+  mu_bare: {v: [0.2, 0.3, 0.4, 0.5], basis: "assumed, PLA on PLA: the same stand without tape, for comparison"}
+  mu_turn: {v: [0.2, 0.3, 0.4, 0.5], basis: "assumed, PLA on PLA; 0.3 is drawn"}
+  tilt_nmm: {v: 164, basis: "chosen, 1.6 times the largest gravity moment; set with a scale"}
+  turn_nmm: {v: 68, basis: "chosen, 1.6 times the largest gravity moment; set with a scale. If the spring does not reach it, 59 is enough: 1.4 times gravity"}
+  margin: {v: 1.4, basis: "chosen, least friction over gravity after creep, motor off"}
+  r_tilt: {v: 53, basis: "estimated: mean of the pad, 58, and the center of pressure on the far cheek, 40 to 56"}
+  r_turn: {v: 25, basis: "estimated: mean contact radius of the turntable; its own weight, about 2.5 N, comes on top"}
+  creep: {v: 0.3, basis: "assumed, mm of settling or wear in the plastic that the spring has to make up"}
+  pad_r: {v: 58.2, basis: "chosen, between the arc slot and the teeth; as low as it goes, so that the pad holds the plate upright best"}
+  pad_tip_r: {v: 2.5, basis: "chosen: the tip and its tape end at 60.7, 0.7 inside the tooth roots"}
+  pad_angle: {v: -25, basis: "chosen, from straight down; clears the tilt motor and the key of the base screw"}
+  film: {v: 0.09, basis: "3M 5490 PTFE film tape, 50 um film on silicone adhesive, 90 um in all; data sheet of September 2022, not for specification purposes. One layer on the cheek with the tilt switch and on the pad tip; the other cheek stays bare"}
+  side_gap: {v: 0.22, basis: "chosen, bare gap on each side of the tilting plate, 0.44 in all; the tape on one cheek leaves 0.35 of play. Wide enough for a printing error of 0.2 without binding. The spring, not the gap, keeps the plate from leaning"}
+  gap_error: {v: 0.2, basis: "assumed: printing error of the whole gap, slot and plate together, either way; test piece first"}
+base:
+  screw_pitch: {v: 90, basis: "chosen of the three M4 patterns on the seller's drawing, 90, 70 and a 25 grid: with 70 the turntable covers the front screws and the turn motor passes about 1 above one of them. Three corners at 90 and the grid hole beside the tilt motor"}
+  screw_seat: {v: 3.0, basis: "chosen: M4 x 8 then goes 5.0 into threads that are 6 deep (drawing), 1.0 before the end"}
+  offset_y: {v: 0, basis: "assumed: base in the middle of its slots. Measure how far it sits from the drawn place along project Y, plus toward the operator, and run table_rows again. A list made for 0 with the SEMY100-AC stage keeps 1 mm clearance from -6 to +6 mm (calculated 2026-12-30, base_shift; run it again after every new list). Toward + a straight 2 mm or 4 mm key reaches the inner base screw only up to about +2 mm"}
+table:
+  thick: {v: 4.0, basis: "chosen, gear height"}
+  notch_r: {v: 22, basis: "chosen, radius of the home notch"}
+  notch_deg: {v: 20, basis: "chosen, with 8 degree ramps at both ends"}
+  notch_start: {v: -3, basis: "chosen, table angle where the lever reaches the notch"}
+  notch_depth: {v: 3.2, basis: "chosen: 0.8 deeper than the highest release point, 8.8 + 0.8 tolerance + 0.8 differential (the last assumed)"}
+# ---- forbidden poses, read by scripts/stand.py. A pose strictly inside all ranges of a row is refused; the range ends are sampled poses that were clear.
+# Written by: scripts/check_motor_stand.py table_rows (run again after every change of shape)
+forbidden_base_offset_y: {v: 0, basis: "the base offset this list was made for, mm; written by table_rows together with the list"}
+forbidden_basis: "calculated 2026-12-31 with the shapes of the motorized stand, motors, switches, cables, the controller boxes and the Raspberry Pi tray included, base in the middle of its slots.
+  OSFP and QSFP-DD carriers with module, tilt 10 to 55 every 5, turn every 15, nine slide positions from -37 to 37 (QSFP-DD ends at +/-30), 2x 3x 4x 5x, stage at mid travel and at its four corners.
+  Clearance: 3 mm to the lens (62 mm barrel, focus on the tilt axis), 1 mm to everything else. 1x, the board carrier and poses between the samples are not checked.
+  Smallest lens gap left: 11.4 mm up to 30 degrees, 3.0 above."
+forbidden:
+  - {tilt: [55, null], why: "beyond the checked range"}
+  - {tilt: [45, null], turn: [135, 225], slide: [0, 37], magnification: [3, null], why: "module or carrier end meets the lens"}
+  - {tilt: [45, null], turn: [-30, 30], slide: [null, 0], magnification: [3, null], why: "module or carrier end meets the lens"}
+  - {tilt: [45, null], turn: [150, 210], slide: [9, null], magnification: [2, null], why: "module or carrier end meets the lens"}
+  - {tilt: [40, null], turn: [150, 210], slide: [0, 37], magnification: [3, null], why: "module or carrier end meets the lens"}
+  - {tilt: [45, null], turn: [-45, 45], slide: [null, 0], magnification: [4, null], why: "module or carrier end meets the lens"}
+  - {tilt: [45, null], turn: [135, 225], slide: [-9, null], magnification: [4, null], why: "module or carrier end meets the lens"}
+  - {tilt: [50, null], turn: [-30, 30], slide: [null, -9], magnification: [2, null], why: "module or carrier end meets the lens"}
+  - {tilt: [50, null], turn: [135, 225], slide: [9, null], magnification: [2, null], why: "module or carrier end meets the lens"}
+  - {tilt: [50, null], turn: [-45, 45], slide: [null, 0], magnification: [3, null], why: "module or carrier end meets the lens"}
+  - {tilt: [40, null], turn: [135, 225], slide: [0, 37], magnification: [4, null], why: "module or carrier end meets the lens"}
+  - {tilt: [50, null], turn: [-30, 30], slide: [null, 9], magnification: [3, null], why: "module or carrier end meets the lens"}
+  - {tilt: [35, null], turn: [150, 210], slide: [0, 27], magnification: [4, null], why: "module or carrier end meets the lens"}
+  - {tilt: [50, null], turn: [150, 210], slide: [18, null], why: "module or carrier end meets the lens"}
+  - {tilt: [50, null], turn: [120, 240], slide: [0, 37], magnification: [4, null], why: "module or carrier end meets the lens"}
+  - {tilt: [50, null], turn: [135, 225], slide: [-9, null], magnification: [3, null], why: "module or carrier end meets the lens"}
+  - {tilt: [40, null], turn: [150, 210], slide: [0, null], magnification: [4, null], why: "module or carrier end meets the lens"}
+  - {tilt: [50, null], turn: [150, 210], slide: [0, null], magnification: [2, null], why: "module or carrier end meets the lens"}
+  - {tilt: [45, null], turn: [-30, 30], slide: [null, 9], magnification: [4, null], why: "module or carrier end meets the lens"}
+  - {tilt: [50, null], turn: [-30, 30], slide: [null, 18], magnification: [4, null], why: "module or carrier end meets the lens"}
+  - {tilt: [50, null], turn: [-45, 45], slide: [null, 9], magnification: [4, null], why: "module or carrier end meets the lens"}
+  - {tilt: [40, null], turn: [150, 210], slide: [-9, null], magnification: [4, null], why: "module or carrier end meets the lens"}
+  - {tilt: [35, null], turn: [165, 195], slide: [0, 37], magnification: [4, null], why: "module or carrier end meets the lens"}

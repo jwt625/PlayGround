@@ -1,0 +1,35 @@
+{
+ "plates": [
+  {
+   "file": "cad/one_board/plate_one_board.3mf",
+   "minutes": 135,
+   "g": 75.4
+  }
+ ],
+ "without": [
+  {
+   "file": "cad/plates/plate_1_adapter.3mf",
+   "parts": [
+    "switch_cover"
+   ],
+   "minutes": 137,
+   "g": 93.9
+  },
+  {
+   "file": "cad/plates/plate_4_box_samples.3mf",
+   "parts": [
+    "controller_box"
+   ],
+   "minutes": 78,
+   "g": 47.4
+  },
+  {
+   "file": "cad/motor_stand/plates/plate_1_motor_base.3mf",
+   "parts": [
+    "ms_driver_box"
+   ],
+   "minutes": 168,
+   "g": 78.9
+  }
+ ]
+}

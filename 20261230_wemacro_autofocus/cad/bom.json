@@ -1,0 +1,448 @@
+{
+ "printed": [
+  {
+   "name": "Adapter plate",
+   "part": "adapter_plate",
+   "qty": 1,
+   "file": "cad/printed/adapter_plate.stl"
+  },
+  {
+   "name": "Motor clamp",
+   "part": "motor_clamp",
+   "qty": 2,
+   "file": "cad/printed/motor_clamp.stl"
+  },
+  {
+   "name": "Block spacer",
+   "part": "block_spacer",
+   "qty": 2,
+   "file": "cad/printed/block_spacer.stl"
+  },
+  {
+   "name": "Clamp jaw",
+   "part": "clamp_jaw",
+   "qty": 2,
+   "file": "cad/printed/clamp_jaw.stl"
+  },
+  {
+   "name": "Knob gear",
+   "part": "knob_gear",
+   "qty": 2,
+   "file": "cad/printed/knob_gear.stl"
+  },
+  {
+   "name": "Long pinion",
+   "part": "motor_pinion",
+   "qty": 2,
+   "file": "cad/printed/motor_pinion.stl"
+  },
+  {
+   "name": "Switch spacer",
+   "part": "switch_shim",
+   "qty": 2,
+   "file": "cad/printed/switch_shim.stl"
+  },
+  {
+   "name": "Controller box",
+   "part": "controller_box",
+   "qty": 1,
+   "file": "cad/printed/controller_box.stl"
+  },
+  {
+   "name": "Cover of the switch end",
+   "part": "switch_cover",
+   "qty": 1,
+   "file": "cad/printed/switch_cover.stl"
+  },
+  {
+   "name": "Raspberry Pi tray, closes the controller box",
+   "part": "pi_box",
+   "qty": 1,
+   "file": "cad/printed/pi_box.stl"
+  },
+  {
+   "name": "Raspberry Pi cover",
+   "part": "pi_cover",
+   "qty": 1,
+   "file": "cad/printed/pi_cover.stl"
+  },
+  {
+   "name": "Sample plate",
+   "part": "sample_plate",
+   "qty": 1,
+   "file": "cad/printed/sample_plate.stl"
+  },
+  {
+   "name": "Stand base",
+   "part": "stand_base",
+   "qty": 1,
+   "file": "cad/printed/stand_base.stl"
+  },
+  {
+   "name": "Tilting plate",
+   "part": "tilt_rocker",
+   "qty": 1,
+   "file": "cad/printed/tilt_rocker.stl"
+  },
+  {
+   "name": "Turntable",
+   "part": "turntable",
+   "qty": 1,
+   "file": "cad/printed/turntable.stl"
+  },
+  {
+   "name": "Rim clamp",
+   "part": "rim_clamp",
+   "qty": 2,
+   "file": "cad/printed/rim_clamp.stl"
+  },
+  {
+   "name": "Module carrier, QSFP",
+   "part": "carrier_qsfp",
+   "qty": 1,
+   "file": "cad/printed/carrier_qsfp.stl"
+  },
+  {
+   "name": "Module carrier, OSFP",
+   "part": "carrier_osfp",
+   "qty": 1,
+   "file": "cad/printed/carrier_osfp.stl"
+  },
+  {
+   "name": "Front stop",
+   "part": "front_stop",
+   "qty": 2,
+   "file": "cad/printed/front_stop.stl"
+  },
+  {
+   "name": "Carrier for a bare board",
+   "part": "carrier_board",
+   "qty": 1,
+   "file": "cad/printed/carrier_board.stl"
+  },
+  {
+   "name": "Rear stop for the board",
+   "part": "board_stop",
+   "qty": 1,
+   "file": "cad/printed/board_stop.stl"
+  },
+  {
+   "name": "Sliding board jaw",
+   "part": "board_jaw",
+   "qty": 1,
+   "file": "cad/printed/board_jaw.stl"
+  },
+  {
+   "name": "Carrier for a bare chip",
+   "part": "carrier_chip",
+   "qty": 1,
+   "file": "cad/printed/carrier_chip.stl"
+  }
+ ],
+ "bought": [
+  {
+   "name": "XY stage Keenso SEMY100-AC",
+   "qty": 1,
+   "usd_each": 113.85,
+   "url": "https://www.amazon.com/Keenso-SEMY100-AC-Translation-Displacement-100x100x40mm/dp/B07QW1KT3S/",
+   "price_basis": "shop page 2026-12-30"
+  },
+  {
+   "name": "NEMA 11 motor 11HS20-0674S",
+   "part": "motor_nema11",
+   "usd_each": 10.76,
+   "url": "https://omc-stepperonline.com/nema-11-bipolar-1-8deg-12ncm-17oz-in-0-67a-6-2v-28x28x51mm-4-wires.html",
+   "price_basis": "search snippet, 21.52 for two",
+   "qty": 2
+  },
+  {
+   "name": "Pololu Tic T500, soldered (3134)",
+   "part": "tic_t500",
+   "usd_each": 34.95,
+   "url": "https://www.pololu.com/product/3134",
+   "price_basis": "vendor page",
+   "qty": 2
+  },
+  {
+   "name": "24 V 60 W supply, Mean Well GST60A24-P1J (AC cord and 2.1 mm jack not included)",
+   "qty": 1,
+   "usd_each": 19.4,
+   "url": "https://www.bravoelectro.com/gst60a24-p1j.html",
+   "price_basis": "vendor page"
+  },
+  {
+   "name": "Microswitch Omron SS-01GL",
+   "part": "switch_ss5gl",
+   "usd_each": 4.23,
+   "url": "https://www.digikey.com/en/products/detail/omron-electronics-inc-emc-div/SS-01GL/369830",
+   "price_basis": "search snippet of the shop page 2026-12-30; same size as the SS-5GL, Omron data sheet of the SS series",
+   "qty": 4
+  },
+  {
+   "name": "Toggle switch NKK S1A, on-off, 20 A at 30 V DC, M12 bushing; hand switch in the 24 V motor supply",
+   "part": "power_switch",
+   "usd_each": 8.85,
+   "url": "https://www.digikey.com/en/products/detail/nkk-switches/S1A/1049381",
+   "price_basis": "search snippet of the shop page, 1 piece, 2026-12-30; ratings and size from https://www.nkkswitches.com/pdf/stoggleslowcap.pdf page A102",
+   "qty": 1
+  },
+  {
+   "name": "Electrolytic capacitor 100 uF 50 V, Panasonic ECA-1HM101, 8 x 11.5 mm; one at the motor power terminals of each driver",
+   "part": "cap_100u",
+   "usd_each": null,
+   "cad_each": 0.65,
+   "url": "https://www.digikey.ca/en/products/detail/panasonic-industry/ECA-1HM101/245041",
+   "price_basis": "search snippet of the shop page 2026-12-30, Canadian dollars",
+   "qty": 2
+  },
+  {
+   "name": "Raspberry Pi 4 Model B, 1 GB",
+   "part": "pi4",
+   "usd_each": 35.0,
+   "url": "https://pip.raspberrypi.com/documents/RP-008344-DS-raspberry-pi-4-product-brief.pdf",
+   "price_basis": "list price; shops seen were out of stock",
+   "qty": 1
+  },
+  {
+   "name": "Raspberry Pi 15 W USB-C power supply",
+   "qty": 1,
+   "usd_each": 8.8,
+   "url": "https://www.pishop.us",
+   "price_basis": "shop page, from config/pi.yaml"
+  },
+  {
+   "name": "Raspberry Pi 256 GB A2 microSD card, blank",
+   "qty": 1,
+   "usd_each": 49.95,
+   "url": "https://www.pishop.us/product/official-raspberry-pi-microsd-card-a2-v30-256gb-blank/",
+   "price_basis": "shop page, from config/pi.yaml"
+  },
+  {
+   "name": "USB A to Micro-B cable, about 0.3 m",
+   "qty": 2,
+   "usd_each": null,
+   "url": null,
+   "price_basis": "N/A"
+  },
+  {
+   "name": "PLA, about 0.50 kg",
+   "qty": 1,
+   "usd_each": null,
+   "url": null,
+   "price_basis": "sliced weight of the five plates"
+  }
+ ],
+ "fasteners": [
+  {
+   "name": "Socket head screw 1/4-20 x 5/8 in",
+   "part": "screw_quarter20_5-8",
+   "qty": 5,
+   "usd_each": null,
+   "url": null
+  },
+  {
+   "name": "Flat washer 1/4 in USS, 18.6 mm outside",
+   "part": "washer_quarter",
+   "qty": 5,
+   "usd_each": null,
+   "url": null
+  },
+  {
+   "name": "Socket head screw M4 x 12",
+   "part": "screw_m4x12",
+   "qty": 4,
+   "usd_each": null,
+   "url": null
+  },
+  {
+   "name": "Socket head screw M4 x 8",
+   "part": "screw_m4x8",
+   "qty": 8,
+   "usd_each": null,
+   "url": null
+  },
+  {
+   "name": "Socket head screw M4 x 35",
+   "part": "screw_m4x35",
+   "qty": 2,
+   "usd_each": null,
+   "url": null
+  },
+  {
+   "name": "Hex nut M4",
+   "part": "nut_m4",
+   "qty": 6,
+   "usd_each": null,
+   "url": null
+  },
+  {
+   "name": "Washer M4",
+   "part": "washer_m4",
+   "qty": 2,
+   "usd_each": null,
+   "url": null
+  },
+  {
+   "name": "Socket head screw M2.5 x 5",
+   "part": "screw_m2.5x5",
+   "qty": 8,
+   "usd_each": null,
+   "url": null
+  },
+  {
+   "name": "Socket head screw M2.5 x 6",
+   "part": "screw_m2.5x6",
+   "qty": 6,
+   "usd_each": null,
+   "url": null
+  },
+  {
+   "name": "Socket head screw M3 x 16",
+   "part": "screw_m3x16",
+   "qty": 4,
+   "usd_each": null,
+   "url": null
+  },
+  {
+   "name": "Socket head screw M3 x 10",
+   "part": "screw_m3x10",
+   "qty": 5,
+   "usd_each": null,
+   "url": null
+  },
+  {
+   "name": "Socket head screw M3 x 8",
+   "part": "screw_m3x8",
+   "qty": 3,
+   "usd_each": null,
+   "url": null
+  },
+  {
+   "name": "Socket head screw M3 x 6",
+   "part": "screw_m3x6",
+   "qty": 2,
+   "usd_each": null,
+   "url": null
+  },
+  {
+   "name": "Hex nut M3",
+   "part": "nut_m3",
+   "qty": 15,
+   "usd_each": null,
+   "url": null
+  },
+  {
+   "name": "Lock nut M3, DIN 985, 4.0 high",
+   "part": "nut_m3_nyloc",
+   "qty": 3,
+   "usd_each": null,
+   "url": null
+  },
+  {
+   "name": "Socket head screw M2 x 16",
+   "part": "screw_m2x16",
+   "qty": 4,
+   "usd_each": null,
+   "url": null
+  },
+  {
+   "name": "Socket head screw M2 x 5",
+   "part": "screw_m2x5",
+   "qty": 2,
+   "usd_each": null,
+   "url": null
+  },
+  {
+   "name": "Socket head screw M2 x 12",
+   "part": "screw_m2x12",
+   "qty": 4,
+   "usd_each": null,
+   "url": null
+  },
+  {
+   "name": "Socket head screw M2 x 6",
+   "part": "screw_m2x6",
+   "qty": 8,
+   "usd_each": null,
+   "url": null
+  },
+  {
+   "name": "Hex nut M2",
+   "part": "nut_m2",
+   "qty": 14,
+   "usd_each": null,
+   "url": null
+  },
+  {
+   "name": "Set screw M3 x 6",
+   "part": "setscrew_m3x6",
+   "qty": 2,
+   "usd_each": null,
+   "url": null
+  },
+  {
+   "name": "Set screw M3 x 8",
+   "part": "setscrew_m3x8",
+   "qty": 1,
+   "usd_each": null,
+   "url": null
+  },
+  {
+   "name": "Set screw M3 x 10",
+   "part": "setscrew_m3x10",
+   "qty": 2,
+   "usd_each": null,
+   "url": null
+  },
+  {
+   "name": "Heat-set insert M3 x 5.7, 4.6 mm outside, 4.2 mm hole",
+   "part": "insert_m3",
+   "qty": 3,
+   "usd_each": null,
+   "url": null
+  },
+  {
+   "name": "Button head screw M3 x 10",
+   "part": "screw_m3x10_button",
+   "qty": 2,
+   "usd_each": null,
+   "url": null
+  },
+  {
+   "name": "Flat head socket screw M5 x 30",
+   "part": "screw_m5x30_flat",
+   "qty": 1,
+   "usd_each": null,
+   "url": null
+  },
+  {
+   "name": "Lock nut M5",
+   "part": "nut_m5_nyloc",
+   "qty": 1,
+   "usd_each": null,
+   "url": null
+  },
+  {
+   "name": "Dowel pin 4 x 40",
+   "part": "pin_4x40",
+   "qty": 1,
+   "usd_each": null,
+   "url": null
+  },
+  {
+   "name": "Steel ball 4 mm",
+   "part": "ball_4mm",
+   "qty": 1,
+   "usd_each": null,
+   "url": null
+  },
+  {
+   "name": "Compression spring, 4 outside x about 10 free length, light",
+   "part": "spring_4x10",
+   "qty": 1,
+   "usd_each": null,
+   "url": null
+  }
+ ],
+ "priced_total_usd": 344.19
+}

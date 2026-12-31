@@ -1,0 +1,40 @@
+# XY stage and tile run constants. Every entry: value, and basis = where it comes from.
+# "assumption" means not measured on the real stage. Stage bought or not: see DevLog-001.
+stage:
+  serial_x: {value: "", basis: "fill in from: stage.py list"}
+  serial_y: {value: "", basis: "fill in from: stage.py list"}
+  thimble_mm_per_turn: {value: 0.5, basis: "assumption: standard metric micrometer; config/params.yaml wins (drive.pitch_mm_per_turn)"}
+  gear_ratio: {value: 1.5, basis: "assumption: motor turns per thimble turn; config/params.yaml wins (drive.gear_ratio)"}
+  motor_steps: {value: 200, basis: "1.8 degree motor, StepperOnline 11HS20-0674S product name"}
+  microsteps: {value: 8, basis: "finest mode of the Tic T500, Pololu guide 0J71 section 6"}
+  soft_min_mm: {value: 1.0, basis: "design choice: stays off the homing switch, also during backlash take-up"}
+  soft_max_mm: {value: 22.0, basis: "assumption: 25 mm travel, switch trips 1 mm from the end (params.yaml switch.trip_at 11.5 of 12.5), slots +/-1.5 mm"}
+  take_up_mm: {value: 0.1, basis: "assumption: 72 degrees of thimble; measure the real backlash"}
+  speed_mm_s: {value: 0.5, basis: "assumption: 2 motor turns per second at gear ratio 2; check for resonance"}
+  accel_mm_s2: {value: 1.0, basis: "assumption: full speed after 0.5 s"}
+  move_current_ma: {value: 634, basis: "Tic T500 current table, step below the motor's 670 mA (motor name)"}
+  hold_current_ma: {value: 174, basis: "Tic T500 current table, lowest useful step; assumption that it holds"}
+  settle_s: {value: 1.0, basis: "assumption: no settling measurement found"}
+  home_travel_mm: {value: 27, basis: "25 mm travel plus margin; sets the homing time limit"}
+# Which electronics drive the four motors (DevLog-009, DevLog-011). Everything below `kind` is only for one_board; the four
+# Tics keep these values in their own memory.
+controller:
+  kind: {value: pololu, basis: "pololu = four Tic T500; one_board = SKR Pico or our own board"}
+  board: {value: skr_pico, basis: "skr_pico or own_board; the sense resistors differ, so the motors stay off if the mark on the board says otherwise"}
+  serial: {value: "", basis: "fill in from: one_board.py list"}
+  direction: {value: {x: null, y: null, tilt: null, turn: null}, basis: "null = not checked, that axis will not home. After the check by hand (DevLog-011, bench part 5): normal, or reversed if the motor turns against the arrow. Tilt and turn have no second switch that would stop a wrong direction"}
+  home_toward: {value: {x: 0.5, y: 0.5, tilt: 5, turn: 15}, basis: "mm or degrees per second. Stage: as set for the Tic (DevLog-005); stand: choice, highest speed in motor_stand.yaml"}
+  home_away: {value: {x: 0.2, y: 0.2, tilt: 2, turn: 2}, basis: "choice; the stand must stay under 2.5 for the home check (home_check_tolerance_deg)"}
+  home_release: {value: {x: 3, y: 3, tilt: 6, turn: 60}, basis: "choice, mm or degrees: within this the switch must let go and be found again, else homing fails (broken or loose wire); both times at the same place to 1/16 of it. Stage switch trips about 1 before the end, tilt has 1.5 to its stop, home notch of the turn is 20 wide"}
+optics:
+  pixel_um: {value: 3.72, basis: "80D sensor 22.3 mm over 6000 pixels, references/rig_and_lens.md"}
+  image_px: {value: [6000, 4000], basis: "80D manual"}
+  magnification: {value: 10.4, basis: "calculated from a 208 mm tube lens; measure with a scale"}
+  # Stage motion in mm that moves the view 1 mm to the right (first column) and 1 mm down (second column).
+  stage_from_image: {value: [[-1, 0], [0, -1]], basis: "assumption: camera square to the stage, not mirrored; measure"}
+timing:
+  shot_s: {value: 3.0, basis: "assumption: press to new-file event over Wi-Fi, exposure not included"}
+  rail_step_s: {value: 0.1, basis: "measured 2026-12-30: 3 um moves took 0.06 to 0.09 s"}
+  rail_um_s: {value: 200, basis: "measured 2026-12-30, if 6400 pulses per mm is right"}
+  rail_settle_s: {value: 0.5, basis: "assumption: wait after each rail step before the picture"}
+  exposure_s: {value: 0.125, basis: "1/8 s, used in the first autofocus run 2026-12-30; only for the time estimate"}

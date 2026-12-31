@@ -1,0 +1,7833 @@
+[
+ {
+  "id": "adapter_plate",
+  "name": "Adapter plate",
+  "file": "cad/printed/adapter_plate.stl",
+  "kind": "printed",
+  "color": "#d5d8dd",
+  "metal": 0.0,
+  "rough": 0.75,
+  "pos": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "adapter",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 1,
+  "explode": [
+   0.0,
+   0.0,
+   90.0
+  ]
+ },
+ {
+  "id": "adapter_washer_1",
+  "name": "1/4 in washer",
+  "file": "cad/bought/washer_quarter.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -76.0,
+   -10.0,
+   6.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "adapter",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 1,
+  "explode": [
+   0.0,
+   0.0,
+   120.0
+  ]
+ },
+ {
+  "id": "adapter_screw_1",
+  "name": "1/4-20 x 5/8 in screw",
+  "file": "cad/bought/screw_quarter20_5-8.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -76.0,
+   -10.0,
+   7.65
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "adapter",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 1,
+  "explode": [
+   0.0,
+   0.0,
+   150.0
+  ]
+ },
+ {
+  "id": "adapter_washer_2",
+  "name": "1/4 in washer",
+  "file": "cad/bought/washer_quarter.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -76.0,
+   -50.0,
+   6.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "adapter",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 1,
+  "explode": [
+   0.0,
+   0.0,
+   120.0
+  ]
+ },
+ {
+  "id": "adapter_screw_2",
+  "name": "1/4-20 x 5/8 in screw",
+  "file": "cad/bought/screw_quarter20_5-8.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -76.0,
+   -50.0,
+   7.65
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "adapter",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 1,
+  "explode": [
+   0.0,
+   0.0,
+   150.0
+  ]
+ },
+ {
+  "id": "adapter_washer_3",
+  "name": "1/4 in washer",
+  "file": "cad/bought/washer_quarter.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   76.0,
+   -10.0,
+   6.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "adapter",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 1,
+  "explode": [
+   0.0,
+   0.0,
+   120.0
+  ]
+ },
+ {
+  "id": "adapter_screw_3",
+  "name": "1/4-20 x 5/8 in screw",
+  "file": "cad/bought/screw_quarter20_5-8.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   76.0,
+   -10.0,
+   7.65
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "adapter",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 1,
+  "explode": [
+   0.0,
+   0.0,
+   150.0
+  ]
+ },
+ {
+  "id": "adapter_washer_4",
+  "name": "1/4 in washer",
+  "file": "cad/bought/washer_quarter.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   76.0,
+   -50.0,
+   6.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "adapter",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 1,
+  "explode": [
+   0.0,
+   0.0,
+   120.0
+  ]
+ },
+ {
+  "id": "adapter_screw_4",
+  "name": "1/4-20 x 5/8 in screw",
+  "file": "cad/bought/screw_quarter20_5-8.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   76.0,
+   -50.0,
+   7.65
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "adapter",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 1,
+  "explode": [
+   0.0,
+   0.0,
+   150.0
+  ]
+ },
+ {
+  "id": "stage_nut_1",
+  "name": "M4 nut, slides in from the middle window",
+  "file": "cad/bought/nut_m4.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -45.0,
+   -45.0,
+   3.75
+  ],
+  "rot": [
+   [
+    0.707107,
+    -0.707107,
+    0.0
+   ],
+   [
+    0.707107,
+    0.707107,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "adapter",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 1,
+  "explode": [
+   60.0,
+   60.0,
+   0.0
+  ]
+ },
+ {
+  "id": "stage_screw_1",
+  "name": "M4 x 12 screw",
+  "file": "cad/bought/screw_m4x12.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -45.0,
+   -45.0,
+   13.2
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "adapter",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 2,
+  "explode": [
+   0.0,
+   0.0,
+   130.0
+  ]
+ },
+ {
+  "id": "stage_nut_2",
+  "name": "M4 nut, slides in from the middle window",
+  "file": "cad/bought/nut_m4.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -45.0,
+   45.0,
+   3.75
+  ],
+  "rot": [
+   [
+    0.707107,
+    0.707107,
+    0.0
+   ],
+   [
+    -0.707107,
+    0.707107,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "adapter",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 1,
+  "explode": [
+   60.0,
+   -60.0,
+   0.0
+  ]
+ },
+ {
+  "id": "stage_screw_2",
+  "name": "M4 x 12 screw",
+  "file": "cad/bought/screw_m4x12.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -45.0,
+   45.0,
+   13.2
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "adapter",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 2,
+  "explode": [
+   0.0,
+   0.0,
+   130.0
+  ]
+ },
+ {
+  "id": "stage_nut_3",
+  "name": "M4 nut, slides in from the middle window",
+  "file": "cad/bought/nut_m4.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   45.0,
+   -45.0,
+   3.75
+  ],
+  "rot": [
+   [
+    0.707107,
+    0.707107,
+    0.0
+   ],
+   [
+    -0.707107,
+    0.707107,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "adapter",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 1,
+  "explode": [
+   -60.0,
+   60.0,
+   0.0
+  ]
+ },
+ {
+  "id": "stage_screw_3",
+  "name": "M4 x 12 screw",
+  "file": "cad/bought/screw_m4x12.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   45.0,
+   -45.0,
+   13.2
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "adapter",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 2,
+  "explode": [
+   0.0,
+   0.0,
+   130.0
+  ]
+ },
+ {
+  "id": "stage_nut_4",
+  "name": "M4 nut, slides in from the middle window",
+  "file": "cad/bought/nut_m4.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   45.0,
+   45.0,
+   3.75
+  ],
+  "rot": [
+   [
+    0.707107,
+    -0.707107,
+    0.0
+   ],
+   [
+    0.707107,
+    0.707107,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "adapter",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 1,
+  "explode": [
+   -60.0,
+   -60.0,
+   0.0
+  ]
+ },
+ {
+  "id": "stage_screw_4",
+  "name": "M4 x 12 screw",
+  "file": "cad/bought/screw_m4x12.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   45.0,
+   45.0,
+   13.2
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "adapter",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 2,
+  "explode": [
+   0.0,
+   0.0,
+   130.0
+  ]
+ },
+ {
+  "id": "stage_lower",
+  "name": "Stage, fixed plate",
+  "file": "cad/bought/stage_lower.stl",
+  "kind": "bought",
+  "color": "#23252a",
+  "metal": 0.6,
+  "rough": 0.45,
+  "pos": [
+   0.0,
+   0.0,
+   12.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stage",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 2,
+  "explode": [
+   0.0,
+   0.0,
+   110.0
+  ]
+ },
+ {
+  "id": "stage_micrometer_y",
+  "name": "Micrometer body, lower axis",
+  "file": "cad/bought/stage_micrometer_y.stl",
+  "kind": "bought",
+  "color": "#23252a",
+  "metal": 0.6,
+  "rough": 0.45,
+  "pos": [
+   0.0,
+   0.0,
+   12.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stage",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 2,
+  "explode": [
+   0.0,
+   0.0,
+   110.0
+  ]
+ },
+ {
+  "id": "stage_sleeve_y",
+  "name": "Micrometer sleeve with scale, lower axis",
+  "file": "cad/bought/stage_sleeve_y.stl",
+  "kind": "bought",
+  "color": "#d4d7dc",
+  "metal": 1.0,
+  "rough": 0.25,
+  "pos": [
+   0.0,
+   0.0,
+   12.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stage",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 2,
+  "explode": [
+   0.0,
+   0.0,
+   110.0
+  ]
+ },
+ {
+  "id": "stage_sleeve_x",
+  "name": "Micrometer sleeve with scale, upper axis",
+  "file": "cad/bought/stage_sleeve_x.stl",
+  "kind": "bought",
+  "color": "#d4d7dc",
+  "metal": 1.0,
+  "rough": 0.25,
+  "pos": [
+   0.0,
+   0.0,
+   12.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stage",
+  "qty": 1,
+  "follows": "y",
+  "setup": "both",
+  "step": 2,
+  "explode": [
+   0.0,
+   0.0,
+   110.0
+  ]
+ },
+ {
+  "id": "stage_lock_plate_y",
+  "name": "Slotted plate of the travel lock, lower axis",
+  "file": "cad/bought/stage_lock_plate_y.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   0.0,
+   0.0,
+   12.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stage",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 2,
+  "explode": [
+   0.0,
+   0.0,
+   110.0
+  ]
+ },
+ {
+  "id": "stage_lock_y",
+  "name": "Travel lock knob, lower axis: keep it loose",
+  "file": "cad/bought/stage_lock_y.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   0.0,
+   0.0,
+   12.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stage",
+  "qty": 1,
+  "follows": "y",
+  "setup": "both",
+  "step": 2,
+  "explode": [
+   0.0,
+   0.0,
+   110.0
+  ]
+ },
+ {
+  "id": "stage_lock_plate_x",
+  "name": "Slotted plate of the travel lock, upper axis",
+  "file": "cad/bought/stage_lock_plate_x.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   0.0,
+   0.0,
+   12.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stage",
+  "qty": 1,
+  "follows": "y",
+  "setup": "both",
+  "step": 2,
+  "explode": [
+   0.0,
+   0.0,
+   110.0
+  ]
+ },
+ {
+  "id": "stage_lock_x",
+  "name": "Travel lock knob, upper axis: keep it loose",
+  "file": "cad/bought/stage_lock_x.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   0.0,
+   0.0,
+   12.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stage",
+  "qty": 1,
+  "follows": "x",
+  "setup": "both",
+  "step": 2,
+  "explode": [
+   0.0,
+   0.0,
+   110.0
+  ]
+ },
+ {
+  "id": "stage_middle",
+  "name": "Stage, middle",
+  "file": "cad/bought/stage_middle.stl",
+  "kind": "bought",
+  "color": "#23252a",
+  "metal": 0.6,
+  "rough": 0.45,
+  "pos": [
+   0.0,
+   0.0,
+   12.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stage",
+  "qty": 1,
+  "follows": "y",
+  "setup": "both",
+  "step": 2,
+  "explode": [
+   0.0,
+   0.0,
+   110.0
+  ]
+ },
+ {
+  "id": "stage_micrometer_x",
+  "name": "Micrometer body, upper axis",
+  "file": "cad/bought/stage_micrometer_x.stl",
+  "kind": "bought",
+  "color": "#23252a",
+  "metal": 0.6,
+  "rough": 0.45,
+  "pos": [
+   0.0,
+   0.0,
+   12.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stage",
+  "qty": 1,
+  "follows": "y",
+  "setup": "both",
+  "step": 2,
+  "explode": [
+   0.0,
+   0.0,
+   110.0
+  ]
+ },
+ {
+  "id": "stage_top",
+  "name": "Stage, top plate",
+  "file": "cad/bought/stage_top.stl",
+  "kind": "bought",
+  "color": "#23252a",
+  "metal": 0.6,
+  "rough": 0.45,
+  "pos": [
+   0.0,
+   0.0,
+   12.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stage",
+  "qty": 1,
+  "follows": "x",
+  "setup": "both",
+  "step": 2,
+  "explode": [
+   0.0,
+   0.0,
+   110.0
+  ]
+ },
+ {
+  "id": "stage_knob_y",
+  "name": "Micrometer knob, lower axis",
+  "file": "cad/bought/stage_knob_y.stl",
+  "kind": "bought",
+  "color": "#d4d7dc",
+  "metal": 1.0,
+  "rough": 0.25,
+  "pos": [
+   0.0,
+   0.0,
+   12.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stage",
+  "qty": 1,
+  "follows": "gear_y",
+  "setup": "both",
+  "step": 2,
+  "explode": [
+   0.0,
+   0.0,
+   110.0
+  ]
+ },
+ {
+  "id": "stage_knob_x",
+  "name": "Micrometer knob, upper axis",
+  "file": "cad/bought/stage_knob_x.stl",
+  "kind": "bought",
+  "color": "#d4d7dc",
+  "metal": 1.0,
+  "rough": 0.25,
+  "pos": [
+   0.0,
+   0.0,
+   12.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stage",
+  "qty": 1,
+  "follows": "gear_x",
+  "setup": "both",
+  "step": 2,
+  "explode": [
+   0.0,
+   0.0,
+   110.0
+  ]
+ },
+ {
+  "id": "clamp_y",
+  "name": "Motor clamp, lower axis",
+  "file": "cad/printed/motor_clamp.stl",
+  "kind": "printed",
+  "color": "#d5d8dd",
+  "metal": 0.0,
+  "rough": 0.75,
+  "pos": [
+   0.0,
+   0.0,
+   0.5
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "drive_y",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 3,
+  "explode": [
+   1.2212453270876722e-14,
+   110.0,
+   0.0
+  ]
+ },
+ {
+  "id": "motor_y",
+  "name": "NEMA 11 motor, lower axis",
+  "file": "cad/bought/motor_nema11.stl",
+  "kind": "bought",
+  "color": "#1c1d20",
+  "metal": 0.0,
+  "rough": 0.6,
+  "pos": [
+   32.5517,
+   117.0,
+   23.0
+  ],
+  "rot": [
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ]
+  ],
+  "group": "drive_y",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 3,
+  "explode": [
+   4.440892098500626e-15,
+   40.0,
+   0.0
+  ],
+  "cable_exit": [
+   {
+    "pos": [
+     32.55,
+     70.5,
+     38.5
+    ],
+    "dir": [
+     0.0,
+     0.0,
+     1.0
+    ]
+   }
+  ]
+ },
+ {
+  "id": "motor_y_screw_1",
+  "name": "M2.5 x 5 screw",
+  "file": "cad/bought/screw_m2.5x5.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   44.0517,
+   120.0,
+   11.5
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "group": "drive_y",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 3,
+  "explode": [
+   1.554312234475219e-14,
+   140.0,
+   0.0
+  ]
+ },
+ {
+  "id": "motor_y_screw_2",
+  "name": "M2.5 x 5 screw",
+  "file": "cad/bought/screw_m2.5x5.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   44.0517,
+   120.0,
+   34.5
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "group": "drive_y",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 3,
+  "explode": [
+   1.554312234475219e-14,
+   140.0,
+   0.0
+  ]
+ },
+ {
+  "id": "motor_y_screw_3",
+  "name": "M2.5 x 5 screw",
+  "file": "cad/bought/screw_m2.5x5.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   21.0517,
+   120.0,
+   11.5
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "group": "drive_y",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 3,
+  "explode": [
+   1.554312234475219e-14,
+   140.0,
+   0.0
+  ]
+ },
+ {
+  "id": "motor_y_screw_4",
+  "name": "M2.5 x 5 screw",
+  "file": "cad/bought/screw_m2.5x5.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   21.0517,
+   120.0,
+   34.5
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "group": "drive_y",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 3,
+  "explode": [
+   1.554312234475219e-14,
+   140.0,
+   0.0
+  ]
+ },
+ {
+  "id": "pinion_y",
+  "name": "Long pinion, lower axis",
+  "file": "cad/printed/motor_pinion.stl",
+  "kind": "printed",
+  "color": "#d5d8dd",
+  "metal": 0.0,
+  "rough": 0.75,
+  "pos": [
+   32.5517,
+   123.5,
+   23.0
+  ],
+  "rot": [
+   [
+    -0.983434,
+    0.181269,
+    0.0
+   ],
+   [
+    0.0,
+    -0.0,
+    1.0
+   ],
+   [
+    0.181269,
+    0.983434,
+    0.0
+   ]
+  ],
+  "group": "drive_y",
+  "qty": 1,
+  "follows": "pinion_y",
+  "setup": "both",
+  "step": 3,
+  "explode": [
+   1.887379141862766e-14,
+   170.0,
+   0.0
+  ]
+ },
+ {
+  "id": "pinion_y_setscrew",
+  "name": "M3 x 6 set screw",
+  "file": "cad/bought/setscrew_m3x6.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   24.6842,
+   128.0,
+   24.4502
+  ],
+  "rot": [
+   [
+    -0.0,
+    0.181269,
+    -0.983434
+   ],
+   [
+    -1.0,
+    -0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.983434,
+    0.181269
+   ]
+  ],
+  "group": "drive_y",
+  "qty": 1,
+  "follows": "pinion_y",
+  "setup": "both",
+  "step": 3,
+  "explode": [
+   -24.58583932311116,
+   170.0,
+   4.531722054380659
+  ]
+ },
+ {
+  "id": "pinion_y_nut",
+  "name": "M3 nut",
+  "file": "cad/bought/nut_m3.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   28.9228,
+   128.0,
+   23.6689
+  ],
+  "rot": [
+   [
+    -0.0,
+    0.181269,
+    -0.983434
+   ],
+   [
+    -1.0,
+    -0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.983434,
+    0.181269
+   ]
+  ],
+  "group": "drive_y",
+  "qty": 1,
+  "follows": "pinion_y",
+  "setup": "both",
+  "step": 3,
+  "explode": [
+   1.6653345369377348e-14,
+   150.0,
+   0.0
+  ]
+ },
+ {
+  "id": "spacer_y",
+  "name": "Block spacer, lower axis",
+  "file": "cad/printed/block_spacer.stl",
+  "kind": "printed",
+  "color": "#d5d8dd",
+  "metal": 0.0,
+  "rough": 0.75,
+  "pos": [
+   13.2,
+   66.6,
+   12.0
+  ],
+  "rot": [
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ]
+  ],
+  "group": "drive_y",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 3,
+  "explode": [
+   1.2212453270876722e-14,
+   110.0,
+   40.0
+  ]
+ },
+ {
+  "id": "jaw_y",
+  "name": "Clamp jaw, lower axis",
+  "file": "cad/printed/clamp_jaw.stl",
+  "kind": "printed",
+  "color": "#d5d8dd",
+  "metal": 0.0,
+  "rough": 0.75,
+  "pos": [
+   -15.9,
+   66.6,
+   1.0
+  ],
+  "rot": [
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ]
+  ],
+  "group": "drive_y",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 3,
+  "explode": [
+   -60.0,
+   6.661338147750939e-15,
+   0.0
+  ]
+ },
+ {
+  "id": "jaw_y_screw_1",
+  "name": "M3 x 16 screw",
+  "file": "cad/bought/screw_m3x16.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -15.9,
+   70.9,
+   7.9
+  ],
+  "rot": [
+   [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  ],
+  "group": "drive_y",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 3,
+  "explode": [
+   -95.0,
+   1.0547118733938987e-14,
+   0.0
+  ]
+ },
+ {
+  "id": "jaw_y_nut_1",
+  "name": "M3 nut",
+  "file": "cad/bought/nut_m3.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -3.6,
+   70.9,
+   7.9
+  ],
+  "rot": [
+   [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   [
+    0.866025,
+    -0.5,
+    0.0
+   ],
+   [
+    -0.5,
+    -0.866025,
+    0.0
+   ]
+  ],
+  "group": "drive_y",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 3,
+  "explode": [
+   1.2212453270876722e-14,
+   110.0,
+   -25.0
+  ]
+ },
+ {
+  "id": "jaw_y_screw_2",
+  "name": "M3 x 16 screw",
+  "file": "cad/bought/screw_m3x16.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -15.9,
+   78.3,
+   7.9
+  ],
+  "rot": [
+   [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  ],
+  "group": "drive_y",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 3,
+  "explode": [
+   -95.0,
+   1.0547118733938987e-14,
+   0.0
+  ]
+ },
+ {
+  "id": "jaw_y_nut_2",
+  "name": "M3 nut",
+  "file": "cad/bought/nut_m3.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -3.6,
+   78.3,
+   7.9
+  ],
+  "rot": [
+   [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   [
+    0.866025,
+    -0.5,
+    0.0
+   ],
+   [
+    -0.5,
+    -0.866025,
+    0.0
+   ]
+  ],
+  "group": "drive_y",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 3,
+  "explode": [
+   1.2212453270876722e-14,
+   110.0,
+   -25.0
+  ]
+ },
+ {
+  "id": "gear_y",
+  "name": "Knob gear, lower axis",
+  "file": "cad/printed/knob_gear.stl",
+  "kind": "printed",
+  "color": "#d5d8dd",
+  "metal": 0.0,
+  "rough": 0.75,
+  "pos": [
+   0.0,
+   144.0,
+   29.0
+  ],
+  "rot": [
+   [
+    0.983434,
+    0.181269,
+    -0.0
+   ],
+   [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   [
+    -0.181269,
+    0.983434,
+    0.0
+   ]
+  ],
+  "group": "drive_y",
+  "qty": 1,
+  "follows": "gear_y",
+  "setup": "both",
+  "step": 3,
+  "explode": [
+   8.326672684688674e-15,
+   75.0,
+   0.0
+  ]
+ },
+ {
+  "id": "gear_y_screw",
+  "name": "M3 x 10 screw",
+  "file": "cad/bought/screw_m3x10.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   12.0939,
+   127.5,
+   29.5163
+  ],
+  "rot": [
+   [
+    0.983434,
+    0.0,
+    0.181269
+   ],
+   [
+    -0.0,
+    1.0,
+    -0.0
+   ],
+   [
+    -0.181269,
+    0.0,
+    0.983434
+   ]
+  ],
+  "group": "drive_y",
+  "qty": 1,
+  "follows": "gear_y",
+  "setup": "both",
+  "step": 3,
+  "explode": [
+   7.2507552870090635,
+   75.0,
+   39.33734291697788
+  ]
+ },
+ {
+  "id": "gear_y_nut",
+  "name": "M3 nut",
+  "file": "cad/bought/nut_m3.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   10.5622,
+   127.5,
+   21.2063
+  ],
+  "rot": [
+   [
+    0.983434,
+    0.0,
+    0.181269
+   ],
+   [
+    -0.0,
+    1.0,
+    -0.0
+   ],
+   [
+    -0.181269,
+    0.0,
+    0.983434
+   ]
+  ],
+  "group": "drive_y",
+  "qty": 1,
+  "follows": "gear_y",
+  "setup": "both",
+  "step": 3,
+  "explode": [
+   -5.438066465256783,
+   75.0,
+   -29.503007187733413
+  ]
+ },
+ {
+  "id": "switch_shim_y",
+  "name": "Switch spacer",
+  "file": "cad/printed/switch_shim.stl",
+  "kind": "printed",
+  "color": "#d5d8dd",
+  "metal": 0.0,
+  "rough": 0.75,
+  "pos": [
+   1.5,
+   164.3,
+   5.0
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "drive_y",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 3,
+  "explode": [
+   0.0,
+   0.0,
+   45.0
+  ]
+ },
+ {
+  "id": "switch_y",
+  "name": "Homing switch, lower axis",
+  "file": "cad/bought/switch_ss5gl.stl",
+  "kind": "bought",
+  "color": "#1c1d20",
+  "metal": 0.0,
+  "rough": 0.6,
+  "pos": [
+   -18.3,
+   166.8,
+   14.9
+  ],
+  "rot": [
+   [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   [
+    -0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  ],
+  "group": "drive_y",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 3,
+  "explode": [
+   0.0,
+   0.0,
+   60.0
+  ],
+  "cable_exit": [
+   {
+    "pos": [
+     -8.3,
+     173.2,
+     11.7
+    ],
+    "dir": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   }
+  ]
+ },
+ {
+  "id": "switch_y_screw_1",
+  "name": "M2 x 16 screw",
+  "file": "cad/bought/screw_m2x16.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -13.2,
+   164.3,
+   14.9
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "drive_y",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 3,
+  "explode": [
+   0.0,
+   0.0,
+   90.0
+  ]
+ },
+ {
+  "id": "switch_y_nut_1",
+  "name": "M2 nut",
+  "file": "cad/bought/nut_m2.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -13.2,
+   164.3,
+   0.75
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "drive_y",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 3,
+  "explode": [
+   0.0,
+   0.0,
+   -25.0
+  ]
+ },
+ {
+  "id": "switch_y_screw_2",
+  "name": "M2 x 16 screw",
+  "file": "cad/bought/screw_m2x16.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -3.7,
+   164.3,
+   14.9
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "drive_y",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 3,
+  "explode": [
+   0.0,
+   0.0,
+   90.0
+  ]
+ },
+ {
+  "id": "switch_y_nut_2",
+  "name": "M2 nut",
+  "file": "cad/bought/nut_m2.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -3.7,
+   164.3,
+   0.75
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "drive_y",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 3,
+  "explode": [
+   0.0,
+   0.0,
+   -25.0
+  ]
+ },
+ {
+  "id": "switch_in_y",
+  "name": "Inner end switch, lower axis",
+  "file": "cad/bought/switch_ss5gl.stl",
+  "kind": "bought",
+  "color": "#1c1d20",
+  "metal": 0.0,
+  "rough": 0.6,
+  "pos": [
+   -27.8,
+   113.2,
+   7.3
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "drive_y",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 3,
+  "explode": [
+   1.2212453270876722e-14,
+   110.0,
+   35.0
+  ],
+  "cable_exit": [
+   {
+    "pos": [
+     -17.8,
+     106.8,
+     10.5
+    ],
+    "dir": [
+     -0.0,
+     -1.0,
+     0.0
+    ]
+   }
+  ]
+ },
+ {
+  "id": "switch_in_y_screw_1",
+  "name": "M2 x 12 screw",
+  "file": "cad/bought/screw_m2x12.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -22.7,
+   115.7,
+   13.7
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "drive_y",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 3,
+  "explode": [
+   1.2212453270876722e-14,
+   110.0,
+   60.0
+  ]
+ },
+ {
+  "id": "switch_in_y_nut_1",
+  "name": "M2 nut",
+  "file": "cad/bought/nut_m2.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -22.7,
+   115.7,
+   1.55
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "drive_y",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 3,
+  "explode": [
+   1.2212453270876722e-14,
+   110.0,
+   -25.0
+  ]
+ },
+ {
+  "id": "switch_in_y_screw_2",
+  "name": "M2 x 12 screw",
+  "file": "cad/bought/screw_m2x12.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -13.2,
+   115.7,
+   13.7
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "drive_y",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 3,
+  "explode": [
+   1.2212453270876722e-14,
+   110.0,
+   60.0
+  ]
+ },
+ {
+  "id": "switch_in_y_nut_2",
+  "name": "M2 nut",
+  "file": "cad/bought/nut_m2.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -13.2,
+   115.7,
+   1.55
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "drive_y",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 3,
+  "explode": [
+   1.2212453270876722e-14,
+   110.0,
+   -25.0
+  ]
+ },
+ {
+  "id": "clamp_x",
+  "name": "Motor clamp, upper axis",
+  "file": "cad/printed/motor_clamp.stl",
+  "kind": "printed",
+  "color": "#d5d8dd",
+  "metal": 0.0,
+  "rough": 0.75,
+  "pos": [
+   0.0,
+   0.0,
+   20.5
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "drive_x",
+  "qty": 1,
+  "follows": "y",
+  "setup": "both",
+  "step": 4,
+  "explode": [
+   110.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "id": "motor_x",
+  "name": "NEMA 11 motor, upper axis",
+  "file": "cad/bought/motor_nema11.stl",
+  "kind": "bought",
+  "color": "#1c1d20",
+  "metal": 0.0,
+  "rough": 0.6,
+  "pos": [
+   117.0,
+   -32.5517,
+   43.0
+  ],
+  "rot": [
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ]
+  ],
+  "group": "drive_x",
+  "qty": 1,
+  "follows": "y",
+  "setup": "both",
+  "step": 4,
+  "explode": [
+   40.0,
+   0.0,
+   0.0
+  ],
+  "cable_exit": [
+   {
+    "pos": [
+     70.5,
+     -32.55,
+     58.5
+    ],
+    "dir": [
+     0.0,
+     0.0,
+     1.0
+    ]
+   }
+  ]
+ },
+ {
+  "id": "motor_x_screw_1",
+  "name": "M2.5 x 5 screw",
+  "file": "cad/bought/screw_m2.5x5.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   120.0,
+   -44.0517,
+   31.5
+  ],
+  "rot": [
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "group": "drive_x",
+  "qty": 1,
+  "follows": "y",
+  "setup": "both",
+  "step": 4,
+  "explode": [
+   140.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "id": "motor_x_screw_2",
+  "name": "M2.5 x 5 screw",
+  "file": "cad/bought/screw_m2.5x5.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   120.0,
+   -44.0517,
+   54.5
+  ],
+  "rot": [
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "group": "drive_x",
+  "qty": 1,
+  "follows": "y",
+  "setup": "both",
+  "step": 4,
+  "explode": [
+   140.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "id": "motor_x_screw_3",
+  "name": "M2.5 x 5 screw",
+  "file": "cad/bought/screw_m2.5x5.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   120.0,
+   -21.0517,
+   31.5
+  ],
+  "rot": [
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "group": "drive_x",
+  "qty": 1,
+  "follows": "y",
+  "setup": "both",
+  "step": 4,
+  "explode": [
+   140.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "id": "motor_x_screw_4",
+  "name": "M2.5 x 5 screw",
+  "file": "cad/bought/screw_m2.5x5.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   120.0,
+   -21.0517,
+   54.5
+  ],
+  "rot": [
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "group": "drive_x",
+  "qty": 1,
+  "follows": "y",
+  "setup": "both",
+  "step": 4,
+  "explode": [
+   140.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "id": "pinion_x",
+  "name": "Long pinion, upper axis",
+  "file": "cad/printed/motor_pinion.stl",
+  "kind": "printed",
+  "color": "#d5d8dd",
+  "metal": 0.0,
+  "rough": 0.75,
+  "pos": [
+   123.5,
+   -32.5517,
+   43.0
+  ],
+  "rot": [
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    0.983434,
+    -0.181269,
+    0.0
+   ],
+   [
+    0.181269,
+    0.983434,
+    0.0
+   ]
+  ],
+  "group": "drive_x",
+  "qty": 1,
+  "follows": "pinion_x",
+  "setup": "both",
+  "step": 4,
+  "explode": [
+   170.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "id": "pinion_x_setscrew",
+  "name": "M3 x 6 set screw",
+  "file": "cad/bought/setscrew_m3x6.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   128.0,
+   -24.6842,
+   44.4502
+  ],
+  "rot": [
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    -0.181269,
+    0.983434
+   ],
+   [
+    0.0,
+    0.983434,
+    0.181269
+   ]
+  ],
+  "group": "drive_x",
+  "qty": 1,
+  "follows": "pinion_x",
+  "setup": "both",
+  "step": 4,
+  "explode": [
+   170.0,
+   24.585839323111177,
+   4.531722054380659
+  ]
+ },
+ {
+  "id": "pinion_x_nut",
+  "name": "M3 nut",
+  "file": "cad/bought/nut_m3.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   128.0,
+   -28.9228,
+   43.6689
+  ],
+  "rot": [
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    -0.181269,
+    0.983434
+   ],
+   [
+    0.0,
+    0.983434,
+    0.181269
+   ]
+  ],
+  "group": "drive_x",
+  "qty": 1,
+  "follows": "pinion_x",
+  "setup": "both",
+  "step": 4,
+  "explode": [
+   150.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "id": "spacer_x",
+  "name": "Block spacer, upper axis",
+  "file": "cad/printed/block_spacer.stl",
+  "kind": "printed",
+  "color": "#d5d8dd",
+  "metal": 0.0,
+  "rough": 0.75,
+  "pos": [
+   66.6,
+   -13.2,
+   32.0
+  ],
+  "rot": [
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ]
+  ],
+  "group": "drive_x",
+  "qty": 1,
+  "follows": "y",
+  "setup": "both",
+  "step": 4,
+  "explode": [
+   110.0,
+   0.0,
+   40.0
+  ]
+ },
+ {
+  "id": "jaw_x",
+  "name": "Clamp jaw, upper axis",
+  "file": "cad/printed/clamp_jaw.stl",
+  "kind": "printed",
+  "color": "#d5d8dd",
+  "metal": 0.0,
+  "rough": 0.75,
+  "pos": [
+   66.6,
+   15.9,
+   21.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ]
+  ],
+  "group": "drive_x",
+  "qty": 1,
+  "follows": "y",
+  "setup": "both",
+  "step": 4,
+  "explode": [
+   0.0,
+   60.0,
+   0.0
+  ]
+ },
+ {
+  "id": "jaw_x_screw_1",
+  "name": "M3 x 16 screw",
+  "file": "cad/bought/screw_m3x16.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   70.9,
+   15.9,
+   27.9
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  ],
+  "group": "drive_x",
+  "qty": 1,
+  "follows": "y",
+  "setup": "both",
+  "step": 4,
+  "explode": [
+   0.0,
+   95.0,
+   0.0
+  ]
+ },
+ {
+  "id": "jaw_x_nut_1",
+  "name": "M3 nut",
+  "file": "cad/bought/nut_m3.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   70.9,
+   3.6,
+   27.9
+  ],
+  "rot": [
+   [
+    0.866025,
+    -0.5,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    -0.5,
+    -0.866025,
+    0.0
+   ]
+  ],
+  "group": "drive_x",
+  "qty": 1,
+  "follows": "y",
+  "setup": "both",
+  "step": 4,
+  "explode": [
+   110.0,
+   0.0,
+   -25.0
+  ]
+ },
+ {
+  "id": "jaw_x_screw_2",
+  "name": "M3 x 16 screw",
+  "file": "cad/bought/screw_m3x16.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   78.3,
+   15.9,
+   27.9
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  ],
+  "group": "drive_x",
+  "qty": 1,
+  "follows": "y",
+  "setup": "both",
+  "step": 4,
+  "explode": [
+   0.0,
+   95.0,
+   0.0
+  ]
+ },
+ {
+  "id": "jaw_x_nut_2",
+  "name": "M3 nut",
+  "file": "cad/bought/nut_m3.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   78.3,
+   3.6,
+   27.9
+  ],
+  "rot": [
+   [
+    0.866025,
+    -0.5,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    -0.5,
+    -0.866025,
+    0.0
+   ]
+  ],
+  "group": "drive_x",
+  "qty": 1,
+  "follows": "y",
+  "setup": "both",
+  "step": 4,
+  "explode": [
+   110.0,
+   0.0,
+   -25.0
+  ]
+ },
+ {
+  "id": "gear_x",
+  "name": "Knob gear, upper axis",
+  "file": "cad/printed/knob_gear.stl",
+  "kind": "printed",
+  "color": "#d5d8dd",
+  "metal": 0.0,
+  "rough": 0.75,
+  "pos": [
+   144.0,
+   0.0,
+   49.0
+  ],
+  "rot": [
+   [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   [
+    -0.983434,
+    -0.181269,
+    0.0
+   ],
+   [
+    -0.181269,
+    0.983434,
+    0.0
+   ]
+  ],
+  "group": "drive_x",
+  "qty": 1,
+  "follows": "gear_x",
+  "setup": "both",
+  "step": 4,
+  "explode": [
+   75.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "id": "gear_x_screw",
+  "name": "M3 x 10 screw",
+  "file": "cad/bought/screw_m3x10.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   127.5,
+   -12.0939,
+   49.5163
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   [
+    -0.983434,
+    -0.0,
+    -0.181269
+   ],
+   [
+    -0.181269,
+    0.0,
+    0.983434
+   ]
+  ],
+  "group": "drive_x",
+  "qty": 1,
+  "follows": "gear_x",
+  "setup": "both",
+  "step": 4,
+  "explode": [
+   75.0,
+   -7.2507552870090555,
+   39.33734291697788
+  ]
+ },
+ {
+  "id": "gear_x_nut",
+  "name": "M3 nut",
+  "file": "cad/bought/nut_m3.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   127.5,
+   -10.5622,
+   41.2063
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   [
+    -0.983434,
+    -0.0,
+    -0.181269
+   ],
+   [
+    -0.181269,
+    0.0,
+    0.983434
+   ]
+  ],
+  "group": "drive_x",
+  "qty": 1,
+  "follows": "gear_x",
+  "setup": "both",
+  "step": 4,
+  "explode": [
+   75.0,
+   5.438066465256791,
+   -29.503007187733413
+  ]
+ },
+ {
+  "id": "switch_shim_x",
+  "name": "Switch spacer",
+  "file": "cad/printed/switch_shim.stl",
+  "kind": "printed",
+  "color": "#d5d8dd",
+  "metal": 0.0,
+  "rough": 0.75,
+  "pos": [
+   164.3,
+   -1.5,
+   25.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "drive_x",
+  "qty": 1,
+  "follows": "y",
+  "setup": "both",
+  "step": 4,
+  "explode": [
+   0.0,
+   0.0,
+   45.0
+  ]
+ },
+ {
+  "id": "switch_x",
+  "name": "Homing switch, upper axis",
+  "file": "cad/bought/switch_ss5gl.stl",
+  "kind": "bought",
+  "color": "#1c1d20",
+  "metal": 0.0,
+  "rough": 0.6,
+  "pos": [
+   166.8,
+   18.3,
+   34.9
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  ],
+  "group": "drive_x",
+  "qty": 1,
+  "follows": "y",
+  "setup": "both",
+  "step": 4,
+  "explode": [
+   0.0,
+   0.0,
+   60.0
+  ],
+  "cable_exit": [
+   {
+    "pos": [
+     173.2,
+     8.3,
+     31.7
+    ],
+    "dir": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   }
+  ]
+ },
+ {
+  "id": "switch_x_screw_1",
+  "name": "M2 x 16 screw",
+  "file": "cad/bought/screw_m2x16.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   164.3,
+   13.2,
+   34.9
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "drive_x",
+  "qty": 1,
+  "follows": "y",
+  "setup": "both",
+  "step": 4,
+  "explode": [
+   0.0,
+   0.0,
+   90.0
+  ]
+ },
+ {
+  "id": "switch_x_nut_1",
+  "name": "M2 nut",
+  "file": "cad/bought/nut_m2.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   164.3,
+   13.2,
+   20.75
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "drive_x",
+  "qty": 1,
+  "follows": "y",
+  "setup": "both",
+  "step": 4,
+  "explode": [
+   0.0,
+   0.0,
+   -25.0
+  ]
+ },
+ {
+  "id": "switch_x_screw_2",
+  "name": "M2 x 16 screw",
+  "file": "cad/bought/screw_m2x16.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   164.3,
+   3.7,
+   34.9
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "drive_x",
+  "qty": 1,
+  "follows": "y",
+  "setup": "both",
+  "step": 4,
+  "explode": [
+   0.0,
+   0.0,
+   90.0
+  ]
+ },
+ {
+  "id": "switch_x_nut_2",
+  "name": "M2 nut",
+  "file": "cad/bought/nut_m2.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   164.3,
+   3.7,
+   20.75
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "drive_x",
+  "qty": 1,
+  "follows": "y",
+  "setup": "both",
+  "step": 4,
+  "explode": [
+   0.0,
+   0.0,
+   -25.0
+  ]
+ },
+ {
+  "id": "switch_in_x",
+  "name": "Inner end switch, upper axis",
+  "file": "cad/bought/switch_ss5gl.stl",
+  "kind": "bought",
+  "color": "#1c1d20",
+  "metal": 0.0,
+  "rough": 0.6,
+  "pos": [
+   113.2,
+   27.8,
+   27.3
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "drive_x",
+  "qty": 1,
+  "follows": "y",
+  "setup": "both",
+  "step": 4,
+  "explode": [
+   110.0,
+   0.0,
+   35.0
+  ],
+  "cable_exit": [
+   {
+    "pos": [
+     106.8,
+     17.8,
+     30.5
+    ],
+    "dir": [
+     -1.0,
+     0.0,
+     0.0
+    ]
+   }
+  ]
+ },
+ {
+  "id": "switch_in_x_screw_1",
+  "name": "M2 x 12 screw",
+  "file": "cad/bought/screw_m2x12.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   115.7,
+   22.7,
+   33.7
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "drive_x",
+  "qty": 1,
+  "follows": "y",
+  "setup": "both",
+  "step": 4,
+  "explode": [
+   110.0,
+   0.0,
+   60.0
+  ]
+ },
+ {
+  "id": "switch_in_x_nut_1",
+  "name": "M2 nut",
+  "file": "cad/bought/nut_m2.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   115.7,
+   22.7,
+   21.55
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "drive_x",
+  "qty": 1,
+  "follows": "y",
+  "setup": "both",
+  "step": 4,
+  "explode": [
+   110.0,
+   0.0,
+   -25.0
+  ]
+ },
+ {
+  "id": "switch_in_x_screw_2",
+  "name": "M2 x 12 screw",
+  "file": "cad/bought/screw_m2x12.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   115.7,
+   13.2,
+   33.7
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "drive_x",
+  "qty": 1,
+  "follows": "y",
+  "setup": "both",
+  "step": 4,
+  "explode": [
+   110.0,
+   0.0,
+   60.0
+  ]
+ },
+ {
+  "id": "switch_in_x_nut_2",
+  "name": "M2 nut",
+  "file": "cad/bought/nut_m2.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   115.7,
+   13.2,
+   21.55
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "drive_x",
+  "qty": 1,
+  "follows": "y",
+  "setup": "both",
+  "step": 4,
+  "explode": [
+   110.0,
+   0.0,
+   -25.0
+  ]
+ },
+ {
+  "id": "controller_box",
+  "name": "Controller box",
+  "file": "cad/printed/controller_box.stl",
+  "kind": "printed",
+  "color": "#d5d8dd",
+  "metal": 0.0,
+  "rough": 0.75,
+  "pos": [
+   -131.4,
+   80.0,
+   0.0
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "controller",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 5,
+  "explode": [
+   -60.0,
+   0.0,
+   60.0
+  ],
+  "cable_exit": [
+   {
+    "pos": [
+     -91.0,
+     57.0,
+     20.4
+    ],
+    "dir": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "pos": [
+     -91.0,
+     31.0,
+     20.4
+    ],
+    "dir": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "pos": [
+     -91.0,
+     5.0,
+     20.4
+    ],
+    "dir": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "pos": [
+     -133.8,
+     45.0,
+     9.4
+    ],
+    "dir": [
+     -1.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "pos": [
+     -133.8,
+     -7.5,
+     9.4
+    ],
+    "dir": [
+     -1.0,
+     0.0,
+     0.0
+    ]
+   }
+  ]
+ },
+ {
+  "id": "controller_washer",
+  "name": "1/4 in washer",
+  "file": "cad/bought/washer_quarter.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -76.0,
+   30.0,
+   6.0
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "controller",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 5,
+  "explode": [
+   -60.0,
+   0.0,
+   80.0
+  ]
+ },
+ {
+  "id": "controller_screw",
+  "name": "1/4-20 x 5/8 in screw",
+  "file": "cad/bought/screw_quarter20_5-8.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -76.0,
+   30.0,
+   7.65
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "controller",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 5,
+  "explode": [
+   -60.0,
+   0.0,
+   100.0
+  ]
+ },
+ {
+  "id": "tic_1",
+  "name": "Pololu Tic T500, lower axis",
+  "file": "cad/bought/tic_t500.stl",
+  "kind": "bought",
+  "color": "#8a1f24",
+  "metal": 0.1,
+  "rough": 0.6,
+  "pos": [
+   -103.1,
+   37.4,
+   6.4
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "controller",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 5,
+  "explode": [
+   -60.0,
+   0.0,
+   100.0
+  ]
+ },
+ {
+  "id": "tic_1_screw_1",
+  "name": "M2 x 6 screw",
+  "file": "cad/bought/screw_m2x6.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -105.6,
+   42.5,
+   7.97
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "controller",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 5,
+  "explode": [
+   -60.0,
+   0.0,
+   120.0
+  ]
+ },
+ {
+  "id": "tic_1_screw_2",
+  "name": "M2 x 6 screw",
+  "file": "cad/bought/screw_m2x6.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -127.3,
+   73.0,
+   7.97
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "controller",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 5,
+  "explode": [
+   -60.0,
+   0.0,
+   120.0
+  ]
+ },
+ {
+  "id": "tic_2",
+  "name": "Pololu Tic T500, upper axis",
+  "file": "cad/bought/tic_t500.stl",
+  "kind": "bought",
+  "color": "#8a1f24",
+  "metal": 0.1,
+  "rough": 0.6,
+  "pos": [
+   -103.1,
+   -15.1,
+   6.4
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "controller",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 5,
+  "explode": [
+   -60.0,
+   0.0,
+   100.0
+  ]
+ },
+ {
+  "id": "tic_2_screw_1",
+  "name": "M2 x 6 screw",
+  "file": "cad/bought/screw_m2x6.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -105.6,
+   -10.0,
+   7.97
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "controller",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 5,
+  "explode": [
+   -60.0,
+   0.0,
+   120.0
+  ]
+ },
+ {
+  "id": "tic_2_screw_2",
+  "name": "M2 x 6 screw",
+  "file": "cad/bought/screw_m2x6.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -127.3,
+   20.5,
+   7.97
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "controller",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 5,
+  "explode": [
+   -60.0,
+   0.0,
+   120.0
+  ]
+ },
+ {
+  "id": "cap_1",
+  "name": "Capacitor 100 uF 50 V, driver 1",
+  "file": "cad/bought/cap_100u.stl",
+  "kind": "bought",
+  "color": "#1c1d20",
+  "metal": 0.0,
+  "rough": 0.6,
+  "pos": [
+   -121.4,
+   30.1,
+   6.4
+  ],
+  "rot": [
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    -0.0,
+    0.0
+   ]
+  ],
+  "group": "controller",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 5,
+  "explode": [
+   -60.0,
+   0.0,
+   100.0
+  ]
+ },
+ {
+  "id": "cap_2",
+  "name": "Capacitor 100 uF 50 V, driver 2",
+  "file": "cad/bought/cap_100u.stl",
+  "kind": "bought",
+  "color": "#1c1d20",
+  "metal": 0.0,
+  "rough": 0.6,
+  "pos": [
+   -107.9,
+   30.1,
+   6.4
+  ],
+  "rot": [
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    -0.0,
+    0.0
+   ]
+  ],
+  "group": "controller",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 5,
+  "explode": [
+   -60.0,
+   0.0,
+   100.0
+  ]
+ },
+ {
+  "id": "power_switch",
+  "name": "24 V motor power switch, NKK S1A",
+  "file": "cad/bought/power_switch.stl",
+  "kind": "bought",
+  "color": "#d4d7dc",
+  "metal": 1.0,
+  "rough": 0.25,
+  "pos": [
+   -116.0,
+   115.4,
+   14.4
+  ],
+  "rot": [
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ]
+  ],
+  "group": "controller",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 5,
+  "explode": [
+   -60.0,
+   0.0,
+   120.0
+  ],
+  "cable_exit": [
+   {
+    "pos": [
+     -106.5,
+     91.7,
+     14.4
+    ],
+    "dir": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   {
+    "pos": [
+     -125.5,
+     91.7,
+     14.4
+    ],
+    "dir": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   }
+  ]
+ },
+ {
+  "id": "switch_cover",
+  "name": "Cover of the switch end",
+  "file": "cad/printed/switch_cover.stl",
+  "kind": "printed",
+  "color": "#d5d8dd",
+  "metal": 0.0,
+  "rough": 0.75,
+  "pos": [
+   -93.4,
+   80.0,
+   28.4
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  ],
+  "group": "controller",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 5,
+  "explode": [
+   -60.0,
+   0.0,
+   150.0
+  ]
+ },
+ {
+  "id": "switch_cover_screw_1",
+  "name": "M2.5 x 6 screw",
+  "file": "cad/bought/screw_m2.5x6.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -128.2,
+   85.6,
+   28.4
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "controller",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 5,
+  "explode": [
+   -60.0,
+   0.0,
+   170.0
+  ]
+ },
+ {
+  "id": "switch_cover_screw_2",
+  "name": "M2.5 x 6 screw",
+  "file": "cad/bought/screw_m2.5x6.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -96.6,
+   85.6,
+   28.4
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "controller",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 5,
+  "explode": [
+   -60.0,
+   0.0,
+   170.0
+  ]
+ },
+ {
+  "id": "pi_box",
+  "name": "Raspberry Pi tray, closes the controller box",
+  "file": "cad/printed/pi_box.stl",
+  "kind": "printed",
+  "color": "#d5d8dd",
+  "metal": 0.0,
+  "rough": 0.75,
+  "pos": [
+   -131.4,
+   80.0,
+   26.4
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "controller",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 5,
+  "explode": [
+   -60.0,
+   0.0,
+   140.0
+  ]
+ },
+ {
+  "id": "pi_board",
+  "name": "Raspberry Pi 4 Model B",
+  "file": "cad/bought/pi4.stl",
+  "kind": "bought",
+  "color": "#1f5a3c",
+  "metal": 0.1,
+  "rough": 0.6,
+  "pos": [
+   -165.4,
+   65.6,
+   35.3
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "controller",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 5,
+  "explode": [
+   -60.0,
+   0.0,
+   210.0
+  ],
+  "cable_exit": [
+   {
+    "pos": [
+     -156.4,
+     -22.4,
+     40.7
+    ],
+    "dir": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   {
+    "pos": [
+     -156.4,
+     -22.4,
+     48.7
+    ],
+    "dir": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   {
+    "pos": [
+     -138.4,
+     -22.4,
+     40.7
+    ],
+    "dir": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   {
+    "pos": [
+     -138.4,
+     -22.4,
+     48.7
+    ],
+    "dir": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   {
+    "pos": [
+     -166.7,
+     54.4,
+     38.3
+    ],
+    "dir": [
+     -1.0,
+     0.0,
+     0.0
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pi_screw_1",
+  "name": "M2.5 x 6 screw",
+  "file": "cad/bought/screw_m2.5x6.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -161.9,
+   62.1,
+   36.7
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "controller",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 5,
+  "explode": [
+   -60.0,
+   0.0,
+   235.0
+  ]
+ },
+ {
+  "id": "pi_screw_2",
+  "name": "M2.5 x 6 screw",
+  "file": "cad/bought/screw_m2.5x6.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -161.9,
+   4.1,
+   36.7
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "controller",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 5,
+  "explode": [
+   -60.0,
+   0.0,
+   235.0
+  ]
+ },
+ {
+  "id": "pi_screw_3",
+  "name": "M2.5 x 6 screw",
+  "file": "cad/bought/screw_m2.5x6.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -112.9,
+   62.1,
+   36.7
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "controller",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 5,
+  "explode": [
+   -60.0,
+   0.0,
+   235.0
+  ]
+ },
+ {
+  "id": "pi_screw_4",
+  "name": "M2.5 x 6 screw",
+  "file": "cad/bought/screw_m2.5x6.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -112.9,
+   4.1,
+   36.7
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "controller",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 5,
+  "explode": [
+   -60.0,
+   0.0,
+   235.0
+  ]
+ },
+ {
+  "id": "pi_cover",
+  "name": "Raspberry Pi cover",
+  "file": "cad/printed/pi_cover.stl",
+  "kind": "printed",
+  "color": "#d5d8dd",
+  "metal": 0.0,
+  "rough": 0.75,
+  "pos": [
+   -131.4,
+   80.0,
+   53.8
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "controller",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 5,
+  "explode": [
+   -60.0,
+   0.0,
+   260.0
+  ]
+ },
+ {
+  "id": "pi_cover_nut_1",
+  "name": "M3 nut",
+  "file": "cad/bought/nut_m3.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -161.4,
+   75.0,
+   47.38
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "controller",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 5,
+  "explode": [
+   -60.0,
+   25.0,
+   140.0
+  ]
+ },
+ {
+  "id": "pi_cover_screw_1",
+  "name": "M3 x 10 screw",
+  "file": "cad/bought/screw_m3x10.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -161.4,
+   75.0,
+   55.8
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "controller",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 5,
+  "explode": [
+   -60.0,
+   0.0,
+   285.0
+  ]
+ },
+ {
+  "id": "pi_cover_nut_2",
+  "name": "M3 nut",
+  "file": "cad/bought/nut_m3.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -123.4,
+   75.0,
+   47.38
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "controller",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 5,
+  "explode": [
+   -60.0,
+   25.0,
+   140.0
+  ]
+ },
+ {
+  "id": "pi_cover_screw_2",
+  "name": "M3 x 10 screw",
+  "file": "cad/bought/screw_m3x10.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -123.4,
+   75.0,
+   55.8
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "controller",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 5,
+  "explode": [
+   -60.0,
+   0.0,
+   285.0
+  ]
+ },
+ {
+  "id": "pi_cover_nut_3",
+  "name": "M3 nut",
+  "file": "cad/bought/nut_m3.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -172.0,
+   -8.0,
+   47.38
+  ],
+  "rot": [
+   [
+    0.5,
+    0.866025,
+    0.0
+   ],
+   [
+    -0.866025,
+    0.5,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "controller",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 5,
+  "explode": [
+   -85.0,
+   0.0,
+   140.0
+  ]
+ },
+ {
+  "id": "pi_cover_screw_3",
+  "name": "M3 x 10 screw",
+  "file": "cad/bought/screw_m3x10.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -172.0,
+   -8.0,
+   55.8
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "controller",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 5,
+  "explode": [
+   -60.0,
+   0.0,
+   285.0
+  ]
+ },
+ {
+  "id": "lid_screw_1",
+  "name": "M3 x 8 screw",
+  "file": "cad/bought/screw_m3x8.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -96.8,
+   76.6,
+   28.8
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "controller",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 5,
+  "explode": [
+   -60.0,
+   0.0,
+   180.0
+  ]
+ },
+ {
+  "id": "lid_insert_1",
+  "name": "M3 heat-set insert",
+  "file": "cad/bought/insert_m3.stl",
+  "kind": "bought",
+  "color": "#b8973f",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -96.8,
+   76.6,
+   20.6
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "controller",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 5,
+  "explode": [
+   -60.0,
+   0.0,
+   60.0
+  ]
+ },
+ {
+  "id": "lid_screw_2",
+  "name": "M3 x 8 screw",
+  "file": "cad/bought/screw_m3x8.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -96.8,
+   -16.6,
+   28.8
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "controller",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 5,
+  "explode": [
+   -60.0,
+   0.0,
+   180.0
+  ]
+ },
+ {
+  "id": "lid_insert_2",
+  "name": "M3 heat-set insert",
+  "file": "cad/bought/insert_m3.stl",
+  "kind": "bought",
+  "color": "#b8973f",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -96.8,
+   -16.6,
+   20.6
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "controller",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 5,
+  "explode": [
+   -60.0,
+   0.0,
+   60.0
+  ]
+ },
+ {
+  "id": "lid_screw_3",
+  "name": "M3 x 8 screw",
+  "file": "cad/bought/screw_m3x8.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -128.0,
+   30.1,
+   28.8
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "controller",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 5,
+  "explode": [
+   -60.0,
+   0.0,
+   180.0
+  ]
+ },
+ {
+  "id": "lid_insert_3",
+  "name": "M3 heat-set insert",
+  "file": "cad/bought/insert_m3.stl",
+  "kind": "bought",
+  "color": "#b8973f",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -128.0,
+   30.1,
+   20.6
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "controller",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "step": 5,
+  "explode": [
+   -60.0,
+   0.0,
+   60.0
+  ]
+ },
+ {
+  "id": "sample_plate",
+  "name": "Sample plate",
+  "file": "cad/printed/sample_plate.stl",
+  "kind": "printed",
+  "color": "#d5d8dd",
+  "metal": 0.0,
+  "rough": 0.75,
+  "pos": [
+   0.0,
+   0.0,
+   52.0
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "flat",
+  "qty": 1,
+  "follows": "x",
+  "setup": "10x",
+  "step": 6,
+  "explode": [
+   0.0,
+   0.0,
+   60.0
+  ]
+ },
+ {
+  "id": "sample_plate_screw_1",
+  "name": "M4 x 8 screw",
+  "file": "cad/bought/screw_m4x8.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -35.0,
+   -35.0,
+   55.5
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "flat",
+  "qty": 1,
+  "follows": "x",
+  "setup": "10x",
+  "step": 6,
+  "explode": [
+   0.0,
+   0.0,
+   90.0
+  ]
+ },
+ {
+  "id": "sample_plate_screw_2",
+  "name": "M4 x 8 screw",
+  "file": "cad/bought/screw_m4x8.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -35.0,
+   35.0,
+   55.5
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "flat",
+  "qty": 1,
+  "follows": "x",
+  "setup": "10x",
+  "step": 6,
+  "explode": [
+   0.0,
+   0.0,
+   90.0
+  ]
+ },
+ {
+  "id": "sample_plate_screw_3",
+  "name": "M4 x 8 screw",
+  "file": "cad/bought/screw_m4x8.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   35.0,
+   -35.0,
+   55.5
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "flat",
+  "qty": 1,
+  "follows": "x",
+  "setup": "10x",
+  "step": 6,
+  "explode": [
+   0.0,
+   0.0,
+   90.0
+  ]
+ },
+ {
+  "id": "sample_plate_screw_4",
+  "name": "M4 x 8 screw",
+  "file": "cad/bought/screw_m4x8.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   35.0,
+   35.0,
+   55.5
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "flat",
+  "qty": 1,
+  "follows": "x",
+  "setup": "10x",
+  "step": 6,
+  "explode": [
+   0.0,
+   0.0,
+   90.0
+  ]
+ },
+ {
+  "id": "sample_plate_lock_nut_1",
+  "name": "M3 lock nut",
+  "file": "cad/bought/nut_m3_nyloc.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -18.78,
+   -10.2,
+   60.6
+  ],
+  "rot": [
+   [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    -0.0,
+    0.0
+   ]
+  ],
+  "group": "flat",
+  "qty": 1,
+  "follows": "x",
+  "setup": "10x",
+  "step": 6,
+  "explode": [
+   0.0,
+   0.0,
+   85.0
+  ]
+ },
+ {
+  "id": "sample_plate_setscrew_1",
+  "name": "M3 x 10 set screw",
+  "file": "cad/bought/setscrew_m3x10.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -26.25,
+   -10.2,
+   60.6
+  ],
+  "rot": [
+   [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  ],
+  "group": "flat",
+  "qty": 1,
+  "follows": "x",
+  "setup": "10x",
+  "step": 6,
+  "explode": [
+   -30.0,
+   3.3306690738754696e-15,
+   0.0
+  ]
+ },
+ {
+  "id": "sample_plate_lock_nut_2",
+  "name": "M3 lock nut",
+  "file": "cad/bought/nut_m3_nyloc.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -18.78,
+   10.2,
+   60.6
+  ],
+  "rot": [
+   [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    -0.0,
+    0.0
+   ]
+  ],
+  "group": "flat",
+  "qty": 1,
+  "follows": "x",
+  "setup": "10x",
+  "step": 6,
+  "explode": [
+   0.0,
+   0.0,
+   85.0
+  ]
+ },
+ {
+  "id": "sample_plate_setscrew_2",
+  "name": "M3 x 10 set screw",
+  "file": "cad/bought/setscrew_m3x10.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -26.25,
+   10.2,
+   60.6
+  ],
+  "rot": [
+   [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  ],
+  "group": "flat",
+  "qty": 1,
+  "follows": "x",
+  "setup": "10x",
+  "step": 6,
+  "explode": [
+   -30.0,
+   3.3306690738754696e-15,
+   0.0
+  ]
+ },
+ {
+  "id": "carrier_qsfp",
+  "name": "Module carrier, QSFP",
+  "file": "cad/printed/carrier_qsfp.stl",
+  "kind": "printed",
+  "color": "#d5d8dd",
+  "metal": 0.0,
+  "rough": 0.75,
+  "pos": [
+   0.0,
+   0.0,
+   57.0
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "flat",
+  "qty": 1,
+  "follows": "slide_flat",
+  "setup": "10x",
+  "step": 7,
+  "explode": [
+   0.0,
+   120.0,
+   0.0
+  ]
+ },
+ {
+  "id": "module_qsfpdd",
+  "name": "Opened QSFP module, simplified",
+  "file": "cad/bought/module_qsfpdd.stl",
+  "kind": "existing",
+  "color": "#a9a69f",
+  "metal": 0.9,
+  "rough": 0.4,
+  "pos": [
+   -0.0,
+   -34.98,
+   67.0
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "flat",
+  "qty": 1,
+  "follows": "slide_flat",
+  "setup": "10x",
+  "step": 7,
+  "explode": [
+   0.0,
+   120.0,
+   45.0
+  ]
+ },
+ {
+  "id": "module_qsfpdd_board",
+  "name": "Module board, simplified",
+  "file": "cad/bought/module_qsfpdd_board.stl",
+  "kind": "existing",
+  "color": "#1f5a3c",
+  "metal": 0.1,
+  "rough": 0.6,
+  "pos": [
+   -0.0,
+   -34.98,
+   67.0
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "flat",
+  "qty": 1,
+  "follows": "slide_flat",
+  "setup": "10x",
+  "step": 7,
+  "explode": [
+   0.0,
+   120.0,
+   60.0
+  ]
+ },
+ {
+  "id": "front_stop_qsfp",
+  "name": "Front stop, QSFP",
+  "file": "cad/printed/front_stop.stl",
+  "kind": "printed",
+  "color": "#d5d8dd",
+  "metal": 0.0,
+  "rough": 0.75,
+  "pos": [
+   0.0,
+   33.29,
+   61.35
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "flat",
+  "qty": 1,
+  "follows": "slide_flat",
+  "setup": "10x",
+  "step": 7,
+  "explode": [
+   0.0,
+   150.0,
+   30.0
+  ]
+ },
+ {
+  "id": "front_stop_qsfp_screw_1",
+  "name": "M2 x 6 screw",
+  "file": "cad/bought/screw_m2x6.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   12.0,
+   36.49,
+   63.45
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "flat",
+  "qty": 1,
+  "follows": "slide_flat",
+  "setup": "10x",
+  "step": 7,
+  "explode": [
+   0.0,
+   150.0,
+   50.0
+  ]
+ },
+ {
+  "id": "front_stop_qsfp_nut_1",
+  "name": "M2 nut",
+  "file": "cad/bought/nut_m2.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   12.0,
+   36.49,
+   57.5
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "flat",
+  "qty": 1,
+  "follows": "slide_flat",
+  "setup": "10x",
+  "step": 7,
+  "explode": [
+   0.0,
+   150.0,
+   -20.0
+  ]
+ },
+ {
+  "id": "front_stop_qsfp_screw_2",
+  "name": "M2 x 6 screw",
+  "file": "cad/bought/screw_m2x6.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -12.0,
+   36.49,
+   63.45
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "flat",
+  "qty": 1,
+  "follows": "slide_flat",
+  "setup": "10x",
+  "step": 7,
+  "explode": [
+   0.0,
+   150.0,
+   50.0
+  ]
+ },
+ {
+  "id": "front_stop_qsfp_nut_2",
+  "name": "M2 nut",
+  "file": "cad/bought/nut_m2.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -12.0,
+   36.49,
+   57.5
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "flat",
+  "qty": 1,
+  "follows": "slide_flat",
+  "setup": "10x",
+  "step": 7,
+  "explode": [
+   0.0,
+   150.0,
+   -20.0
+  ]
+ },
+ {
+  "id": "carrier_chip",
+  "name": "Carrier for a bare chip",
+  "file": "cad/printed/carrier_chip.stl",
+  "kind": "printed",
+  "color": "#d5d8dd",
+  "metal": 0.0,
+  "rough": 0.75,
+  "pos": [
+   0.0,
+   0.0,
+   57.0
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "flat",
+  "qty": 1,
+  "follows": "slide_flat",
+  "setup": "10x",
+  "step": 7,
+  "explode": [
+   0.0,
+   110.0,
+   0.0
+  ],
+  "optional": true
+ },
+ {
+  "id": "carrier_board",
+  "name": "Carrier for a bare board",
+  "file": "cad/printed/carrier_board.stl",
+  "kind": "printed",
+  "color": "#d5d8dd",
+  "metal": 0.0,
+  "rough": 0.75,
+  "pos": [
+   0.0,
+   0.0,
+   57.0
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "flat",
+  "qty": 1,
+  "follows": "slide_flat",
+  "setup": "10x",
+  "step": 7,
+  "explode": [
+   0.0,
+   110.0,
+   0.0
+  ],
+  "optional": true
+ },
+ {
+  "id": "board_jaw",
+  "name": "Sliding board jaw",
+  "file": "cad/printed/board_jaw.stl",
+  "kind": "printed",
+  "color": "#d5d8dd",
+  "metal": 0.0,
+  "rough": 0.75,
+  "pos": [
+   5.5,
+   17.5,
+   62.0
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "flat",
+  "qty": 1,
+  "follows": "slide_flat",
+  "setup": "10x",
+  "step": 7,
+  "explode": [
+   0.0,
+   110.0,
+   25.0
+  ],
+  "optional": true
+ },
+ {
+  "id": "board_jaw_screw_1",
+  "name": "M3 x 6 screw",
+  "file": "cad/bought/screw_m3x6.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   9.25,
+   3.5,
+   63.5
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "flat",
+  "qty": 1,
+  "follows": "slide_flat",
+  "setup": "10x",
+  "step": 7,
+  "explode": [
+   0.0,
+   110.0,
+   45.0
+  ],
+  "optional": true
+ },
+ {
+  "id": "board_jaw_nut_1",
+  "name": "M3 nut",
+  "file": "cad/bought/nut_m3.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   9.25,
+   3.5,
+   57.25
+  ],
+  "rot": [
+   [
+    -0.5,
+    -0.866025,
+    0.0
+   ],
+   [
+    0.866025,
+    -0.5,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "flat",
+  "qty": 1,
+  "follows": "slide_flat",
+  "setup": "10x",
+  "step": 7,
+  "explode": [
+   0.0,
+   110.0,
+   -10.0
+  ],
+  "optional": true
+ },
+ {
+  "id": "board_jaw_screw_2",
+  "name": "M3 x 6 screw",
+  "file": "cad/bought/screw_m3x6.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   9.25,
+   31.5,
+   63.5
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "flat",
+  "qty": 1,
+  "follows": "slide_flat",
+  "setup": "10x",
+  "step": 7,
+  "explode": [
+   0.0,
+   110.0,
+   45.0
+  ],
+  "optional": true
+ },
+ {
+  "id": "board_jaw_nut_2",
+  "name": "M3 nut",
+  "file": "cad/bought/nut_m3.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   9.25,
+   31.5,
+   57.25
+  ],
+  "rot": [
+   [
+    -0.5,
+    -0.866025,
+    0.0
+   ],
+   [
+    0.866025,
+    -0.5,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "flat",
+  "qty": 1,
+  "follows": "slide_flat",
+  "setup": "10x",
+  "step": 7,
+  "explode": [
+   0.0,
+   110.0,
+   -10.0
+  ],
+  "optional": true
+ },
+ {
+  "id": "board_stop",
+  "name": "Rear stop for the board",
+  "file": "cad/printed/board_stop.stl",
+  "kind": "printed",
+  "color": "#d5d8dd",
+  "metal": 0.0,
+  "rough": 0.75,
+  "pos": [
+   -0.0,
+   -22.5,
+   62.0
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "flat",
+  "qty": 1,
+  "follows": "slide_flat",
+  "setup": "10x",
+  "step": 7,
+  "explode": [
+   0.0,
+   110.0,
+   25.0
+  ],
+  "optional": true
+ },
+ {
+  "id": "board_stop_screw_1",
+  "name": "M2 x 6 screw",
+  "file": "cad/bought/screw_m2x6.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   5.0,
+   -25.7,
+   64.0
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "flat",
+  "qty": 1,
+  "follows": "slide_flat",
+  "setup": "10x",
+  "step": 7,
+  "explode": [
+   0.0,
+   110.0,
+   45.0
+  ],
+  "optional": true
+ },
+ {
+  "id": "board_stop_nut_1",
+  "name": "M2 nut",
+  "file": "cad/bought/nut_m2.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   5.0,
+   -25.7,
+   58.05
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "flat",
+  "qty": 1,
+  "follows": "slide_flat",
+  "setup": "10x",
+  "step": 7,
+  "explode": [
+   0.0,
+   110.0,
+   -10.0
+  ],
+  "optional": true
+ },
+ {
+  "id": "board_stop_screw_2",
+  "name": "M2 x 6 screw",
+  "file": "cad/bought/screw_m2x6.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -11.5,
+   -25.7,
+   64.0
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "flat",
+  "qty": 1,
+  "follows": "slide_flat",
+  "setup": "10x",
+  "step": 7,
+  "explode": [
+   0.0,
+   110.0,
+   45.0
+  ],
+  "optional": true
+ },
+ {
+  "id": "board_stop_nut_2",
+  "name": "M2 nut",
+  "file": "cad/bought/nut_m2.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -11.5,
+   -25.7,
+   58.05
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "flat",
+  "qty": 1,
+  "follows": "slide_flat",
+  "setup": "10x",
+  "step": 7,
+  "explode": [
+   0.0,
+   110.0,
+   -10.0
+  ],
+  "optional": true
+ },
+ {
+  "id": "stand_base",
+  "name": "Stand base",
+  "file": "cad/printed/stand_base.stl",
+  "kind": "printed",
+  "color": "#2b2d31",
+  "metal": 0.0,
+  "rough": 0.85,
+  "pos": [
+   0.0,
+   15.3,
+   52.0
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": "x",
+  "setup": "mpe",
+  "step": 6,
+  "explode": [
+   0.0,
+   0.0,
+   60.0
+  ]
+ },
+ {
+  "id": "stand_base_screw_1",
+  "name": "M4 x 8 screw",
+  "file": "cad/bought/screw_m4x8.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -35.0,
+   -35.0,
+   55.5
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": "x",
+  "setup": "mpe",
+  "step": 6,
+  "explode": [
+   0.0,
+   0.0,
+   100.0
+  ]
+ },
+ {
+  "id": "stand_base_screw_2",
+  "name": "M4 x 8 screw",
+  "file": "cad/bought/screw_m4x8.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -35.0,
+   35.0,
+   55.5
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": "x",
+  "setup": "mpe",
+  "step": 6,
+  "explode": [
+   0.0,
+   0.0,
+   100.0
+  ]
+ },
+ {
+  "id": "stand_base_screw_3",
+  "name": "M4 x 8 screw",
+  "file": "cad/bought/screw_m4x8.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   35.0,
+   -35.0,
+   55.5
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": "x",
+  "setup": "mpe",
+  "step": 6,
+  "explode": [
+   0.0,
+   0.0,
+   100.0
+  ]
+ },
+ {
+  "id": "stand_base_screw_4",
+  "name": "M4 x 8 screw",
+  "file": "cad/bought/screw_m4x8.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   35.0,
+   35.0,
+   55.5
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": "x",
+  "setup": "mpe",
+  "step": 6,
+  "explode": [
+   0.0,
+   0.0,
+   100.0
+  ]
+ },
+ {
+  "id": "tilt_rocker",
+  "name": "Tilting plate",
+  "file": "cad/printed/tilt_rocker.stl",
+  "kind": "printed",
+  "color": "#2b2d31",
+  "metal": 0.0,
+  "rough": 0.85,
+  "pos": [
+   0.0,
+   15.3,
+   118.8
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    1.0,
+    -0.0,
+    -0.0
+   ],
+   [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": "tilt",
+  "setup": "mpe",
+  "step": 7,
+  "explode": [
+   0.0,
+   0.0,
+   90.0
+  ]
+ },
+ {
+  "id": "tilt_washer_1",
+  "name": "M4 washer",
+  "file": "cad/bought/washer_m4.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -15.2,
+   -18.8847,
+   106.22
+  ],
+  "rot": [
+   [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": "x",
+  "setup": "mpe",
+  "step": 7,
+  "explode": [
+   -50.0,
+   5.551115123125783e-15,
+   0.0
+  ]
+ },
+ {
+  "id": "tilt_screw_1",
+  "name": "M4 x 35 screw, tilt lock",
+  "file": "cad/bought/screw_m4x35.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -16.0,
+   -18.8847,
+   106.22
+  ],
+  "rot": [
+   [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": "x",
+  "setup": "mpe",
+  "step": 7,
+  "explode": [
+   -75.0,
+   8.326672684688674e-15,
+   0.0
+  ]
+ },
+ {
+  "id": "tilt_nut_1",
+  "name": "M4 nut",
+  "file": "cad/bought/nut_m4.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   15.05,
+   -18.8847,
+   106.22
+  ],
+  "rot": [
+   [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": "x",
+  "setup": "mpe",
+  "step": 7,
+  "explode": [
+   40.0,
+   -4.440892098500626e-15,
+   -0.0
+  ]
+ },
+ {
+  "id": "tilt_washer_2",
+  "name": "M4 washer",
+  "file": "cad/bought/washer_m4.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -15.2,
+   9.694,
+   91.3429
+  ],
+  "rot": [
+   [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": "x",
+  "setup": "mpe",
+  "step": 7,
+  "explode": [
+   -50.0,
+   5.551115123125783e-15,
+   0.0
+  ]
+ },
+ {
+  "id": "tilt_screw_2",
+  "name": "M4 x 35 screw, tilt lock",
+  "file": "cad/bought/screw_m4x35.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -16.0,
+   9.694,
+   91.3429
+  ],
+  "rot": [
+   [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": "x",
+  "setup": "mpe",
+  "step": 7,
+  "explode": [
+   -75.0,
+   8.326672684688674e-15,
+   0.0
+  ]
+ },
+ {
+  "id": "tilt_nut_2",
+  "name": "M4 nut",
+  "file": "cad/bought/nut_m4.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   15.05,
+   9.694,
+   91.3429
+  ],
+  "rot": [
+   [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": "x",
+  "setup": "mpe",
+  "step": 7,
+  "explode": [
+   40.0,
+   -4.440892098500626e-15,
+   -0.0
+  ]
+ },
+ {
+  "id": "tilt_pin",
+  "name": "4 x 40 dowel pin, tilt stop",
+  "file": "cad/bought/pin_4x40.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   14.2,
+   -10.0962,
+   88.2144
+  ],
+  "rot": [
+   [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": "x",
+  "setup": "mpe",
+  "step": 7,
+  "explode": [
+   -60.0,
+   6.661338147750939e-15,
+   0.0
+  ]
+ },
+ {
+  "id": "detent_spring",
+  "name": "Compression spring",
+  "file": "cad/bought/spring_4x10.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   0.0,
+   35.3,
+   109.1
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": "tilt",
+  "setup": "mpe",
+  "step": 8,
+  "explode": [
+   0.0,
+   0.0,
+   20.0
+  ]
+ },
+ {
+  "id": "detent_ball",
+  "name": "4 mm steel ball",
+  "file": "cad/bought/ball_4mm.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   0.0,
+   35.3,
+   117.75
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": "tilt",
+  "setup": "mpe",
+  "step": 8,
+  "explode": [
+   0.0,
+   0.0,
+   35.0
+  ]
+ },
+ {
+  "id": "turntable",
+  "name": "Turntable",
+  "file": "cad/printed/turntable.stl",
+  "kind": "printed",
+  "color": "#2b2d31",
+  "metal": 0.0,
+  "rough": 0.85,
+  "pos": [
+   0.0,
+   15.3,
+   119.0
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": "turn",
+  "setup": "mpe",
+  "step": 8,
+  "explode": [
+   0.0,
+   0.0,
+   60.0
+  ]
+ },
+ {
+  "id": "turntable_screw",
+  "name": "M5 x 30 flat head screw",
+  "file": "cad/bought/screw_m5x30_flat.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   0.0,
+   15.3,
+   126.9
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": "tilt",
+  "setup": "mpe",
+  "step": 8,
+  "explode": [
+   0.0,
+   0.0,
+   90.0
+  ]
+ },
+ {
+  "id": "turntable_nut",
+  "name": "M5 lock nut",
+  "file": "cad/bought/nut_m5_nyloc.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   0.0,
+   15.3,
+   101.9
+  ],
+  "rot": [
+   [
+    -0.5,
+    -0.866025,
+    0.0
+   ],
+   [
+    0.866025,
+    -0.5,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": "tilt",
+  "setup": "mpe",
+  "step": 8,
+  "explode": [
+   -40.0,
+   4.440892098500626e-15,
+   0.0
+  ]
+ },
+ {
+  "id": "rim_clamp_1",
+  "name": "Rim clamp",
+  "file": "cad/printed/rim_clamp.stl",
+  "kind": "printed",
+  "color": "#2b2d31",
+  "metal": 0.0,
+  "rough": 0.85,
+  "pos": [
+   -32.0,
+   15.3,
+   123.5
+  ],
+  "rot": [
+   [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   [
+    -0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": "tilt",
+  "setup": "mpe",
+  "step": 8,
+  "explode": [
+   0.0,
+   0.0,
+   75.0
+  ]
+ },
+ {
+  "id": "rim_clamp_screw_1",
+  "name": "M3 x 10 button head screw",
+  "file": "cad/bought/screw_m3x10_button.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -32.0,
+   15.3,
+   123.5
+  ],
+  "rot": [
+   [
+    -1.0,
+    -0.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": "tilt",
+  "setup": "mpe",
+  "step": 8,
+  "explode": [
+   0.0,
+   0.0,
+   95.0
+  ]
+ },
+ {
+  "id": "rim_clamp_nut_1",
+  "name": "M3 nut",
+  "file": "cad/bought/nut_m3.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -32.0,
+   15.3,
+   113.3
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": "tilt",
+  "setup": "mpe",
+  "step": 8,
+  "explode": [
+   0.0,
+   0.0,
+   -20.0
+  ]
+ },
+ {
+  "id": "rim_clamp_2",
+  "name": "Rim clamp",
+  "file": "cad/printed/rim_clamp.stl",
+  "kind": "printed",
+  "color": "#2b2d31",
+  "metal": 0.0,
+  "rough": 0.85,
+  "pos": [
+   -22.6274,
+   37.9274,
+   123.5
+  ],
+  "rot": [
+   [
+    0.707107,
+    -0.707107,
+    0.0
+   ],
+   [
+    -0.707107,
+    -0.707107,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": "tilt",
+  "setup": "mpe",
+  "step": 8,
+  "explode": [
+   0.0,
+   0.0,
+   75.0
+  ]
+ },
+ {
+  "id": "rim_clamp_screw_2",
+  "name": "M3 x 10 button head screw",
+  "file": "cad/bought/screw_m3x10_button.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -22.6274,
+   37.9274,
+   123.5
+  ],
+  "rot": [
+   [
+    -0.707107,
+    -0.707107,
+    0.0
+   ],
+   [
+    0.707107,
+    -0.707107,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": "tilt",
+  "setup": "mpe",
+  "step": 8,
+  "explode": [
+   0.0,
+   0.0,
+   95.0
+  ]
+ },
+ {
+  "id": "rim_clamp_nut_2",
+  "name": "M3 nut",
+  "file": "cad/bought/nut_m3.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -22.6274,
+   37.9274,
+   113.3
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": "tilt",
+  "setup": "mpe",
+  "step": 8,
+  "explode": [
+   0.0,
+   0.0,
+   -20.0
+  ]
+ },
+ {
+  "id": "turntable_lock_nut",
+  "name": "M3 lock nut",
+  "file": "cad/bought/nut_m3_nyloc.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -18.78,
+   25.5,
+   130.6
+  ],
+  "rot": [
+   [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    -0.0,
+    0.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": "turn",
+  "setup": "mpe",
+  "step": 8,
+  "explode": [
+   0.0,
+   0.0,
+   85.0
+  ]
+ },
+ {
+  "id": "turntable_setscrew",
+  "name": "M3 x 8 set screw",
+  "file": "cad/bought/setscrew_m3x8.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -24.25,
+   25.5,
+   130.6
+  ],
+  "rot": [
+   [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": "turn",
+  "setup": "mpe",
+  "step": 8,
+  "explode": [
+   -40.0,
+   4.440892098500626e-15,
+   0.0
+  ]
+ },
+ {
+  "id": "carrier_osfp",
+  "name": "Module carrier, OSFP",
+  "file": "cad/printed/carrier_osfp.stl",
+  "kind": "printed",
+  "color": "#2b2d31",
+  "metal": 0.0,
+  "rough": 0.85,
+  "pos": [
+   0.0,
+   15.3,
+   127.0
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": "slide",
+  "setup": "mpe",
+  "step": 9,
+  "explode": [
+   0.0,
+   120.0,
+   0.0
+  ]
+ },
+ {
+  "id": "module_osfp",
+  "name": "Opened OSFP module, simplified",
+  "file": "cad/bought/module_osfp.stl",
+  "kind": "existing",
+  "color": "#a9a69f",
+  "metal": 0.9,
+  "rough": 0.4,
+  "pos": [
+   -0.0,
+   -30.68,
+   137.0
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": "slide",
+  "setup": "mpe",
+  "step": 9,
+  "explode": [
+   0.0,
+   120.0,
+   45.0
+  ]
+ },
+ {
+  "id": "module_osfp_board",
+  "name": "Module board, simplified",
+  "file": "cad/bought/module_osfp_board.stl",
+  "kind": "existing",
+  "color": "#1f5a3c",
+  "metal": 0.1,
+  "rough": 0.6,
+  "pos": [
+   -0.0,
+   -30.68,
+   137.0
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": "slide",
+  "setup": "mpe",
+  "step": 9,
+  "explode": [
+   0.0,
+   120.0,
+   60.0
+  ]
+ },
+ {
+  "id": "front_stop_osfp",
+  "name": "Front stop, OSFP",
+  "file": "cad/printed/front_stop.stl",
+  "kind": "printed",
+  "color": "#2b2d31",
+  "metal": 0.0,
+  "rough": 0.85,
+  "pos": [
+   0.0,
+   60.13,
+   130.2
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": "slide",
+  "setup": "mpe",
+  "step": 9,
+  "explode": [
+   0.0,
+   150.0,
+   30.0
+  ]
+ },
+ {
+  "id": "front_stop_osfp_screw_1",
+  "name": "M2 x 5 screw",
+  "file": "cad/bought/screw_m2x5.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   12.0,
+   63.33,
+   132.3
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": "slide",
+  "setup": "mpe",
+  "step": 9,
+  "explode": [
+   0.0,
+   150.0,
+   50.0
+  ]
+ },
+ {
+  "id": "front_stop_osfp_nut_1",
+  "name": "M2 nut",
+  "file": "cad/bought/nut_m2.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   12.0,
+   63.33,
+   127.05
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": "slide",
+  "setup": "mpe",
+  "step": 9,
+  "explode": [
+   0.0,
+   150.0,
+   -20.0
+  ]
+ },
+ {
+  "id": "front_stop_osfp_screw_2",
+  "name": "M2 x 5 screw",
+  "file": "cad/bought/screw_m2x5.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -12.0,
+   63.33,
+   132.3
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": "slide",
+  "setup": "mpe",
+  "step": 9,
+  "explode": [
+   0.0,
+   150.0,
+   50.0
+  ]
+ },
+ {
+  "id": "front_stop_osfp_nut_2",
+  "name": "M2 nut",
+  "file": "cad/bought/nut_m2.stl",
+  "kind": "bought",
+  "color": "#b9bdc4",
+  "metal": 1.0,
+  "rough": 0.35,
+  "pos": [
+   -12.0,
+   63.33,
+   127.05
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": "slide",
+  "setup": "mpe",
+  "step": 9,
+  "explode": [
+   0.0,
+   150.0,
+   -20.0
+  ]
+ }
+]

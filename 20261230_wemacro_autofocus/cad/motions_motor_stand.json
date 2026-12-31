@@ -1,0 +1,2622 @@
+{
+ "units": "mm, deg",
+ "note": "Same rules as motions.json. This version replaces the manual stand; hide the ids in replaces_ids.",
+ "replaces_ids": [
+  "pi_box",
+  "pi_board",
+  "pi_cover",
+  "lid_screw_1",
+  "lid_screw_2",
+  "lid_screw_3",
+  "pi_screw_1",
+  "pi_screw_2",
+  "pi_screw_3",
+  "pi_screw_4",
+  "pi_cover_nut_1",
+  "pi_cover_nut_2",
+  "pi_cover_nut_3",
+  "pi_cover_screw_1",
+  "pi_cover_screw_2",
+  "pi_cover_screw_3",
+  "stand_base",
+  "stand_base_screw_1",
+  "stand_base_screw_2",
+  "stand_base_screw_3",
+  "stand_base_screw_4",
+  "tilt_rocker",
+  "tilt_washer_1",
+  "tilt_screw_1",
+  "tilt_nut_1",
+  "tilt_washer_2",
+  "tilt_screw_2",
+  "tilt_nut_2",
+  "tilt_pin",
+  "detent_spring",
+  "detent_ball",
+  "turntable",
+  "turntable_screw",
+  "turntable_nut",
+  "rim_clamp_1",
+  "rim_clamp_screw_1",
+  "rim_clamp_nut_1",
+  "rim_clamp_2",
+  "rim_clamp_screw_2",
+  "rim_clamp_nut_2",
+  "turntable_lock_nut",
+  "turntable_setscrew"
+ ],
+ "motions": {
+  "y": {
+   "type": "linear",
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "point": [
+    0,
+    0,
+    29
+   ],
+   "range": [
+    -12.5,
+    12.5
+   ],
+   "home": 0,
+   "parent": null,
+   "what": "lower stage axis"
+  },
+  "x": {
+   "type": "linear",
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "point": [
+    0,
+    0,
+    49
+   ],
+   "range": [
+    -12.5,
+    12.5
+   ],
+   "home": 0,
+   "parent": "y",
+   "what": "upper stage axis"
+  },
+  "tilt": {
+   "type": "rotary",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "point": [
+    0,
+    15.3,
+    137
+   ],
+   "range": [
+    0,
+    55
+   ],
+   "stops": null,
+   "home": 0,
+   "parent": "x",
+   "setup": "mpe",
+   "hard_stops": [
+    -3,
+    58
+   ],
+   "what": "continuous, motor driven"
+  },
+  "turn": {
+   "type": "rotary",
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "point": [
+    0,
+    15.3,
+    137
+   ],
+   "range": [
+    0,
+    360
+   ],
+   "stops": null,
+   "home": 0,
+   "parent": "tilt",
+   "setup": "mpe",
+   "continuous": true,
+   "what": "continuous, motor driven, no wire crosses it"
+  },
+  "slide": {
+   "type": "linear",
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "point": [
+    0,
+    15.3,
+    137
+   ],
+   "range": [
+    -37,
+    37
+   ],
+   "home": 0,
+   "parent": "turn",
+   "setup": "mpe"
+  },
+  "slide_flat": {
+   "type": "linear",
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "point": [
+    0,
+    0,
+    67
+   ],
+   "range": [
+    -37,
+    37
+   ],
+   "home": 0,
+   "parent": "x",
+   "setup": "10x"
+  },
+  "gear_y": {
+   "type": "rotary",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "point": [
+    0.0,
+    136.0,
+    29.0
+   ],
+   "driver": "y",
+   "deg_per_mm": 720.0,
+   "home": 0,
+   "parent": "y",
+   "what": "knob, gear: turns and moves with the stage"
+  },
+  "pinion_y": {
+   "type": "rotary",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "point": [
+    32.5517,
+    136.0,
+    23.0
+   ],
+   "driver": "y",
+   "deg_per_mm": -1440.0,
+   "home": 0,
+   "parent": null,
+   "what": "motor shaft"
+  },
+  "gear_x": {
+   "type": "rotary",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "point": [
+    136.0,
+    0.0,
+    49.0
+   ],
+   "driver": "x",
+   "deg_per_mm": 720.0,
+   "home": 0,
+   "parent": "x",
+   "what": "knob, gear: turns and moves with the stage"
+  },
+  "pinion_x": {
+   "type": "rotary",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "point": [
+    136.0,
+    -32.5517,
+    43.0
+   ],
+   "driver": "x",
+   "deg_per_mm": -1440.0,
+   "home": 0,
+   "parent": "y",
+   "what": "motor shaft"
+  },
+  "ms_tilt_pinion": {
+   "type": "rotary",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "point": [
+    -0.0,
+    -29.476,
+    85.4911
+   ],
+   "driver": "tilt",
+   "deg_per_mm": -11.142857,
+   "note": "deg_per_mm means degrees per degree of tilt",
+   "home": 0,
+   "parent": "x",
+   "setup": "mpe",
+   "what": "tilt motor shaft"
+  },
+  "ms_turn_pinion": {
+   "type": "rotary",
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "point": [
+    48.1,
+    15.3,
+    119.0
+   ],
+   "driver": "turn",
+   "deg_per_mm": -5.0,
+   "note": "deg_per_mm means degrees per degree of turn",
+   "home": 0,
+   "parent": "tilt",
+   "setup": "mpe",
+   "what": "turn motor shaft"
+  }
+ },
+ "leads": [
+  {
+   "id": "ms_swing_lead",
+   "what": "turn motor and turn switch leads, one bundle",
+   "diameter": 4.5,
+   "length": 106.0,
+   "follows": "x",
+   "frames_at_stage_home": [
+    {
+     "tilt": 0,
+     "points": [
+      [
+       48.1,
+       -3.8,
+       83.0
+      ],
+      [
+       47.9752,
+       -7.1711,
+       83.2319
+      ],
+      [
+       47.6092,
+       -10.7412,
+       83.881
+      ],
+      [
+       47.0143,
+       -14.4639,
+       84.8773
+      ],
+      [
+       46.2027,
+       -18.2927,
+       86.1511
+      ],
+      [
+       45.187,
+       -22.1813,
+       87.6324
+      ],
+      [
+       43.9793,
+       -26.0832,
+       89.2513
+      ],
+      [
+       42.5921,
+       -29.9521,
+       90.938
+      ],
+      [
+       41.0377,
+       -33.7415,
+       92.6225
+      ],
+      [
+       39.3284,
+       -37.405,
+       94.2349
+      ],
+      [
+       37.4766,
+       -40.8963,
+       95.7054
+      ],
+      [
+       35.4946,
+       -44.169,
+       96.9641
+      ],
+      [
+       33.3948,
+       -47.1765,
+       97.9411
+      ],
+      [
+       31.1895,
+       -49.8726,
+       98.5664
+      ],
+      [
+       28.8911,
+       -52.2108,
+       98.7702
+      ],
+      [
+       26.5119,
+       -54.1447,
+       98.4827
+      ],
+      [
+       24.0642,
+       -55.6279,
+       97.6339
+      ],
+      [
+       21.5605,
+       -56.614,
+       96.1538
+      ],
+      [
+       19.0129,
+       -57.0566,
+       93.9728
+      ],
+      [
+       16.434,
+       -56.9093,
+       91.0207
+      ],
+      [
+       13.8359,
+       -56.1257,
+       87.2278
+      ],
+      [
+       11.2312,
+       -54.6593,
+       82.5242
+      ],
+      [
+       8.6321,
+       -52.4639,
+       76.84
+      ],
+      [
+       6.0509,
+       -49.4929,
+       70.1052
+      ],
+      [
+       3.5,
+       -45.7,
+       62.25
+      ]
+     ]
+    },
+    {
+     "tilt": 5,
+     "points": [
+      [
+       48.1,
+       -8.4337,
+       84.8702
+      ],
+      [
+       47.9786,
+       -11.8752,
+       85.3732
+      ],
+      [
+       47.6221,
+       -15.4666,
+       86.2503
+      ],
+      [
+       47.042,
+       -19.1652,
+       87.4333
+      ],
+      [
+       46.2497,
+       -22.9281,
+       88.854
+      ],
+      [
+       45.2567,
+       -26.7125,
+       90.4444
+      ],
+      [
+       44.0745,
+       -30.4754,
+       92.1363
+      ],
+      [
+       42.7144,
+       -34.1741,
+       93.8614
+      ],
+      [
+       41.188,
+       -37.7658,
+       95.5518
+      ],
+      [
+       39.5068,
+       -41.2074,
+       97.1391
+      ],
+      [
+       37.6822,
+       -44.4563,
+       98.5553
+      ],
+      [
+       35.7256,
+       -47.4695,
+       99.7323
+      ],
+      [
+       33.6486,
+       -50.2042,
+       100.6018
+      ],
+      [
+       31.4625,
+       -52.6176,
+       101.0957
+      ],
+      [
+       29.1789,
+       -54.6668,
+       101.1459
+      ],
+      [
+       26.8093,
+       -56.3089,
+       100.6842
+      ],
+      [
+       24.365,
+       -57.5011,
+       99.6425
+      ],
+      [
+       21.8575,
+       -58.2005,
+       97.9527
+      ],
+      [
+       19.2984,
+       -58.3644,
+       95.5464
+      ],
+      [
+       16.699,
+       -57.9497,
+       92.3558
+      ],
+      [
+       14.0709,
+       -56.9138,
+       88.3125
+      ],
+      [
+       11.4255,
+       -55.2137,
+       83.3484
+      ],
+      [
+       8.7742,
+       -52.8066,
+       77.3954
+      ],
+      [
+       6.1286,
+       -49.6497,
+       70.3853
+      ],
+      [
+       3.5,
+       -45.7,
+       62.25
+      ]
+     ]
+    },
+    {
+     "tilt": 10,
+     "points": [
+      [
+       48.1,
+       -12.8868,
+       87.1371
+      ],
+      [
+       47.9814,
+       -16.3552,
+       87.9192
+      ],
+      [
+       47.6327,
+       -19.9317,
+       89.0226
+      ],
+      [
+       47.0646,
+       -23.5768,
+       90.3818
+      ],
+      [
+       46.288,
+       -27.2508,
+       91.9316
+      ],
+      [
+       45.3135,
+       -30.914,
+       93.6066
+      ],
+      [
+       44.1519,
+       -34.5267,
+       95.3412
+      ],
+      [
+       42.814,
+       -38.0493,
+       97.0703
+      ],
+      [
+       41.3104,
+       -41.442,
+       98.7283
+      ],
+      [
+       39.652,
+       -44.6653,
+       100.2499
+      ],
+      [
+       37.8495,
+       -47.6794,
+       101.5698
+      ],
+      [
+       35.9136,
+       -50.4447,
+       102.6226
+      ],
+      [
+       33.855,
+       -52.9215,
+       103.3428
+      ],
+      [
+       31.6847,
+       -55.0702,
+       103.6651
+      ],
+      [
+       29.4131,
+       -56.851,
+       103.5241
+      ],
+      [
+       27.0512,
+       -58.2242,
+       102.8544
+      ],
+      [
+       24.6097,
+       -59.1503,
+       101.5907
+      ],
+      [
+       22.0993,
+       -59.5896,
+       99.6676
+      ],
+      [
+       19.5307,
+       -59.5023,
+       97.0197
+      ],
+      [
+       16.9147,
+       -58.8488,
+       93.5816
+      ],
+      [
+       14.2621,
+       -57.5895,
+       89.2879
+      ],
+      [
+       11.5836,
+       -55.6846,
+       84.0733
+      ],
+      [
+       8.8899,
+       -53.0945,
+       77.8724
+      ],
+      [
+       6.1918,
+       -49.7795,
+       70.6197
+      ],
+      [
+       3.5,
+       -45.7,
+       62.25
+      ]
+     ]
+    },
+    {
+     "tilt": 15,
+     "points": [
+      [
+       48.1,
+       -17.1254,
+       89.7834
+      ],
+      [
+       47.9835,
+       -20.5768,
+       90.8457
+      ],
+      [
+       47.6408,
+       -24.1022,
+       92.1682
+      ],
+      [
+       47.0821,
+       -27.6648,
+       93.6892
+      ],
+      [
+       46.3176,
+       -31.2277,
+       95.3471
+      ],
+      [
+       45.3575,
+       -34.7539,
+       97.0801
+      ],
+      [
+       44.2119,
+       -38.2065,
+       98.8267
+      ],
+      [
+       42.8911,
+       -41.5486,
+       100.525
+      ],
+      [
+       41.4052,
+       -44.7434,
+       102.1135
+      ],
+      [
+       39.7645,
+       -47.7539,
+       103.5304
+      ],
+      [
+       37.9791,
+       -50.5432,
+       104.714
+      ],
+      [
+       36.0592,
+       -53.0744,
+       105.6027
+      ],
+      [
+       34.015,
+       -55.3105,
+       106.1348
+      ],
+      [
+       31.8567,
+       -57.2148,
+       106.2486
+      ],
+      [
+       29.5946,
+       -58.7503,
+       105.8824
+      ],
+      [
+       27.2387,
+       -59.88,
+       104.9745
+      ],
+      [
+       24.7993,
+       -60.567,
+       103.4633
+      ],
+      [
+       22.2865,
+       -60.7746,
+       101.287
+      ],
+      [
+       19.7106,
+       -60.4657,
+       98.3839
+      ],
+      [
+       17.0818,
+       -59.6034,
+       94.6925
+      ],
+      [
+       14.4102,
+       -58.1509,
+       90.1509
+      ],
+      [
+       11.706,
+       -56.0712,
+       84.6976
+      ],
+      [
+       8.9795,
+       -53.3274,
+       78.2708
+      ],
+      [
+       6.2407,
+       -49.8826,
+       70.8088
+      ],
+      [
+       3.5,
+       -45.7,
+       62.25
+      ]
+     ]
+    },
+    {
+     "tilt": 20,
+     "points": [
+      [
+       48.1,
+       -21.1172,
+       92.7892
+      ],
+      [
+       47.985,
+       -24.508,
+       94.1257
+      ],
+      [
+       47.6466,
+       -27.9467,
+       95.6545
+      ],
+      [
+       47.0945,
+       -31.3986,
+       97.3185
+      ],
+      [
+       46.3386,
+       -34.8292,
+       99.0605
+      ],
+      [
+       45.3887,
+       -38.2039,
+       100.8233
+      ],
+      [
+       44.2544,
+       -41.488,
+       102.5498
+      ],
+      [
+       42.9458,
+       -44.6471,
+       104.1829
+      ],
+      [
+       41.4725,
+       -47.6465,
+       105.6653
+      ],
+      [
+       39.8443,
+       -50.4516,
+       106.9398
+      ],
+      [
+       38.071,
+       -53.0279,
+       107.9495
+      ],
+      [
+       36.1625,
+       -55.3408,
+       108.6369
+      ],
+      [
+       34.1285,
+       -57.3556,
+       108.9451
+      ],
+      [
+       31.9789,
+       -59.0379,
+       108.8168
+      ],
+      [
+       29.7233,
+       -60.3529,
+       108.1949
+      ],
+      [
+       27.3717,
+       -61.2663,
+       107.0222
+      ],
+      [
+       24.9338,
+       -61.7432,
+       105.2415
+      ],
+      [
+       22.4194,
+       -61.7492,
+       102.7957
+      ],
+      [
+       19.8383,
+       -61.2497,
+       99.6276
+      ],
+      [
+       17.2004,
+       -60.2101,
+       95.6801
+      ],
+      [
+       14.5153,
+       -58.5958,
+       90.8959
+      ],
+      [
+       11.7929,
+       -56.3722,
+       85.218
+      ],
+      [
+       9.0431,
+       -53.5048,
+       78.5892
+      ],
+      [
+       6.2755,
+       -49.9589,
+       70.9522
+      ],
+      [
+       3.5,
+       -45.7,
+       62.25
+      ]
+     ]
+    },
+    {
+     "tilt": 25,
+     "points": [
+      [
+       48.1,
+       -24.8319,
+       96.1314
+      ],
+      [
+       47.9859,
+       -28.1196,
+       97.7293
+      ],
+      [
+       47.65,
+       -31.437,
+       99.4461
+      ],
+      [
+       47.1018,
+       -34.7513,
+       101.23
+      ],
+      [
+       46.3509,
+       -38.0298,
+       103.029
+      ],
+      [
+       45.4069,
+       -41.2398,
+       104.7912
+      ],
+      [
+       44.2794,
+       -44.3486,
+       106.4648
+      ],
+      [
+       42.9778,
+       -47.3234,
+       107.9978
+      ],
+      [
+       41.5118,
+       -50.1316,
+       109.3383
+      ],
+      [
+       39.891,
+       -52.7404,
+       110.4344
+      ],
+      [
+       38.1248,
+       -55.1172,
+       111.2341
+      ],
+      [
+       36.223,
+       -57.2291,
+       111.6857
+      ],
+      [
+       34.195,
+       -59.0435,
+       111.7371
+      ],
+      [
+       32.0503,
+       -60.5276,
+       111.3365
+      ],
+      [
+       29.7987,
+       -61.6488,
+       110.432
+      ],
+      [
+       27.4496,
+       -62.3743,
+       108.9716
+      ],
+      [
+       25.0125,
+       -62.6715,
+       106.9035
+      ],
+      [
+       22.4972,
+       -62.5075,
+       104.1757
+      ],
+      [
+       19.9131,
+       -61.8496,
+       100.7363
+      ],
+      [
+       17.2698,
+       -60.6653,
+       96.5334
+      ],
+      [
+       14.5768,
+       -58.9216,
+       91.5151
+      ],
+      [
+       11.8438,
+       -56.586,
+       85.6296
+      ],
+      [
+       9.0803,
+       -53.6256,
+       78.8248
+      ],
+      [
+       6.2958,
+       -50.0079,
+       71.0489
+      ],
+      [
+       3.5,
+       -45.7,
+       62.25
+      ]
+     ]
+    },
+    {
+     "tilt": 30,
+     "points": [
+      [
+       48.1,
+       -28.2411,
+       99.7846
+      ],
+      [
+       47.9861,
+       -31.385,
+       101.6242
+      ],
+      [
+       47.6509,
+       -34.5483,
+       103.5051
+      ],
+      [
+       47.1038,
+       -37.6997,
+       105.3815
+      ],
+      [
+       46.3543,
+       -40.808,
+       107.2072
+      ],
+      [
+       45.4119,
+       -43.8418,
+       108.9364
+      ],
+      [
+       44.2862,
+       -46.7698,
+       110.523
+      ],
+      [
+       42.9865,
+       -49.5608,
+       111.9209
+      ],
+      [
+       41.5226,
+       -52.1833,
+       113.0843
+      ],
+      [
+       39.9037,
+       -54.6062,
+       113.967
+      ],
+      [
+       38.1395,
+       -56.798,
+       114.5231
+      ],
+      [
+       36.2395,
+       -58.7276,
+       114.7065
+      ],
+      [
+       34.2131,
+       -60.3635,
+       114.4714
+      ],
+      [
+       32.0698,
+       -61.6746,
+       113.7716
+      ],
+      [
+       29.8192,
+       -62.6295,
+       112.5611
+      ],
+      [
+       27.4708,
+       -63.1968,
+       110.794
+      ],
+      [
+       25.034,
+       -63.3453,
+       108.4243
+      ],
+      [
+       22.5184,
+       -63.0438,
+       105.4058
+      ],
+      [
+       19.9335,
+       -62.2608,
+       101.6928
+      ],
+      [
+       17.2887,
+       -60.965,
+       97.239
+      ],
+      [
+       14.5936,
+       -59.1253,
+       91.9986
+      ],
+      [
+       11.8577,
+       -56.7102,
+       85.9255
+      ],
+      [
+       9.0904,
+       -53.6885,
+       78.9737
+      ],
+      [
+       6.3014,
+       -50.0289,
+       71.0972
+      ],
+      [
+       3.5,
+       -45.7,
+       62.25
+      ]
+     ]
+    },
+    {
+     "tilt": 35,
+     "points": [
+      [
+       48.1,
+       -31.3189,
+       103.7211
+      ],
+      [
+       47.9857,
+       -34.2809,
+       105.7758
+      ],
+      [
+       47.6493,
+       -37.2598,
+       107.7915
+      ],
+      [
+       47.1003,
+       -40.2253,
+       109.7286
+      ],
+      [
+       46.3483,
+       -43.1471,
+       111.5477
+      ],
+      [
+       45.4031,
+       -45.9948,
+       113.2091
+      ],
+      [
+       44.2741,
+       -48.7382,
+       114.6735
+      ],
+      [
+       42.9711,
+       -51.3468,
+       115.9011
+      ],
+      [
+       41.5036,
+       -53.7904,
+       116.8525
+      ],
+      [
+       39.8812,
+       -56.0387,
+       117.4882
+      ],
+      [
+       38.1136,
+       -58.0613,
+       117.7686
+      ],
+      [
+       36.2103,
+       -59.8279,
+       117.6542
+      ],
+      [
+       34.1811,
+       -61.3082,
+       117.1054
+      ],
+      [
+       32.0354,
+       -62.4718,
+       116.0828
+      ],
+      [
+       29.7829,
+       -63.2884,
+       114.5467
+      ],
+      [
+       27.4333,
+       -63.7278,
+       112.4577
+      ],
+      [
+       24.9961,
+       -63.7595,
+       109.7761
+      ],
+      [
+       22.4809,
+       -63.3533,
+       106.4626
+      ],
+      [
+       19.8974,
+       -62.4788,
+       102.4775
+      ],
+      [
+       17.2552,
+       -61.1057,
+       97.7812
+      ],
+      [
+       14.5639,
+       -59.2037,
+       92.3344
+      ],
+      [
+       11.8332,
+       -56.7425,
+       86.0974
+      ],
+      [
+       9.0725,
+       -53.6916,
+       79.0307
+      ],
+      [
+       6.2916,
+       -50.0209,
+       71.0947
+      ],
+      [
+       3.5,
+       -45.7,
+       62.25
+      ]
+     ]
+    },
+    {
+     "tilt": 40,
+     "points": [
+      [
+       48.1,
+       -34.042,
+       107.9108
+      ],
+      [
+       47.9846,
+       -36.7875,
+       110.1476
+      ],
+      [
+       47.645,
+       -39.5548,
+       112.2632
+      ],
+      [
+       47.091,
+       -42.3139,
+       114.2252
+      ],
+      [
+       46.3327,
+       -45.0352,
+       116.001
+      ],
+      [
+       45.3799,
+       -47.6888,
+       117.558
+      ],
+      [
+       44.2424,
+       -50.2452,
+       118.8636
+      ],
+      [
+       42.9304,
+       -52.6744,
+       119.8853
+      ],
+      [
+       41.4535,
+       -54.9468,
+       120.5905
+      ],
+      [
+       39.8218,
+       -57.0326,
+       120.9466
+      ],
+      [
+       38.0451,
+       -58.9021,
+       120.921
+      ],
+      [
+       36.1334,
+       -60.5255,
+       120.4813
+      ],
+      [
+       34.0965,
+       -61.873,
+       119.5947
+      ],
+      [
+       31.9444,
+       -62.915,
+       118.2288
+      ],
+      [
+       29.687,
+       -63.6216,
+       116.3509
+      ],
+      [
+       27.3342,
+       -63.9632,
+       113.9285
+      ],
+      [
+       24.8959,
+       -63.9099,
+       110.9291
+      ],
+      [
+       22.382,
+       -63.432,
+       107.32
+      ],
+      [
+       19.8023,
+       -62.4998,
+       103.0687
+      ],
+      [
+       17.1669,
+       -61.0836,
+       98.1425
+      ],
+      [
+       14.4857,
+       -59.1535,
+       92.5091
+      ],
+      [
+       11.7684,
+       -56.6799,
+       86.1356
+      ],
+      [
+       9.0251,
+       -53.6329,
+       78.9897
+      ],
+      [
+       6.2657,
+       -49.9829,
+       71.0387
+      ],
+      [
+       3.5,
+       -45.7,
+       62.25
+      ]
+     ]
+    },
+    {
+     "tilt": 45,
+     "points": [
+      [
+       48.1,
+       -36.3895,
+       112.322
+      ],
+      [
+       47.9827,
+       -38.8886,
+       114.7013
+      ],
+      [
+       47.6378,
+       -41.4206,
+       116.8769
+      ],
+      [
+       47.0757,
+       -43.956,
+       118.8238
+      ],
+      [
+       46.3068,
+       -46.4654,
+       120.5166
+      ],
+      [
+       45.3414,
+       -48.9191,
+       121.9302
+      ],
+      [
+       44.19,
+       -51.2876,
+       123.0394
+      ],
+      [
+       42.8629,
+       -53.5415,
+       123.8191
+      ],
+      [
+       41.3705,
+       -55.6512,
+       124.244
+      ],
+      [
+       39.7233,
+       -57.5871,
+       124.289
+      ],
+      [
+       37.9317,
+       -59.3198,
+       123.9289
+      ],
+      [
+       36.0059,
+       -60.8196,
+       123.1385
+      ],
+      [
+       33.9565,
+       -62.0572,
+       121.8927
+      ],
+      [
+       31.7938,
+       -63.0029,
+       120.1662
+      ],
+      [
+       29.5282,
+       -63.6273,
+       117.9338
+      ],
+      [
+       27.1702,
+       -63.9008,
+       115.1705
+      ],
+      [
+       24.73,
+       -63.7938,
+       111.851
+      ],
+      [
+       22.2181,
+       -63.2769,
+       107.9501
+      ],
+      [
+       19.6449,
+       -62.3206,
+       103.4426
+      ],
+      [
+       17.0207,
+       -60.8952,
+       98.3034
+      ],
+      [
+       14.3561,
+       -58.9713,
+       92.5073
+      ],
+      [
+       11.6613,
+       -56.5194,
+       86.0291
+      ],
+      [
+       8.9467,
+       -53.5099,
+       78.8436
+      ],
+      [
+       6.2228,
+       -49.9133,
+       70.9256
+      ],
+      [
+       3.5,
+       -45.7,
+       62.25
+      ]
+     ]
+    },
+    {
+     "tilt": 50,
+     "points": [
+      [
+       48.1,
+       -38.3436,
+       116.9209
+      ],
+      [
+       47.9801,
+       -40.5714,
+       119.3973
+      ],
+      [
+       47.6277,
+       -42.8492,
+       121.5881
+      ],
+      [
+       47.0539,
+       -45.1473,
+       123.4757
+      ],
+      [
+       46.2699,
+       -47.4361,
+       125.0429
+      ],
+      [
+       45.2867,
+       -49.6861,
+       126.272
+      ],
+      [
+       44.1153,
+       -51.8677,
+       127.1459
+      ],
+      [
+       42.7669,
+       -53.9513,
+       127.6469
+      ],
+      [
+       41.2526,
+       -55.9073,
+       127.7577
+      ],
+      [
+       39.5834,
+       -57.706,
+       127.461
+      ],
+      [
+       37.7704,
+       -59.318,
+       126.7392
+      ],
+      [
+       35.8247,
+       -60.7135,
+       125.5749
+      ],
+      [
+       33.7575,
+       -61.8631,
+       123.9507
+      ],
+      [
+       31.5797,
+       -62.7372,
+       121.8493
+      ],
+      [
+       29.3024,
+       -63.306,
+       119.2531
+      ],
+      [
+       26.9369,
+       -63.5401,
+       116.1448
+      ],
+      [
+       24.494,
+       -63.4098,
+       112.507
+      ],
+      [
+       21.985,
+       -62.8856,
+       108.3222
+      ],
+      [
+       19.4209,
+       -61.9379,
+       103.573
+      ],
+      [
+       16.8128,
+       -60.537,
+       98.2419
+      ],
+      [
+       14.1717,
+       -58.6534,
+       92.3117
+      ],
+      [
+       11.5088,
+       -56.2575,
+       85.7648
+      ],
+      [
+       8.8352,
+       -53.3197,
+       78.5838
+      ],
+      [
+       6.1619,
+       -49.8104,
+       70.7514
+      ],
+      [
+       3.5,
+       -45.7,
+       62.25
+      ]
+     ]
+    },
+    {
+     "tilt": 55,
+     "points": [
+      [
+       48.1,
+       -39.8895,
+       121.6727
+      ],
+      [
+       47.9766,
+       -41.8274,
+       124.195
+      ],
+      [
+       47.6143,
+       -43.8369,
+       126.3511
+      ],
+      [
+       47.0252,
+       -45.888,
+       128.1316
+      ],
+      [
+       46.2212,
+       -47.9509,
+       129.5272
+      ],
+      [
+       45.2144,
+       -49.9957,
+       130.5286
+      ],
+      [
+       44.0167,
+       -51.9927,
+       131.1265
+      ],
+      [
+       42.6402,
+       -53.9118,
+       131.3114
+      ],
+      [
+       41.0968,
+       -55.7233,
+       131.0742
+      ],
+      [
+       39.3985,
+       -57.3973,
+       130.4055
+      ],
+      [
+       37.5574,
+       -58.9039,
+       129.2959
+      ],
+      [
+       35.5854,
+       -60.2133,
+       127.7362
+      ],
+      [
+       33.4946,
+       -61.2956,
+       125.7169
+      ],
+      [
+       31.2969,
+       -62.121,
+       123.2288
+      ],
+      [
+       29.0043,
+       -62.6595,
+       120.2626
+      ],
+      [
+       26.6288,
+       -62.8813,
+       116.8089
+      ],
+      [
+       24.1825,
+       -62.7566,
+       112.8583
+      ],
+      [
+       21.6772,
+       -62.2555,
+       108.4017
+      ],
+      [
+       19.1251,
+       -61.3482,
+       103.4296
+      ],
+      [
+       16.5382,
+       -60.0046,
+       97.9327
+      ],
+      [
+       13.9283,
+       -58.1952,
+       91.9017
+      ],
+      [
+       11.3076,
+       -55.8898,
+       85.3272
+      ],
+      [
+       8.6879,
+       -53.0587,
+       78.2
+      ],
+      [
+       6.0814,
+       -49.6721,
+       70.5107
+      ],
+      [
+       3.5,
+       -45.7,
+       62.25
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ms_turn_switch_lead",
+   "what": "turn switch leads, through the web to the turn motor, then tied to its leads",
+   "diameter": 2.5,
+   "follows": "tilt",
+   "points": [
+    [
+     -22.0,
+     24.3,
+     102.0
+    ],
+    [
+     -19.0,
+     24.6,
+     105.5
+    ],
+    [
+     -16.0,
+     24.8,
+     110.0
+    ],
+    [
+     -10.0,
+     24.0,
+     111.3
+    ],
+    [
+     7.0,
+     24.0,
+     111.3
+    ],
+    [
+     16.0,
+     21.3,
+     111.4
+    ],
+    [
+     22.5,
+     15.3,
+     111.4
+    ],
+    [
+     23.0,
+     3.3,
+     111.4
+    ],
+    [
+     23.8,
+     -5.3,
+     111.2
+    ],
+    [
+     33.0,
+     -5.5,
+     107.0
+    ],
+    [
+     44.0,
+     -5.5,
+     89.0
+    ]
+   ]
+  }
+ ],
+ "tie_points": [
+  [
+   26.0,
+   -45.7,
+   62.65
+  ],
+  [
+   3.5,
+   -45.7,
+   62.65
+  ]
+ ],
+ "sequence": [
+  {
+   "n": 1,
+   "text": "First controller box without the Pi tray: set the second box on top",
+   "ids": [
+    "ms_driver_box"
+   ],
+   "move": [
+    0.0,
+    0.0,
+    60.0
+   ],
+   "setup": "mpe",
+   "bench": false,
+   "carry": false
+  },
+  {
+   "n": 2,
+   "text": "Two more controller boards",
+   "ids": [
+    "tic_3",
+    "tic_3_screw_1",
+    "tic_3_screw_2",
+    "tic_4",
+    "tic_4_screw_1",
+    "tic_4_screw_2"
+   ],
+   "move": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "setup": "mpe",
+   "bench": false,
+   "carry": false
+  },
+  {
+   "n": 3,
+   "text": "Two capacitors between the ribs, leads into the motor power terminals of the two boards, stripe to GND",
+   "ids": [
+    "ms_cap_3",
+    "ms_cap_4"
+   ],
+   "move": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "setup": "mpe",
+   "bench": false,
+   "carry": false
+  },
+  {
+   "n": 4,
+   "text": "The Raspberry Pi tray on top, three long screws through both boxes",
+   "ids": [
+    "ms_pi_box",
+    "ms_lid_screw_1",
+    "ms_lid_screw_2",
+    "ms_lid_screw_3"
+   ],
+   "move": [
+    0.0,
+    0.0,
+    60.0
+   ],
+   "setup": "mpe",
+   "bench": false,
+   "carry": false
+  },
+  {
+   "n": 5,
+   "text": "Two M3 nuts into the tray from the card end",
+   "ids": [
+    "ms_pi_cover_nut_1",
+    "ms_pi_cover_nut_2"
+   ],
+   "move": [
+    0.0,
+    20.0,
+    0.0
+   ],
+   "setup": "mpe",
+   "bench": false,
+   "carry": false
+  },
+  {
+   "n": 6,
+   "text": "One from the power side",
+   "ids": [
+    "ms_pi_cover_nut_3"
+   ],
+   "move": [
+    -20.0,
+    0.0,
+    0.0
+   ],
+   "setup": "mpe",
+   "bench": false,
+   "carry": false
+  },
+  {
+   "n": 7,
+   "text": "Raspberry Pi, four M2.5 screws",
+   "ids": [
+    "ms_pi_board",
+    "ms_pi_screw_1",
+    "ms_pi_screw_2",
+    "ms_pi_screw_3",
+    "ms_pi_screw_4"
+   ],
+   "move": [
+    0.0,
+    0.0,
+    60.0
+   ],
+   "setup": "mpe",
+   "bench": false,
+   "carry": false
+  },
+  {
+   "n": 8,
+   "text": "Cover, three M3 screws",
+   "ids": [
+    "ms_pi_cover",
+    "ms_pi_cover_screw_1",
+    "ms_pi_cover_screw_2",
+    "ms_pi_cover_screw_3"
+   ],
+   "move": [
+    0.0,
+    0.0,
+    60.0
+   ],
+   "setup": "mpe",
+   "bench": false,
+   "carry": false
+  },
+  {
+   "n": 9,
+   "text": "Two M4 lock nuts into their pockets; the switch then covers one of them",
+   "ids": [
+    "ms_lock_nut_1",
+    "ms_lock_nut_2"
+   ],
+   "move": [
+    40.0,
+    -0.0,
+    0.0
+   ],
+   "setup": "mpe",
+   "bench": true,
+   "carry": false
+  },
+  {
+   "n": 10,
+   "text": "M3 nut into the collar of the pinion, pinion on the tilt motor, set screw on the flat",
+   "ids": [
+    "ms_tilt_pinion",
+    "ms_tilt_pinion_setscrew",
+    "ms_tilt_pinion_nut"
+   ],
+   "move": [
+    40.0,
+    -0.0,
+    0.0
+   ],
+   "setup": "mpe",
+   "bench": true,
+   "carry": false
+  },
+  {
+   "n": 11,
+   "text": "Tilt motor into its seat, pinion through the hole",
+   "ids": [
+    "ms_tilt_motor",
+    "ms_tilt_pinion",
+    "ms_tilt_pinion_setscrew",
+    "ms_tilt_pinion_nut"
+   ],
+   "move": [
+    -80.0,
+    0.0,
+    0.0
+   ],
+   "setup": "mpe",
+   "bench": true,
+   "carry": true
+  },
+  {
+   "n": 12,
+   "text": "Three M2.5 screws, key through the opposite cheek",
+   "ids": [
+    "ms_tilt_motor_screw_1",
+    "ms_tilt_motor_screw_2",
+    "ms_tilt_motor_screw_3"
+   ],
+   "move": [
+    70.0,
+    -0.0,
+    0.0
+   ],
+   "setup": "mpe",
+   "bench": true,
+   "carry": false
+  },
+  {
+   "n": 13,
+   "text": "PTFE tape on the inner face of the cheek that gets the tilt switch, cut to the shape. The other cheek stays bare. Clean, press on, no wrinkles, no heat",
+   "ids": [
+    "ms_cheek_film"
+   ],
+   "move": [
+    -5.0,
+    0.0,
+    0.0
+   ],
+   "setup": "mpe",
+   "bench": true,
+   "carry": false
+  },
+  {
+   "n": 14,
+   "text": "Friction unit of the tilt, all from the inside: the disc",
+   "ids": [
+    "ms_friction_disc"
+   ],
+   "move": [
+    19.5,
+    -0.0,
+    0.0
+   ],
+   "setup": "mpe",
+   "bench": true,
+   "carry": false
+  },
+  {
+   "n": 15,
+   "text": "Then the spring, squeezed between two fingers to under 14 mm",
+   "ids": [
+    "ms_friction_spring"
+   ],
+   "move": [
+    14.0,
+    -0.0,
+    0.0
+   ],
+   "setup": "mpe",
+   "bench": true,
+   "carry": false
+  },
+  {
+   "n": 16,
+   "text": "Then the pad with a round piece of PTFE tape on its tip. A strip of tape across it holds it until the tilting plate is in",
+   "ids": [
+    "ms_friction_pad",
+    "ms_friction_pad_film"
+   ],
+   "move": [
+    7.0,
+    -0.0,
+    0.0
+   ],
+   "setup": "mpe",
+   "bench": true,
+   "carry": false
+  },
+  {
+   "n": 17,
+   "text": "M4 nut into its slot from above, then the set screw from outside. Leave the spring loose for now",
+   "ids": [
+    "ms_friction_nut"
+   ],
+   "move": [
+    0.0,
+    0.0,
+    25.0
+   ],
+   "setup": "mpe",
+   "bench": true,
+   "carry": false
+  },
+  {
+   "n": 18,
+   "text": "Set screw",
+   "ids": [
+    "ms_friction_setscrew"
+   ],
+   "move": [
+    -40.0,
+    0.0,
+    0.0
+   ],
+   "setup": "mpe",
+   "bench": true,
+   "carry": false
+  },
+  {
+   "n": 19,
+   "text": "Two M2 nuts into the cheek from the inside",
+   "ids": [
+    "ms_tilt_switch_nut_1",
+    "ms_tilt_switch_nut_2"
+   ],
+   "move": [
+    -8.0,
+    0.0,
+    0.0
+   ],
+   "setup": "mpe",
+   "bench": true,
+   "carry": false
+  },
+  {
+   "n": 20,
+   "text": "Tilt home switch, two M2 screws",
+   "ids": [
+    "ms_tilt_switch",
+    "ms_tilt_switch_screw_1",
+    "ms_tilt_switch_screw_2"
+   ],
+   "move": [
+    45.0,
+    -0.0,
+    0.0
+   ],
+   "setup": "mpe",
+   "bench": true,
+   "carry": false
+  },
+  {
+   "n": 21,
+   "text": "Set the base on the stage",
+   "ids": [
+    "ms_base",
+    "ms_cheek_film",
+    "ms_tilt_motor",
+    "ms_tilt_motor_screw_1",
+    "ms_tilt_motor_screw_2",
+    "ms_tilt_motor_screw_3",
+    "ms_tilt_pinion",
+    "ms_tilt_pinion_setscrew",
+    "ms_tilt_pinion_nut",
+    "ms_tilt_switch",
+    "ms_tilt_switch_screw_1",
+    "ms_tilt_switch_nut_1",
+    "ms_tilt_switch_screw_2",
+    "ms_tilt_switch_nut_2",
+    "ms_friction_nut",
+    "ms_friction_disc",
+    "ms_friction_spring",
+    "ms_friction_pad",
+    "ms_friction_setscrew",
+    "ms_friction_pad_film",
+    "ms_lock_nut_1",
+    "ms_lock_nut_2"
+   ],
+   "move": [
+    0.0,
+    0.0,
+    70.0
+   ],
+   "setup": "mpe",
+   "bench": false,
+   "carry": true
+  },
+  {
+   "n": 22,
+   "text": "Four M4 screws, slots centered",
+   "ids": [
+    "ms_base_screw_1",
+    "ms_base_screw_2",
+    "ms_base_screw_3",
+    "ms_base_screw_4"
+   ],
+   "move": [
+    0.0,
+    0.0,
+    60.0
+   ],
+   "setup": "mpe",
+   "bench": false,
+   "carry": false
+  },
+  {
+   "n": 23,
+   "text": "Sector against the web, slanting up past the switch lug",
+   "ids": [
+    "ms_sector"
+   ],
+   "move": [
+    -17.0,
+    0.0,
+    -40.0
+   ],
+   "setup": "mpe",
+   "bench": true,
+   "carry": false
+  },
+  {
+   "n": 24,
+   "text": "Four M3 nuts",
+   "ids": [
+    "ms_sector_nut_1",
+    "ms_sector_nut_2",
+    "ms_sector_nut_3",
+    "ms_sector_nut_4"
+   ],
+   "move": [
+    22.0,
+    -0.0,
+    0.0
+   ],
+   "setup": "mpe",
+   "bench": true,
+   "carry": false
+  },
+  {
+   "n": 25,
+   "text": "Four M3 flat head screws",
+   "ids": [
+    "ms_sector_screw_1",
+    "ms_sector_screw_2",
+    "ms_sector_screw_3",
+    "ms_sector_screw_4"
+   ],
+   "move": [
+    -45.0,
+    0.0,
+    0.0
+   ],
+   "setup": "mpe",
+   "bench": true,
+   "carry": false
+  },
+  {
+   "n": 26,
+   "text": "Under the plate, from the side: washer, spring and the collar with the M5 lock nut pressed in",
+   "ids": [
+    "ms_table_washer",
+    "ms_table_spring",
+    "ms_table_collar",
+    "ms_table_nut"
+   ],
+   "move": [
+    19.0,
+    -0.0,
+    0.0
+   ],
+   "setup": "mpe",
+   "bench": true,
+   "carry": false
+  },
+  {
+   "n": 27,
+   "text": "The same for the turn motor",
+   "ids": [
+    "ms_turn_pinion",
+    "ms_turn_pinion_setscrew",
+    "ms_turn_pinion_nut"
+   ],
+   "move": [
+    0.0,
+    0.0,
+    40.0
+   ],
+   "setup": "mpe",
+   "bench": true,
+   "carry": false
+  },
+  {
+   "n": 28,
+   "text": "Turn motor from below",
+   "ids": [
+    "ms_turn_motor",
+    "ms_turn_pinion",
+    "ms_turn_pinion_setscrew",
+    "ms_turn_pinion_nut"
+   ],
+   "move": [
+    0.0,
+    0.0,
+    -60.0
+   ],
+   "setup": "mpe",
+   "bench": true,
+   "carry": true
+  },
+  {
+   "n": 29,
+   "text": "Four M3 screws from above; push the motor away from the table center before tightening, for free running teeth",
+   "ids": [
+    "ms_turn_motor_screw_1",
+    "ms_turn_motor_screw_2",
+    "ms_turn_motor_screw_3",
+    "ms_turn_motor_screw_4"
+   ],
+   "move": [
+    0.0,
+    0.0,
+    60.0
+   ],
+   "setup": "mpe",
+   "bench": true,
+   "carry": false
+  },
+  {
+   "n": 30,
+   "text": "Turn home switch from below",
+   "ids": [
+    "ms_turn_switch"
+   ],
+   "move": [
+    0.0,
+    0.0,
+    -35.0
+   ],
+   "setup": "mpe",
+   "bench": true,
+   "carry": false
+  },
+  {
+   "n": 31,
+   "text": "Two M2 nuts against the switch",
+   "ids": [
+    "ms_turn_switch_nut_1",
+    "ms_turn_switch_nut_2"
+   ],
+   "move": [
+    0.0,
+    0.0,
+    -20.0
+   ],
+   "setup": "mpe",
+   "bench": true,
+   "carry": false
+  },
+  {
+   "n": 32,
+   "text": "Two M2 screws from the side, only snug: the switch is set when the table is on",
+   "ids": [
+    "ms_turn_switch_screw_1",
+    "ms_turn_switch_screw_2"
+   ],
+   "move": [
+    -40.0,
+    0.0,
+    0.0
+   ],
+   "setup": "mpe",
+   "bench": true,
+   "carry": false
+  },
+  {
+   "n": 33,
+   "text": "M5 hex bolt into the turntable from above",
+   "ids": [
+    "ms_table_bolt"
+   ],
+   "move": [
+    0.0,
+    0.0,
+    40.0
+   ],
+   "setup": "mpe",
+   "bench": true,
+   "carry": false
+  },
+  {
+   "n": 34,
+   "text": "Turntable on the plate. Hold the lock nut with an 8 mm wrench from the side and turn the table by hand until the friction is right. Then set the turn switch: table turned away from its notch, raise the switch until it clicks, about 0.2 mm more, tighten. Turn the table once around by hand: the switch lets go only in the notch and the table never touches its body",
+   "ids": [
+    "ms_table",
+    "ms_table_lock_nut",
+    "ms_table_bolt"
+   ],
+   "move": [
+    0.0,
+    0.0,
+    60.0
+   ],
+   "setup": "mpe",
+   "bench": true,
+   "carry": true
+  },
+  {
+   "n": 35,
+   "text": "Lower the tilting plate between the cheeks, slanting back so that the sector meets the pinion squarely. Turn the pinion a little if the teeth do not drop in",
+   "ids": [
+    "ms_tilt_plate",
+    "ms_sector",
+    "ms_sector_screw_1",
+    "ms_sector_nut_1",
+    "ms_sector_screw_2",
+    "ms_sector_nut_2",
+    "ms_sector_screw_3",
+    "ms_sector_nut_3",
+    "ms_sector_screw_4",
+    "ms_sector_nut_4",
+    "ms_turn_motor",
+    "ms_turn_motor_screw_1",
+    "ms_turn_motor_screw_2",
+    "ms_turn_motor_screw_3",
+    "ms_turn_motor_screw_4",
+    "ms_turn_pinion",
+    "ms_turn_pinion_setscrew",
+    "ms_turn_pinion_nut",
+    "ms_turn_switch",
+    "ms_turn_switch_screw_1",
+    "ms_turn_switch_nut_1",
+    "ms_turn_switch_screw_2",
+    "ms_turn_switch_nut_2",
+    "ms_table_washer",
+    "ms_table_spring",
+    "ms_table_collar",
+    "ms_table_nut",
+    "ms_table",
+    "ms_table_lock_nut",
+    "ms_table_bolt"
+   ],
+   "move": [
+    0.0,
+    45.924,
+    52.83
+   ],
+   "setup": "mpe",
+   "bench": false,
+   "carry": true
+  },
+  {
+   "n": 36,
+   "text": "Two M4 screws with washers. Only snug: they guide, they do not clamp",
+   "ids": [
+    "ms_lock_washer_1",
+    "ms_lock_screw_1",
+    "ms_lock_washer_2",
+    "ms_lock_screw_2"
+   ],
+   "move": [
+    -60.0,
+    0.0,
+    0.0
+   ],
+   "setup": "mpe",
+   "bench": false,
+   "carry": false
+  },
+  {
+   "n": 37,
+   "text": "Slide the carrier with the module into the rails",
+   "ids": [
+    "carrier_osfp",
+    "module_osfp",
+    "module_osfp_board",
+    "front_stop_osfp",
+    "front_stop_osfp_screw_1",
+    "front_stop_osfp_nut_1",
+    "front_stop_osfp_screw_2",
+    "front_stop_osfp_nut_2"
+   ],
+   "move": [
+    0.0,
+    130.0,
+    0.0
+   ],
+   "setup": "mpe",
+   "bench": false,
+   "carry": false
+  },
+  {
+   "n": 38,
+   "text": "Set screw",
+   "ids": [
+    "ms_table_setscrew"
+   ],
+   "move": [
+    -25.0,
+    0.0,
+    0.0
+   ],
+   "setup": "mpe",
+   "bench": false,
+   "carry": false
+  }
+ ]
+}

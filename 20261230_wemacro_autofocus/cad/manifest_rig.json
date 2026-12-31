@@ -1,0 +1,5881 @@
+[
+ {
+  "id": "base_plate",
+  "name": "Base plate 270 x 170",
+  "file": "cad/rig/base_plate.stl",
+  "kind": "existing",
+  "color": "#1b1c1f",
+  "metal": 0.6,
+  "rough": 0.5,
+  "pos": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "foot_1",
+  "name": "Rubber foot",
+  "file": "cad/rig/foot.stl",
+  "kind": "existing",
+  "color": "#101113",
+  "metal": 0,
+  "rough": 0.95,
+  "pos": [
+   67.0,
+   50.0,
+   -8.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "foot_screw_1",
+  "name": "Foot screw",
+  "file": "cad/rig/screw_foot.stl",
+  "kind": "existing",
+  "color": "#c9ccd1",
+  "metal": 0.9,
+  "rough": 0.3,
+  "pos": [
+   67.0,
+   50.0,
+   0.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "foot_2",
+  "name": "Rubber foot",
+  "file": "cad/rig/foot.stl",
+  "kind": "existing",
+  "color": "#101113",
+  "metal": 0,
+  "rough": 0.95,
+  "pos": [
+   -67.0,
+   50.0,
+   -8.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "foot_screw_2",
+  "name": "Foot screw",
+  "file": "cad/rig/screw_foot.stl",
+  "kind": "existing",
+  "color": "#c9ccd1",
+  "metal": 0.9,
+  "rough": 0.3,
+  "pos": [
+   -67.0,
+   50.0,
+   0.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "foot_3",
+  "name": "Rubber foot",
+  "file": "cad/rig/foot.stl",
+  "kind": "existing",
+  "color": "#101113",
+  "metal": 0,
+  "rough": 0.95,
+  "pos": [
+   67.0,
+   -185.7,
+   -8.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "foot_screw_3",
+  "name": "Foot screw",
+  "file": "cad/rig/screw_foot.stl",
+  "kind": "existing",
+  "color": "#c9ccd1",
+  "metal": 0.9,
+  "rough": 0.3,
+  "pos": [
+   67.0,
+   -185.7,
+   0.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "foot_4",
+  "name": "Rubber foot",
+  "file": "cad/rig/foot.stl",
+  "kind": "existing",
+  "color": "#101113",
+  "metal": 0,
+  "rough": 0.95,
+  "pos": [
+   -67.0,
+   -185.7,
+   -8.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "foot_screw_4",
+  "name": "Foot screw",
+  "file": "cad/rig/screw_foot.stl",
+  "kind": "existing",
+  "color": "#c9ccd1",
+  "metal": 0.9,
+  "rough": 0.3,
+  "pos": [
+   -67.0,
+   -185.7,
+   0.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "pillar",
+  "name": "Pillar 420 mm",
+  "file": "cad/rig/pillar.stl",
+  "kind": "existing",
+  "color": "#1b1c1f",
+  "metal": 0.6,
+  "rough": 0.5,
+  "pos": [
+   0.0,
+   -161.0,
+   0.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "pillar_cap",
+  "name": "Pillar end cap",
+  "file": "cad/rig/pillar_cap.stl",
+  "kind": "existing",
+  "color": "#202124",
+  "metal": 0,
+  "rough": 0.8,
+  "pos": [
+   0.0,
+   -161.0,
+   420.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "bracket_1",
+  "name": "Corner bracket",
+  "file": "cad/rig/corner_bracket.stl",
+  "kind": "existing",
+  "color": "#1b1c1f",
+  "metal": 0.6,
+  "rough": 0.5,
+  "pos": [
+   20.0,
+   -161.0,
+   0.0
+  ],
+  "rot": [
+   [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "bracket_1_washer_base",
+  "name": "M8 washer",
+  "file": "cad/rig/washer_m8.stl",
+  "kind": "existing",
+  "color": "#c9ccd1",
+  "metal": 0.9,
+  "rough": 0.3,
+  "pos": [
+   61.5,
+   -161.0,
+   9.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "bracket_1_screw_base",
+  "name": "M8 screw into the base",
+  "file": "cad/rig/screw_m8.stl",
+  "kind": "existing",
+  "color": "#c9ccd1",
+  "metal": 0.9,
+  "rough": 0.3,
+  "pos": [
+   61.5,
+   -161.0,
+   10.6
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "bracket_1_washer_pillar",
+  "name": "M8 washer",
+  "file": "cad/rig/washer_m8.stl",
+  "kind": "existing",
+  "color": "#c9ccd1",
+  "metal": 0.9,
+  "rough": 0.3,
+  "pos": [
+   29.0,
+   -161.0,
+   41.5
+  ],
+  "rot": [
+   [
+    0.0,
+    -0.0,
+    1.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "bracket_1_screw_pillar",
+  "name": "M8 screw into the pillar",
+  "file": "cad/rig/screw_m8.stl",
+  "kind": "existing",
+  "color": "#c9ccd1",
+  "metal": 0.9,
+  "rough": 0.3,
+  "pos": [
+   30.6,
+   -161.0,
+   41.5
+  ],
+  "rot": [
+   [
+    0.0,
+    -0.0,
+    1.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "bracket_1_nut",
+  "name": "Nut in the pillar slot",
+  "file": "cad/rig/pillar_nut.stl",
+  "kind": "existing",
+  "color": "#a9adb3",
+  "metal": 0.8,
+  "rough": 0.4,
+  "pos": [
+   16.95,
+   -161.0,
+   41.5
+  ],
+  "rot": [
+   [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "bracket_2",
+  "name": "Corner bracket",
+  "file": "cad/rig/corner_bracket.stl",
+  "kind": "existing",
+  "color": "#1b1c1f",
+  "metal": 0.6,
+  "rough": 0.5,
+  "pos": [
+   -20.0,
+   -161.0,
+   0.0
+  ],
+  "rot": [
+   [
+    -1.0,
+    -0.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "bracket_2_washer_base",
+  "name": "M8 washer",
+  "file": "cad/rig/washer_m8.stl",
+  "kind": "existing",
+  "color": "#c9ccd1",
+  "metal": 0.9,
+  "rough": 0.3,
+  "pos": [
+   -61.5,
+   -161.0,
+   9.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "bracket_2_screw_base",
+  "name": "M8 screw into the base",
+  "file": "cad/rig/screw_m8.stl",
+  "kind": "existing",
+  "color": "#c9ccd1",
+  "metal": 0.9,
+  "rough": 0.3,
+  "pos": [
+   -61.5,
+   -161.0,
+   10.6
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "bracket_2_washer_pillar",
+  "name": "M8 washer",
+  "file": "cad/rig/washer_m8.stl",
+  "kind": "existing",
+  "color": "#c9ccd1",
+  "metal": 0.9,
+  "rough": 0.3,
+  "pos": [
+   -29.0,
+   -161.0,
+   41.5
+  ],
+  "rot": [
+   [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "bracket_2_screw_pillar",
+  "name": "M8 screw into the pillar",
+  "file": "cad/rig/screw_m8.stl",
+  "kind": "existing",
+  "color": "#c9ccd1",
+  "metal": 0.9,
+  "rough": 0.3,
+  "pos": [
+   -30.6,
+   -161.0,
+   41.5
+  ],
+  "rot": [
+   [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "bracket_2_nut",
+  "name": "Nut in the pillar slot",
+  "file": "cad/rig/pillar_nut.stl",
+  "kind": "existing",
+  "color": "#a9adb3",
+  "metal": 0.8,
+  "rough": 0.4,
+  "pos": [
+   -16.95,
+   -161.0,
+   41.5
+  ],
+  "rot": [
+   [
+    -1.0,
+    -0.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "bracket_3",
+  "name": "Corner bracket",
+  "file": "cad/rig/corner_bracket.stl",
+  "kind": "existing",
+  "color": "#1b1c1f",
+  "metal": 0.6,
+  "rough": 0.5,
+  "pos": [
+   0.0,
+   -141.0,
+   0.0
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "bracket_3_washer_base",
+  "name": "M8 washer",
+  "file": "cad/rig/washer_m8.stl",
+  "kind": "existing",
+  "color": "#c9ccd1",
+  "metal": 0.9,
+  "rough": 0.3,
+  "pos": [
+   0.0,
+   -99.5,
+   9.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "bracket_3_screw_base",
+  "name": "M8 screw into the base",
+  "file": "cad/rig/screw_m8.stl",
+  "kind": "existing",
+  "color": "#c9ccd1",
+  "metal": 0.9,
+  "rough": 0.3,
+  "pos": [
+   0.0,
+   -99.5,
+   10.6
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "bracket_3_washer_pillar",
+  "name": "M8 washer",
+  "file": "cad/rig/washer_m8.stl",
+  "kind": "existing",
+  "color": "#c9ccd1",
+  "metal": 0.9,
+  "rough": 0.3,
+  "pos": [
+   0.0,
+   -132.0,
+   41.5
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    -0.0,
+    1.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "bracket_3_screw_pillar",
+  "name": "M8 screw into the pillar",
+  "file": "cad/rig/screw_m8.stl",
+  "kind": "existing",
+  "color": "#c9ccd1",
+  "metal": 0.9,
+  "rough": 0.3,
+  "pos": [
+   0.0,
+   -130.4,
+   41.5
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    -0.0,
+    1.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "bracket_3_nut",
+  "name": "Nut in the pillar slot",
+  "file": "cad/rig/pillar_nut.stl",
+  "kind": "existing",
+  "color": "#a9adb3",
+  "metal": 0.8,
+  "rough": 0.4,
+  "pos": [
+   -0.0,
+   -144.05,
+   41.5
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "pillar_clamp_1",
+  "name": "Quick release clamp on the pillar",
+  "file": "cad/rig/quick_clamp.stl",
+  "kind": "existing",
+  "color": "#1b1c1f",
+  "metal": 0.6,
+  "rough": 0.5,
+  "pos": [
+   0.0,
+   -130.3,
+   361.5
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "pillar_clamp_1_knob",
+  "name": "Clamp knob",
+  "file": "cad/rig/clamp_knob.stl",
+  "kind": "existing",
+  "color": "#4d5a66",
+  "metal": 0.8,
+  "rough": 0.35,
+  "pos": [
+   0.0,
+   -130.3,
+   361.5
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "pillar_clamp_1_washer",
+  "name": "Thick washer",
+  "file": "cad/rig/washer_thick.stl",
+  "kind": "existing",
+  "color": "#c9ccd1",
+  "metal": 0.9,
+  "rough": 0.35,
+  "pos": [
+   0.0,
+   -181.0,
+   361.5
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "pillar_clamp_1_screw",
+  "name": "1/4 inch screw, 50 mm",
+  "file": "cad/rig/screw_quarter_50.stl",
+  "kind": "existing",
+  "color": "#3a3b3e",
+  "metal": 0.8,
+  "rough": 0.4,
+  "pos": [
+   0.0,
+   -184.0,
+   361.5
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "pillar_clamp_2",
+  "name": "Quick release clamp on the pillar",
+  "file": "cad/rig/quick_clamp.stl",
+  "kind": "existing",
+  "color": "#1b1c1f",
+  "metal": 0.6,
+  "rough": 0.5,
+  "pos": [
+   0.0,
+   -130.3,
+   281.5
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "pillar_clamp_2_knob",
+  "name": "Clamp knob",
+  "file": "cad/rig/clamp_knob.stl",
+  "kind": "existing",
+  "color": "#4d5a66",
+  "metal": 0.8,
+  "rough": 0.35,
+  "pos": [
+   0.0,
+   -130.3,
+   281.5
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "pillar_clamp_2_washer",
+  "name": "Thick washer",
+  "file": "cad/rig/washer_thick.stl",
+  "kind": "existing",
+  "color": "#c9ccd1",
+  "metal": 0.9,
+  "rough": 0.35,
+  "pos": [
+   0.0,
+   -181.0,
+   281.5
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "pillar_clamp_2_screw",
+  "name": "1/4 inch screw, 50 mm",
+  "file": "cad/rig/screw_quarter_50.stl",
+  "kind": "existing",
+  "color": "#3a3b3e",
+  "metal": 0.8,
+  "rough": 0.4,
+  "pos": [
+   0.0,
+   -184.0,
+   281.5
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "group": "stand",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "rail_foot",
+  "name": "Rail foot plate",
+  "file": "cad/rig/rail_foot.stl",
+  "kind": "existing",
+  "color": "#1b1c1f",
+  "metal": 0.6,
+  "rough": 0.5,
+  "pos": [
+   0.0,
+   -130.3,
+   218.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "rail_fixed",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "rail_end_lower",
+  "name": "Lower end plate",
+  "file": "cad/rig/rail_end_lower.stl",
+  "kind": "existing",
+  "color": "#1b1c1f",
+  "metal": 0.6,
+  "rough": 0.5,
+  "pos": [
+   0.0,
+   -91.4,
+   218.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "rail_fixed",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "rail_bearing",
+  "name": "Screw bearing",
+  "file": "cad/rig/rail_bearing.stl",
+  "kind": "existing",
+  "color": "#c9ccd1",
+  "metal": 0.9,
+  "rough": 0.25,
+  "pos": [
+   0.0,
+   -91.4,
+   221.02
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "rail_fixed",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "rail_end_upper",
+  "name": "Upper end plate",
+  "file": "cad/rig/rail_end_upper.stl",
+  "kind": "existing",
+  "color": "#1b1c1f",
+  "metal": 0.6,
+  "rough": 0.5,
+  "pos": [
+   0.0,
+   -91.4,
+   408.5
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "rail_fixed",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "guide_rod_1",
+  "name": "Guide rod",
+  "file": "cad/rig/guide_rod.stl",
+  "kind": "existing",
+  "color": "#c9ccd1",
+  "metal": 0.95,
+  "rough": 0.15,
+  "pos": [
+   30.0,
+   -91.4,
+   219.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "rail_fixed",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "guide_rod_2",
+  "name": "Guide rod",
+  "file": "cad/rig/guide_rod.stl",
+  "kind": "existing",
+  "color": "#c9ccd1",
+  "metal": 0.95,
+  "rough": 0.15,
+  "pos": [
+   -30.0,
+   -91.4,
+   219.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "rail_fixed",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "lead_screw",
+  "name": "Lead screw",
+  "file": "cad/rig/lead_screw.stl",
+  "kind": "existing",
+  "color": "#b9bbbf",
+  "metal": 0.9,
+  "rough": 0.3,
+  "pos": [
+   0.0,
+   -91.4,
+   221.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "rail_fixed",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "coupling",
+  "name": "Shaft coupling",
+  "file": "cad/rig/coupling.stl",
+  "kind": "existing",
+  "color": "#c9ccd1",
+  "metal": 0.9,
+  "rough": 0.25,
+  "pos": [
+   0.0,
+   -91.4,
+   386.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "rail_fixed",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "motor",
+  "name": "Stepper motor",
+  "file": "cad/rig/motor.stl",
+  "kind": "existing",
+  "color": "#17181a",
+  "metal": 0.5,
+  "rough": 0.55,
+  "pos": [
+   0.0,
+   -91.4,
+   418.5
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "rail_fixed",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "motor_shaft",
+  "name": "Motor shaft",
+  "file": "cad/rig/motor_shaft.stl",
+  "kind": "existing",
+  "color": "#c9ccd1",
+  "metal": 0.9,
+  "rough": 0.25,
+  "pos": [
+   0.0,
+   -91.4,
+   396.1
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "rail_fixed",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "motor_bracket",
+  "name": "Connector bracket",
+  "file": "cad/rig/motor_bracket.stl",
+  "kind": "existing",
+  "color": "#1b1c1f",
+  "metal": 0.6,
+  "rough": 0.5,
+  "pos": [
+   0.0,
+   -91.4,
+   418.5
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "rail_fixed",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "motor_screw_1",
+  "name": "Motor screw",
+  "file": "cad/rig/screw_m3.stl",
+  "kind": "existing",
+  "color": "#c9ccd1",
+  "metal": 0.9,
+  "rough": 0.3,
+  "pos": [
+   15.5,
+   -75.9,
+   468.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "rail_fixed",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "motor_screw_2",
+  "name": "Motor screw",
+  "file": "cad/rig/screw_m3.stl",
+  "kind": "existing",
+  "color": "#c9ccd1",
+  "metal": 0.9,
+  "rough": 0.3,
+  "pos": [
+   -15.5,
+   -106.9,
+   468.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "rail_fixed",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "motor_connector",
+  "name": "Motor connector",
+  "file": "cad/rig/motor_connector.stl",
+  "kind": "existing",
+  "color": "#c9ccd1",
+  "metal": 0.9,
+  "rough": 0.25,
+  "pos": [
+   -43.0,
+   -91.4,
+   450.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "rail_fixed",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "carriage",
+  "name": "Carriage with T plate",
+  "file": "cad/rig/carriage.stl",
+  "kind": "existing",
+  "color": "#1b1c1f",
+  "metal": 0.6,
+  "rough": 0.5,
+  "pos": [
+   0.0,
+   -91.4,
+   296.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "rail_moving",
+  "qty": 1,
+  "follows": "rail",
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "bushing_1",
+  "name": "Bushing",
+  "file": "cad/rig/bushing_lip.stl",
+  "kind": "existing",
+  "color": "#b08a4a",
+  "metal": 0.9,
+  "rough": 0.35,
+  "pos": [
+   30.0,
+   -91.4,
+   289.1
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "rail_moving",
+  "qty": 1,
+  "follows": "rail",
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "bushing_2",
+  "name": "Bushing",
+  "file": "cad/rig/bushing_lip.stl",
+  "kind": "existing",
+  "color": "#b08a4a",
+  "metal": 0.9,
+  "rough": 0.35,
+  "pos": [
+   -30.0,
+   -91.4,
+   289.1
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "rail_moving",
+  "qty": 1,
+  "follows": "rail",
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "carriage_cap",
+  "name": "Red carriage cap",
+  "file": "cad/rig/carriage_cap.stl",
+  "kind": "existing",
+  "color": "#9b1b3a",
+  "metal": 0.7,
+  "rough": 0.4,
+  "pos": [
+   0.0,
+   -91.4,
+   331.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "rail_moving",
+  "qty": 1,
+  "follows": "rail",
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "cap_screw_1",
+  "name": "Cap screw",
+  "file": "cad/rig/screw_m3_12.stl",
+  "kind": "existing",
+  "color": "#c9ccd1",
+  "metal": 0.9,
+  "rough": 0.3,
+  "pos": [
+   35.6,
+   -82.6,
+   334.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "rail_moving",
+  "qty": 1,
+  "follows": "rail",
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "cap_screw_2",
+  "name": "Cap screw",
+  "file": "cad/rig/screw_m3_12.stl",
+  "kind": "existing",
+  "color": "#c9ccd1",
+  "metal": 0.9,
+  "rough": 0.3,
+  "pos": [
+   35.6,
+   -100.0,
+   334.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "rail_moving",
+  "qty": 1,
+  "follows": "rail",
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "cap_screw_3",
+  "name": "Cap screw",
+  "file": "cad/rig/screw_m3_12.stl",
+  "kind": "existing",
+  "color": "#c9ccd1",
+  "metal": 0.9,
+  "rough": 0.3,
+  "pos": [
+   -35.6,
+   -82.6,
+   334.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "rail_moving",
+  "qty": 1,
+  "follows": "rail",
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "cap_screw_4",
+  "name": "Cap screw",
+  "file": "cad/rig/screw_m3_12.stl",
+  "kind": "existing",
+  "color": "#c9ccd1",
+  "metal": 0.9,
+  "rough": 0.3,
+  "pos": [
+   -35.6,
+   -100.0,
+   334.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "rail_moving",
+  "qty": 1,
+  "follows": "rail",
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "screw_nut",
+  "name": "Nut on the lead screw",
+  "file": "cad/rig/screw_nut.stl",
+  "kind": "existing",
+  "color": "#b08a4a",
+  "metal": 0.9,
+  "rough": 0.35,
+  "pos": [
+   0.0,
+   -91.4,
+   296.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "rail_moving",
+  "qty": 1,
+  "follows": "rail",
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "carriage_clamp_1",
+  "name": "Quick release clamp on the carriage",
+  "file": "cad/rig/quick_clamp.stl",
+  "kind": "existing",
+  "color": "#1b1c1f",
+  "metal": 0.6,
+  "rough": 0.5,
+  "pos": [
+   0.0,
+   -40.0,
+   343.7
+  ],
+  "rot": [
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  ],
+  "group": "rail_moving",
+  "qty": 1,
+  "follows": "rail",
+  "setup": "10x",
+  "explode": [
+   0,
+   45,
+   0
+  ]
+ },
+ {
+  "id": "carriage_clamp_1_knob",
+  "name": "Clamp knob",
+  "file": "cad/rig/clamp_knob.stl",
+  "kind": "existing",
+  "color": "#4d5a66",
+  "metal": 0.8,
+  "rough": 0.35,
+  "pos": [
+   0.0,
+   -40.0,
+   343.7
+  ],
+  "rot": [
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  ],
+  "group": "rail_moving",
+  "qty": 1,
+  "follows": "rail",
+  "setup": "10x",
+  "explode": [
+   0,
+   45,
+   0
+  ]
+ },
+ {
+  "id": "carriage_clamp_1_screw",
+  "name": "1/4 inch screw, 14 mm",
+  "file": "cad/rig/screw_quarter_14.stl",
+  "kind": "existing",
+  "color": "#c9ccd1",
+  "metal": 0.9,
+  "rough": 0.3,
+  "pos": [
+   0.0,
+   -56.2,
+   343.7
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "group": "rail_moving",
+  "qty": 1,
+  "follows": "rail",
+  "setup": "both",
+  "explode": [
+   0,
+   -35,
+   0
+  ]
+ },
+ {
+  "id": "carriage_clamp_2",
+  "name": "Quick release clamp on the carriage",
+  "file": "cad/rig/quick_clamp.stl",
+  "kind": "existing",
+  "color": "#1b1c1f",
+  "metal": 0.6,
+  "rough": 0.5,
+  "pos": [
+   0.0,
+   -40.0,
+   282.7
+  ],
+  "rot": [
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  ],
+  "group": "rail_moving",
+  "qty": 1,
+  "follows": "rail",
+  "setup": "10x",
+  "explode": [
+   0,
+   45,
+   0
+  ]
+ },
+ {
+  "id": "carriage_clamp_2_knob",
+  "name": "Clamp knob",
+  "file": "cad/rig/clamp_knob.stl",
+  "kind": "existing",
+  "color": "#4d5a66",
+  "metal": 0.8,
+  "rough": 0.35,
+  "pos": [
+   0.0,
+   -40.0,
+   282.7
+  ],
+  "rot": [
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  ],
+  "group": "rail_moving",
+  "qty": 1,
+  "follows": "rail",
+  "setup": "10x",
+  "explode": [
+   0,
+   45,
+   0
+  ]
+ },
+ {
+  "id": "carriage_clamp_2_screw",
+  "name": "1/4 inch screw, 14 mm",
+  "file": "cad/rig/screw_quarter_14.stl",
+  "kind": "existing",
+  "color": "#c9ccd1",
+  "metal": 0.9,
+  "rough": 0.3,
+  "pos": [
+   0.0,
+   -56.2,
+   282.7
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "group": "rail_moving",
+  "qty": 1,
+  "follows": "rail",
+  "setup": "10x",
+  "explode": [
+   0,
+   -35,
+   0
+  ]
+ },
+ {
+  "id": "plate_200",
+  "name": "Quick release plate 200 mm",
+  "file": "cad/rig/plate_200.stl",
+  "kind": "existing",
+  "color": "#1b1c1f",
+  "metal": 0.6,
+  "rough": 0.5,
+  "pos": [
+   0.0,
+   -40.0,
+   180.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "tube_optics",
+  "qty": 1,
+  "follows": "rail",
+  "setup": "10x",
+  "explode": [
+   0,
+   120,
+   0
+  ]
+ },
+ {
+  "id": "tube_50_1",
+  "name": "Extension tube 50 mm",
+  "file": "cad/rig/tube_50.stl",
+  "kind": "existing",
+  "color": "#1b1c1f",
+  "metal": 0.4,
+  "rough": 0.45,
+  "pos": [
+   0.0,
+   0.0,
+   222.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "tube_optics",
+  "qty": 1,
+  "follows": "rail",
+  "setup": "10x",
+  "explode": [
+   0,
+   120,
+   0
+  ]
+ },
+ {
+  "id": "tube_50_2",
+  "name": "Extension tube 50 mm",
+  "file": "cad/rig/tube_50.stl",
+  "kind": "existing",
+  "color": "#1b1c1f",
+  "metal": 0.4,
+  "rough": 0.45,
+  "pos": [
+   0.0,
+   0.0,
+   272.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "tube_optics",
+  "qty": 1,
+  "follows": "rail",
+  "setup": "10x",
+  "explode": [
+   0,
+   120,
+   0
+  ]
+ },
+ {
+  "id": "tube_50_3",
+  "name": "Extension tube 50 mm",
+  "file": "cad/rig/tube_50.stl",
+  "kind": "existing",
+  "color": "#1b1c1f",
+  "metal": 0.4,
+  "rough": 0.45,
+  "pos": [
+   0.0,
+   0.0,
+   322.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "tube_optics",
+  "qty": 1,
+  "follows": "rail",
+  "setup": "10x",
+  "explode": [
+   0,
+   120,
+   0
+  ]
+ },
+ {
+  "id": "tube_10",
+  "name": "Extension tube 10 mm",
+  "file": "cad/rig/tube_10.stl",
+  "kind": "existing",
+  "color": "#1b1c1f",
+  "metal": 0.4,
+  "rough": 0.45,
+  "pos": [
+   0.0,
+   0.0,
+   372.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "tube_optics",
+  "qty": 1,
+  "follows": "rail",
+  "setup": "10x",
+  "explode": [
+   0,
+   120,
+   0
+  ]
+ },
+ {
+  "id": "camera_mount",
+  "name": "Camera mount, Canon EF",
+  "file": "cad/rig/camera_mount.stl",
+  "kind": "existing",
+  "color": "#8f9398",
+  "metal": 0.9,
+  "rough": 0.35,
+  "pos": [
+   0.0,
+   0.0,
+   382.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "tube_optics",
+  "qty": 1,
+  "follows": "rail",
+  "setup": "10x",
+  "explode": [
+   0,
+   120,
+   0
+  ]
+ },
+ {
+  "id": "ring_clamp_1",
+  "name": "Ring clamp 46 mm",
+  "file": "cad/rig/ring_clamp_46.stl",
+  "kind": "existing",
+  "color": "#1b1c1f",
+  "metal": 0.6,
+  "rough": 0.5,
+  "pos": [
+   0.0,
+   0.0,
+   321.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "tube_optics",
+  "qty": 1,
+  "follows": "rail",
+  "setup": "10x",
+  "explode": [
+   0,
+   120,
+   0
+  ]
+ },
+ {
+  "id": "ring_clamp_1_screw",
+  "name": "Ring clamp screw",
+  "file": "cad/rig/ring_clamp_screw.stl",
+  "kind": "existing",
+  "color": "#c9ccd1",
+  "metal": 0.9,
+  "rough": 0.25,
+  "pos": [
+   0.0,
+   30.7,
+   321.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "tube_optics",
+  "qty": 1,
+  "follows": "rail",
+  "setup": "10x",
+  "explode": [
+   -60,
+   120,
+   0
+  ]
+ },
+ {
+  "id": "ring_clamp_1_plate_screw",
+  "name": "1/4 inch screw through the plate",
+  "file": "cad/rig/screw_quarter_10.stl",
+  "kind": "existing",
+  "color": "#c9ccd1",
+  "metal": 0.9,
+  "rough": 0.3,
+  "pos": [
+   0.0,
+   -34.8,
+   321.0
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "group": "tube_optics",
+  "qty": 1,
+  "follows": "rail",
+  "setup": "10x",
+  "explode": [
+   0,
+   85,
+   0
+  ]
+ },
+ {
+  "id": "ring_clamp_2",
+  "name": "Ring clamp 46 mm",
+  "file": "cad/rig/ring_clamp_46.stl",
+  "kind": "existing",
+  "color": "#1b1c1f",
+  "metal": 0.6,
+  "rough": 0.5,
+  "pos": [
+   0.0,
+   0.0,
+   237.5
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "tube_optics",
+  "qty": 1,
+  "follows": "rail",
+  "setup": "10x",
+  "explode": [
+   0,
+   120,
+   0
+  ]
+ },
+ {
+  "id": "ring_clamp_2_screw",
+  "name": "Ring clamp screw",
+  "file": "cad/rig/ring_clamp_screw.stl",
+  "kind": "existing",
+  "color": "#c9ccd1",
+  "metal": 0.9,
+  "rough": 0.25,
+  "pos": [
+   0.0,
+   30.7,
+   237.5
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "tube_optics",
+  "qty": 1,
+  "follows": "rail",
+  "setup": "10x",
+  "explode": [
+   -60,
+   120,
+   0
+  ]
+ },
+ {
+  "id": "ring_clamp_2_plate_screw",
+  "name": "1/4 inch screw through the plate",
+  "file": "cad/rig/screw_quarter_10.stl",
+  "kind": "existing",
+  "color": "#c9ccd1",
+  "metal": 0.9,
+  "rough": 0.3,
+  "pos": [
+   0.0,
+   -34.8,
+   237.5
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "group": "tube_optics",
+  "qty": 1,
+  "follows": "rail",
+  "setup": "10x",
+  "explode": [
+   0,
+   85,
+   0
+  ]
+ },
+ {
+  "id": "raynox_holder",
+  "name": "Raynox DCR-150 in its holder",
+  "file": "cad/rig/raynox_holder.stl",
+  "kind": "existing",
+  "color": "#1b1c1f",
+  "metal": 0.4,
+  "rough": 0.5,
+  "pos": [
+   0.0,
+   0.0,
+   205.5
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "tube_optics",
+  "qty": 1,
+  "follows": "rail",
+  "setup": "10x",
+  "explode": [
+   0,
+   120,
+   -30
+  ]
+ },
+ {
+  "id": "raynox_glass",
+  "name": "Raynox glass",
+  "file": "cad/rig/raynox_glass.stl",
+  "kind": "existing",
+  "color": "#9fc4d8",
+  "metal": 0.1,
+  "rough": 0.05,
+  "pos": [
+   0.0,
+   0.0,
+   208.5
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "tube_optics",
+  "qty": 1,
+  "follows": "rail",
+  "setup": "10x",
+  "explode": [
+   0,
+   120,
+   -30
+  ]
+ },
+ {
+  "id": "objective_adapter",
+  "name": "Adapter M42 to M26",
+  "file": "cad/rig/objective_adapter.stl",
+  "kind": "existing",
+  "color": "#1b1c1f",
+  "metal": 0.4,
+  "rough": 0.5,
+  "pos": [
+   0.0,
+   0.0,
+   189.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "tube_optics",
+  "qty": 1,
+  "follows": "rail",
+  "setup": "10x",
+  "explode": [
+   0,
+   120,
+   -50
+  ]
+ },
+ {
+  "id": "objective_10x",
+  "name": "Mitutoyo M Plan Apo 10x",
+  "file": "cad/rig/objective_10x.stl",
+  "kind": "existing",
+  "color": "#d5d7da",
+  "metal": 0.9,
+  "rough": 0.25,
+  "pos": [
+   0.0,
+   0.0,
+   189.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  ],
+  "group": "tube_optics",
+  "qty": 1,
+  "follows": "rail",
+  "setup": "10x",
+  "explode": [
+   0,
+   120,
+   -80
+  ]
+ },
+ {
+  "id": "ringlight_holder",
+  "name": "Printed ring light holder",
+  "file": "cad/rig/ringlight_holder.stl",
+  "kind": "existing",
+  "color": "#e9eaec",
+  "metal": 0,
+  "rough": 0.7,
+  "pos": [
+   0.0,
+   0.0,
+   141.0
+  ],
+  "rot": [
+   [
+    -0.325568,
+    -0.945519,
+    0.0
+   ],
+   [
+    0.945519,
+    -0.325568,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "tube_optics",
+  "qty": 1,
+  "follows": "rail",
+  "setup": "10x",
+  "explode": [
+   0,
+   120,
+   -115
+  ]
+ },
+ {
+  "id": "ring_light",
+  "name": "Ring light",
+  "file": "cad/rig/ring_light.stl",
+  "kind": "existing",
+  "color": "#151618",
+  "metal": 0.1,
+  "rough": 0.45,
+  "pos": [
+   0.0,
+   0.0,
+   138.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "tube_optics",
+  "qty": 1,
+  "follows": "rail",
+  "setup": "10x",
+  "explode": [
+   0,
+   120,
+   -150
+  ]
+ },
+ {
+  "id": "ring_light_leds",
+  "name": "LEDs",
+  "file": "cad/rig/ring_light_leds.stl",
+  "kind": "existing",
+  "color": "#fff6d8",
+  "metal": 0,
+  "rough": 0.3,
+  "pos": [
+   0.0,
+   0.0,
+   138.55
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "tube_optics",
+  "qty": 1,
+  "follows": "rail",
+  "setup": "10x",
+  "explode": [
+   0,
+   120,
+   -150
+  ]
+ },
+ {
+  "id": "ring_light_plug",
+  "name": "Ring light plug",
+  "file": "cad/rig/ring_light_plug.stl",
+  "kind": "existing",
+  "color": "#101113",
+  "metal": 0,
+  "rough": 0.7,
+  "pos": [
+   0.0,
+   0.0,
+   138.0
+  ],
+  "rot": [
+   [
+    0.559193,
+    -0.829038,
+    0.0
+   ],
+   [
+    0.829038,
+    0.559193,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "tube_optics",
+  "qty": 1,
+  "follows": "rail",
+  "setup": "10x",
+  "explode": [
+   0,
+   120,
+   -150
+  ]
+ },
+ {
+  "id": "ring_light_screw_1",
+  "name": "Thumbscrew",
+  "file": "cad/rig/thumbscrew.stl",
+  "kind": "existing",
+  "color": "#c9ccd1",
+  "metal": 0.9,
+  "rough": 0.3,
+  "pos": [
+   0.0,
+   0.0,
+   161.0
+  ],
+  "rot": [
+   [
+    -0.325568,
+    -0.945519,
+    0.0
+   ],
+   [
+    0.945519,
+    -0.325568,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "tube_optics",
+  "qty": 1,
+  "follows": "rail",
+  "setup": "10x",
+  "explode": [
+   -14.7,
+   162.5,
+   -150
+  ]
+ },
+ {
+  "id": "ring_light_screw_2",
+  "name": "Thumbscrew",
+  "file": "cad/rig/thumbscrew.stl",
+  "kind": "existing",
+  "color": "#c9ccd1",
+  "metal": 0.9,
+  "rough": 0.3,
+  "pos": [
+   0.0,
+   0.0,
+   161.0
+  ],
+  "rot": [
+   [
+    -0.656059,
+    0.75471,
+    0.0
+   ],
+   [
+    -0.75471,
+    -0.656059,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "tube_optics",
+  "qty": 1,
+  "follows": "rail",
+  "setup": "10x",
+  "explode": [
+   -29.5,
+   86.0,
+   -150
+  ]
+ },
+ {
+  "id": "ring_light_screw_3",
+  "name": "Thumbscrew",
+  "file": "cad/rig/thumbscrew.stl",
+  "kind": "existing",
+  "color": "#c9ccd1",
+  "metal": 0.9,
+  "rough": 0.3,
+  "pos": [
+   0.0,
+   0.0,
+   161.0
+  ],
+  "rot": [
+   [
+    0.981627,
+    0.190809,
+    0.0
+   ],
+   [
+    -0.190809,
+    0.981627,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "tube_optics",
+  "qty": 1,
+  "follows": "rail",
+  "setup": "10x",
+  "explode": [
+   44.2,
+   111.4,
+   -150
+  ]
+ },
+ {
+  "id": "mpe_body",
+  "name": "Canon MP-E 65 mm, fixed part",
+  "file": "cad/rig/mpe_body.stl",
+  "kind": "existing",
+  "color": "#1b1c1f",
+  "metal": 0.3,
+  "rough": 0.5,
+  "pos": [
+   0.0,
+   15.3,
+   371.5
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "mpe_optics",
+  "qty": 1,
+  "follows": "rail",
+  "setup": "mpe",
+  "explode": [
+   0,
+   150,
+   0
+  ]
+ },
+ {
+  "id": "mpe_collar",
+  "name": "Lens collar with foot",
+  "file": "cad/rig/mpe_collar.stl",
+  "kind": "existing",
+  "color": "#1b1c1f",
+  "metal": 0.4,
+  "rough": 0.5,
+  "pos": [
+   0.0,
+   15.3,
+   371.5
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "mpe_optics",
+  "qty": 1,
+  "follows": "rail",
+  "setup": "mpe",
+  "explode": [
+   0,
+   150,
+   0
+  ]
+ },
+ {
+  "id": "mpe_collar_knob",
+  "name": "Collar knob",
+  "file": "cad/rig/mpe_collar_knob.stl",
+  "kind": "existing",
+  "color": "#101113",
+  "metal": 0.2,
+  "rough": 0.6,
+  "pos": [
+   0.0,
+   15.3,
+   343.7
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "mpe_optics",
+  "qty": 1,
+  "follows": "rail",
+  "setup": "mpe",
+  "explode": [
+   0,
+   150,
+   0
+  ]
+ },
+ {
+  "id": "mpe_ring_2x",
+  "name": "Magnification ring at 2x",
+  "file": "cad/rig/mpe_ring_2x.stl",
+  "kind": "existing",
+  "color": "#1b1c1f",
+  "metal": 0.2,
+  "rough": 0.6,
+  "pos": [
+   0.0,
+   15.3,
+   371.5
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "mpe_optics",
+  "qty": 1,
+  "follows": "rail",
+  "setup": "mpe",
+  "explode": [
+   0,
+   150,
+   0
+  ],
+  "variant": "mpe_2x"
+ },
+ {
+  "id": "mpe_barrel_2x",
+  "name": "Front barrel at 2x",
+  "file": "cad/rig/mpe_barrel_2x.stl",
+  "kind": "existing",
+  "color": "#1b1c1f",
+  "metal": 0.3,
+  "rough": 0.5,
+  "pos": [
+   0.0,
+   15.3,
+   371.5
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "mpe_optics",
+  "qty": 1,
+  "follows": "rail",
+  "setup": "mpe",
+  "explode": [
+   0,
+   150,
+   0
+  ],
+  "variant": "mpe_2x"
+ },
+ {
+  "id": "mpe_glass_2x",
+  "name": "Front glass",
+  "file": "cad/rig/mpe_glass_2x.stl",
+  "kind": "existing",
+  "color": "#7f9fc0",
+  "metal": 0.1,
+  "rough": 0.05,
+  "pos": [
+   0.0,
+   15.3,
+   371.5
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "mpe_optics",
+  "qty": 1,
+  "follows": "rail",
+  "setup": "mpe",
+  "explode": [
+   0,
+   150,
+   0
+  ],
+  "variant": "mpe_2x"
+ },
+ {
+  "id": "mpe_ring_5x",
+  "name": "Magnification ring at 5x",
+  "file": "cad/rig/mpe_ring_5x.stl",
+  "kind": "existing",
+  "color": "#1b1c1f",
+  "metal": 0.2,
+  "rough": 0.6,
+  "pos": [
+   0.0,
+   15.3,
+   371.5
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "mpe_optics",
+  "qty": 1,
+  "follows": "rail",
+  "setup": "mpe",
+  "explode": [
+   0,
+   150,
+   0
+  ],
+  "variant": "mpe_5x"
+ },
+ {
+  "id": "mpe_barrel_5x",
+  "name": "Front barrel at 5x",
+  "file": "cad/rig/mpe_barrel_5x.stl",
+  "kind": "existing",
+  "color": "#1b1c1f",
+  "metal": 0.3,
+  "rough": 0.5,
+  "pos": [
+   0.0,
+   15.3,
+   371.5
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "mpe_optics",
+  "qty": 1,
+  "follows": "rail",
+  "setup": "mpe",
+  "explode": [
+   0,
+   150,
+   0
+  ],
+  "variant": "mpe_5x"
+ },
+ {
+  "id": "mpe_glass_5x",
+  "name": "Front glass",
+  "file": "cad/rig/mpe_glass_5x.stl",
+  "kind": "existing",
+  "color": "#7f9fc0",
+  "metal": 0.1,
+  "rough": 0.05,
+  "pos": [
+   0.0,
+   15.3,
+   371.5
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "mpe_optics",
+  "qty": 1,
+  "follows": "rail",
+  "setup": "mpe",
+  "explode": [
+   0,
+   150,
+   0
+  ],
+  "variant": "mpe_5x"
+ },
+ {
+  "id": "camera_body",
+  "name": "Canon EOS 80D",
+  "file": "cad/rig/camera_body.stl",
+  "kind": "existing",
+  "color": "#1a1b1d",
+  "metal": 0.1,
+  "rough": 0.65,
+  "pos": [
+   0.0,
+   0.0,
+   386.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "camera",
+  "qty": 1,
+  "follows": "rail",
+  "setup": "10x",
+  "explode": [
+   0,
+   0,
+   160
+  ]
+ },
+ {
+  "id": "camera_body_mpe",
+  "name": "Canon EOS 80D",
+  "file": "cad/rig/camera_body.stl",
+  "kind": "existing",
+  "color": "#1a1b1d",
+  "metal": 0.1,
+  "rough": 0.65,
+  "pos": [
+   0.0,
+   15.3,
+   371.5
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "camera",
+  "qty": 1,
+  "follows": "rail",
+  "setup": "mpe",
+  "explode": [
+   0,
+   150,
+   160
+  ]
+ },
+ {
+  "id": "camera_mount_ring",
+  "name": "Camera bayonet",
+  "file": "cad/rig/camera_mount_ring.stl",
+  "kind": "existing",
+  "color": "#c9ccd1",
+  "metal": 0.9,
+  "rough": 0.3,
+  "pos": [
+   0.0,
+   0.0,
+   386.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "camera",
+  "qty": 1,
+  "follows": "rail",
+  "setup": "10x",
+  "explode": [
+   0,
+   0,
+   160
+  ]
+ },
+ {
+  "id": "camera_mount_ring_mpe",
+  "name": "Camera bayonet",
+  "file": "cad/rig/camera_mount_ring.stl",
+  "kind": "existing",
+  "color": "#c9ccd1",
+  "metal": 0.9,
+  "rough": 0.3,
+  "pos": [
+   0.0,
+   15.3,
+   371.5
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "camera",
+  "qty": 1,
+  "follows": "rail",
+  "setup": "mpe",
+  "explode": [
+   0,
+   150,
+   160
+  ]
+ },
+ {
+  "id": "camera_sensor",
+  "name": "Sensor, 22.3 x 14.9",
+  "file": "cad/rig/camera_sensor.stl",
+  "kind": "existing",
+  "color": "#3d5a52",
+  "metal": 0.6,
+  "rough": 0.2,
+  "pos": [
+   0.0,
+   0.0,
+   386.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "camera",
+  "qty": 1,
+  "follows": "rail",
+  "setup": "10x",
+  "explode": [
+   0,
+   0,
+   160
+  ]
+ },
+ {
+  "id": "camera_sensor_mpe",
+  "name": "Sensor, 22.3 x 14.9",
+  "file": "cad/rig/camera_sensor.stl",
+  "kind": "existing",
+  "color": "#3d5a52",
+  "metal": 0.6,
+  "rough": 0.2,
+  "pos": [
+   0.0,
+   15.3,
+   371.5
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "camera",
+  "qty": 1,
+  "follows": "rail",
+  "setup": "mpe",
+  "explode": [
+   0,
+   150,
+   160
+  ]
+ },
+ {
+  "id": "camera_screen",
+  "name": "Rear screen",
+  "file": "cad/rig/camera_screen.stl",
+  "kind": "existing",
+  "color": "#0c0e12",
+  "metal": 0.2,
+  "rough": 0.15,
+  "pos": [
+   0.0,
+   0.0,
+   386.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "camera",
+  "qty": 1,
+  "follows": "rail",
+  "setup": "10x",
+  "explode": [
+   0,
+   0,
+   160
+  ]
+ },
+ {
+  "id": "camera_screen_mpe",
+  "name": "Rear screen",
+  "file": "cad/rig/camera_screen.stl",
+  "kind": "existing",
+  "color": "#0c0e12",
+  "metal": 0.2,
+  "rough": 0.15,
+  "pos": [
+   0.0,
+   15.3,
+   371.5
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "camera",
+  "qty": 1,
+  "follows": "rail",
+  "setup": "mpe",
+  "explode": [
+   0,
+   150,
+   160
+  ]
+ },
+ {
+  "id": "camera_controls",
+  "name": "Dials and top display",
+  "file": "cad/rig/camera_controls.stl",
+  "kind": "existing",
+  "color": "#33363b",
+  "metal": 0.3,
+  "rough": 0.4,
+  "pos": [
+   0.0,
+   0.0,
+   386.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "camera",
+  "qty": 1,
+  "follows": "rail",
+  "setup": "10x",
+  "explode": [
+   0,
+   0,
+   160
+  ]
+ },
+ {
+  "id": "camera_controls_mpe",
+  "name": "Dials and top display",
+  "file": "cad/rig/camera_controls.stl",
+  "kind": "existing",
+  "color": "#33363b",
+  "metal": 0.3,
+  "rough": 0.4,
+  "pos": [
+   0.0,
+   15.3,
+   371.5
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "camera",
+  "qty": 1,
+  "follows": "rail",
+  "setup": "mpe",
+  "explode": [
+   0,
+   150,
+   160
+  ]
+ },
+ {
+  "id": "camera_hot_shoe",
+  "name": "Hot shoe",
+  "file": "cad/rig/camera_hot_shoe.stl",
+  "kind": "existing",
+  "color": "#c9ccd1",
+  "metal": 0.9,
+  "rough": 0.35,
+  "pos": [
+   0.0,
+   0.0,
+   386.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "camera",
+  "qty": 1,
+  "follows": "rail",
+  "setup": "10x",
+  "explode": [
+   0,
+   0,
+   160
+  ]
+ },
+ {
+  "id": "camera_hot_shoe_mpe",
+  "name": "Hot shoe",
+  "file": "cad/rig/camera_hot_shoe.stl",
+  "kind": "existing",
+  "color": "#c9ccd1",
+  "metal": 0.9,
+  "rough": 0.35,
+  "pos": [
+   0.0,
+   15.3,
+   371.5
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "camera",
+  "qty": 1,
+  "follows": "rail",
+  "setup": "mpe",
+  "explode": [
+   0,
+   150,
+   160
+  ]
+ },
+ {
+  "id": "slider_lower_rail",
+  "name": "Lower rail",
+  "file": "cad/rig/slider_lower_rail.stl",
+  "kind": "existing",
+  "color": "#1b1c1f",
+  "metal": 0.6,
+  "rough": 0.5,
+  "pos": [
+   -115.0,
+   2.1,
+   19.8
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "slider_old",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": [
+   0,
+   260,
+   0
+  ]
+ },
+ {
+  "id": "slider_lower_end_1",
+  "name": "Rail end plate",
+  "file": "cad/rig/slider_end_plate.stl",
+  "kind": "existing",
+  "color": "#1b1c1f",
+  "metal": 0.6,
+  "rough": 0.5,
+  "pos": [
+   -115.0,
+   2.1,
+   19.8
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "slider_old",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": [
+   0,
+   260,
+   0
+  ]
+ },
+ {
+  "id": "slider_lower_end_1_screw_1",
+  "name": "End plate screw",
+  "file": "cad/rig/slider_end_screw.stl",
+  "kind": "existing",
+  "color": "#c9ccd1",
+  "metal": 0.9,
+  "rough": 0.3,
+  "pos": [
+   -115.0,
+   14.5,
+   24.8
+  ],
+  "rot": [
+   [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "group": "slider_old",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": [
+   0,
+   260,
+   0
+  ]
+ },
+ {
+  "id": "slider_lower_end_1_screw_2",
+  "name": "End plate screw",
+  "file": "cad/rig/slider_end_screw.stl",
+  "kind": "existing",
+  "color": "#c9ccd1",
+  "metal": 0.9,
+  "rough": 0.3,
+  "pos": [
+   -115.0,
+   -10.3,
+   24.8
+  ],
+  "rot": [
+   [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "group": "slider_old",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": [
+   0,
+   260,
+   0
+  ]
+ },
+ {
+  "id": "slider_lower_end_2",
+  "name": "Rail end plate",
+  "file": "cad/rig/slider_end_plate.stl",
+  "kind": "existing",
+  "color": "#1b1c1f",
+  "metal": 0.6,
+  "rough": 0.5,
+  "pos": [
+   45.0,
+   2.1,
+   19.8
+  ],
+  "rot": [
+   [
+    -1.0,
+    -0.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "slider_old",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": [
+   0,
+   260,
+   0
+  ]
+ },
+ {
+  "id": "slider_lower_end_2_screw_1",
+  "name": "End plate screw",
+  "file": "cad/rig/slider_end_screw.stl",
+  "kind": "existing",
+  "color": "#c9ccd1",
+  "metal": 0.9,
+  "rough": 0.3,
+  "pos": [
+   45.0,
+   -10.3,
+   24.8
+  ],
+  "rot": [
+   [
+    0.0,
+    -0.0,
+    1.0
+   ],
+   [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "group": "slider_old",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": [
+   0,
+   260,
+   0
+  ]
+ },
+ {
+  "id": "slider_lower_end_2_screw_2",
+  "name": "End plate screw",
+  "file": "cad/rig/slider_end_screw.stl",
+  "kind": "existing",
+  "color": "#c9ccd1",
+  "metal": 0.9,
+  "rough": 0.3,
+  "pos": [
+   45.0,
+   14.5,
+   24.8
+  ],
+  "rot": [
+   [
+    0.0,
+    -0.0,
+    1.0
+   ],
+   [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "group": "slider_old",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": [
+   0,
+   260,
+   0
+  ]
+ },
+ {
+  "id": "slider_upper_rail",
+  "name": "Upper rail",
+  "file": "cad/rig/slider_upper_rail.stl",
+  "kind": "existing",
+  "color": "#1b1c1f",
+  "metal": 0.6,
+  "rough": 0.5,
+  "pos": [
+   17.5,
+   75.5,
+   50.0
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "slider_old",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": [
+   0,
+   260,
+   0
+  ]
+ },
+ {
+  "id": "slider_upper_end_1",
+  "name": "Rail end plate",
+  "file": "cad/rig/slider_end_plate.stl",
+  "kind": "existing",
+  "color": "#1b1c1f",
+  "metal": 0.6,
+  "rough": 0.5,
+  "pos": [
+   17.5,
+   75.5,
+   50.0
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "slider_old",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": [
+   0,
+   260,
+   0
+  ]
+ },
+ {
+  "id": "slider_upper_end_1_screw_1",
+  "name": "End plate screw",
+  "file": "cad/rig/slider_end_screw.stl",
+  "kind": "existing",
+  "color": "#c9ccd1",
+  "metal": 0.9,
+  "rough": 0.3,
+  "pos": [
+   29.9,
+   75.5,
+   55.0
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "group": "slider_old",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": [
+   0,
+   260,
+   0
+  ]
+ },
+ {
+  "id": "slider_upper_end_1_screw_2",
+  "name": "End plate screw",
+  "file": "cad/rig/slider_end_screw.stl",
+  "kind": "existing",
+  "color": "#c9ccd1",
+  "metal": 0.9,
+  "rough": 0.3,
+  "pos": [
+   5.1,
+   75.5,
+   55.0
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "group": "slider_old",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": [
+   0,
+   260,
+   0
+  ]
+ },
+ {
+  "id": "slider_upper_end_2",
+  "name": "Rail end plate",
+  "file": "cad/rig/slider_end_plate.stl",
+  "kind": "existing",
+  "color": "#1b1c1f",
+  "metal": 0.6,
+  "rough": 0.5,
+  "pos": [
+   17.5,
+   -84.5,
+   50.0
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "slider_old",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": [
+   0,
+   260,
+   0
+  ]
+ },
+ {
+  "id": "slider_upper_end_2_screw_1",
+  "name": "End plate screw",
+  "file": "cad/rig/slider_end_screw.stl",
+  "kind": "existing",
+  "color": "#c9ccd1",
+  "metal": 0.9,
+  "rough": 0.3,
+  "pos": [
+   5.1,
+   -84.5,
+   55.0
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "group": "slider_old",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": [
+   0,
+   260,
+   0
+  ]
+ },
+ {
+  "id": "slider_upper_end_2_screw_2",
+  "name": "End plate screw",
+  "file": "cad/rig/slider_end_screw.stl",
+  "kind": "existing",
+  "color": "#c9ccd1",
+  "metal": 0.9,
+  "rough": 0.3,
+  "pos": [
+   29.9,
+   -84.5,
+   55.0
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "group": "slider_old",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": [
+   0,
+   260,
+   0
+  ]
+ },
+ {
+  "id": "slider_lower_scale",
+  "name": "Scale, lower rail",
+  "file": "cad/rig/scale_100.stl",
+  "kind": "existing",
+  "color": "#d8dadd",
+  "metal": 0,
+  "rough": 0.8,
+  "pos": [
+   -115.0,
+   2.1,
+   31.41
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "slider_old",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": [
+   0,
+   260,
+   0
+  ]
+ },
+ {
+  "id": "slider_upper_scale_1",
+  "name": "Scale, upper rail",
+  "file": "cad/rig/scale_50.stl",
+  "kind": "existing",
+  "color": "#d8dadd",
+  "metal": 0,
+  "rough": 0.8,
+  "pos": [
+   17.5,
+   21.5,
+   62.31
+  ],
+  "rot": [
+   [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "slider_old",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": [
+   0,
+   260,
+   0
+  ]
+ },
+ {
+  "id": "slider_upper_scale_2",
+  "name": "Scale, upper rail",
+  "file": "cad/rig/scale_50.stl",
+  "kind": "existing",
+  "color": "#d8dadd",
+  "metal": 0,
+  "rough": 0.8,
+  "pos": [
+   17.5,
+   -30.5,
+   62.31
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "slider_old",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": [
+   0,
+   260,
+   0
+  ]
+ },
+ {
+  "id": "slider_base_block",
+  "name": "Slider base block",
+  "file": "cad/rig/slider_base_block.stl",
+  "kind": "existing",
+  "color": "#1b1c1f",
+  "metal": 0.6,
+  "rough": 0.5,
+  "pos": [
+   0.0,
+   2.15,
+   0.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "slider_old",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": [
+   0,
+   260,
+   0
+  ]
+ },
+ {
+  "id": "slider_mount_screw",
+  "name": "1/4 inch screw through the base slot",
+  "file": "cad/rig/slider_mount_screw.stl",
+  "kind": "existing",
+  "color": "#c9ccd1",
+  "metal": 0.9,
+  "rough": 0.3,
+  "pos": [
+   0.0,
+   0.0,
+   -8.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "slider_old",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": [
+   0,
+   0,
+   -40
+  ]
+ },
+ {
+  "id": "slider_middle_block",
+  "name": "Slider middle block",
+  "file": "cad/rig/slider_middle_block.stl",
+  "kind": "existing",
+  "color": "#1b1c1f",
+  "metal": 0.6,
+  "rough": 0.5,
+  "pos": [
+   17.5,
+   1.75,
+   31.4
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "slider_old",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": [
+   0,
+   260,
+   0
+  ]
+ },
+ {
+  "id": "slider_top",
+  "name": "Slider top plate on its arch",
+  "file": "cad/rig/slider_top.stl",
+  "kind": "existing",
+  "color": "#1b1c1f",
+  "metal": 0.6,
+  "rough": 0.5,
+  "pos": [
+   17.5,
+   -5.0,
+   62.45
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "slider_old",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": [
+   0,
+   260,
+   0
+  ]
+ },
+ {
+  "id": "slider_rubber",
+  "name": "Rubber pad",
+  "file": "cad/rig/slider_rubber.stl",
+  "kind": "existing",
+  "color": "#111214",
+  "metal": 0,
+  "rough": 0.95,
+  "pos": [
+   0.0,
+   0.0,
+   88.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "slider_old",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": [
+   0,
+   260,
+   0
+  ]
+ },
+ {
+  "id": "slider_hand_wheel",
+  "name": "Hand wheel for the camera screw",
+  "file": "cad/rig/slider_hand_wheel.stl",
+  "kind": "existing",
+  "color": "#17181b",
+  "metal": 0.1,
+  "rough": 0.5,
+  "pos": [
+   -19.0,
+   -5.0,
+   63.9
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "slider_old",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": [
+   0,
+   260,
+   0
+  ]
+ },
+ {
+  "id": "slider_knob_x",
+  "name": "Knob, sideways travel",
+  "file": "cad/rig/slider_knob.stl",
+  "kind": "existing",
+  "color": "#17181b",
+  "metal": 0.2,
+  "rough": 0.6,
+  "pos": [
+   0.0,
+   31.3,
+   18.0
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "group": "slider_old",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": [
+   0,
+   260,
+   0
+  ]
+ },
+ {
+  "id": "slider_knob_y",
+  "name": "Knob, front to back travel",
+  "file": "cad/rig/slider_knob_small.stl",
+  "kind": "existing",
+  "color": "#17181b",
+  "metal": 0.2,
+  "rough": 0.6,
+  "pos": [
+   47.0,
+   2.0,
+   44.0
+  ],
+  "rot": [
+   [
+    0.0,
+    -0.0,
+    1.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "group": "slider_old",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": [
+   0,
+   260,
+   0
+  ]
+ },
+ {
+  "id": "slider_lock_x",
+  "name": "Lock, sideways travel",
+  "file": "cad/rig/slider_lock.stl",
+  "kind": "existing",
+  "color": "#17181b",
+  "metal": 0.2,
+  "rough": 0.5,
+  "pos": [
+   0.0,
+   -27.0,
+   25.0
+  ],
+  "rot": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "group": "slider_old",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": [
+   0,
+   260,
+   0
+  ]
+ },
+ {
+  "id": "slider_lock_y",
+  "name": "Lock, front to back travel",
+  "file": "cad/rig/slider_lock.stl",
+  "kind": "existing",
+  "color": "#17181b",
+  "metal": 0.2,
+  "rough": 0.5,
+  "pos": [
+   -12.0,
+   5.0,
+   53.0
+  ],
+  "rot": [
+   [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "group": "slider_old",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": [
+   0,
+   260,
+   0
+  ]
+ },
+ {
+  "id": "qsfp_shell",
+  "name": "Opened 100G QSFP28, bottom shell",
+  "file": "cad/rig/qsfp_shell.stl",
+  "kind": "existing",
+  "color": "#c4c0b6",
+  "metal": 0.95,
+  "rough": 0.35,
+  "pos": [
+   14.3,
+   -2.0,
+   91.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "module",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": [
+   0,
+   260,
+   60
+  ],
+  "variant": "qsfp28"
+ },
+ {
+  "id": "qsfp_board",
+  "name": "Circuit board",
+  "file": "cad/rig/qsfp_board.stl",
+  "kind": "existing",
+  "color": "#3c5a45",
+  "metal": 0.1,
+  "rough": 0.5,
+  "pos": [
+   14.3,
+   -2.0,
+   91.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "module",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": [
+   0,
+   260,
+   60
+  ],
+  "variant": "qsfp28"
+ },
+ {
+  "id": "qsfp_pads",
+  "name": "Card edge contacts",
+  "file": "cad/rig/qsfp_pads.stl",
+  "kind": "existing",
+  "color": "#d9a441",
+  "metal": 1,
+  "rough": 0.25,
+  "pos": [
+   14.3,
+   -2.0,
+   91.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "module",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": [
+   0,
+   260,
+   60
+  ],
+  "variant": "qsfp28"
+ },
+ {
+  "id": "qsfp_chips",
+  "name": "Chips",
+  "file": "cad/rig/qsfp_chips.stl",
+  "kind": "existing",
+  "color": "#8ea2bd",
+  "metal": 0.4,
+  "rough": 0.25,
+  "pos": [
+   14.3,
+   -2.0,
+   91.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "module",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": [
+   0,
+   260,
+   60
+  ],
+  "variant": "qsfp28"
+ },
+ {
+  "id": "qsfp_small_parts",
+  "name": "Small parts",
+  "file": "cad/rig/qsfp_small_parts.stl",
+  "kind": "existing",
+  "color": "#a5937a",
+  "metal": 0.2,
+  "rough": 0.5,
+  "pos": [
+   14.3,
+   -2.0,
+   91.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "module",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": [
+   0,
+   260,
+   60
+  ],
+  "variant": "qsfp28"
+ },
+ {
+  "id": "qsfp_optics_ring",
+  "name": "Fiber guide ring",
+  "file": "cad/rig/qsfp_optics_ring.stl",
+  "kind": "existing",
+  "color": "#dfeef0",
+  "metal": 0,
+  "rough": 0.2,
+  "pos": [
+   -28.2,
+   -2.0,
+   95.55
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "module",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": [
+   0,
+   260,
+   60
+  ],
+  "variant": "qsfp28"
+ },
+ {
+  "id": "qsfp_optics",
+  "name": "Laser and receiver optics",
+  "file": "cad/rig/qsfp_optics.stl",
+  "kind": "existing",
+  "color": "#c7b98a",
+  "metal": 0.6,
+  "rough": 0.3,
+  "pos": [
+   14.3,
+   -2.0,
+   91.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "module",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": [
+   0,
+   260,
+   60
+  ],
+  "variant": "qsfp28"
+ },
+ {
+  "id": "osfp_shell",
+  "name": "OSFP module",
+  "file": "cad/rig/osfp_shell.stl",
+  "kind": "existing",
+  "color": "#b4b7bb",
+  "metal": 0.9,
+  "rough": 0.35,
+  "pos": [
+   32.3,
+   -2.0,
+   91.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "module",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": [
+   0,
+   260,
+   60
+  ],
+  "variant": "osfp"
+ },
+ {
+  "id": "osfp_board",
+  "name": "Card edge",
+  "file": "cad/rig/osfp_board.stl",
+  "kind": "existing",
+  "color": "#2f6b52",
+  "metal": 0.1,
+  "rough": 0.5,
+  "pos": [
+   32.3,
+   -2.0,
+   91.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "module",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": [
+   0,
+   260,
+   60
+  ],
+  "variant": "osfp"
+ },
+ {
+  "id": "osfp_pads",
+  "name": "Card edge contacts",
+  "file": "cad/rig/osfp_pads.stl",
+  "kind": "existing",
+  "color": "#d9a441",
+  "metal": 1,
+  "rough": 0.25,
+  "pos": [
+   32.3,
+   -2.0,
+   91.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "module",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": [
+   0,
+   260,
+   60
+  ],
+  "variant": "osfp"
+ },
+ {
+  "id": "osfp_tab",
+  "name": "Pull tab",
+  "file": "cad/rig/osfp_tab.stl",
+  "kind": "existing",
+  "color": "#2a5fa8",
+  "metal": 0,
+  "rough": 0.7,
+  "pos": [
+   32.3,
+   -2.0,
+   91.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "module",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": [
+   0,
+   260,
+   60
+  ],
+  "variant": "osfp"
+ },
+ {
+  "id": "control_box",
+  "name": "Rail control box",
+  "file": "cad/rig/control_box.stl",
+  "kind": "existing",
+  "color": "#aeb1b5",
+  "metal": 0.8,
+  "rough": 0.4,
+  "pos": [
+   -41.0,
+   -229.0,
+   -30.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "electronics",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "box_motor_plug",
+  "name": "Motor plug",
+  "file": "cad/rig/box_motor_plug.stl",
+  "kind": "existing",
+  "color": "#c9ccd1",
+  "metal": 0.9,
+  "rough": 0.25,
+  "pos": [
+   -41.0,
+   -257.0,
+   -17.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "electronics",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "box_shutter_jack",
+  "name": "Shutter jack 3.5 mm",
+  "file": "cad/rig/box_shutter_jack.stl",
+  "kind": "existing",
+  "color": "#c9a34e",
+  "metal": 1,
+  "rough": 0.3,
+  "pos": [
+   -41.0,
+   -241.0,
+   -17.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "electronics",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": null
+ },
+ {
+  "id": "motor_cable",
+  "name": "Motor cable",
+  "file": "cad/rig/motor_cable.stl",
+  "kind": "existing",
+  "color": "#121314",
+  "metal": 0,
+  "rough": 0.75,
+  "pos": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "electronics",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": null,
+  "pose": "reclamped"
+ },
+ {
+  "id": "motor_cable_photo",
+  "name": "Motor cable",
+  "file": "cad/rig/motor_cable_photo.stl",
+  "kind": "existing",
+  "color": "#121314",
+  "metal": 0,
+  "rough": 0.75,
+  "pos": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "group": "electronics",
+  "qty": 1,
+  "follows": null,
+  "setup": "both",
+  "explode": null,
+  "pose": "photographed"
+ }
+]
