@@ -38,7 +38,7 @@ One UART for all four drivers: GPIO 8 TX through 100 ohm + 1 kohm, GPIO 9 RX thr
 - **The switch itself:** Omron gives a minimum load of 5 V DC, 160 mA for the SS-5 models and 5 V DC, 1 mA for SS-01 [8]. 10 kohm at 3.3 V is 0.33 mA, 4.7 kohm is 0.70 mA. SS-5GL is therefore outside its rated use in **both** versions, the Tic's logic inputs included; silver contacts can read open after some time. With NC wiring that fails toward "at the limit", at the turn switch too. Fix: buy SS-01GL (same case and lever family, gold contacts), and on the own board use 2.2 kohm to 3.3 V (1.5 mA, calculated).
 
 ### Add on the own board, without moving any pin above
-- 24 V sense: divider from the 24 V after the fuse to GPIO 29 (ADC), for example 100 kohm over 10 kohm (24 V gives 2.18 V, 35 V gives 3.18 V). The SKR Pico has no such input; there the firmware can only ask the drivers. The firmware needs a board setting for this.
+- 24 V sense: divider from the 24 V after the fuse to GPIO 29 (ADC), for example 100 kohm over 10 kohm (built with 10 over 1 kohm since 2026-12-31, DevLog-016) (24 V gives 2.18 V, 35 V gives 3.18 V). The SKR Pico has no such input; there the firmware can only ask the drivers. The firmware needs a board setting for this.
 - Fuse about 3 A in place of the 20 A of the SKR, and real reverse protection (section 2).
 - Leave out fans, heaters, laser, color LED.
 
@@ -81,7 +81,7 @@ Start with the "same" values. There is about 40 percent more torque in reserve f
 - That a driver without 24 V stays silent on the UART follows from its supply, not from a sentence in the datasheet: bench test.
 - Set the "USB Power" jumper. Otherwise the USB port disappears together with the 24 V. BIGTREETECH advises removing it when 24 V is present [3]; the diode in the schematic makes leaving it safe (our reading, check on the bench).
 
-**Motor plug order.** The drawings give, from the left, 2B 1B 1A 2A, with 1A/1B one coil and 2A/2B the other: one coil on the two middle pins, one on the two outer. That is unusual. Check with the first motor before making four cables.
+**Motor plug order.** Corrected 2026-12-31 (DevLog-016): the drawings print, from the left, 2B 1B 1A 2A, which means B2 B1 A1 A2. The letter is the coil: pins 1+2 are coil A, 3+4 coil B. Check with the first motor before making four cables.
 
 ## 3. Firmware
 

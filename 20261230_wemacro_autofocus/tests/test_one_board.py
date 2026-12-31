@@ -48,13 +48,13 @@ def stand_on(board, cfg, tilt=20, turn=100):
     return st.Stand(*axes, cfg, lambda m: None)
 
 
-def ready(board, axis="x", speed=4000, ramp=8000, ma=380):
+def ready(board, axis="x", speed=4000, ramp=8000, ma=None):
     """One bare axis, energized, without stage.py."""
     m = ob.Motor(ob.Board(board, board.name), axis, "normal", 4000 * 10_000, 200 * 10_000, 500)
     m.set_target_velocity(0)
     m.set_max_speed(speed * 10_000)
     m.set_max_acceleration(ramp * 100)
-    m._do("current", ma)
+    m._do("current", ma or (245 if axis == "turn" else 380))
     m.energize()
     m.exit_safe_start()
     return m
@@ -656,10 +656,11 @@ def test_current_in_rms(board, tic_ma, setting):
     m.set_current_limit(xy.current_code(tic_ma))
     assert board.lib.sim_register(X, 0x10) == setting << 8 | setting
     with pytest.raises(ob.BoardError, match="over the limit of this motor"):
-        m._do("current", 641)
+        m._do("current", 451)
     turn = ob.Motor(m.board, "turn", "normal", 1, 1, 1)
+    turn._do("current", 250)
     with pytest.raises(ob.BoardError, match="over the limit of this motor"):
-        turn.set_current_limit(xy.current_code(634))
+        turn._do("current", 251)
 
 
 def test_reversed_axis(board):

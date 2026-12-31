@@ -5,7 +5,7 @@
       "Application": "Pcbnew",
       "Version": "10.0.9"
     },
-    "CreationDate": "2026-12-31T00:16:21-08:00"
+    "CreationDate": "2026-12-31T10:02:18-08:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
@@ -108,7 +108,7 @@
     },
     {
       "Type": "SolderMask",
-      "Thickness": 0.01,
+      "Thickness": 0.0152,
       "Name": "Top Solder Mask"
     },
     {
@@ -118,32 +118,32 @@
     },
     {
       "Type": "Dielectric",
-      "Thickness": 0.48,
-      "Material": "FR4",
+      "Thickness": 0.2104,
+      "Material": "7628",
       "Name": "F.Cu/GND_plane",
       "Notes": "Type: dielectric layer 1 (from F.Cu to GND_plane)"
     },
     {
       "Type": "Copper",
-      "Thickness": 0.035,
+      "Thickness": 0.0152,
       "Name": "GND_plane"
     },
     {
       "Type": "Dielectric",
-      "Thickness": 0.48,
+      "Thickness": 1.065,
       "Material": "FR4",
       "Name": "GND_plane/Power_plane",
       "Notes": "Type: dielectric layer 2 (from GND_plane to Power_plane)"
     },
     {
       "Type": "Copper",
-      "Thickness": 0.035,
+      "Thickness": 0.0152,
       "Name": "Power_plane"
     },
     {
       "Type": "Dielectric",
-      "Thickness": 0.48,
-      "Material": "FR4",
+      "Thickness": 0.2104,
+      "Material": "7628",
       "Name": "Power_plane/B.Cu",
       "Notes": "Type: dielectric layer 3 (from Power_plane to B.Cu)"
     },
@@ -154,7 +154,7 @@
     },
     {
       "Type": "SolderMask",
-      "Thickness": 0.01,
+      "Thickness": 0.0152,
       "Name": "Bottom Solder Mask"
     },
     {

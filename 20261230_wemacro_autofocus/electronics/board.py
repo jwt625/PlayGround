@@ -48,7 +48,6 @@ LIB = {
     "r2k2":  ("2.2k", "C4190", "Resistor_SMD:R_0603_1608Metric"),
     "r5k1":  ("5.1k", "C23186", "Resistor_SMD:R_0603_1608Metric"),
     "r10k":  ("10k", "C25804", "Resistor_SMD:R_0603_1608Metric"),
-    "r100k": ("100k", "C25803", "Resistor_SMD:R_0603_1608Metric"),
     "swd":   ("Debug pins, not fitted", "", "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"),
     "tp":    ("Test pad", "", "TestPoint:TestPoint_Pad_D1.5mm"),
 }
@@ -108,19 +107,20 @@ add("J", "term", ("24V_IN", G), (81.3, 3.5), 90, "J1", "24 V supply after the ha
 add("F", "ptc", ("24V_IN", "24V_F"), (79.5, 15.0))
 add("D", "ss54", {"A": "24V_F", "K": VM}, (79.5, 19.8))
 add("D", "tvs", {"K": VM, "A": G}, (70.0, 20.0))
-add("R", "r100k", ("24V_F", "SENSE24"), (66.0, 14.5), 90)
-add("R", "r10k", ("SENSE24", G), (67.7, 14.5), 90)
-add("C", "c100n", ("SENSE24", G), (69.4, 14.5), 90)
+# 24 V sense, 11 to 1: low resistance, so that the leakage of the warm D4 does not pull it down. 24 V: 2.2 mA, 48 mW in R1 (part: 100 mW), 0.9 ms
+add("R", "r10k", ("24V_F", "SENSE24"), (66.0, 14.5), 90)
+add("R", "r1k", ("SENSE24", G), (67.7, 14.5), 90)
+add("C", "c1u", ("SENSE24", G), (69.4, 14.5), 90)
 add("R", "r10k", ("24V_F", "LED24"), (71.5, 14.5), 90)
 add("D", "led", {"A": "LED24", "K": G}, (73.2, 14.5), 90, note="24 V")
 add("D", "clamp", {"A": G, "K": "SENSE24"}, (62.3, 15.0), 90, note="reversed wires")
 add("D", "clamp", {"A": G, "K": "LED24"}, (59.5, 15.0), 90, note="reversed wires")
 gpio[29] = "SENSE24"                                                     # taken before D1: falls at once when the hand switch opens
 # 24 V to 5 V, joined with USB 5 V through two diodes, then 3.3 V
-add("U", "dcdc", {"VIN": VM, "GND": G, "VOUT": "+5V_B"}, (69.5, 26.0))
+add("U", "dcdc", {"VIN": VM, "GND": G, "VOUT": "+5V_B"}, (69.5, 26.6))
 add("C", "c10u50", (VM, G), (64.6, 27.0), 90)
 add("C", "c22u", ("+5V_B", G), (75.6, 22.7))
-add("D", "ss14", {"A": "+5V_B", "K": "+5V"}, (72.0, 35.0))
+add("D", "ss14", {"A": "+5V_B", "K": "+5V"}, (73.0, 35.4))
 add("D", "ss14", {"A": "VBUS", "K": "+5V"}, (68.0, 46.0), 90)
 add("C", "c4u7", ("+5V", G), (63.0, 40.6))
 add("U", "ldo", {"VIN": "+5V", "VSS": G, "CE": "+5V", "NC": None, "VOUT": V3}, (63.0, 43.7))
@@ -148,7 +148,8 @@ for name, x, step, dir_, en, ms1, ms2 in AXES:
                      "CPO": a("CPO"), "CPI": a("CPI"), "VCP": a("VCP"), "5VOUT": a("5V"), "MS1_AD0": ms1, "MS2_AD1": ms2, "PDN_UART": "UART",
                      "BRA": a("BRA"), "BRB": a("BRB"), "VS": VM, "VCC_IO": V3, "SPREAD": G, "STDBY": G, "CLK": G, "GND": G, "NC": G, "EP": G,
                      "DIAG": None, "INDEX": None, "VREF": G}, (x, 38.0), note=name)
-    add("J", "xh4", (a("A1"), a("B1"), a("B2"), a("A2")), (x + 3.75, 52.5), 180, f"JM_{name}", "motor")
+    # same pin order as the SKR Pico: coil A on pins 1 and 2, coil B on 3 and 4
+    add("J", "xh4", (a("A2"), a("A1"), a("B1"), a("B2")), (x + 3.75, 52.5), 180, f"JM_{name}", "motor")
     add("R", "r0R22", (a("BRB"), G), (x - 1.5, 43.6), 90)
     add("R", "r0R22", (a("BRA"), G), (x + 1.5, 43.6), 90)
     add("C", "c100n", (VM, G), (x - 4.0, 42.7), 90)

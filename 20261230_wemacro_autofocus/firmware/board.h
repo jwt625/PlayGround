@@ -26,7 +26,7 @@ static const board_t BOARDS[] = {
 };
 
 #define VIN_PIN 29         // analog input, own board only
-#define VIN_RATIO 11       // 100 kohm over 10 kohm
+#define VIN_RATIO 11       // 10 kohm over 1 kohm
 #define VIN_LOW_MV 18000   // choice: well below the 24 V supply
 #define UART_TX_PIN 8
 #define UART_RX_PIN 9
@@ -36,12 +36,12 @@ typedef struct {
     int8_t step, dir, enable;              // enable: low = on
     uint8_t driver;                        // address on the shared UART
     int8_t reverse_switch, forward_switch; // high = at the limit, also with a broken wire; -1 = none
-    uint16_t most_ma;                      // RMS, below the rated current of the motor
+    uint16_t most_ma;                      // RMS: what the rig uses, rounded up. The motors stand 670 and 400, but not all four in the closed box (DevLog-016)
 } wiring_t;
 
 static const wiring_t WIRING[AXES] = {
-    {'x', 11, 10, 12, 0, 4, 26, 640},   // 11HS20-0674S, 0.67 A
-    {'y', 6, 5, 7, 2, 3, 27, 640},
-    {'t', 19, 28, 2, 1, 25, -1, 640},   // tilt
-    {'r', 14, 13, 15, 3, 16, -1, 390},  // turn ("r" for rotate), 14HS10-0404S, 0.4 A
+    {'x', 11, 10, 12, 0, 4, 26, 450},   // 11HS20-0674S, 0.67 A
+    {'y', 6, 5, 7, 2, 3, 27, 450},
+    {'t', 19, 28, 2, 1, 25, -1, 450},   // tilt
+    {'r', 14, 13, 15, 3, 16, -1, 250},  // turn ("r" for rotate), 14HS10-0404S, 0.4 A
 };

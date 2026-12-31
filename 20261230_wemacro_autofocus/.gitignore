@@ -12,3 +12,5 @@ references/photos/
 web/data/
 outputs/shots/
 outputs/splat_run_*/
+firmware/build/
+*.kicad_prl

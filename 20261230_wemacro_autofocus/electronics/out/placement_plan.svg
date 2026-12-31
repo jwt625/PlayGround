@@ -31,14 +31,14 @@
 <text x="855.6" y="602.3" font-size="7" text-anchor="middle" transform="rotate(-90 855.6 600.0)">D4</text>
 <rect x="808.2" y="571.8" width="27.6" height="56.4" fill="#e9e9e9" stroke="#555" stroke-width="0.8"/>
 <text x="822.0" y="602.3" font-size="7" text-anchor="middle" transform="rotate(-90 822.0 600.0)">D5</text>
-<rect x="899.2" y="387.0" width="145.3" height="108.0" fill="#e8d3b8" stroke="#555" stroke-width="0.8"/>
-<text x="971.8" y="444.0" font-size="9" text-anchor="middle">24 to 5 V</text>
+<rect x="899.2" y="379.8" width="145.3" height="108.0" fill="#e8d3b8" stroke="#555" stroke-width="0.8"/>
+<text x="971.8" y="436.8" font-size="9" text-anchor="middle">24 to 5 V</text>
 <rect x="869.4" y="428.4" width="27.6" height="55.2" fill="#e9e9e9" stroke="#555" stroke-width="0.8"/>
 <text x="883.2" y="458.3" font-size="7" text-anchor="middle" transform="rotate(-90 883.2 456.0)">C2</text>
 <rect x="994.8" y="495.8" width="40.8" height="23.5" fill="#e9e9e9" stroke="#555" stroke-width="0.8"/>
 <text x="1015.2" y="509.9" font-size="7" text-anchor="middle">C3</text>
-<rect x="930.0" y="339.0" width="84.0" height="42.0" fill="#e9e9e9" stroke="#555" stroke-width="0.8"/>
-<text x="972.0" y="362.3" font-size="7" text-anchor="middle">D6</text>
+<rect x="942.0" y="334.2" width="84.0" height="42.0" fill="#e9e9e9" stroke="#555" stroke-width="0.8"/>
+<text x="984.0" y="357.5" font-size="7" text-anchor="middle">D6</text>
 <rect x="903.0" y="186.0" width="42.0" height="84.0" fill="#e9e9e9" stroke="#555" stroke-width="0.8"/>
 <text x="924.0" y="230.3" font-size="7" text-anchor="middle" transform="rotate(-90 924.0 228.0)">D7</text>
 <rect x="843.6" y="281.0" width="40.8" height="23.5" fill="#e9e9e9" stroke="#555" stroke-width="0.8"/>

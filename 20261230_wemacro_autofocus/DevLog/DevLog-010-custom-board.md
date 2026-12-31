@@ -16,7 +16,7 @@ Frame: seen from the top, x along the 85 side, y along the 56 side, motor plugs 
 | USB-C, edge x = 85 | center y = 48.7 | SKR drawing |
 | 24 V screw terminal, edge x = 85 | wires enter from +x, center y = 6.0; + is the lower one, y = 3.5 | SKR drawing 5.6; moved 0.4 to fit |
 | Plugs reach over the edge | 4.1 at y = 0 and y = 56 (own board), 3.8 to 4.1 (SKR). Mating plug and wire bend come on top, not measured | KiCad footprint, SKR drawing |
-| Height above the top face | own board 11.5 at the 5 V converter near (72, 28); SKR 10.1 without its heat sink. The height of the 24 V terminal (KF301) could not be read from a drawing: check that it is under 11.5 | converter data sheet 10.4 plus 1 chosen; DevLog-009 |
+| Height above the top face | own board 11.5 at the 5 V converter near (72, 28.6); SKR 10.1 without its heat sink. The height of the 24 V terminal (KF301) could not be read from a drawing: check that it is under 11.5 | converter data sheet 10.4 plus 1 chosen; DevLog-009 |
 | Below the board | leave 5 (solder pins up to 3.8 on the SKR) | DevLog-009 |
 
 For one box:
@@ -25,6 +25,8 @@ For one box:
 - The present box is 100 x 38 inside, so it must become deeper: at least 58 plus the plugs. The middle lid post is in the way of a board there.
 
 ## 2. State
+**Superseded 2026-12-31: the layout is done (DevLog-013), reviewed and corrected (DevLog-016). The table shows 2026-12-30.**
+
 | | |
 |---|---|
 | Done | circuit with every pin decided, parts list with prices, KiCad netlist, placement plan, checks |
@@ -95,7 +97,7 @@ Coil resistance 9.2 and 30 ohm from the motor drawings. Driver loss 1.43 W per A
 30 K/W is for a 70 x 133 mm test board; ours is smaller, which is why the board's own rise is listed on top (assumed 10 W per m2 K over both faces). A closed box adds more: vents. Limit 125 C. Copper: all four layers under each driver, at least 9 vias in the pad, solid ground planes to the board edge.
 
 ## 6. Cost
-Prices from a public copy of the JLCPCB parts data, 2026-12-30. 35 kinds of parts: 19 basic, 3 preferred, 13 extended (8 surface, 5 through hole). All were in stock, the crystal lowest with 1136.
+Prices from a public copy of the JLCPCB parts data, 2026-12-30. 35 kinds of parts (34 since 2026-12-31, one basic fewer): 19 basic, 3 preferred, 13 extended (8 surface, 5 through hole). All were in stock, the crystal lowest with 1136.
 
 | Order of 5 boards, 2 of them assembled | USD | Basis |
 |---|---|---|
@@ -143,7 +145,7 @@ Left as is: the 100 uF capacitors sit about 12 mm from the supply pins, so the 2
 2. Print the finished board 1:1 and lay the real plugs on it. Footprints not proven for the exact part: 24 V terminal (height, side of the wires), 5 V converter (pins, body), driver pad (footprint 3.75, chip 3.7), USB socket against the board edge.
 3. Read the drawings of the exact makers behind C474881, C5369649, C7420376.
 4. Turn of every chip, diode, LED and capacitor in JLCPCB's preview.
-5. Motor plug order: from the SKR drawing, coil A on pins 1 and 4, coil B on 2 and 3. Prove it on the SKR with one motor.
+5. Motor plug order: from the SKR drawing, coil A on pins 1 and 2, coil B on 3 and 4 (corrected 2026-12-31, DevLog-016). Prove it on the SKR with one motor.
 6. Switches: SS-01GL instead of SS-5GL (DevLog-009). This input gives 1.5 mA at 3.3 V; Omron asks 1 mA at 5 V, so the power is met, the voltage is not.
 7. Prices, shipping and duty in the real quote.
 

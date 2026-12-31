@@ -1,12 +1,13 @@
 # DevLog-011: software for one board with four motors
 
 2026-12-30. Firmware and Mac side for the SKR Pico or our own board (DevLog-009, DevLog-010), beside the four Pololu Tics, which stay the default and unchanged.
-**Nothing here has run on a real board. The hardware layer `firmware/main.c` was never compiled for the chip.** The logic behind it was tested on the Mac.
+**Nothing here has run on a real board. The hardware layer `firmware/main.c` was first compiled 2026-12-31 (DevLog-016).** The logic behind it was tested on the Mac.
 
 ## TODO
 - [x] Firmware logic, line protocol, Python driver, choice in `config/stage.yaml`
 - [x] Tests on the real logic with simulated motors, switches and driver chips
-- [ ] Install the ARM compiler and the Pico SDK (needs Wentao's go), build, load
+- [x] ARM compiler and Pico SDK installed, firmware built (2026-12-31, DevLog-016)
+- [ ] Load it on a board
 - [ ] Bench procedure below, then the open points at the end
 
 ## What exists
@@ -16,10 +17,10 @@
 | `firmware/motors.c` | the four axes, setup and supervision of the TMC2209 chips. No hardware calls |
 | `firmware/protocol.c`, `.h` | text lines over USB; all commands are listed in the header |
 | `firmware/board.h` | pins, addresses, switches, current limits; and what differs between the two boards |
-| `firmware/main.c`, `CMakeLists.txt` | pins, 40 kHz step interrupt, driver line, USB, watchdog. **Never compiled for the chip** |
+| `firmware/main.c`, `CMakeLists.txt` | pins, 40 kHz step interrupt, driver line, USB, watchdog. Built 2026-12-31, never run on a board |
 | `firmware/sim/sim_board.c`, `tests/board_sim.py` | the simulated board |
 | `scripts/one_board.py` | answers like ticlib, so `stage.py` and `stand.py` keep their logic; also the bench commands |
-| `tests/test_one_board.py` | 85 tests |
+| `tests/test_one_board.py` | 112 tests |
 
 Choice: `config/stage.yaml`, `controller`, `kind: pololu` or `one_board`. The same section holds board type, serial number, motor directions and homing speeds, which a Tic keeps in its own memory.
 `rig_server.py` needed no change: it starts the other programs and opens no controller itself.
@@ -34,11 +35,11 @@ Choice: `config/stage.yaml`, `controller`, `kind: pololu` or `one_board`. The sa
 | Homing the wrong way | X and Y stop when the other switch becomes pressed; started on it, they must leave it within `home_release`. Tilt and turn have no second switch: **no axis homes before its direction is written into `controller`, `direction`**, after the check by hand in bench part 5 |
 | New session after a killed program | `stage.py` and `stand.py` brake, wait until the counts stand still (5 s at most), then set the holding current. Same for the Tics |
 | Silence for 1 s, per axis | brakes along the ramp, holds, count stays valid, no new move before "exit safe start" |
-| 24 V lost | SKR Pico: seen when a driver stops answering or reports a restart. One of the four is asked every 8 ms, and the first sign switches all four off, so at most about 11 ms at the full default current (1.29 A RMS on that board, calculated). Own board: measured, under 18 V. All motors off, all positions uncertain |
+| 24 V lost | SKR Pico: seen when a driver stops answering or reports a restart. One of the four is asked every 8 ms, and the first sign switches all four off, so at most about 11 ms at the full default current after a short gap (with 24 V staying off it takes 41 to 49 ms, without motor supply) (1.29 A RMS on that board, calculated). Own board: measured, under 18 V. All motors off, all positions uncertain |
 | 24 V back, also after a short gap | settings are loaded again by themselves; the motor stays off until a program energizes it; home again. The error text keeps the cause until then |
 | Overheated or shorted driver | that axis off and uncertain, "motor driver error" |
 | Damaged line | not carried out. The Python side gets no answer, raises, and the program stops both axes |
-| Currents | the Tic's peak values in the config are converted to RMS: 634 mA = setting 14, 343 = 7, 174 = 3 on the SKR Pico; 26, 14, 6 on our own board, as in DevLog-009 and 010. The VREF pin is switched off as current source (I_scale_analog cleared). Limits in the firmware: 640 mA RMS, turn 390 |
+| Currents | the Tic's peak values in the config are converted to RMS: 634 mA = setting 14, 343 = 7, 174 = 3 on the SKR Pico; 26, 14, 6 on our own board, as in DevLog-009 and 010. The VREF pin is switched off as current source (I_scale_analog cleared). Limits in the firmware since 2026-12-31: 450 mA RMS, turn 250 (before: 640, 390) |
 | Turn | the home notch blocks backward motion only. Count reaches 2^31, over 268,000 turns |
 
 Choices: the drivers run in SpreadCycle, not StealthChop, because StealthChop needs a tuning run at standstill and in motion before its current is right. It may be audible at rest; one bit in `motors.c`. Top speed 10,000 steps/s; the config uses 3,200. A position command while uncertain is accepted, as by the Tic; `stage.py` and `stand.py` refuse it themselves.
@@ -70,7 +71,7 @@ GPIO 22 is read once at the start, with the chip's pull-up and then with its pul
 3. A driver that refused its settings after a power gap was reported as "supply voltage low"; now "motor driver error".
 4. The reset bit alone could be lost with a damaged answer; the general settings are now compared at every check too.
 
-## Build (never tried)
+## Build (first tried 2026-12-31; commands that work: DevLog-016)
 Looked on this Mac 2026-12-30: no `arm-none-eabi-gcc`, no Pico SDK, also not in the Arduino folder (AVR and ESP32 only). CMake 3.19.8 is there. To install: the ARM compiler `brew install --cask gcc-arm-embedded`, and the SDK with its USB library:
 ```
 git clone --branch 2.1.1 --depth 1 https://github.com/raspberrypi/pico-sdk ~/pico-sdk

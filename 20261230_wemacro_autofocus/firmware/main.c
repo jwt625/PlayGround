@@ -1,5 +1,5 @@
 // Hardware layer for the RP2040: pins, step interrupt, driver line, USB, watchdog.
-// NEVER COMPILED FOR THE CHIP AND NEVER RUN (2026-12-30): neither the ARM compiler nor the Pico SDK is installed.
+// Compiled for the chip since 2026-12-31, NEVER RUN ON A BOARD.
 // Build and first test: DevLog-011.
 #include <stdio.h>
 

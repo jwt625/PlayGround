@@ -36,7 +36,7 @@ def XY(v):
 
 # ---------------------------------------------------------------- positions that differ from out/placement_plan.csv
 MOVE = {   # ref: x, y, rotation
-    "D2": (70.0, 18.9, 180), "C2": (70.8, 22.5, 0), "C3": (75.0, 22.65, 0), "D6": (73.0, 35.0, 0),
+    "D2": (70.0, 18.9, 180), "C2": (70.8, 22.5, 0), "C3": (75.0, 22.65, 0),
     "U2": (60.9, 37.5, 180), "C4": (65.1, 38.9, 270), "C5": (60.9, 34.5, 0),
     "C44": (37.2, 17.45, 0), "C49": (40.3, 17.75, 0), "C51": (37.0, 15.2, 0), "C50": (37.0, 13.6, 0), "R9": (39.4, 14.6, 90), "R8": (41.0, 14.6, 90),
     "C41": (26.5, 23.3, 0), "C42": (30.775, 23.3, 0), "C43": (34.375, 23.3, 0), "C45": (27.65, 12.7, 0), "C46": (30.775, 12.7, 0), "C47": (33.9, 12.4, 0),
@@ -218,6 +218,9 @@ def pad(ref, num):
 
 
 # ---------------------------------------------------------------- hand-made copper
+CAP_GROUND = [(-3.3, 32.45), (-1.8, 32.45), (-1.8, 34.4), (-1.9, 34.5), (-1.9, 36.7), (-3.1, 36.7), (-3.1, 34.4), (-3.3, 34.2)]      # around C12, C19, C26, C33
+
+
 def driver(name, x, i):
     a = lambda s: f"{name}_{s}"
     u = f"U{4 + i}"
@@ -245,17 +248,15 @@ def driver(name, x, i):
         via(G, x + s * 1.5, 46.55); via(G, x + s * 2.3, 46.55)
         # ceramic capacitor ground
         tr(G, at([(s * 4.1, 43.5), (s * 4.1, 44.6)]), 0.6); via(G, x + s * 4.1, 44.6)
-    # motor outputs
+    # motor outputs, all on the top, in the order of the plug: B2 B1 A1 A2 from left to right
     for s, n in ((-1, "B1"), (1, "A1")):
         tr(a(n), at([(s * 0.5, 40.46), (s * 0.5, 41.1), (s * 0.45, 41.4)]), 0.25)
-    tr(a("B1"), at([(-0.45, 41.4), (-0.45, 47.4), (1.25, 49.1), (1.25, 52.5)]), 0.5)
-    tr(a("A1"), at([(0.45, 41.4), (0.45, 46.9), (3.75, 50.2), (3.75, 52.5)]), 0.5)
+    tr(a("B1"), at([(-0.45, 41.4), (-0.45, 47.4), (-1.25, 48.2), (-1.25, 52.5)]), 0.5)
+    tr(a("A1"), at([(0.45, 41.4), (0.45, 47.4), (1.25, 48.2), (1.25, 52.5)]), 0.5)
     tr(a("B2"), at([(-2.46, 39.5), (-3.8, 39.5)]), 0.25)
-    tr(a("B2"), at([(-3.8, 39.55), (-5.0, 39.55), (-5.35, 39.9), (-5.35, 46.15), (-1.25, 50.25), (-1.25, 52.5)]), 0.5)
-    tr(a("A2"), at([(2.46, 39.5), (3.4, 39.5)]), 0.25)
-    tr(a("A2"), at([(3.4, 39.45), (4.3, 39.45)]), 0.4)
-    via(a("A2"), x + 3.5, 39.45); via(a("A2"), x + 4.3, 39.45)
-    tr(a("A2"), at([(3.5, 39.45), (5.0, 39.45), (5.6, 40.05), (5.6, 44.4), (1.4, 48.6), (-0.2, 48.6), (-3.75, 52.15), (-3.75, 52.5)]), 0.6, B_Cu)
+    tr(a("B2"), at([(-3.8, 39.55), (-5.0, 39.55), (-5.35, 39.9), (-5.35, 46.15), (-3.75, 47.75), (-3.75, 52.5)]), 0.5)
+    tr(a("A2"), at([(2.46, 39.5), (3.1, 39.5)]), 0.25)
+    tr(a("A2"), at([(3.1, 39.55), (5.0, 39.55), (5.35, 39.9), (5.35, 46.15), (3.75, 47.75), (3.75, 52.5)]), 0.5)
     # charge pump, 5 V capacitor with its ground straight to pin 7 and the die pad
     tr(a("CPO"), at([(-2.46, 38.0), (-3.4, 38.0), (-3.8, 38.35), (-4.2, 38.35)]), 0.25)
     tr(a("CPI"), at([(-2.46, 37.5), (-3.3, 37.5), (-3.9, 36.9), (-4.2, 36.9)]), 0.25)
@@ -263,6 +264,13 @@ def driver(name, x, i):
     tr(VM, at([(-4.2, 33.7), (-4.2, 32.6)]), 0.4); via(VM, x - 4.2, 32.6)
     tr(a("5V"), at([(-1.5, 35.54), (-1.5, 34.3), (-1.3, 33.9), (-0.65, 33.9)]), 0.3)
     tr(G, at([(-2.55, 33.4), (-2.55, 36.4)]), 0.5)
+    k = pcbnew.ZONE(board)                              # this ground stays apart from the ground area and gets no via (TMC2209 page 81)
+    k.SetIsRuleArea(True); k.SetDoNotAllowZoneFills(True); k.SetDoNotAllowVias(True); k.SetDoNotAllowTracks(False); k.SetDoNotAllowPads(False); k.SetDoNotAllowFootprints(False)
+    k.SetLayer(F_Cu); k.SetZoneName(f"5 V capacitor ground {name}")
+    k.Outline().NewOutline()
+    for px, py in at(CAP_GROUND):
+        k.Outline().Append(P(px, py))
+    board.Add(k)
     # 3.3 V at VCC_IO
     tr(V3, at([(2.46, 36.5), (3.3, 36.5), (3.8, 36.0), (4.2, 35.3)]), 0.25)
     tr(V3, at([(3.1, 35.3), (4.2, 35.3)]), 0.3); via(V3, x + 3.1, 35.3, 0.5)
@@ -314,13 +322,13 @@ def usb():
 def power():
     zone("24V_IN", F_Cu, [(75.1, 17.7), (77.7, 17.7), (77.7, 9.5), (79.3, 5.4), (82.8, 5.1), (82.8, 1.9), (79.4, 1.9), (75.1, 7.0)], 5)
     zone("24V_F", F_Cu, [(81.8, 12.2), (84.3, 12.2), (84.3, 21.0), (80.1, 21.0), (80.1, 18.6), (81.8, 18.6)], 5)
-    zone(VM, F_Cu, [(68.5, 20.5), (70.6, 20.5), (70.6, 17.6), (74.4, 17.6), (74.4, 18.2), (79.0, 18.2), (79.0, 21.1), (70.3, 21.1), (70.3, 27.3), (68.5, 27.3)], 5, name="24 V after the diode")
+    zone(VM, F_Cu, [(68.5, 20.5), (70.6, 20.5), (70.6, 17.6), (74.4, 17.6), (74.4, 18.2), (79.0, 18.2), (79.0, 21.1), (70.3, 21.1), (70.3, 27.9), (68.5, 27.9)], 5, name="24 V after the diode")
     for x in (74.0, 74.8, 75.6):
         for y in (18.7, 19.6, 20.5):
             via(VM, x, y)
-    zone("+5V_B", F_Cu, [(73.4, 21.8), (74.8, 21.8), (74.8, 24.6), (76.2, 24.6), (76.2, 36.0), (73.8, 36.0), (73.8, 34.0), (73.4, 27.4)], 5)
+    zone("+5V_B", F_Cu, [(73.4, 21.8), (74.8, 21.8), (74.8, 24.6), (76.2, 24.6), (76.2, 36.4), (73.8, 36.4), (73.8, 34.4), (73.4, 28.0)], 5)
     zone("+5V", F_Cu, [(61.3, 38.05), (62.95, 38.05), (62.95, 36.95), (61.3, 36.95), (61.3, 36.15), (63.6, 36.15), (63.6, 38.95), (66.8, 38.95), (69.2, 41.3), (69.2, 45.3), (66.8, 45.3), (66.8, 43.0), (64.0, 41.0), (61.3, 41.0)], 5)
-    zone("+5V", F_Cu, [(69.6, 34.0), (72.4, 34.0), (72.4, 37.2), (69.6, 37.2)], 5, name="+5V at the converter diode")
+    zone("+5V", F_Cu, [(69.6, 34.4), (72.4, 34.4), (72.4, 37.2), (69.6, 37.2)], 5, name="+5V at the converter diode")
     for d in (0, 0.8, 1.6):
         via("+5V", 70.2 + d, 36.75); via("+5V", 65.6 + d, 40.6 + d * 0.75)
     zone("+5V", B_Cu, [(69.7, 36.2), (72.3, 36.2), (72.3, 37.3), (71.3, 38.1), (68.0, 42.4), (67.2, 42.4), (65.1, 41.0), (65.1, 40.0), (66.2, 40.0)], 5, name="+5V under the USB pair")
@@ -409,6 +417,8 @@ class Free:
         for hx, hy in HOLES:
             if math.hypot(x - hx, y - hy) < (3.1 if is_via else 1.7) + r:
                 return False
+        if is_via and any(-3.3 - r < x - cx < -1.8 + r and 32.45 - r < y < 36.7 + r for cx in COL.values()):
+            return False                                              # CAP_GROUND: no via
         for x0, y0, x1, y1, m, f, b, dr in self.box:
             if x < x0 - 1.5 or x > x1 + 1.5 or y < y0 - 1.5 or y > y1 + 1.5:
                 continue
@@ -494,7 +504,24 @@ def stitch():
 def silk():
     for ref, s in LABEL.items():
         xs = [pad(ref, str(k))[0] for k in range(1, 5) if any(p.GetNumber() == str(k) for p in FP[ref].Pads())]
-        text(s, (min(xs) + max(xs)) / 2, 50.5 if ref.startswith("JM") else 6.2)
+        text(s, (min(xs) + max(xs)) / 2, 47.7 if ref.startswith("JM") else 6.2)
+        if ref.startswith("JM"):                       # the coil end at each pin
+            for x, t in zip(xs, ("A2", "A1", "B1", "B2")):
+                text(t, x, 49.35)
+
+
+# part numbers on the board: x, y, rotation. No free place beside the part for D3, D8, J1; the plugs JM_ and JS_ carry their use instead
+NUMBER = {"D1": (82.85, 21.98, 0), "D2": (66.45, 16.97, 0), "D4": (64.27, 17.55, 90), "D5": (57.15, 13.0, 0), "D6": (70.65, 37.87, 0), "D7": (65.85, 49.07, 0), "D9": (64.75, 20.28, 0),
+          "D10": (10.87, 16.67, 90), "F1": (83.5, 18.96, 90), "J2": (81.39, 54.2, 0), "J3": (16.1, 24.02, 0), "U1": (79.52, 28.52, 0), "U2": (61.32, 39.92, 0), "U3": (71.58, 48.48, 0),
+          "U4": (16.93, 38.77, 0), "U5": (30.02, 38.77, 0), "U6": (43.13, 38.77, 0), "U7": (56.23, 38.77, 0), "U8": (21.37, 11.57, 0), "U9": (56.57, 9.67, 0), "U10": (36.65, 18.98, 0), "U11": (40.8, 19.72, 0)}
+
+
+def numbers():
+    for ref, (x, y, rot) in NUMBER.items():
+        t = FP[ref].Reference()
+        t.SetLayer(pcbnew.F_SilkS); t.SetKeepUpright(False)
+        t.SetTextSize(VECTOR2I(FromMM(1.0), FromMM(1.0))); t.SetTextThickness(FromMM(0.15))
+        t.SetTextAngleDegrees(rot); t.SetPosition(P(x, y))
 
 
 def more_silk():
@@ -526,6 +553,22 @@ def rules():
     (KI / f"{NAME}.kicad_dru").write_text(RULES)
     libs = sorted({p["fp"].split(":")[0] for p in PARTS.values()} | {"MountingHole"})
     (KI / "fp-lib-table").write_text("(fp_lib_table\n  (version 7)\n" + "".join(f'  (lib (name "{l}")(type "KiCad")(uri "${{KICAD10_FOOTPRINT_DIR}}/{l}.pretty")(options "")(descr ""))\n' for l in libs) + ")\n")
+
+
+# JLC04161H-7628, https://jlcpcb.com/impedance, read 2026-12-31: thickness in mm, dielectric constant. Solder mask from the same page: 0.6 mil over tracks, 3.8
+STACK = [("F.SilkS", "Top Silk Screen"), ("F.Paste", "Top Solder Paste"), ("F.Mask", "Top Solder Mask", 0.01524, 3.8), ("F.Cu", "copper", 0.035), ("dielectric 1", "prepreg", 0.2104, 4.4, "7628"),
+         ("In1.Cu", "copper", 0.0152), ("dielectric 2", "core", 1.065, 4.6, "FR4"), ("In2.Cu", "copper", 0.0152), ("dielectric 3", "prepreg", 0.2104, 4.4, "7628"), ("B.Cu", "copper", 0.035),
+         ("B.Mask", "Bottom Solder Mask", 0.01524, 3.8), ("B.Paste", "Bottom Solder Paste"), ("B.SilkS", "Bottom Silk Screen")]
+
+
+def stack(f):
+    """KiCad's Python cannot set the layer stack, so it goes into the saved file as text"""
+    t = "\t(setup\n\t\t(stackup\n"
+    for n, kind, *v in STACK:
+        t += f'\t\t\t(layer "{n}" (type "{kind}")' + (f" (thickness {v[0]})" if v else "") + (f' (material "{v[2]}")' if len(v) > 2 else "") + (f" (epsilon_r {v[1]})" if len(v) > 1 else "") + ")\n"
+    s = Path(f).read_text()
+    assert s.count("\t(setup\n") == 1 and "(stackup" not in s
+    Path(f).write_text(s.replace("\t(setup\n", t + "\t\t)\n"))
 
 
 # ---------------------------------------------------------------- build
@@ -564,11 +607,13 @@ def job(path):
             sh.append(["V", t.GetNetname(), 3, *XY(t.GetPosition()), *XY(t.GetPosition()), ToMM(t.GetWidth(F_Cu)) / 2, 0.3])
         else:
             sh.append(["T", t.GetNetname(), 1 if t.GetLayer() == F_Cu else 2, *XY(t.GetStart()), *XY(t.GetEnd()), ToMM(t.GetWidth()) / 2, 0])
+    areas = []
     for z in board.Zones():
         if z.GetIsRuleArea() or z.GetLayer() not in (F_Cu, B_Cu):
             continue
         b = z.GetBoundingBox()
         (x0, y1), (x1, y0) = XY(b.GetPosition()), XY(b.GetEnd())
+        areas.append(len(sh))
         g = 0.1
         for i in range(int((x1 - x0) / g) + 1):                     # area as short upright strips
             x, run = x0 + g * i + g / 2, None
@@ -595,6 +640,9 @@ def job(path):
         if B is None:
             return min(math.hypot(max(b[3] - x, 0, x - b[5]), max(b[4] - y, 0, y - b[6])) for x, y in A) - a[7]
         return min(math.hypot(x - u, y - v) for x, y in A for u, v in B) - a[7] - b[7]
+    for i, k in zip(areas, areas[1:] + [len(sh)]):                  # the strips of one area belong together, no tracks between them
+        for j in range(i, k):
+            par[root(j)] = root(i)
     by = {}
     for i, s in enumerate(sh):
         by.setdefault(s[1], []).append(i)
@@ -688,11 +736,12 @@ def main():
     full = [(e, e), (W - e, e), (W - e, H - e), (e, H - e)]
     zone(G, F_Cu, full, 0, solid=False, name="ground, top")
     zone(G, B_Cu, full, 0, solid=False, name="ground, bottom")
-    stitch(); silk(); more_silk()
+    stitch(); silk(); more_silk(); numbers()
     board.GetTitleBlock().SetTitle("Four-motor controller")
     board.GetTitleBlock().SetDate("2026-12-31"); board.GetTitleBlock().SetRevision("A")
     f = str(KI / f"{NAME}.kicad_pcb")
     pcbnew.SaveBoard(f, board)
+    stack(f)
     rules()
     b2 = pcbnew.LoadBoard(f)                           # fill the areas on a freshly read board
     pcbnew.ZONE_FILLER(b2).Fill(b2.Zones())
