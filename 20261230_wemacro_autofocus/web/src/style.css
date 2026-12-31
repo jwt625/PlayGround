@@ -59,7 +59,7 @@ i.sw { display: inline-block; width: 11px; height: 11px; flex: none; background:
 @media (max-width: 760px) {
   #head { left: 16px; top: 16px; width: calc(100vw - 32px); } #name { font-size: 25px; } #line { font-size: 14px; margin-top: 6px; }
   #head::before { content: ''; position: fixed; z-index: -1; left: 0; top: 0; width: 100vw; height: 170px; background: linear-gradient(#101317e6 45%, #10131700); } #inset dl { gap: 8px; font-size: 12px; } #inset dl div { gap: 4px; }
-  #rail, #scale, #split { display: none; } #bar { left: 6px; bottom: 6px; gap: 5px; padding: 6px; } #touch { left: 50%; bottom: auto; top: 96px; font-size: 13px; padding: 6px 10px; } #bar button { height: 38px; padding: 0 11px; }
+  #rail, #scale, #split { display: none; } #bar { left: 6px; bottom: 6px; gap: 5px; padding: 6px; } #touch { left: 50%; bottom: auto; top: 96px; font-size: 13px; padding: 6px 10px; } #bar button { height: 38px; padding: 0 7px; font-size: 12px; } #bar #play { min-width: 46px; } #bar #prev, #bar #next { padding: 0 9px; } #bar #boardview { font-size: 0; } #boardview::after { content: 'Board'; font-size: 12px; }
   #panel { left: 0; right: 0; top: auto; bottom: 60px; width: auto; height: 40dvh; border-left: 0; border-top: 1px solid var(--line); }
   #sheet { left: 8px; right: 8px; top: 104px; max-height: calc(100% - 170px); font-size: 12px; } #sheet th, #sheet td { padding: 5px 6px; } .sheet #name { font-size: 22px; } .sheet #head { width: calc(100vw - 32px); }
   #inset { left: 16px; bottom: 64px; width: 150px; padding: 7px; } #labels div { font-size: 12px; padding: 0 4px; }

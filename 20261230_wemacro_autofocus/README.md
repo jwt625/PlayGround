@@ -56,6 +56,7 @@ Works on the real rig: one full run with a single clear peak. The start was alre
 | `scripts/autofocus.py` | exposure, sweeps, peak fit |
 | `scripts/ble_probe.py` | lists the rail's Bluetooth services, moves nothing |
 | `scripts/cad_wedges.py` | three loose tilt wedges (55, 45, 30 degrees) for an opened OSFP or QSFP on the manual slider, print files in `cad/wedges/`, see DevLog-015 |
+| `scripts/board_images.py` | pictures and part positions of the controller board for the assembly page, into `web/board/`; `uv run scripts/board_images.py`, then `cd web && node build.mjs` |
 | `outputs/xy-stage-assembly.html` | assembly page: manual and motorized stand, tilt wedges, print plates, purchase list |
 | `tests/` | simulated camera, shutter, rail and stage |
 

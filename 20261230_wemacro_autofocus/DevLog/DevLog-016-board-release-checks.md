@@ -56,6 +56,8 @@ Needs hardware or Wentao, not in this round: motor plug order on an SKR Pico, th
   - No bodies intersect. Highest 10.4 (converter), lowest 2.5 below the board (its pins). The printed box still fits, checked against its STEP file, without cable plugs and wires.
   - Labels easy to misread: "F1" stands beside D1, "D4" near the 3V3 light. Not changed.
   - The pictures are ignored by git (`*.png` in the repository's .gitignore): `git add -f`.
+- 2026-12-31: board fixes committed and pushed (d781c4a3). Then the assembly page got a "Controller board" view (`#controller-board`): renders, bare board, copper layers with zoom, part marks, block diagram, facts, points before ordering. Source `web/src/board.js`, pictures by `scripts/board_images.py` into `web/board/`. After a board change: `layout.py`, `render_3d.py`, `board_images.py`, `web/build.mjs`; the facts in `board.js` are typed by hand.
+  - `out/fab/wemacro_controller_gerbers.zip` is ignored by git (`*.zip`): upload the local file.
 
 ## Open, needs hardware or Wentao
 1. Coil pairs on a real SKR Pico, with a meter, before making motor cables.

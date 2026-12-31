@@ -7,6 +7,7 @@ import { platesView } from './plates.js';
 import { sheet, order, slices, costPanel } from './buy.js';
 import { measure } from './measure.js';
 import { quick } from './quick.js';
+import { board } from './board.js';
 import { BODY, BOM, VER, blocked, extras, S, fullList, gapMeter, inConfig, lift, present, screwOn, shopping } from './roles.js';
 
 const $ = (id) => document.getElementById(id), VH = 170, DEG = Math.PI / 180, FOV = 26;
@@ -15,7 +16,7 @@ const ease = (t) => { const x = clamp(t); return x * x * (3 - 2 * x); };
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches, store = { get: (k, d) => { try { return localStorage.getItem('xy-' + k) ?? d; } catch { return d; } }, set: (k, v) => { try { localStorage.setItem('xy-' + k, v); } catch { /* private mode */ } } };
 
 VER.v = store.get('stand', 'manual') === 'motor' ? 'motor' : 'manual'; VER.b = store.get('board', 'four') === 'one' ? 'one' : 'four';
-let STORY, N, RV, CUM, SUM; let qm = null; const track = $('track');
+let STORY, N, RV, CUM, SUM; let qm = null, bm = null; const track = $('track');
 function layout() { STORY = STORIES[VER.key]; N = STORY.length; RV = STORY.findIndex((s) => s.rail === 'Review'); CUM = STORY.reduce((a, s) => [...a, a.at(-1) + (s.span ?? 1)], [0]); SUM = CUM[N]; track.style.height = `${SUM * VH + 100}vh`; }
 layout();
 const maxScroll = () => Math.max(1, track.offsetHeight - innerHeight);
@@ -249,8 +250,8 @@ const size = () => { W = innerWidth; H = innerHeight; r.setPixelRatio(Math.min(2
 
 (async () => {
   if (store.get('panel', innerWidth <= 760 ? '0' : '1') === '0') document.body.classList.add('nopanel');
-  parts = await load(scene); measure(parts, $('sheet')); qm = quick(parts); if (!DATA.quick) $('tiltmount').hidden = true; $('tiltmount').onclick = () => { $('tiltmount').blur(); stop(); qm.open(); }; ex = extras(scene, parts, DATA); gap = gapMeter(parts); prepare(); floor.position.z = Math.min(...parts.filter((x) => x.first).map((x) => x.box.min.z)) - 0.2; pv2 = platesView(scene, parts.geo, floor.position.z);
+  parts = await load(scene); measure(parts, $('sheet')); qm = quick(parts); if (!DATA.quick) $('tiltmount').hidden = true; $('tiltmount').onclick = () => { $('tiltmount').blur(); stop(); qm.open(); }; bm = board(store); $('boardview').onclick = () => { $('boardview').blur(); stop(); bm.open(); }; ex = extras(scene, parts, DATA); gap = gapMeter(parts); prepare(); floor.position.z = Math.min(...parts.filter((x) => x.first).map((x) => x.box.min.z)) - 0.2; pv2 = platesView(scene, parts.geo, floor.position.z);
   if (VER.v === 'motor') review.cfg = 'mpe'; Object.assign(review, HOME, STORY[RV].home?.(review.cfg, review.mag)); addEventListener('resize', size); size(); draw(); r.compile(scene, cam); requestAnimationFrame(tick);
-  window.__fm = { version, get quick() { return qm; }, cables: () => ex.cables.map((w) => w.mesh), get ver() { return VER.key; }, shopping: () => shopping(parts).map((b) => [b.name, b.qty]), blocked, present, THREE: { Matrix4: THREE.Matrix4, Vector3: THREE.Vector3, Raycaster: THREE.Raycaster }, gap: (s, m = '2x') => gap({ ...HOME, ...STORY[RV].home('mpe', m), ...s }, m),  set(x) { frozen = true; stop(); p = target = x; draw(); return { calls: r.info.render.calls, tris: r.info.render.triangles }; }, free() { frozen = false; }, user, review, redraw() { panel(Math.min(N - 1, Math.floor(p))); draw(); }, get N() { return N; }, slices, order: (v) => order(v).map((r) => [r.bom ?? null, r.n, r.k, r.price, r.cost, r.url ?? null, !!r.optional]), get R() { return RV; }, plates: pv2.items, get orphans() { return parts.filter((x) => x.orphan).map((x) => x.id); }, parts, screen: (v) => scr(V(...v)), get names() { return STORY.map((s) => s.rail); } };
+  window.__fm = { version, get quick() { return qm; }, get board() { return bm; }, cables: () => ex.cables.map((w) => w.mesh), get ver() { return VER.key; }, shopping: () => shopping(parts).map((b) => [b.name, b.qty]), blocked, present, THREE: { Matrix4: THREE.Matrix4, Vector3: THREE.Vector3, Raycaster: THREE.Raycaster }, gap: (s, m = '2x') => gap({ ...HOME, ...STORY[RV].home('mpe', m), ...s }, m),  set(x) { frozen = true; stop(); p = target = x; draw(); return { calls: r.info.render.calls, tris: r.info.render.triangles }; }, free() { frozen = false; }, user, review, redraw() { panel(Math.min(N - 1, Math.floor(p))); draw(); }, get N() { return N; }, slices, order: (v) => order(v).map((r) => [r.bom ?? null, r.n, r.k, r.price, r.cost, r.url ?? null, !!r.optional]), get R() { return RV; }, plates: pv2.items, get orphans() { return parts.filter((x) => x.orphan).map((x) => x.id); }, parts, screen: (v) => scr(V(...v)), get names() { return STORY.map((s) => s.rail); } };
   window.__ready = true;
 })();

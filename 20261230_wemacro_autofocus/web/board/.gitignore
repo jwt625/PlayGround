@@ -1,0 +1,2 @@
+# The repository ignores *.webp; these are needed to build the page
+!*.webp

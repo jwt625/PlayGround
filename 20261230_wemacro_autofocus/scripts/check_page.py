@@ -1,7 +1,7 @@
 """Interaction check on the built page, opened from disk: wheel, arrows, rail, orbit, info popover, panel (resize, hide, remembered),
 review controls, reduced motion, phone width, frame time, console errors, network. Prints one line per check, exits 1 on a failure.
 Usage: uv run python scripts/check_page.py [page.html] [part ...]
-Parts: story, review, motor, one, switch, panel, phone, frames. Without a name all run one after the other. Different parts can run at the same time, except frames: it measures speed, so run it alone."""
+Parts: story, review, motor, one, switch, panel, board, phone, frames. Without a name all run one after the other. Different parts can run at the same time, except frames: it measures speed, so run it alone."""
 import json
 import signal
 import sys
@@ -285,6 +285,92 @@ def panel(pg):
     pg.click("#ptoggle")
 
 
+def board(pg):
+    """the controller board: pictures, zoom, marks, notes, closing"""
+    pics = ["above", "motor_side", "usb_side", "bare_top", "bare_bottom", "top_copper", "ground", "power", "bottom_copper"]
+    say("board: nothing decoded before it opens", pg.evaluate("[document.querySelectorAll('#bbox img').length,document.querySelectorAll('script[id^=board-]').length]") == [0, len(pics)])
+    where = "[__fm.ver,scrollY]"
+    for v in ("motor", "manual"):
+        pg.click(f"[data-v={v}]")
+        pg.wait_for_timeout(400)
+        say(f"board: button there, {v} stand", pg.locator("#boardview").is_visible())
+    y = pg.evaluate(where)
+    pg.click("#boardview")
+    say("board: opens", pg.locator("#bbox").is_visible() and pg.inner_text("#bbox h1") == "Controller board")
+    pg.wait_for_function("__fm.board.imgs.above?.naturalWidth>0")
+    say("board: only the shown picture is decoded", pg.locator("#bbox img").count() == 1)
+    for v in pics:
+        pg.click(f"[data-view={v}]")
+        pg.wait_for_function("v=>__fm.board.imgs[v].complete", arg=v)
+        ok = pg.evaluate("v=>{const i=__fm.board.imgs[v],a=i.getBoundingClientRect(),b=document.querySelector('#bbox .pic').getBoundingClientRect();return [i.naturalWidth>1500,Math.abs(a.width/a.height/(i.naturalWidth/i.naturalHeight)-1)<.005,a.left>=b.left&&a.right<=b.right&&a.top>=b.top&&a.bottom<=b.bottom,[...document.querySelectorAll('#bbox img')].filter(x=>!x.hidden).length==1]}", v)
+        say(f"board: picture {v.replace('_', ' ')}", all(ok), "" if all(ok) else str(ok))
+    # zoom about the pointer, pan, kept for all views with the same outline
+    pg.click("[data-view=above]")
+    b = pg.locator("#bbox .pic").bounding_box()
+    x, y1 = b["x"] + b["width"] * 0.3, b["y"] + b["height"] * 0.4
+    at = "([X,Y])=>{const f=__fm.board.frame(),b=document.querySelector('#bbox .pic').getBoundingClientRect();return [(X-b.left-f.x)/f.s,(Y-b.top-f.y)/f.s,f.s]}"
+    a = pg.evaluate(at, [x, y1])
+    pg.mouse.move(x, y1)
+    pg.mouse.wheel(0, -400)
+    pg.wait_for_timeout(200)
+    c = pg.evaluate(at, [x, y1])
+    say("board: wheel zooms at the pointer", c[2] > a[2] * 1.2 and abs(a[0] - c[0]) < 0.05 and abs(a[1] - c[1]) < 0.05, f"{a[2]:.1f} -> {c[2]:.1f} px per mm")
+    pg.mouse.down()
+    pg.mouse.move(x + 60, y1 + 30, steps=4)
+    pg.mouse.up()
+    d = pg.evaluate(at, [x + 60, y1 + 30])
+    say("board: drag moves it", abs(d[0] - c[0]) < 0.05 and abs(d[1] - c[1]) < 0.05 and d[2] == c[2])
+    keep = []
+    for v in ("bare_top", "top_copper", "bottom_copper", "motor_side", "above"):
+        pg.click(f"[data-view={v}]")
+        keep.append(pg.evaluate("[__fm.board.cam().z,__fm.board.cam().x,__fm.board.cam().y]"))
+    say("board: same place in the next view, side views on their own", keep[0] == keep[1] == keep[2] == keep[4] and keep[3] == [1, 0, 0] and keep[0][0] > 1)
+    pg.click("[data-fit]")
+    say("board: reset view", pg.evaluate("__fm.board.cam()") == {"z": 1, "x": 0, "y": 0})
+    # marks
+    names = []
+    for m in pg.locator("#bbox .mk").all():
+        r = m.bounding_box()
+        pg.mouse.move(r["x"] + r["width"] / 2, r["y"] + r["height"] / 2)
+        pg.wait_for_timeout(30)
+        names.append(pg.inner_text("#bbox .note b") == m.get_attribute("aria-label"))
+    say("board: every mark names itself", len(names) == 29 and all(names), f"{sum(names)} of {len(names)}")
+    r = pg.locator("[data-area=mcu]").bounding_box()
+    pg.mouse.click(r["x"] + r["width"] / 2, r["y"] + r["height"] / 2)
+    pg.mouse.move(b["x"] + 5, b["y"] + 5)
+    say("board: click keeps the note", "Microcontroller" in pg.inner_text("#bbox .note"))
+    pg.mouse.click(b["x"] + 5, b["y"] + 5)
+    say("board: click beside it closes the note", not pg.locator("#bbox .note").is_visible() and pg.evaluate("__fm.board.cam().z") == 1)
+    pg.hover("#bbox table .n >> nth=0")
+    say("board: details on hover", pg.locator("#bbox .note").is_visible(), pg.inner_text("#bbox .note")[:50])
+    t = pg.inner_text("#bbox") + pg.evaluate("[...document.querySelectorAll('#bbox [data-n],#bbox [aria-label],#bbox [title]')].map(e=>[e.dataset.n,e.ariaLabel,e.title].join(' ')).join(' ')")
+    for m in pg.locator("#bbox .mk").all():
+        m.focus()
+        pg.evaluate("document.activeElement.click()")
+        t += pg.inner_text("#bbox .note")
+    say("board: no internal words", not [w for w in INTERNAL if w in t], str([w for w in INTERNAL if w in t]))
+    say("board: facts and open points", all(w in t for w in ("85 x 56 mm", "0.45 A stage and tilt, 0.25 A turn", "A2 A1 B1 B2", "10.4 mm", "76 \u00b0C", "0 rule errors", "469 of 469", "Not ordered, not built", "Before ordering", "SKR Pico", "F1 and D4")))
+    w0 = pg.locator("#bbox .side").bounding_box()["width"]
+    pg.mouse.move(1440 - w0, 500)
+    pg.mouse.down()
+    pg.mouse.move(1440 - w0 - 60, 500, steps=3)
+    pg.mouse.up()
+    say("board: panel resizes", abs(pg.locator("#bbox .side").bounding_box()["width"] - w0 - 60) < 3)
+    pg.click("[data-panel]")
+    say("board: panel hides", not pg.locator("#bbox .side").is_visible())
+    pg.click("[data-panel]")
+    pg.keyboard.press("ArrowRight")
+    pg.keyboard.press("Escape")
+    pg.wait_for_timeout(300)
+    say("board: Escape closes, the page behind has not moved", not pg.locator("#bbox").is_visible() and pg.evaluate(where) == y)
+    pg.evaluate("location.hash='#controller-board'")
+    pg.wait_for_timeout(300)
+    say("board: opens by link", pg.locator("#bbox").is_visible())
+    pg.click("#bbox [data-x]")
+    pg.wait_for_timeout(200)
+    say("board: closes, link cleared", not pg.locator("#bbox").is_visible() and pg.evaluate("location.hash") == "")
+
+
 def frames(pg):
     pg.evaluate("scrollTo(0,0)")
     pg.click("#play")
@@ -294,6 +380,12 @@ def frames(pg):
 
 def phone(ph):
     say("phone: no sideways scroll", ph.evaluate("document.documentElement.scrollWidth<=innerWidth"))
+    say("phone: all buttons in the bar fit", ph.evaluate("[...document.querySelectorAll('#bar button')].every(b=>{const r=b.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth})"))
+    ph.tap("#boardview")
+    ph.wait_for_function("__fm.board.imgs.above?.naturalWidth>0")
+    ph.tap("[data-area=driver_x]")
+    say("phone: board opens, tap names a part", "Motor driver, stage X" in ph.inner_text("#bbox .note") and ph.evaluate("document.querySelector('#bbox .sc').scrollWidth<=document.querySelector('#bbox .sc').clientWidth&&document.documentElement.scrollWidth<=innerWidth"))
+    ph.tap("#bbox [data-x]")
     ph.tap("#next")
     ph.wait_for_timeout(300)
     say("phone: next step", ph.inner_text("#name") != "")
@@ -307,7 +399,7 @@ def phone(ph):
     say("phone: one board", ph.evaluate("__fm.ver") == "one" and ph.evaluate("document.documentElement.scrollWidth<=innerWidth"), ph.inner_text("#name"))
 
 
-PARTS = {"story": story, "review": review, "motor": motor, "one": one, "switch": switch, "panel": panel, "phone": phone, "frames": frames}
+PARTS = {"story": story, "review": review, "motor": motor, "one": one, "switch": switch, "panel": panel, "board": board, "phone": phone, "frames": frames}
 
 
 def run(part, page):
