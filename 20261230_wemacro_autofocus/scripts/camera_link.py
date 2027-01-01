@@ -265,8 +265,8 @@ def serve(state, port):
                     self.reply(504, "text/plain", b"camera did not answer")
             elif url.path == "/shots" and set(q) == {"allow"}:
                 self.reply(200, "application/json", json.dumps({"left": state.shutter.allow(q["allow"])}).encode())
-            elif url.path == "/shoot" and set(q) <= {"download"}:
-                result = state.shutter.request(state, bool(q.get("download")))
+            elif url.path == "/shoot" and set(q) <= {"download", "live"}:  # live=1: mirror already up
+                result = state.shutter.request(state, bool(q.get("download")), bool(q.get("live")))
                 self.reply(200 if result["ok"] else 409, "application/json", json.dumps(result).encode())
             else:
                 self.reply(404, "text/plain", b"unknown")

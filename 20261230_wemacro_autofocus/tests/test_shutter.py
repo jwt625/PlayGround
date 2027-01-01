@@ -109,6 +109,19 @@ def test_refused_while_live_view_is_on(rig):
     assert r.post("/shoot")["refused"] and not r.cam.pressed
 
 
+def test_picture_with_the_mirror_up_needs_running_live_view(rig):
+    r = rig()
+    assert r.post("/shoot?live=1")["refused"] and not r.cam.pressed
+    r.cam.jpeg = b"\xff\xd8 frame"
+    r.state.live_until = time.time() + 60
+    wait(lambda: r.state.phase == "streaming")
+    result = r.post("/shoot?live=1")
+    assert result["ok"] and result["left"] == 4 and len(r.cam.pressed) == 1
+    count = r.state.count
+    wait(lambda: r.state.count > count and r.state.phase == "streaming")
+    assert r.post("/shoot")["refused"] and len(r.cam.pressed) == 1
+
+
 @pytest.mark.parametrize("mode, busy", [("busy", True), ("refuse", False)])
 def test_rejected_press_is_released_and_not_repeated(rig, mode, busy):
     r = rig(shutter=mode)

@@ -205,8 +205,8 @@ class Shot:
     phase = "taking a picture"
     broken = "connection failed during the shot; it is unknown whether a picture was taken"
 
-    def __init__(self, shutter, save):
-        self.shutter, self.save = shutter, save
+    def __init__(self, shutter, save, mirror_up=False):
+        self.shutter, self.save, self.mirror_up = shutter, save, mirror_up
         self.expires, self.done, self.started = time.time() + START_S, queue.Queue(), threading.Event()
 
     def run(self, link, state, live):
@@ -225,7 +225,7 @@ class Shot:
         state.phase = phase
 
     def work(self, link, state, live):
-        return self.shutter.take(link, state, live, self.save)
+        return self.shutter.take(link, state, live, self.save, self.mirror_up)
 
 
 class Read(Shot):
@@ -256,10 +256,12 @@ class Shutter:
         self.left = max(0, min(count, MAX_ALLOWED))
         return self.left
 
-    def take(self, link, state, live, save):
+    def take(self, link, state, live, save, mirror_up=False):
         left = self.left
         try:
-            if live or time.time() < state.live_until:
+            if mirror_up and not live:
+                raise Refused("live view is off, so the mirror is down; switch it on first")
+            if not mirror_up and (live or time.time() < state.live_until):
                 raise Refused("live view is on; switch it off first")
             if state.stop:
                 raise Refused("the camera program is stopping")
@@ -278,15 +280,15 @@ class Shutter:
         state.log(f"shot: {result}")
         return result
 
-    def request(self, state, save=False):
-        """Called from the web page thread; returns the result."""
-        return self.hand_over(state, Shot(self, save))
+    def request(self, state, save=False, mirror_up=False):
+        """Called from the web page thread; returns the result. `mirror_up` shoots out of running live view."""
+        return self.hand_over(state, Shot(self, save, mirror_up), "streaming" if mirror_up else "connected, live view off")
 
     def read(self, state, item, check):
         return self.hand_over(state, Read(self, item, check))
 
-    def hand_over(self, state, shot):
-        if state.phase != "connected, live view off":
+    def hand_over(self, state, shot, phase="connected, live view off"):
+        if state.phase != phase:
             return {"ok": False, "refused": True, "message": f"camera is not ready: {state.phase}"}
         if not self.one.acquire(blocking=False):
             return {"ok": False, "refused": True, "message": "another picture is being taken"}

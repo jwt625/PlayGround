@@ -128,3 +128,53 @@ All RAW and JPEG files of the stacks were moved to the NAS (1268 files, 19.0 GB,
 - [ ] DR4 Rx picture with more contrast and sharpening, for comparison; nothing online is replaced before he has seen it
 - [ ] Sensor cleaning
 - [ ] His decision: temp folder of the earlier rig session
+
+## 2027-01-01, scene 1: Cisco / Finisar 400G QSFP-DD DR4, alpha unit
+Product named by Wentao: alpha unit with CW DFB lasers and silicon photonics; the production unit switched to EML. So do not call the lasers in this picture EMLs.
+
+- Name for files: `cisco_finisar_400g_qsfp_dd_dr4_alpha_focus_stack_2027-01-01`
+- Sweeps: `outputs/sweep_video_2027-01-01_100401` (-5 to +8 mm) and `_100648` (+7.8 to +15 mm), joined from the saved frames in `sweep_video_2027-01-01_full_range`. Clearance beyond +3 mm: "clearance plenty".
+- Stack: 53 pictures, +14.4 to -6.4 mm, step 0.4 mm, ISO 100, f/5.6, shutter code 88 (1/15 s), folder `outputs/stack_2027-01-01_100810`, 10:08 to 10:24. Median width of the sharpness peaks in the live sweep: 804 um.
+- First RAW, at +14.4 mm: green 99.9th percentile at 89 %, 0.0001 % clipped.
+- First stack from high to low on the real rail. View within 3 live view pixels of the sweep at the end.
+- 23 link drops during the pictures, all recovered; 59 file numbers used for 53 pictures (IMG_1500 to 1558).
+- [x] JPEG merge, watermark, on R2 as JPG only. Case rim at top right soft, its focus lies below -6.4 mm; fine with Wentao.
+- [ ] RAW merge and 16 bit TIF. 20 RAWs (IMG_1538 to 1558) are only on the SD card.
+
+### Scene 2: same module, second angle
+- Name: `cisco_finisar_400g_qsfp_dd_dr4_alpha_view2_focus_stack_2027-01-01`
+- Sweep `outputs/sweep_video_2027-01-01_103542`, -5 to +14 mm in one move. Stack `outputs/stack_2027-01-01_103828`: 55 pictures, +13.6 to -8.0 mm, step 0.4 mm, ISO 100, f/5.6, 1/25 s, 10:38 to 10:52, 13 link drops.
+- [x] JPEG merge, watermark, on R2 as JPG only. Case rim at upper right soft.
+- [ ] RAW merge and 16 bit TIF. RAWs are only on the SD card: do not format it before they are copied and checked.
+
+### Scene 3: Innolight 800G OSFP PSM8, view 3
+- Name: `innolight_800g_osfp_psm8_view3_focus_stack_2027-01-01`
+- Sweeps `outputs/sweep_video_2027-01-01_105704` (-5 to +3 mm), `_105905` (-12 to -4.8), `_111031` (+2.8 to +16). Steep view: sharp from about -11 to past +15 mm.
+- Stack: 74 pictures, -11.6 to +17.6 mm, step 0.4 mm, ISO 100, f/5.6, 1/25 s, in two parts: `outputs/stack_2027-01-01_110027` (37, going up) and `_111206` (37, coming down); joined by links in `stack_2027-01-01_psm8_view3_combined`. 18 link drops.
+- The view differs by about 13 px sideways between the two parts; alignment took it out, no trace in the picture.
+- [x] JPEG merge, watermark, on R2 as JPG only. No focus plane limit needed. Case wall at far left soft.
+- [ ] RAW merge and 16 bit TIF. RAWs (IMG_1620 to 1700) are only on the SD card.
+
+### Learned
+- **Step:** in scene 2 the depth of focus at full size is 0.87 mm (median, full width at half maximum; 0.70 for the sharpest 10 % of tiles). Halfway between two pictures 0.4 mm apart, 93 % of the fine contrast is left (89 % for those). 0.4 mm is enough for these overviews at f/5.6.
+- **Clearance:** do not ask about it for pluggables with the macro lens (Wentao). Sweep the whole range in one go.
+- **No extra sweeps:** the slope from a first sweep predicts the range. Shoot while moving on and check at the end, instead of another sweep without pictures.
+
+### JPEG first (Wentao agreed, 2027-01-01)
+- Over Wi-Fi only the JPEGs of a stack, about 1 min instead of 15; RAWs later with the SD card in a USB reader, sizes checked against `progress.jsonl`. This changes "copying the previous scene always finishes first" to its JPEGs.
+- Both merges took under 3 min from the JPEGs (`--window 4`, full size, no tone step). Helper scripts: `outputs/session_scripts_2027-01-01/` (local only, with paths to a temporary folder).
+
+### Mitutoyo 10x: CW DFB of the Innolight 800G
+Folder `outputs/mitutoyo_dfb_2027-01-01_112942`. Two pictures asked for, 6 taken.
+
+| Files | Setting | Result |
+|---|---|---|
+| IMG_1702 die, 1703 carrier | ISO 100, 0.8 s, normal shot | sharp, about 10 % of green clipped |
+| IMG_1704 die, 1705 carrier | ISO 100, 1/20 s, normal shot | not clipped, smeared by shake, about 20 pixels |
+| **IMG_1706 die, 1707 carrier** | ISO 100, 1/8 s, mirror up (live view on) | good: under 0.1 % clipped, small sideways blur left, below about 10 pixels |
+
+- Focus, from his setup: die -28 um, carrier +78 um, so the die surface is about 105 um higher. Carrier pads peak at 76, its lettering at 87 um.
+- Exposure: live view brightness was wrong by about 4 stops. Take it from a RAW.
+- New: `POST /shoot?live=1` shoots out of running live view, mirror already up. Tests on the simulated camera pass; works on the 80D. Use it for every 10x and close-up picture.
+- Not tried: 0.8 s with the mirror up, for the last bit of blur; it would clip with this light.
+- On R2, watermarked: `innolight_800g_osfp_psm8_cw_dfb_die_mitutoyo_10x_2027-01-01.jpg` and `..._carrier_mitutoyo_10x_2027-01-01.jpg`. From now on every good Mitutoyo picture goes there (Wentao).
