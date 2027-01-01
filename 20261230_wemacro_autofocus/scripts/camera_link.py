@@ -37,6 +37,9 @@ NAMES = {"iso": 0xD103, "shutter": 0xD102, "aperture": 0xD101, "mode": 0xD105, "
 MAX_LIVE_S = 180
 REPLY_S = 20  # silence longer than this means the camera is off or stuck
 IDLE_S = 1  # between event checks while live view is off
+AWAKE_EVERY_S = 15  # keep-awake signal, only while asked for with POST /awake?seconds=N
+MAX_AWAKE_S = 3600
+KEEP_AWAKE = 0x911D
 TO_COMPUTER = 2
 
 
@@ -170,6 +173,7 @@ class State:
         self.jpeg, self.count, self.phase, self.last_error = None, 0, "starting", None
         self.times = collections.deque(maxlen=100)
         self.save_dir, self.saved_at = None, 0.0
+        self.awake_until = 0.0
         self.live_until, self.jobs, self.settings, self.stop = 0.0, queue.Queue(), {}, False
         self.shutter, self.shutter_settings = shutter.Shutter(), {}
 
@@ -202,6 +206,7 @@ class State:
         gaps = sorted(b - a for a, b in zip(t, t[1:]))
         return {
             "phase": self.phase,
+            "awake_seconds_left": max(0, round(self.awake_until - time.time())),
             "live_seconds_left": max(0, round(self.live_until - time.time())),
             "frames": self.count,
             "frame_size": jpeg_size(self.jpeg) if self.jpeg else None,
@@ -248,7 +253,10 @@ def serve(state, port):
                 state.live_until = time.time() + min(q.get("seconds", 0), MAX_LIVE_S)
                 state.jobs.put(None)
                 self.reply(200, "text/plain", b"ok")
-            elif url.path == "/set" and q and set(q) <= {"iso", "shutter"}:
+            elif url.path == "/awake" and set(q) == {"seconds"}:  # 0 lets the camera sleep again
+                state.awake_until = time.time() + min(q["seconds"], MAX_AWAKE_S)
+                self.reply(200, "text/plain", b"ok")
+            elif url.path == "/set" and q and set(q) <= {"iso", "shutter", "aperture"}:
                 done = queue.Queue()
                 state.jobs.put((q, done))
                 try:
@@ -317,7 +325,7 @@ def run(link, state):
     link.poll_events()
     state.log(f"{len(link.props)} settings read; live view output was {link.props.get(EVF_OUTPUT)}")
     link.set_prop(EVF_OUTPUT, 0)
-    live, kept = False, time.time()
+    live, kept, awake = False, time.time(), 0.0
     state.phase = "connected, live view off"
     while True:
         job = None
@@ -358,6 +366,11 @@ def run(link, state):
         state.settings = {n: {"value": link.props.get(p), "options": link.options.get(p, [])} for n, p in NAMES.items()}
         state.shutter_settings = shutter.report(link)
         if not live:
+            if time.time() < state.awake_until and time.time() - awake > AWAKE_EVERY_S:
+                rc = link.call(KEEP_AWAKE)[0]
+                awake = time.time()
+                if rc != OK:
+                    state.error(f"keep-awake signal answered {rc:#06x}")
             continue
         if time.time() - kept > 30:
             link.call(0x911D)  # keep the camera awake while measuring
@@ -414,18 +427,24 @@ def connect_once(state, host, port, guid):
         state.error(f"Connection lost: {e!r}")
 
 
-def supervise(state, find, connect, present, short_s=10):
+def supervise(state, find, connect, present, short_s=10, retries=5, pause_s=5):
     """Connect, and after a loss wait for the camera and connect again.
 
-    A connection that lasted is followed by a new attempt as soon as the camera is
-    seen; one that failed at once waits until the camera has left and returned.
+    A connection that lasted is followed by a new attempt as soon as the camera is seen.
+    One that failed at once is tried again after a pause, `retries` times in a row; after
+    that it waits until the camera has left and returned.
     """
+    failed = 0
     while not state.stop:
         host = wait_for_reconnect(state, find, gone=present)
         begin = time.time()
         connect(host)
         state.live_until = 0
-        present = time.time() - begin > short_s
+        failed = 0 if time.time() - begin > short_s else failed + 1
+        present = failed <= retries
+        if failed and present and not state.stop:
+            state.phase = f"trying again in {pause_s} s"
+            time.sleep(pause_s)
 
 
 def main():

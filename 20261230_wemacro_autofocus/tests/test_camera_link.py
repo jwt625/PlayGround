@@ -229,16 +229,16 @@ def test_returns_after_loss_and_reconnects(jpeg, tmp_path):
     assert (tmp_path / "first.jpg").read_bytes() == jpeg
 
 
-def test_retries_at_once_only_after_a_connection_that_lasted(tmp_path, monkeypatch):
-    state, seen, runs = cl.State(tmp_path / "test.log"), [], iter([0.3, 0.0, 0.0])
+def test_tries_again_a_few_times_then_waits_for_the_camera_to_leave(tmp_path, monkeypatch):
+    state, seen, runs = cl.State(tmp_path / "test.log"), [], iter([0.3, 0, 0, 0, 0])
     monkeypatch.setattr(cl, "wait_for_reconnect", lambda s, f, gone: seen.append(gone) or "ip")
 
     def connect(host):
         time.sleep(next(runs))
-        state.stop = len(seen) == 3
+        state.stop = len(seen) == 5
 
-    cl.supervise(state, None, connect, True, short_s=0.2)
-    assert seen == [True, True, False]
+    cl.supervise(state, None, connect, True, short_s=0.2, retries=2, pause_s=0)
+    assert seen == [True, True, True, True, False]
 
 
 def test_web_pages(jpeg, tmp_path):

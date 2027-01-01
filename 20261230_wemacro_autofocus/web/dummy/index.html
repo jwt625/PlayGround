@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dummy battery for the 80D</title><link rel="icon" href="data:,">
+<style>
+:root{--fg:#f2f4f6;--dim:#99a2ad;--line:#2c323a;--bg:#101317}*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--fg);font:400 14px/1.45 -apple-system,'Inter','Segoe UI',Roboto,sans-serif}h1,p{margin:0}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:grab}#view:active{cursor:grabbing}
+#head{position:fixed;left:32px;top:32px;width:min(32vw,430px);pointer-events:none;background:rgba(16,19,23,.86);padding:12px 14px}
+h1{font-size:clamp(24px,2.2vw,36px);font-weight:650;letter-spacing:-.02em;line-height:1.08}#line{margin-top:10px;color:#c3cad2;font-size:15px}
+#info{pointer-events:auto;margin-left:8px;width:20px;height:20px;padding:0;font:italic 600 13px/18px Georgia,serif;color:var(--fg);background:#2a3038;border:1px solid #66707c;cursor:help}
+#pop{display:none;margin-top:10px;background:#181c21;border:1px solid #3a424c;padding:10px 12px;font-size:13px;color:#d5dae0;text-shadow:none}#info:hover+#pop,#info:focus+#pop{display:block}
+#flat{position:fixed;right:28px;top:28px;width:min(38vw,440px);background:#14181c;border:1px solid var(--line);padding:12px;display:none}#flat.on{display:block}#flat svg{display:block;width:100%}#flat text{fill:#f2f4f6;font:600 .82px -apple-system,sans-serif}#flat p{color:var(--dim);font-size:13px;margin-top:6px}
+#set{position:fixed;right:28px;top:28px;background:#14181c;border:1px solid var(--line);display:none}#set.on{display:block}#set td{padding:7px 14px;border-bottom:1px solid #22282f}#set td:first-child{color:var(--dim)}#set table{border-collapse:collapse}
+#bar{position:fixed;left:24px;right:24px;bottom:20px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px;background:#14181c;border:1px solid var(--line)}
+button.b{background:#1b1f25;color:var(--fg);border:1px solid #39414b;height:32px;padding:0 12px;font:inherit;font-size:13px;cursor:pointer}button.b:hover{background:#2a3038}button.b.on{background:#d9dee4;color:#101317}#play{min-width:62px}
+#steps{display:flex;gap:6px;flex-wrap:wrap}input[type=range]{flex:1 1 140px;min-width:120px;accent-color:#d9dee4}
+#labels{position:fixed;inset:0;pointer-events:none;overflow:hidden}#labels div{position:absolute;transform:translate(-50%,-50%);font-size:13px;line-height:20px;white-space:nowrap;background:rgba(13,16,19,.86);padding:0 6px}
+@media(max-width:760px){#head{left:16px;top:16px;width:calc(100vw - 32px)}#flat,#set{top:auto;bottom:190px;right:16px;width:auto;max-width:calc(100vw - 32px)}#flat{width:260px}#steps{display:none}#bar{left:12px;right:12px;bottom:12px}}
+</style></head><body><canvas id="view"></canvas><div id="labels"></div>
+<section id="head"><h1 id="name"></h1><p id="line"><span id="text"></span><button id="info" aria-label="Details">i</button><span id="pop" role="tooltip"></span></p></section>
+<div id="flat"><svg viewBox="-2 -3.4 20.4 9.2"><g id="pat"></g></svg><p>Flat strip in mm. Cut two, bend one left, one right.</p></div>
+<div id="set"><table><tr><td>Voltage</td><td>7.8 V, never above 8.4 V</td></tr><tr><td>Current limit</td><td>3 A</td></tr><tr><td>+ slot</td><td>Next to the empty T slot</td></tr><tr><td>- slot</td><td>Farthest from T</td></tr><tr><td>Camera switch</td><td>Off while connecting</td></tr></table></div>
+<div id="bar"><button class="b" id="play">Play</button><button class="b" id="prev" aria-label="Previous step">&lsaquo;</button><button class="b" id="next" aria-label="Next step">&rsaquo;</button><span id="steps"></span><input id="t" type="range" min="0" step="0.001" aria-label="Time"><button class="b" id="see">See through</button><button class="b" id="reset">Reset view</button></div>
+<!--script--></body></html>

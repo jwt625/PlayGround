@@ -184,9 +184,15 @@ def shoot(link, last, log):
         link.poll_events()
         new = [a for a in link.added if stem(a.name) not in last]
         if new:
+            more = time.time() + 1  # RAW first, then the JPEG of the same picture
+            while len(new) == 1 and new[0].name.upper().endswith(".CR2") and time.time() < more:
+                time.sleep(0.05)
+                link.poll_events()
+                new = [a for a in link.added if stem(a.name) not in last]
             link.added.clear()
             result = {"ok": True, "file": new[0].name, "handle": new[0].handle, "size": new[0].size}
             result |= {"seconds": round(time.time() - begin, 2)}
+            result["files"] = [{"name": a.name, "handle": a.handle, "size": a.size} for a in new]
             return result | {"message": f"picture taken: {', '.join(a.name for a in new)}"}, new[0]
         time.sleep(0.05)
     message = f"camera accepted the command but reported no new file in {time.time() - begin:.0f} s"

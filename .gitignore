@@ -104,3 +104,7 @@ venv.bak/
 
 # track chrome extension manifest
 !20260207_chrome_extension_nature_supplementary_video/manifest.json
+
+*.CR2
+*.tif
+
