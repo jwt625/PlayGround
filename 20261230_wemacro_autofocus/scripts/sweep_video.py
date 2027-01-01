@@ -1,6 +1,8 @@
 """Film the live view while the rail moves through focus in one go, and make a 720p video.
 
 Needs camera_link.py running. Live view is on only during the sweep. Takes no pictures.
+Records in either direction, from the end nearest to the rail, and leaves the rail at the other end.
+Positions count from the zero of the scene; --zero-here sets it at the start of a new scene.
 Run: uv run --no-project --with bleak --with numpy --with pillow python scripts/sweep_video.py --low -650 --high 890
 """
 
@@ -18,7 +20,7 @@ import urllib.request
 import autofocus as af
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
-from rail import PULSES_PER_UM, Rail
+from rail import PULSES_PER_UM, Rail, last_position, save_position, starts_low
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FONT = "/System/Library/Fonts/Helvetica.ttc"
@@ -94,12 +96,12 @@ async def main():
     ap.add_argument("--url", default="http://127.0.0.1:47655")
     ap.add_argument("--low", type=float, default=-650)
     ap.add_argument("--high", type=float, default=890)
-    ap.add_argument("--limit", type=float, default=af.TRAVEL_LIMIT, help="um from the start; over 900 only with his go")
-    ap.add_argument("--return-to", type=float, default=0)
+    ap.add_argument("--limit", type=float, default=af.TRAVEL_LIMIT, help="um from the zero of the scene; over 900 only with his go")
+    ap.add_argument("--zero-here", action="store_true", help="new scene: count from where the rail is now")
     ap.add_argument("--fps", type=int, default=30)
     ap.add_argument("--speed", type=float, default=1, help="playback speed")
     args = ap.parse_args()
-    if args.low - af.TAKE_UP < -args.limit or args.high > args.limit:
+    if args.low - af.TAKE_UP < -args.limit or args.high + af.TAKE_UP > args.limit:
         raise SystemExit(f"sweep with take-up is outside the {args.limit:.0f} um limit")
     if (args.high - args.low) / 200 > 160:
         raise SystemExit("sweep is longer than the live view time limit; split it")
@@ -115,35 +117,35 @@ async def main():
 
     cam = af.Camera(args.url)
     cam.settings()
-    async with Rail(args.limit, log) as rail:
+    if args.zero_here:
+        save_position(0)
+    up = starts_low(args.low, args.high, last_position() / PULSES_PER_UM)
+    first, last = (args.low, args.high) if up else (args.high, args.low)
+    async with Rail(args.limit, log, go_on=True) as rail:
         await rail.slow()
-        await rail.move_to(round((args.low - af.TAKE_UP) * PULSES_PER_UM), 0)
-        await rail.move_to(round(args.low * PULSES_PER_UM))
+        await rail.move_to(round((first + (-af.TAKE_UP if up else af.TAKE_UP)) * PULSES_PER_UM), 0)
+        await rail.move_to(round(first * PULSES_PER_UM))
         recorder = Recorder(args.url)
         try:
             await wait_for_frames(cam, log)
             recorder.start()
             await asyncio.sleep(0.5)
             start = time.monotonic()
-            await rail.move_to(round(args.high * PULSES_PER_UM), 0)
+            await rail.move_to(round(last * PULSES_PER_UM), 0)
             end = time.monotonic()
             await asyncio.sleep(0.5)
         finally:
             recorder.on = False
-            try:
-                cam.live(0)
-                log("live view off")
-            finally:  # after an error too, so the next run counts from the same place
-                await rail.move_to(round((args.return_to - af.TAKE_UP) * PULSES_PER_UM), 0)
-                await rail.move_to(round(args.return_to * PULSES_PER_UM))
+            cam.live(0)
+            log(f"live view off; rail stays at {rail.pos / PULSES_PER_UM:+.0f} um")
     frames = recorder.frames
-    um = positions([t for t, _ in frames], start, end, args.low, args.high)
+    um = positions([t for t, _ in frames], start, end, first, last)
     (out / "frames").mkdir()
-    for i, (_, raw) in enumerate(frames):
+    for i, (_, raw) in enumerate(frames if up else frames[::-1]):  # files always from low to high
         (out / "frames" / f"{i:04d}.jpg").write_bytes(raw)
     gap = max(b[0] - a[0] for a, b in zip(frames, frames[1:]))
     log(f"{len(frames)} frames, longest gap {gap:.2f} s, move {end - start:.1f} s")
-    (out / "positions_um.json").write_text(json.dumps(np.round(um, 1).tolist()))
+    (out / "positions_um.json").write_text(json.dumps(np.round(um if up else um[::-1], 1).tolist()))
     encode(frames, um, out / "focus_sweep_720p.mp4", args.fps, args.speed)
     log(f"saved outputs/{out.name}/focus_sweep_720p.mp4")
 

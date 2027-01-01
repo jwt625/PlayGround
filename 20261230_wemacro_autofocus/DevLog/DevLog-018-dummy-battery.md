@@ -55,3 +55,5 @@ If the camera starts again, a decoded dummy battery (one with the battery's own 
 - [ ] First start, then 30 min of Wi-Fi and copying without pictures
 
 Paused by Wentao on 2026-12-31 at about 21:30, to go on the next day.
+
+Update 2026-12-31, 22:30: the camera works again (battery reading 50 %; which battery is not recorded), took 50 pictures and copied 2.3 GB. What brought it back is not recorded, and whether the T contact was ever fitted is still open.

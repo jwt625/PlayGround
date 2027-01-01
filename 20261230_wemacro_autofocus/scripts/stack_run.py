@@ -19,7 +19,7 @@ import urllib.request
 
 import pictures
 from autofocus import TAKE_UP, TRAVEL_LIMIT
-from rail import PULSES_PER_UM, Rail
+from rail import PULSES_PER_UM, Rail, starts_low
 from tile_run import Camera, CameraError, read_log
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -66,11 +66,16 @@ async def take_stack(plan, folder, rail, camera, log, first=None):
         todo = sorted(todo, key=lambda um: abs(um - first))[:1]
     if not todo:
         return
+    at = rail.pos / PULSES_PER_UM
+    up = starts_low(todo[0], todo[-1], at)
+    todo = todo if up else todo[::-1]
+    before = todo[0] + (-TAKE_UP if up else TAKE_UP)
+    log(f"rail at {at:+.0f} um; pictures from {todo[0]:+.0f} to {todo[-1]:+.0f} um")
     drops = 0
     await ready(camera)
     try:
         await asyncio.to_thread(camera.allow, len(todo))
-        await rail.move_to(round((todo[0] - TAKE_UP) * PULSES_PER_UM), 0)
+        await rail.move_to(round(before * PULSES_PER_UM), 0)
         await ready(camera)
         for n, um in enumerate(todo, 1):
             await rail.move_to(round(um * PULSES_PER_UM), plan["settle_s"])
@@ -91,10 +96,8 @@ async def take_stack(plan, folder, rail, camera, log, first=None):
             log(f"{n} of {len(todo)}  {um:+.0f} um  {', '.join(f['name'] for f in result['files'])}")
     finally:
         await asyncio.to_thread(camera.allow, 0)
-        # after an error too: the rail counts from its start, so --resume needs it there
-        await rail.move_to(round(-TAKE_UP * PULSES_PER_UM), 0)
-        await rail.move_to(0)
-        log("rail back at its start")
+        # no way back: the position is kept, and the next pass starts from here
+        log(f"rail stays at {rail.pos / PULSES_PER_UM:+.0f} um")
 
 
 def copy_all(camera, folder, log):
@@ -128,7 +131,7 @@ async def main():
     ap.add_argument("--high", type=float)
     ap.add_argument("--step", type=float, default=200)
     ap.add_argument("--settle", type=float, default=1.0, help="s after each rail step")
-    ap.add_argument("--limit", type=float, default=TRAVEL_LIMIT, help="um from the start; over 900 only with his go")
+    ap.add_argument("--limit", type=float, default=TRAVEL_LIMIT, help="um from the zero of the scene; over 900 only with his go")
     ap.add_argument("--first", type=float, metavar="UM", help="take only the picture nearest here, to check it")
     ap.add_argument("--resume", type=pathlib.Path, metavar="FOLDER")
     ap.add_argument("--copy", type=pathlib.Path, metavar="FOLDER", help="only copy; the rail stays still")
@@ -146,7 +149,7 @@ async def main():
         plan = {"positions_um": positions(args.low, args.high, args.step), "settle_s": args.settle}
         plan["limit_um"] = args.limit
     low, high = plan["positions_um"][0], plan["positions_um"][-1]
-    if low - TAKE_UP < -plan["limit_um"] or high > plan["limit_um"]:
+    if low - TAKE_UP < -plan["limit_um"] or high + TAKE_UP > plan["limit_um"]:
         raise SystemExit(f"stack with take-up is outside the {plan['limit_um']:.0f} um limit")
     count = len(plan["positions_um"])
     print(f"{count} pictures, {low:+.0f} to {high:+.0f} um; {pictures.describe(count)}")
@@ -167,7 +170,7 @@ async def main():
 
     log(f"folder outputs/{folder.name}")
     if not args.copy:
-        async with Rail(plan["limit_um"], lambda m: None if "reply" in m or m.startswith("at ") else log(m)) as rail:
+        async with Rail(plan["limit_um"], lambda m: None if "reply" in m or m.startswith("at ") else log(m), True) as rail:
             await rail.slow()
             await take_stack(plan, folder, rail, camera, log, args.first)
     if not args.no_copy:

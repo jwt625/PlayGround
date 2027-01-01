@@ -5,6 +5,8 @@ Never triggers the shutter.
 """
 
 import asyncio
+import json
+import pathlib
 import time
 
 from bleak import BleakClient, BleakScanner
@@ -13,6 +15,27 @@ SERIAL = "0000ffe1-0000-1000-8000-00805f9b34fb"
 PULSES_PER_UM = 6.4
 FORWARD, BACK, STOP, SPEED, BEEP = 0x40, 0x41, 0x20, 0x80, 0x12
 DONE = {0xF5, 0xF6}
+POSITION = pathlib.Path(__file__).resolve().parent.parent / "logs" / "rail_position.json"
+
+
+def last_position() -> int:
+    """Pulses from the zero of the scene, where the last run left the rail."""
+    if not POSITION.exists():
+        return 0
+    saved = json.loads(POSITION.read_text())
+    if saved["moving"]:
+        raise RuntimeError("the last rail move was cut off, so its position is not known: check the view, then --zero-here")
+    return saved["pulses"]
+
+
+def save_position(pulses: int, moving=False):
+    POSITION.parent.mkdir(exist_ok=True)
+    POSITION.write_text(json.dumps({"pulses": pulses, "moving": moving}))
+
+
+def starts_low(low, high, at) -> bool:
+    """A pass over low..high begins at the end nearest to the rail, so no travel is wasted."""
+    return abs(at - low) <= abs(at - high)
 
 
 def crc(data: bytes) -> int:
@@ -30,14 +53,21 @@ def message(command: int, mode: int = 0, pulses: int = 0) -> bytes:
 
 
 class Rail:
-    """Positions in pulses from where the rail was when connected."""
+    """Positions in pulses from where the rail was when connected.
 
-    def __init__(self, limit_um: float, log=print):
+    With `go_on`, from the zero of the scene instead: the rail may then stay where a run ends.
+    """
+
+    def __init__(self, limit_um: float, log=print, go_on=False):
         self.limit = round(limit_um * PULSES_PER_UM)
         self.log, self.pos, self.rx, self.reply = log, 0, bytearray(), asyncio.Event()
-        self.replies = True
+        self.replies, self.go_on, self.zero = True, go_on, 0
 
     async def __aenter__(self):
+        if self.go_on:
+            self.pos = last_position()
+        elif POSITION.exists():  # this run counts from here; the scene still counts from its zero
+            self.zero = json.loads(POSITION.read_text())["pulses"]
         device = await BleakScanner.find_device_by_filter(
             lambda d, a: (a.local_name or d.name or "").strip().upper() == "HC-08", timeout=20
         )
@@ -82,6 +112,7 @@ class Rail:
             return
         self.reply.clear()
         start = time.monotonic()
+        save_position(self.zero + self.pos, moving=True)
         await self._send(message(FORWARD if delta > 0 else BACK, 0, abs(delta)))
         travel_s = abs(delta) / 640  # twice the time measured in slow mode (0.2 mm/s)
         if self.replies:
@@ -93,5 +124,6 @@ class Rail:
         else:
             await asyncio.sleep(0.4 + 1.5 * travel_s)
         self.pos = target
+        save_position(self.zero + target)
         self.log(f"at {target / PULSES_PER_UM:+.1f} um after {time.monotonic() - start:.2f} s")
         await asyncio.sleep(settle)
