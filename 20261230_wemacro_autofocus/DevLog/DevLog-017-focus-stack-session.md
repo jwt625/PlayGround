@@ -178,3 +178,25 @@ Folder `outputs/mitutoyo_dfb_2027-01-01_112942`. Two pictures asked for, 6 taken
 - New: `POST /shoot?live=1` shoots out of running live view, mirror already up. Tests on the simulated camera pass; works on the 80D. Use it for every 10x and close-up picture.
 - Not tried: 0.8 s with the mirror up, for the last bit of blur; it would clip with this light.
 - On R2, watermarked: `innolight_800g_osfp_psm8_cw_dfb_die_mitutoyo_10x_2027-01-01.jpg` and `..._carrier_mitutoyo_10x_2027-01-01.jpg`. From now on every good Mitutoyo picture goes there (Wentao).
+
+### Mitutoyo 10x: Rx TIA chip, two tiles stitched
+- Folder `outputs/mitutoyo_tia_2027-01-01_121618`. Module: the Innolight 800G OSFP PSM8, confirmed by Wentao.
+- ISO 100, 1/10 s, mirror up, same for both tiles: green 99.9th percentile 79 to 80 %, 0.05 % clipped. IMG_1709 top, IMG_1710 bottom. IMG_1708 is the 1/15 s exposure test.
+- He moved the stage by hand between the tiles. Focus moved from +22 to +67 um; the chip is tilted by about 9 um left to right in tile 1 and 16 um in tile 2. Search at least 50 um either side after a move by hand.
+- Overlap 30 %, scale 1.0003, rotation 0.08 degrees, residual 0.9 px median and 2.2 px at the 95th percentile. Result 3719 x 4471.
+- `tile.py` in the folder does one tile: refocus, fixed exposure, shoot, copy. `stitch.py` joins two tiles, top and bottom.
+- On R2: `innolight_800g_osfp_psm8_rx_tia_mitutoyo_10x_2027-01-01.jpg`.
+
+### Mitutoyo 10x: whole PIC of the Innolight 800G, 21 tiles moved by hand
+- Folder `outputs/mitutoyo_pic_2027-01-01_123210`. 12:32 to 13:25, 53 min for 21 tiles (3 columns, 7 rows, zigzag), stage moved by hand, 26 pictures used or kept, plus extra ones left on the card from shots where the link dropped (IMG_1723, 1729, probably 1737).
+- ISO 100, 1/10 s, mirror up, the same for all tiles; no clipping above about 0.12 % per colour. Chip 4.8 x 7.4 mm at the calculated 0.537 um per pixel.
+- Result: 10811 x 14922 px, cropped to 9648 x 14447 (139 MP). Neighbours overlap 7 to 46 %; misfit 0.7 to 2 px median at the matched points; 16 seams looked at in full size, no steps.
+- **Is the hand-moved stage good enough for a focus map? No.** Best focus ran from +19 to +121 um. Within a row it stayed within about 8 to 18 um; from row to row it changed by -18, -22, +10, -44, +31 and about -20 um, with no pattern. Refocus every tile, +/-30 um around the last one, and go on searching past the edge.
+- The left quarter of the frame focuses 5 to 10 um further out on nearly every tile, so this is probably the optics, not the chip. Focus on the other three quarters and let the neighbour on the left cover it. Two pictures only where the rest differs by 4 um or more (tiles 5, 6, 21).
+- Live view keeps the mirror up, so he cannot use the viewfinder while moving: switch live view off right after every picture. The live dashed frame (`follow.py`) is only for when he asks.
+- Shoot only after he says "moved": tile 5 was shot after the view looked steady, and it had moved 0.4 mm.
+- The modulators repeat: a weak match can sit one period off (2.4 mm) and bend the whole mosaic. `mosaic.py` joins by the strongest matches first and drops those that disagree.
+- No brightness correction between tiles: matching it in the overlaps tinted the gold wires green. Same exposure is enough.
+- The link dropped during three shots (tiles 10, 15, 21). `again.sh` repeats only the picture at the focus already found.
+- Copy only the JPEGs between tiles (35 s less per pair of pictures); RAWs afterwards with `raws.py`.
+- On R2: `innolight_800g_osfp_psm8_pic_mitutoyo_10x_mosaic_2027-01-01.jpg` (45 MB, full size).
